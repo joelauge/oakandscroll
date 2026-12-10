@@ -27,7 +27,7 @@ RESEND_SEGMENT_ID = "19bb4a69-32a2-4ca7-92d6-441dd9ccc49f"
 FREE_SLUGS = ""
 
 # Stripe: "test" or "live". STRIPE_SECRET_KEY must match (sk_/rk_test_ vs sk_/rk_live_) or checkout refuses.
-STRIPE_MODE = "test"
+STRIPE_MODE = "live"
 ORDERS_FROM = "Oak & Scroll <orders@oakandscroll.com>"
 
 # Secrets, never committed:

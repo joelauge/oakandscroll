@@ -46,7 +46,7 @@ export const PRODUCTS = {
   },
   "debt-free-kit-canada": {
     name: "Debt-Free Kit (Canada edition)",
-    page: "/templates/debt-free-kit/?edition=canada",
+    page: "/templates/debt-free-kit-canada/",
     amount: 3400,
     currency: "usd",
     price: { test: "price_1Ul8YXPbqEaBV1PIgnmvlxUw", live: "price_1Ul9FePhCfAzY5styD1jhpE5" },

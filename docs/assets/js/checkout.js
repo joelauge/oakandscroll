@@ -7,7 +7,7 @@
    Endpoint contract: POST {endpoint} with JSON {"slug": "<template slug>", "source": "<page path>"};
    the response is JSON {"url": "https://checkout.stripe.com/..."} and the browser goes there.
 */
-window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:false, endpoint:'https://api.oakandscroll.com/api/checkout' };
+window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:true, endpoint:'https://api.oakandscroll.com/api/checkout' };
 
 (function () {
   "use strict";

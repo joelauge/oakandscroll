@@ -473,7 +473,7 @@ def landing_page(S, ctx, imgs_hero, tdir):
         <p class="lede">A credit card payoff calculator for a single card, a sinking funds tracker for the irregular costs that end up on a card, and a biweekly paycheck budget that assigns each bill to the paycheck before its due date.</p>
         <ul class="bundle-list">{kit_rows}</ul>
         <p class="bundle-save">Bought one by one: <span class="num">{money(total)}</span>. As the kit: <span class="num">{kit_price}</span>. Difference: <strong class="num">{money(round(total - kit["price_usd"], 2))}</strong>.</p>
-        <p class="fine">The kit includes the General (US) edition of the tracker. <a href="/templates/{KIT}/">Kit details and contents</a>.</p>
+        <p class="fine">The kit includes the General (US) edition of the tracker. <a href="/templates/{KIT}/">Kit details and contents</a>. Debts in Canadian dollars? The <a href="/templates/debt-free-kit-canada/">Canada edition of the kit</a> has the Canada tracker and Canadian companions, also {kit_price}.</p>
         <div class="lp-kit-buy"><p class="lp-price"><span class="amount num">{kit_price}</span><span class="cur">USD, one-time · 4 templates and a contents workbook in one .zip</span></p>{kit_buy}</div>
       </div>
       <figure class="lp-kit-visual"><ul class="kit-stack">{kit_imgs}</ul><figcaption class="fine">The four templates in the kit, each rendered from its file.</figcaption></figure>
