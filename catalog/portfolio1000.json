@@ -856,7 +856,7 @@
     "Miscellaneous"
    ]
   },
-  "summary": "Breaks spending into 52 weekly budgets with a weekly allowance and carry-over for unspent money.",
+  "summary": "Plans and tracks spending week by week across the year, with planned vs actual by category for the selected week and a view of every week.",
   "audience": "Weekly earners and close spenders",
   "region": "ALL",
   "inputs": [
@@ -9893,9 +9893,10 @@
   "archetype": "debt",
   "params": {
    "method": "single",
-   "debt_type": "rent-arrears"
+   "debt_type": "rent-arrears",
+   "builder": "arrears"
   },
-  "summary": "Plans payoff of past-due rent with a catch-up schedule agreed with the landlord.",
+  "summary": "Adds missed or short rent payments and late fees into an arrears balance, then plans a catch-up payment on top of monthly rent, with the caught-up date and a landlord contact log.",
   "audience": "Households catching up on rent arrears",
   "region": "ALL",
   "inputs": [
@@ -14209,10 +14210,11 @@
   "collection": "debt-freedom",
   "archetype": "debt",
   "params": {
-   "method": "snowball",
-   "debt_type": "utility-arrears"
+   "method": "single",
+   "debt_type": "utility-arrears",
+   "builder": "arrears"
   },
-  "summary": "Plans payoff of past-due utility bills with arrangement dates and shut-off notices.",
+  "summary": "Adds past-due utility bills and late charges into an arrears balance and plans a catch-up payment on top of current bills, with the caught-up date and a contact log for arrangements and shut-off notices.",
   "audience": "Households catching up on utility arrears",
   "region": "ALL",
   "inputs": [
@@ -18485,9 +18487,10 @@
   "archetype": "debt",
   "params": {
    "method": "single",
-   "debt_type": "mortgage-arrears"
+   "debt_type": "mortgage-arrears",
+   "builder": "arrears"
   },
-  "summary": "Plans payoff of missed mortgage payments with a repayment plan and lender contact log.",
+  "summary": "Adds missed or short mortgage payments and fees into an arrears balance, then plans a catch-up payment on top of the regular payment, with interest on arrears, the caught-up date and a lender contact log.",
   "audience": "Households catching up on mortgage arrears",
   "region": "ALL",
   "inputs": [
@@ -18601,9 +18604,13 @@
   "params": {
    "calc_type": "amortization",
    "loan": "mortgage",
-   "variant": "prepay_vs_invest"
+   "variant": "prepay_vs_invest",
+   "prepayment": [
+    "annual lump sum",
+    "payment increase"
+   ]
   },
-  "summary": "Shows how extra payments shorten a mortgage and the interest they save, with a full amortization schedule. (Investing the money instead is not modelled.)",
+  "summary": "Shows how a lump sum each year, a higher regular payment and extra payments shorten a mortgage and the interest they save, with a full amortization schedule.",
   "audience": "Households comparing options",
   "region": "ALL",
   "inputs": [
@@ -22740,7 +22747,7 @@
    "method": "single",
    "debt_type": "tuition-payment-plan"
   },
-  "summary": "Plans payoff of a school tuition instalment plan with due dates and late-fee avoidance.",
+  "summary": "Plans payoff of a tuition instalment plan or school loan: regular payment vs regular plus extra, with payoff dates and interest saved.",
   "audience": "Households catching up on tuition payment plan",
   "region": "ALL",
   "inputs": [
@@ -24625,7 +24632,7 @@
    "method": "single",
    "debt_type": "personal-loan"
   },
-  "summary": "Plans payoff of a fixed-rate personal loan with prepayment options.",
+  "summary": "Plans payoff of a fixed-rate personal loan: regular payment vs regular plus an extra monthly payment, with the payoff date and interest saved.",
   "audience": "Borrowers paying off personal loan debt",
   "region": "ALL",
   "inputs": [
@@ -28523,9 +28530,10 @@
   "archetype": "debt",
   "params": {
    "method": "single",
-   "debt_type": "cra-tax-debt"
+   "debt_type": "cra-tax-debt",
+   "builder": "arrears"
   },
-  "summary": "Plans payoff of a balance owing to CRA with arrears interest and a payment arrangement.",
+  "summary": "Adds balances owing by tax year and penalties, applies arrears interest at the rate on your notice, and plans a monthly payment arrangement alongside current-year instalments, with the payoff date and a CRA contact log.",
   "audience": "Borrowers paying off cra tax balance debt",
   "region": "CA",
   "inputs": [
@@ -28578,9 +28586,10 @@
   "archetype": "debt",
   "params": {
    "method": "single",
-   "debt_type": "irs-tax-debt"
+   "debt_type": "irs-tax-debt",
+   "builder": "arrears"
   },
-  "summary": "Plans payoff of an IRS balance on an installment agreement with penalties and interest.",
+  "summary": "Adds balances by tax year and penalties, applies interest and the monthly failure-to-pay penalty, and plans an installment agreement payment alongside current-year estimated tax, with the payoff date and an IRS contact log.",
   "audience": "Borrowers paying off irs installment agreement debt",
   "region": "US",
   "inputs": [
@@ -30542,9 +30551,10 @@
   "archetype": "debt",
   "params": {
    "method": "single",
-   "debt_type": "car-title-loan-exit"
+   "debt_type": "car-title-loan-exit",
+   "builder": "title_loan_exit"
   },
-  "summary": "Plans payoff of a car title loan with a payoff plan that stops renewals.",
+  "summary": "Compares three ways out of a car title loan (keep renewing, pay it down, or refinance at a lower rate) on monthly payment, months until the title is back and total fees.",
   "audience": "Households catching up on title loan exit",
   "region": "US",
   "inputs": [
@@ -33430,7 +33440,7 @@
    "variant": "retirement-readiness-checklist",
    "builder": "roadmap"
   },
-  "summary": "A five-year countdown of decisions to make before retiring.",
+  "summary": "A five-year plan of decisions to make before retiring, each scheduled in months from today, with status and progress by area.",
   "audience": "Households organizing their finances",
   "region": "ALL",
   "inputs": [
@@ -34106,14 +34116,15 @@
  {
   "rank": 533,
   "slug": "timeshare-exit-planner",
-  "name": "Timeshare Loan Payoff Planner",
+  "name": "Timeshare Exit Cost Calculator",
   "collection": "debt-freedom",
   "archetype": "debt",
   "params": {
    "method": "single",
-   "debt_type": "timeshare-exit"
+   "debt_type": "timeshare-exit",
+   "builder": "timeshare_exit"
   },
-  "summary": "Plans payoff of one balance: regular payment vs regular plus extra, with payoff dates, interest saved and a side-by-side schedule.",
+  "summary": "Compares the cost of keeping a timeshare (rising maintenance fees, assessments, loan payments) over the years you choose with the net cost of a deed-back, a resale or an exit company, and shows the breakeven year.",
   "audience": "Households catching up on timeshare exit cost",
   "region": "ALL",
   "inputs": [
@@ -34140,7 +34151,7 @@
    "Schedule",
    "Dashboard"
   ],
-  "etsy_title": "Timeshare Exit Cost Spreadsheet | Google Sheets & Excel | Debt Payoff, Payment Plan, Tracker",
+  "etsy_title": "Timeshare Exit Cost Calculator Spreadsheet | Google Sheets & Excel | Keep vs Exit, Maintenance Fees",
   "etsy_tags": [
    "timeshare exit cost",
    "debt payoff",
@@ -35946,7 +35957,7 @@
  {
   "rank": 560,
   "slug": "balance-transfer-payoff-planner",
-  "name": "Balance Transfer Countdown Payoff Planner",
+  "name": "Balance Transfer Payoff Planner",
   "collection": "debt-freedom",
   "archetype": "debt",
   "params": {
@@ -35980,7 +35991,7 @@
    "Schedule",
    "Dashboard"
   ],
-  "etsy_title": "Balance Transfer Countdown Payoff Spreadsheet | Google Sheets & Excel | Debt Payoff Tracker, Payoff Date, Interest Saved",
+  "etsy_title": "Balance Transfer Payoff Planner Spreadsheet | Google Sheets & Excel | Debt Payoff, Credit Card",
   "etsy_tags": [
    "debt payoff",
    "debt tracker",
@@ -36780,7 +36791,7 @@
  {
   "rank": 574,
   "slug": "dink-savings-goals",
-  "name": "DINK Couple Savings Goals",
+  "name": "DINK Savings Goals",
   "collection": "savings-goals",
   "archetype": "savings_goal",
   "params": {
@@ -37512,9 +37523,10 @@
   "archetype": "debt",
   "params": {
    "method": "single",
-   "debt_type": "overdraft-exit"
+   "debt_type": "overdraft-exit",
+   "builder": "overdraft_exit"
   },
-  "summary": "Plans payoff of one balance: regular payment vs regular plus extra, with payoff dates, interest saved and a side-by-side schedule.",
+  "summary": "Shows the month you are out of your overdraft paying a set amount each month, the interest and fees paid on the way, the cost of staying overdrawn for a year, and when a cash cushion is rebuilt.",
   "audience": "Households catching up on overdraft exit",
   "region": "ALL",
   "inputs": [
@@ -43782,7 +43794,7 @@
   "archetype": "budget",
   "params": {
    "period": "monthly",
-   "method": "pay_yourself_first",
+   "method": "shared",
    "categories": [
     "Housing",
     "Travel",
@@ -43798,7 +43810,7 @@
    ],
    "life_stage": "dink"
   },
-  "summary": "Monthly budget for dual-income couples without kids with categories for housing, travel and dining out, plus TFSA and RRSP contributions.",
+  "summary": "Monthly budget for dual-income couples without kids: shared costs split 50/50, by income or your own ratio, with who owes whom, plus travel, dining and RRSP/TFSA lines.",
   "audience": "Dual-income couples without kids in Canada",
   "region": "CA",
   "inputs": [
@@ -43857,7 +43869,7 @@
   "archetype": "budget",
   "params": {
    "period": "monthly",
-   "method": "pay_yourself_first",
+   "method": "shared",
    "categories": [
     "Housing",
     "Travel",
@@ -43873,7 +43885,7 @@
    ],
    "life_stage": "dink"
   },
-  "summary": "Monthly budget for dual-income couples without kids with categories for housing, travel and dining out, plus 401(k) and Roth IRA contributions.",
+  "summary": "Monthly budget for dual-income couples without kids: shared costs split 50/50, by income or your own ratio, with who owes whom, plus travel, dining and 401(k) lines.",
   "audience": "Dual-income couples without kids in the US",
   "region": "US",
   "inputs": [
@@ -49012,7 +49024,7 @@
  {
   "rank": 767,
   "slug": "fire-couples-calculator",
-  "name": "FIRE Calculator for Couples",
+  "name": "Household FIRE Calculator",
   "collection": "wealth-investing",
   "archetype": "calculator",
   "params": {
@@ -49047,7 +49059,7 @@
    "Calculator",
    "Projection"
   ],
-  "etsy_title": "Couples FIRE Calculator Spreadsheet | Google Sheets & Excel | Calculator, Scenario Comparison, Charts",
+  "etsy_title": "Household FIRE Calculator Spreadsheet | Google Sheets & Excel | Financial Independence, Coast FIRE",
   "etsy_tags": [
    "couples fire calcula",
    "finance calculator",
@@ -53033,7 +53045,7 @@
  },
  {
   "rank": 830,
-  "slug": "emergency-fund-size",
+  "slug": "savings-rate-tracker",
   "name": "Savings Rate Tracker",
   "collection": "savings-goals",
   "archetype": "calculator",
@@ -53080,7 +53092,10 @@
    "budget spreadsheet",
    "finance planner"
   ],
-  "price_usd": 13
+  "price_usd": 13,
+  "redirect_from": [
+   "emergency-fund-size"
+  ]
  },
  {
   "rank": 831,
@@ -58455,7 +58470,12 @@
     "TFSA",
     "RRSP"
    ],
-   "occupation": "sales-rep"
+   "occupation": "sales-rep",
+   "income_lines": [
+    "Base salary",
+    "Commission",
+    "Bonus"
+   ]
   },
   "summary": "A semi-monthly budget for commission sales reps with lines for car allowance gap, client meals and phone, plus a buffer for uneven income.",
   "audience": "Commission sales reps in Canada",
@@ -58536,7 +58556,12 @@
     "401(k)",
     "Roth IRA"
    ],
-   "occupation": "sales-rep"
+   "occupation": "sales-rep",
+   "income_lines": [
+    "Base salary",
+    "Commission",
+    "Bonus"
+   ]
   },
   "summary": "A semi-monthly budget for commission sales reps with lines for car allowance gap, client meals and phone, plus a buffer for uneven income.",
   "audience": "Commission sales reps in the US",

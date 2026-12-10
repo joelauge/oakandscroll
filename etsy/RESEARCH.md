@@ -48,7 +48,7 @@ Etsy's Creativity Standards (House Rules) and the 22 Oct 2026 update (photo requ
 
 - Every listing.json carries `ai_disclosure` text for the description. The workbooks were generated with software and AI assistance, so disclosure applies. **Owner must confirm the wording matches how the files were actually made.**
 - The "Start Here" sheet and Start Here.pdf are how-to instructions. They describe how to use our own product rather than being sold as a guide, so the functional-guide ban should not apply, but the owner should read and edit them so they are his own work.
-- **Do not bulk-publish these 79 listings with a bot.** Review each listing (title, description, images, file) and publish it yourself. Etsy removes bot-generated listings with no human involvement.
+- **Do not bulk-publish these 99 listings with a bot.** Review each listing (title, description, images, file) and publish it yourself. Etsy removes bot-generated listings with no human involvement.
 - All screenshots are real renders of the delivered workbook (LibreOffice headless, PDF, then PNG) with no retouching of cells. Image 7 in every set is the plain render with no overlays, which serves as the unedited preview.
 
 ## 5. Category, "how it's made", sections

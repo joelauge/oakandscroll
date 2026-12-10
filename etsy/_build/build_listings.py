@@ -8,11 +8,13 @@ import compose
 PLAN = json.load(open(WORK + '/plan.json'))
 E = html.escape
 CATEGORY = "Paper & Party Supplies > Paper > Stationery > Design & Templates > Templates > Personal Finance Templates"
-SUPPORT = 'hello@oakandscroll.com'
+PAYMENT_LINE = 'Paid through Etsy checkout; Etsy handles payment, receipts and sales tax where required. Our fix-it promise covers the file.'
+_R = json.load(open(ROOT + '/engine/tests/results.json'))
+TESTED = {r['slug'] for r in _R['results']}  # templates with a worked example in engine/tests (LibreOffice recalculation)
 
 AI_DISCLOSURE = ("How this was made: Oak & Scroll designs each template: what it tracks, the sheet layout, the formulas and the sample data. "
                  "We build the workbooks with software, including AI tools, and then check them: each workbook is recalculated and scanned for "
-                 "formula errors before release. The spreadsheet screenshots in the listing photos are real renders of the file you download, not mockups.")
+                 "formula errors before release. The spreadsheet screenshots in the listing photos are real renders of the file you download.")
 
 BUNDLE_FILES = {
     'all-in-one-finance-planner': ['monthly-budget-spreadsheet', 'biweekly-paycheck-budget', 'expense-tracker', 'bill-calendar-tracker',
@@ -25,11 +27,39 @@ NAMES = {x['slug']: x['name'] for x in CATALOG}
 def limitations(x, p):
     s = x['slug']; a = x['archetype']; out = []
     if s.startswith('paycheck-calculator'):
-        out.append('Tax figures are estimates from the brackets and rates on the Tax Tables sheet (2027 edition). Check them against current government figures; ' + ('state' if s.endswith('us') else 'provincial') + ' tax uses a single effective rate you enter.')
+        out.append('Tax figures are estimates from the example brackets and rates on the Tax Tables sheet (2027 edition). Update them each year from current government figures. Results are for planning; your pay stub can differ.')
     if s in ('tfsa-contribution-room-tracker', 'us-retirement-contribution-limits-tracker'):
         out.append('Government limits are typed into the file as published for the 2027 edition. Check them each year and update the limit cells when new figures are announced.')
-    if a == 'business_side':
-        out.append('The tax set-aside is the percentage of profit you choose. It is a savings guide, not a tax return or a tax calculation.')
+    if a == 'business_side' and s != 'realtor-commission-income-planner':
+        out.append('The tax set-aside and the Quarterly Tax sheet use rates you enter (example values included). Treat them as a savings guide and confirm what you owe with a tax professional.')
+    if s == 'realtor-commission-income-planner':
+        out.append('The tax set-aside is a percentage of net commission that you choose. Treat it as a savings guide and confirm what you owe with a tax professional.')
+    if s in ('rrsp-contribution-deduction-tracker',):
+        out.append('Tax figures are estimates from the example brackets on the Tax Tables sheet (2027 edition). Update them each year; credits other than the RRSP deduction are not modelled.')
+    if s in ('resp-cesg-planner',):
+        out.append('Grant rate and limits are example values you can edit on the Calculator. Additional CESG for lower incomes and provincial grants are not included.')
+    if s in ('fhsa-home-savings-tracker', 'rrsp-vs-tfsa-calculator'):
+        out.append('Limits and tax rates are values you enter (examples included). Check them against current CRA figures.')
+    if s == 'student-loan-payoff-planner':
+        out.append('Income-driven rules vary by plan and lender. The payment %, protected income, poverty guideline and forgiveness years are inputs you set to match your plan.')
+    if s in ('retirement-savings-projection-us', 'retirement-savings-projection-canada'):
+        out.append('Returns, salary growth and inflation are fixed rates you enter, and government benefits are your own estimates. Tax on withdrawals uses one average rate you enter.')
+    if s in ('parental-leave-budget-canada',):
+        out.append('EI benefit rates, weeks and maximum insurable earnings are example values you can edit. Check them against current Service Canada figures.')
+    if s in ('parental-leave-budget-us',):
+        out.append('Leave pay and state benefit amounts are values you enter from your employer and state program.')
+    if s in ('mortgage-affordability-calculator-canada',):
+        out.append('GDS/TDS limits, the stress-test floor, minimum down payment rules and CMHC premiums are example values you can edit. A lender makes the final decision.')
+    if s in ('home-affordability-calculator-us',):
+        out.append('DTI limits, PMI and tax rates are values you enter (28/36 is a common guideline). A lender makes the final decision.')
+    if s == 'cross-border-cad-usd-budget':
+        out.append('Exchange rates are typed into the Rates sheet; there is no live rate feed.')
+    if s == 'car-lease-vs-buy-calculator':
+        out.append("The car's value at the end comes from a yearly depreciation rate you enter.")
+    if s == 'portfolio-rebalancing-calculator':
+        out.append('Prices and values are typed in; there is no live price feed. Taxes and trading costs are not included.')
+    if s == 'mortgage-payoff-extra-payments-us':
+        out.append('Fixed-rate loans only. PMI uses the rate and the loan-to-value cut-off you enter.')
     if s in ('fire-calculator', 'compound-interest-calculator', 'financial-goals-dashboard', 'rent-vs-buy-calculator-canada', 'rent-vs-buy-calculator-us'):
         out.append('Projections use the fixed return and inflation rates you enter. Real returns change from year to year.')
     if s == 'cpp-oas-retirement-income-planner':
@@ -37,8 +67,10 @@ def limitations(x, p):
     if s == 'social-security-retirement-income-planner':
         out.append('Taxes and required minimum distributions are not modelled. Returns are a fixed rate you enter.')
     if s == 'safe-withdrawal-rate-calculator':
-        out.append('Taxes are not modelled and returns are one fixed rate, so it does not test sequence-of-returns risk.')
-    if s.startswith('mortgage') or s == 'credit-card-payoff-calculator':
+        out.append('Taxes are not modelled. Returns are one fixed rate, so the plan does not show sequence-of-returns risk.')
+    if s == 'coast-fire-calculator':
+        out.append('Uses one fixed real return (after inflation) that you enter.')
+    if (s.startswith('mortgage') and s not in ('mortgage-affordability-calculator-canada', 'mortgage-payoff-extra-payments-us')) or s == 'credit-card-payoff-calculator':
         out.append('Fixed-rate loans only. Rate changes and renewals are not modelled.')
     if s == 'car-loan-calculator':
         out.append('Compares loan offers only. Leases are not modelled.')
@@ -46,7 +78,7 @@ def limitations(x, p):
         out.append('Room for 8 debts. Minimum payments are fixed amounts you enter.')
     if s in ('investment-portfolio-tracker', 'dividend-tracker'):
         out.append('Prices are typed in; there is no live price feed. In Google Sheets you can replace a price with a GOOGLEFINANCE formula yourself.')
-    if a in ('budget', 'tracker', 'net_worth', 'event_budget', 'business_side', 'savings_goal'):
+    if a in ('budget', 'tracker', 'net_worth', 'event_budget', 'business_side', 'savings_goal') or s == 'roommate-expense-splitter':
         out.append('Nothing connects to your bank. You type or paste your own entries.')
     if s in BUNDLE_FILES:
         out.append('Each template is its own workbook; the files do not link to each other.')
@@ -61,12 +93,12 @@ def files_for(x):
     if s in BUNDLE_FILES:
         z = f"{d}/{s}.zip"
         with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
-            zf.write(f"{ROOT}/templates/{s}.xlsx", f"{s}.xlsx")
-            for b in BUNDLE_FILES[s]: zf.write(f"{ROOT}/templates/{b}.xlsx", f"{b}.xlsx")
+            zf.write(f"{TDIR}/{s}.xlsx", f"{s}.xlsx")
+            for b in BUNDLE_FILES[s]: zf.write(f"{TDIR}/{b}.xlsx", f"{b}.xlsx")
         out = [z]
         zipped_pdf = True
     else:
-        shutil.copy(f"{ROOT}/templates/{s}.xlsx", f"{d}/{s}.xlsx"); out = [f"{d}/{s}.xlsx"]
+        shutil.copy(f"{TDIR}/{s}.xlsx", f"{d}/{s}.xlsx"); out = [f"{d}/{s}.xlsx"]
     return d, out, pdf
 
 def start_pdf_html(x, p, L):
@@ -100,7 +132,7 @@ def start_pdf_html(x, p, L):
       <li>If Excel shows a yellow <i>Protected View</i> bar, click <b>Enable Editing</b>. There are no macros to enable.</li></ol>
     </div><div>
       <h2>Open in Google Sheets</h2>
-      <ol><li>Go to drive.google.com and choose <b>New &gt; File upload</b>. Pick the .xlsx file.</li>
+      <ol><li>Open Google Drive and choose <b>New &gt; File upload</b>. Pick the .xlsx file.</li>
       <li>Open it, then choose <b>File &gt; Save as Google Sheets</b>.</li>
       <li>Work in the new Google Sheets copy. Dropdowns, formulas and charts carry over.</li></ol>
     </div></div>
@@ -108,7 +140,7 @@ def start_pdf_html(x, p, L):
     <h2>What's inside</h2><ul>{inside}</ul>
     <p class='note'>Shaded cells are yours to type in. Unshaded cells hold formulas; leave them as they are. The file opens with sample data so you can see it working: select the shaded cells and press Delete to start fresh.</p>
     <h2>Need a hand?</h2>
-    <p>Send us a message through Etsy (fastest), or email {SUPPORT}. If a formula is wrong or the file will not open for you, we will fix it and send you the corrected file.</p>
+    <p>Send us a message through Etsy. If a formula is wrong or the file will not open for you, we will fix it and send you the corrected file.</p>
     </div><div class='foot'>Oak &amp; Scroll · Personal Finance Tools · For personal use; please do not resell or share the file. For personal planning and education. Not financial, tax or legal advice.</div></body></html>"""
 
 def kb(n):
@@ -124,6 +156,10 @@ def description(x, p, L, files):
     else:
         inc = f"- 1 Excel workbook (.xlsx, {files[0][1]}) with {len(p['sheets'])} sheets:\n{inside}"
     inc += "\n- Start-Here.pdf: one page on opening the file in Excel or Google Sheets"
+    worked = ''
+    if x['slug'] in TESTED:
+        worked = ('\n- The hub workbook is checked against a worked example: a sample scenario with results worked out separately and compared with the workbook.' if x['slug'] in BUNDLE_FILES else
+                  '\n- This template is checked against a worked example: a sample scenario with results worked out separately and compared with the workbook.')
     lim = '\n'.join('- ' + l for l in [
         'The file opens with sample data so you can see it working. Clear the shaded cells to start.',
         p['currency_note'] or 'Amounts use a currency format you can change via Format > Number.'] + limitations(x, p) + [
@@ -139,10 +175,11 @@ WHAT'S INCLUDED
 WORKS IN
 - Microsoft Excel 2016 or later: Microsoft 365, Excel 2019 and 2021, on Windows and Mac, plus Excel for the web
 - Google Sheets, with a free Google account
-- No macros, add-ins or scripts. Formulas are limited to functions available in both Excel and Google Sheets, and every file is recalculated and scanned for errors before release.
+- No macros, add-ins or scripts. Formulas are limited to functions available in both Excel 2016 and Google Sheets. Every file is recalculated and scanned for formula errors before release.{worked}
 
 HOW DELIVERY WORKS
 This is a digital download; nothing is shipped. Once payment clears, Etsy shows a Download files button under You > Purchases and reviews, and emails you a link. Download on a computer for the easiest setup.
+{PAYMENT_LINE}
 
 HOW TO OPEN IN GOOGLE SHEETS
 1. Download the {'ZIP and unzip it' if x['slug'] in BUNDLE_FILES else '.xlsx file'} on your computer.
@@ -196,7 +233,11 @@ def build(slugs=None, images=True):
                 'title': t, 'title_chars': len(t),
                 'description': description(x, p, L, files),
                 'tags': tags,
-                'price_usd': x['price_usd'],
+                'price_usd': PRICES[x['slug']]['launch_usd'],
+                'regular_usd': PRICES[x['slug']]['regular_usd'],
+                'price_tier': PRICES[x['slug']]['tier'],
+                'price_note': 'Launch price until about 25 reviews or 90 days, then regular_usd (catalog/prices.json).',
+                'checked_against_worked_example': x['slug'] in TESTED,
                 'section': sec,
                 'category_path': CATEGORY,
                 'core_details': {'who_made_it': 'I did', 'what_is_it': 'A finished product', 'when_made': '2020 - 2026', 'type': 'Digital'},
@@ -214,7 +255,8 @@ def build(slugs=None, images=True):
                                    f"What's inside: {', '.join(p['sheets'])}",
                                    f"Close-up of the {p['features'][0]['sheet'] if p['features'] else p['main']} sheet",
                                    'Second feature close-up', 'How it works', 'Works in Excel and Google Sheets; files you download'],
-                'source_workbook': f"templates/{x['slug']}.xlsx",
+                'source_workbook': f"templates/etsy/{x['slug']}.xlsx",
+                'catalog_name': x['name'],
                 'owner_review': ['Confirm the AI disclosure wording matches how the files were made.',
                                  'Read the Start Here sheet and Start-Here.pdf so the instructions are your own work (Etsy bans AI-generated instructions).',
                                  'Publish by hand after review; Etsy removes bot-generated listings with no human involvement.'],

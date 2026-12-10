@@ -1,22 +1,2 @@
 rank,slug,catalog_name,reason
-20,couples-budget,Couples Budget & Expense Split,Workbook is the standard monthly budget; it has no cost-splitting or who-owes-whom logic the name implies (same layout as #2 Monthly Budget).
-23,student-loan-payoff-planner,Student Loan Payoff Planner,"Same Snowball/Avalanche debt planner as #4 with generic sample debts (credit cards, auto loan); nothing student-loan specific. Folded into #4."
-27,rrsp-vs-tfsa-calculator,RRSP vs TFSA Calculator,Workbook is the TFSA/RRSP/FHSA room tracker; it does not compare after-tax RRSP vs TFSA outcomes.
-28,fhsa-home-savings-tracker,FHSA First Home Savings Tracker,Generic savings-goals tracker with an FHSA goal; no FHSA annual/lifetime limit logic. FHSA room is covered by #26.
-37,retirement-savings-projection-us,Retirement Savings Projector (401k / IRA),Workbook is the single-balance Compound Growth Calculator (#36); no 401(k)/IRA/HSA split or employer match.
-38,retirement-savings-projection-canada,Retirement Savings Projector (RRSP / TFSA / Pension),Workbook is the single-balance Compound Growth Calculator (#36); no RRSP/TFSA/pension split.
-51,resp-cesg-planner,RESP & CESG Grant Planner,Generic savings-goals tracker; no CESG grant or carry-forward calculation.
-52,rrsp-contribution-deduction-tracker,RRSP Contribution & Deduction Tracker,Same workbook as #26 TFSA room tracker (different sample numbers). RRSP keywords folded into #26.
-59,mortgage-payoff-extra-payments-us,Mortgage Payoff & Extra Principal Calculator (US),Byte-for-byte same workbook as #21 Mortgage Amortization Calculator.
-61,single-income-family-budget,Single-Income Family Budget,Same workbook as #2 Monthly Budget with different sample rows; no single-income features.
-65,irregular-income-budget,Irregular Income Budget,Standard monthly budget; no baseline-month or income-buffer logic the name promises.
-73,portfolio-rebalancing-calculator,Portfolio Rebalancing Calculator,"Byte-for-byte same workbook as #25 Investment Portfolio Tracker (which already has target, drift and buy/sell columns). Keywords folded into #25."
-75,realtor-commission-income-planner,Realtor Commission Income Planner,Generic side-income P&L workbook; no commission split or brokerage-fee logic.
-80,car-lease-vs-buy-calculator,Car Lease vs Buy Calculator,Workbook is the 4-offer car loan comparison (#47); no lease modelling.
-83,debt-consolidation-calculator,Debt Consolidation Calculator,Workbook is the 4-offer car loan comparison (#47); no current-debts vs consolidation comparison.
-87,coast-fire-calculator,Coast FIRE Calculator,Byte-for-byte same workbook as #17 FIRE Calculator (which already shows the Coast FIRE number). Keywords folded into #17.
-95,cross-border-cad-usd-budget,Cross-Border CAD/USD Budget,Standard monthly budget; no currency conversion.
-96,parental-leave-budget-canada,Maternity & Parental Leave Budget (Canada),Canadian household budget with different sample rows; no EI benefit estimate.
-97,parental-leave-budget-us,Parental Leave Budget (US),Standard monthly budget; no leave-income modelling.
-99,mortgage-affordability-calculator-canada,Mortgage Affordability & Stress Test Calculator (Canada),"Workbook is the mortgage amortization calculator; no GDS/TDS, stress test or CMHC logic."
-100,home-affordability-calculator-us,Home Affordability Calculator (US),Byte-for-byte same workbook as #21; no DTI-based affordability logic.
+46,rent-vs-buy-calculator-us,Rent vs Buy Calculator (US),"Identical workbook to #45 Rent vs Buy Calculator (Canada): AUDIT.csv lists them as twins, and the sheet names and all 277 formulas match. Only the sample numbers, currency format and spelling differ. Listed once as #45."

@@ -294,10 +294,67 @@ def _annual(book):
     book.dv_list(wm, "D7:D46", ["✓"])
     book.cf_expr(wm, "B7:D46", '$D7="✓"', MOSS, MOSS_TINT)
     book.note(wm, 48, 2, "Dates are general reminders; confirm deadlines with your tax authority each year.")
+    last = ("Follow the calendar", "Money Calendar lists the dates that matter; tick them off.")
+    if not book.params.get("bundle_of") and ("net worth" in book.summary.lower() or "insurance" in book.summary.lower()):
+        _year_review(book)
+        last = ("Review the year", "Tick off Money Calendar dates; on Year Review, compare net worth with January "
+                                   "and review insurance and accounts.")
     return [("Plan the year", "On Cash Flow Plan, enter expected income and spending for each month."),
             ("Find the gaps", "Clay months are shortfalls; move spending or build a buffer."),
-            ("Set goals", "List this year's goals with a target and track progress."),
-            ("Follow the calendar", "Money Calendar lists the dates that matter; tick them off.")]
+            ("Set goals", "List this year's goals with a target and track progress."), last]
+
+
+def _year_review(book):
+    """Yearly review: net worth start vs end, insurance check, accounts check."""
+    ca = book.region["key"] == "CA"
+    ws = book.sheet("Year Review", "Year Review", "Net worth, insurance and accounts, once a year",
+                    desc="Net worth at the start and end of the year, an insurance review and an accounts review.",
+                    widths=[30, 15, 15, 15, 3, 26, 18, 14, 12], ncols=10)
+    book.section(ws, 6, 2, "Net worth", 4)
+    book.header(ws, 7, 2, ["Item", "Start of year", "End of year", "Change"])
+    items = [("Chequing & savings" if ca else "Checking & savings", 14500, 18200),
+             ("TFSA" if ca else "Roth IRA", 21000, 27800), ("RRSP" if ca else "401(k)", 46000, 53500),
+             ("Home value", 610000, 625000), ("Car value", 16000, 13500),
+             ("Mortgage", -402000, -391500), ("Credit card", -3800, -1700), ("Car loan", -9800, -6200)]
+    for i in range(12):
+        r = 8 + i
+        it = items[i] if i < len(items) else (None, None, None)
+        book.inp(ws, r, 2, it[0])
+        book.inp(ws, r, 3, it[1], book.cur0)
+        book.inp(ws, r, 4, it[2], book.cur0)
+        book.calc(ws, r, 5, f'=IF(B{r}="","",D{r}-C{r})', book.cur0)
+    book.label(ws, 20, 2, "Net worth", bold=True)
+    for c in (3, 4, 5):
+        book.total(ws, 20, c, f"=SUM({CL(c)}8:{CL(c)}19)", book.cur0)
+    book.cf_signed(ws, "E8:E20")
+    book.note(ws, 21, 2, "Enter debts as negative numbers.")
+    book.section(ws, 6, 7, "Insurance review", 4)
+    book.header(ws, 7, 7, ["Policy", "Coverage", "Renewal", "Reviewed"])
+    pol = [("Home", 650000, dt.date(book.anchor.year, 4, 1)), ("Auto", 1000000, dt.date(book.anchor.year, 8, 15)),
+           ("Term life", 500000, dt.date(book.anchor.year, 2, 1)), ("Disability", None, None)]
+    for i in range(8):
+        r = 8 + i
+        x = pol[i] if i < len(pol) else (None, None, None)
+        book.inp(ws, r, 7, x[0])
+        book.inp(ws, r, 8, x[1], book.cur0)
+        book.inp(ws, r, 9, x[2], book.date)
+        book.inp(ws, r, 10, None, align="center")
+    book.dv_list(ws, "J8:J15", ["✓"])
+    book.section(ws, 23, 2, "Accounts review", 4)
+    book.header(ws, 24, 2, ["Account", "Purpose", "Balance", "Decision"])
+    acc = [("Everyday chequing" if ca else "Everyday checking", "Bills", 4200, "Keep"),
+           ("High-interest savings", "Emergency fund", 14000, "Keep"),
+           ("Old savings account", "None", 310, "Close")]
+    for i in range(10):
+        r = 25 + i
+        x = acc[i] if i < len(acc) else (None, None, None, None)
+        book.inp(ws, r, 2, x[0])
+        book.inp(ws, r, 3, x[1])
+        book.inp(ws, r, 4, x[2], book.cur0)
+        book.inp(ws, r, 5, x[3], align="center")
+    book.dv_list(ws, "E25:E34", ["Keep", "Consolidate", "Close"])
+    book.kpi(ws, 23, 7, "Net worth change this year", "=E20", book.cur0)
+    book.kpi(ws, 26, 7, "Policies reviewed", '=COUNTIF(J8:J15,"✓")&" of "&COUNTA(G8:G15)', None)
 
 
 # ------------------------------------------------------------------ multi-year
@@ -369,6 +426,13 @@ def _reference(book):
           ("Tax returns (7 yrs)", "Cloud drive /Taxes", None, None, None, None),
           ("Home deed / mortgage", "Fire safe", None, None, None, None)]),
     ]
+    if "bill" in book.summary.lower():
+        sheets.insert(2, ("Bills", "Recurring Bills", ["Bill", "Paid from", "Amount", "Frequency", "Due day", "Autopay?"],
+                          [("Mortgage / rent", "Joint chequing" if book.region["key"] == "CA" else "Joint checking", 2190, "Monthly", 1, "Yes"),
+                           ("Electricity", "Joint chequing" if book.region["key"] == "CA" else "Joint checking", 140, "Monthly", 18, "Yes"),
+                           ("Internet & phone", "Credit card", 115, "Monthly", 9, "Yes"),
+                           ("Home insurance", "Joint chequing" if book.region["key"] == "CA" else "Joint checking", 1450, "Yearly", 1, "No"),
+                           ("Property tax", "Joint chequing" if book.region["key"] == "CA" else "Joint checking", 1200, "Quarterly", 30, "No")]))
     for title, heading, cols, rows in sheets:
         cols = [c for c in cols if c]
         ws = book.sheet(title, heading, "Keep it current; review once a year",
@@ -381,8 +445,18 @@ def _reference(book):
             for j in range(len(cols)):
                 v = row[j]
                 fmt = book.date if isinstance(v, dt.date) or "date" in cols[j].lower() or "updated" in cols[j].lower() \
-                    else (book.cur0 if ("balance" in cols[j].lower() or "premium" in cols[j].lower()) else None)
+                    else (book.cur0 if ("balance" in cols[j].lower() or "premium" in cols[j].lower()
+                                        or cols[j] == "Amount") else None)
                 book.inp(ws, r, 2 + j, v, fmt)
+        if title == "Bills":
+            book.header(ws, 6, 8, ["Per month"])
+            ws.column_dimensions["H"].width = 14
+            for i in range(40):
+                r = 7 + i
+                book.calc(ws, r, 8, f'=IF(D{r}="","",D{r}*IF(E{r}="Yearly",1/12,IF(E{r}="Quarterly",1/3,'
+                                    f'IF(E{r}="Biweekly",26/12,IF(E{r}="Weekly",52/12,1)))))', book.cur0)
+            book.dv_list(ws, "E7:E46", ["Monthly", "Biweekly", "Weekly", "Quarterly", "Yearly"])
+            book.dv_list(ws, "G7:G46", ["Yes", "No"])
         ws.freeze_panes = "A7"
     wsum = book.sheet("Summary", "Binder Summary", "Totals from every section",
                       desc="Totals and upcoming renewals.", widths=[30, 16], ncols=6)
@@ -393,6 +467,8 @@ def _reference(book):
              f'=COUNTIFS({RNG("Insurance", 5, 7, 5, 46)},">="&TODAY(),{RNG("Insurance", 5, 7, 5, 46)},"<="&(TODAY()+60))',
              book.num)
     book.cf_cell(wsum, "D10", "greaterThan", [0], CLAY)
+    if "Bills" in book.wb.sheetnames:
+        book.kpi(wsum, 6, 6, "Recurring bills / month", f"=SUM({RNG('Bills', 8, 7, 8, 46)})", book.cur0)
     book.note(wsum, 12, 2, "Never store passwords or full account numbers here; note where they're kept instead.")
     book.header(wsum, 14, 2, ["Policy type", "Premium"])
     for i, t in enumerate(["Home", "Auto", "Term life"]):
@@ -400,7 +476,8 @@ def _reference(book):
         book.calc(wsum, 15 + i, 3, f"=SUMIF({RNG('Insurance', 3, 7, 3, 46)},B{15 + i},{RNG('Insurance', 6, 7, 6, 46)})", book.cur0)
     book.bar_chart(wsum, "E14", Reference(wsum, min_col=2, min_row=15, max_row=17), [(wsum, 3, 14, 17)],
                    "Premiums by policy type", w=12, h=7, colors=[OAK], numfmt=book.cur0)
-    return [("Fill one section at a time", "Start with Accounts, then Insurance, Contacts and Documents."),
-            ("Record locations, not secrets", "Write where logins and papers are kept, never passwords."),
+    return [("Fill one section at a time", "Start with Accounts, then Insurance, "
+                                           + ("Bills, " if "Bills" in book.wb.sheetnames else "") + "Contacts and Documents."),
+            ("Record locations only", "Write where logins and papers are kept, never passwords."),
             ("Share it", "Tell your partner or executor where this file lives."),
             ("Review yearly", "Summary flags insurance renewals coming up in the next 60 days.")]

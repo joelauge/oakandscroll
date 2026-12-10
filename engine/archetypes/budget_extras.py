@@ -616,7 +616,7 @@ def _leave_plan(book, ctx):
     note = ("Benefits are estimated from salary / 52, capped at the maximum, and spread across the calendar days "
             "of each month. Service Canada calculates the official amount from your best weeks."
             if ca else "Leave pay is spread across the calendar days of each month. Check your state's program and "
-                       "employer policy for actual amounts; FMLA protects your job, not your pay.")
+                       "employer policy for actual amounts; FMLA protects your job; pay during leave depends on your employer and state.")
     book.note(ws, 36, 2, note)
     book.line_chart(ws, f"E{rN + 3}", Reference(ws, min_col=5, min_row=h0 + 1, max_row=rN),
                     [(ws, 10, h0, rN), (ws, 11, h0, rN)], "Income vs spending during leave", w=20, h=8,

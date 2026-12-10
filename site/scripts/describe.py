@@ -77,6 +77,14 @@ def _lead(it, f):
         elif "Year View" in sheets:
             s += " A Year View shows actual spending by category for each month."
         return s
+    if a == "savings_goal" and "Goals" in sheets and ("Challenge" in inside or "Pack Total" in inside):
+        if "Pack Total" in inside:
+            ch = [x for x in sheets if x not in ("Start Here", "Goals", "Contributions", "Dashboard", "Pack Total", "Lists")]
+            return (f"Five challenge sheets in one file: {oxford(ch)}, each with its own deposits and ✓ boxes, plus Pack "
+                    f"Total, which adds them up. Goals and Contributions log deposits toward each challenge.")
+        c = inside["Challenge"]
+        return (c[:1].upper() + c[1:] + " The Goals sheet's target is linked to the challenge total, and Contributions "
+                "logs each deposit.")
     if a == "savings_goal" and "Goals" in sheets:
         s = ("Tracks up to 12 savings goals with a target, starting balance, target date and planned monthly amount. "
              "Log each deposit; every goal shows what is saved, progress, months left, the monthly amount still needed "
@@ -152,8 +160,14 @@ def card_line(it, f):
         return {"Zero-Based": "Left to assign → $0", "Envelope": "Cash per envelope",
                 "Classic": "Planned vs actual"}.get(method, f"{method} targets")
     if a == "debt":
+        for sh, line in (("Arrears", "Caught-up month + arrears left"), ("Overdraft", "Month you're out + cost"),
+                         ("Exit Options", "Cheapest way out + its cost"), ("Keep vs Exit", "Keep vs exit, net cost")):
+            if sh in sheets:
+                return line
         return "Debt-free month + interest" if "Debts" in sheets else "Payoff date, with and without extra"
     if a == "savings_goal":
+        if "Challenge" in sheets or "Pack Total" in sheets:
+            return "Challenge total + saved so far"
         return "Monthly amount needed per goal"
     if a == "tracker":
         return "Totals by category and month"

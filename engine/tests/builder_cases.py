@@ -1007,3 +1007,328 @@ def wave2_cases():
     return [roadmap_case(), ladder_case(), fee_case(), rental_case(), closing_case(), paylog_case(), split_case(),
             quarterly_case(), fund_size_case(), home_target_case(), college_case(), allowance_case(), custom_debt_case(),
             barista_case(), bucket_labels_case()]
+
+
+# ================================================================== round 3: challenges, arrears, exits, prepayment
+def _marks(ws, n, value="✓", r0=8, per_row=10, only=None):
+    """Set (or clear) the mark box beside grid squares 1..n (amount cell + mark cell, two rows per line)."""
+    from openpyxl.utils import get_column_letter as gl
+    for i in range(n):
+        rr, cc = divmod(i, per_row)
+        ws[f"{gl(3 + 2 * cc)}{r0 + rr * 2}"] = value if (only is None or i in only) else None
+
+
+def ch_52week():
+    def setup(wb):
+        c = wb["Challenge"]
+        put_all(c, {"H6": 2, "H7": "Descending", "H8": D(2027, 1, 1)})
+        clear_all(c, range(7, 59), "E")
+        for r in (7, 8, 9):
+            c[f"E{r}"] = "✓"
+    return {"slug": "52-week-savings-challenge", "setup": setup,
+            "scenario": "52-week challenge switched to descending at 2 per step; first three weeks marked done.",
+            "checks": [chk("Challenge total (2 x 1+2+...+52)", "Challenge!G12", 2 * 52 * 53 / 2),
+                       chk("Saved so far (2 x (52+51+50))", "Challenge!G15", 2 * (52 + 51 + 50)),
+                       chk("Goal target linked to the challenge", "Goals!C9", 2 * 52 * 53 / 2),
+                       chk("Weeks done", "Challenge!G18", "3 / 52", kind="text")]}
+
+
+def ch_26pay():
+    def setup(wb):
+        c = wb["Challenge"]
+        clear_all(c, range(7, 33), "E")
+        for r in range(7, 11):
+            c[f"E{r}"] = "✓"
+    return {"slug": "26-paycheck-challenge", "setup": setup,
+            "scenario": "26 biweekly paydays starting at 10 and rising by 10; first four paydays done.",
+            "checks": [chk("Challenge total (10 x 1+2+...+26)", "Challenge!G12", 10 * 26 * 27 / 2),
+                       chk("Saved so far (10+20+30+40)", "Challenge!G15", 100.0),
+                       chk("Last payday's date (day 1 + 25 x 14)", "Challenge!C32", D(2027, 1, 1) + dt.timedelta(days=350), kind="date")]}
+
+
+def ch_penny(reverse):
+    def setup(wb):
+        c = wb["Challenge"]
+        put_all(c, {"AC6": 0.01, "AC7": "Reverse" if reverse else "Ascending", "AC8": D(2027, 1, 1)})
+        for col in ("E", "J", "O", "T", "Y"):
+            clear_all(c, range(7, 80), col)
+        for r in range(7, 17):
+            c[f"E{r}"] = "✓"
+    days = range(1, 11)
+    saved = sum((366 - d) if reverse else d for d in days) * 0.01
+    return {"slug": "reverse-penny-challenge" if reverse else "365-day-penny", "setup": setup,
+            "scenario": ("Reverse order" if reverse else "Ascending order") + ": one cent x day number for 365 days; days 1 to 10 done.",
+            "checks": [chk("Challenge total (0.01 x 1+...+365)", "Challenge!AB12", cents(0.01 * 365 * 366 / 2)),
+                       chk("Saved so far, days 1-10", "Challenge!AB15", cents(saved)),
+                       chk("Day 365 deposit", "Challenge!X79", 0.01 if reverse else 3.65),
+                       chk("Days done", "Challenge!AB18", "10 / 365", kind="text")]}
+
+
+def ch_envelopes():
+    def setup(wb):
+        c = wb["Challenge"]
+        c["X6"] = 0.5
+        _marks(c, 200, value="✓", only={0, 1, 2, 199})
+    return {"slug": "200-envelope", "setup": setup,
+            "scenario": "200 envelopes at 0.50 per envelope number; envelopes 1, 2, 3 and 200 filled.",
+            "checks": [chk("Challenge total (0.5 x 1+...+200)", "Challenge!W10", 0.5 * 200 * 201 / 2),
+                       chk("Saved so far (0.5 x (1+2+3+200))", "Challenge!W13", 0.5 * 206),
+                       chk("Envelopes filled", "Challenge!W16", "4 / 200", kind="text")]}
+
+
+def ch_kids():
+    def setup(wb):
+        c = wb["Challenge"]
+        put_all(c, {"X6": 0.25, "X8": 4})
+        _marks(c, 50, value=None)
+    total = 0.25 * 50 * 51 / 2
+    return {"slug": "50-envelope-kids", "setup": setup,
+            "scenario": "50 envelopes at 0.25 per number, weekly allowance 4, nothing filled yet.",
+            "checks": [chk("Challenge total", "Challenge!W10", total),
+                       chk("Weeks of allowance to fill them all", "Challenge!X21", math.ceil(total / 4), kind="number")]}
+
+
+def ch_grid():
+    def setup(wb):
+        c = wb["Challenge"]
+        c["X6"] = 7777
+        _marks(c, 100, value="✓", r0=7)
+    return {"slug": "10k-savings-challenge", "setup": setup,
+            "scenario": "Target changed to 7,777 (not a round number); every square marked.",
+            "checks": [chk("Squares add up exactly to the target", "Challenge!W9", 7777.0),
+                       chk("Saved so far (all squares)", "Challenge!W12", 7777.0),
+                       chk("Still to save", "Challenge!W18", 0.0),
+                       chk("Goal target linked to the challenge", "Goals!C9", 7777.0)]}
+
+
+def ch_couples():
+    def setup(wb):
+        c = wb["Challenge"]
+        put_all(c, {"X6": "Ann", "X7": "Ben", "X8": 4000})
+        _marks(c, 100, value="Ann")
+        from openpyxl.utils import get_column_letter as gl
+        c["U26"] = "Ben"  # the last square (#100) goes to Ben
+    return {"slug": "couples-savings-challenge", "setup": setup,
+            "scenario": "Savers Ann and Ben, shared target 4,000; Ann claims squares 1-99, Ben claims square 100.",
+            "checks": [chk("Challenge total", "Challenge!W11", 4000.0),
+                       chk("Saved together", "Challenge!W20", 4000.0),
+                       chk("Ann + Ben = together (Ben's square is the remainder)", "Challenge!W23", 1.0, tol=0.0001, kind="pct")]}
+
+
+def ch_months():
+    def setup(wb):
+        c = wb["Challenge"]
+        put_all(c, {"J6": 5000, "J7": D(2027, 1, 1)})
+        clear_all(c, range(7, 19), "EF")
+        put_all(c, {"E7": 420, "E8": 380})
+    return {"slug": "12-month-challenge", "setup": setup,
+            "scenario": "Yearly target 5,000 split into 12 deposits; 420 and 380 deposited in the first two months.",
+            "checks": [chk("Planned per month (5,000 / 12, rounded)", "Challenge!D7", 416.67),
+                       chk("Last month absorbs the rounding", "Challenge!D18", cents(5000 - 11 * 416.67)),
+                       chk("Challenge total", "Challenge!I11", 5000.0),
+                       chk("Saved so far", "Challenge!I14", 800.0)]}
+
+
+def ch_days():
+    def setup(wb):
+        wb["Challenge"]["J6"] = 1500
+    return {"slug": "1000-in-30-days", "setup": setup, "scenario": "Target raised to 1,500 over the 30 days.",
+            "checks": [chk("30 deposits add up to the target", "Challenge!I11", 1500.0)]}
+
+
+def ch_countdown():
+    def setup(wb):
+        c = wb["Challenge"]
+        clear_all(c, range(7, 13), "GH")
+        put_all(c, {"G7": "Gifts", "H7": 1000, "G8": "Food", "H8": 200, "H14": D(2027, 1, 1), "H15": D(2027, 3, 1)})
+        clear_all(c, range(7, 59), "E")
+        put_all(c, {"E7": "✓", "E8": "✓"})
+    weeks = (dt.date(2027, 3, 1) - dt.date(2027, 1, 1)).days // 7
+    weekly = cents(1200 / weeks)
+    return {"slug": "christmas-countdown-challenge", "setup": setup,
+            "scenario": "Holiday costs 1,000 + 200, saving from 1 Jan to 1 Mar 2027; two weeks done.",
+            "checks": [chk("Weeks to save", "Challenge!H16", weeks, kind="number"),
+                       chk("Weekly deposit", "Challenge!H17", weekly),
+                       chk("Deposits add up to the holiday total", "Challenge!G20", 1200.0),
+                       chk("Saved so far", "Challenge!G23", 2 * weekly)]}
+
+
+def ch_pct():
+    def setup(wb):
+        put_all(wb["Challenge"], {"J6": 5000, "J7": 0.05, "J8": 0.01})
+    return {"slug": "save-one-percent-more", "setup": setup,
+            "scenario": "Take-home 5,000 a month; savings rate starts at 5% and rises one point a month.",
+            "checks": [chk("Month 12 deposit (16%)", "Challenge!E18", 800.0),
+                       chk("Challenge total", "Challenge!I13", cents(sum(5000 * (0.05 + 0.01 * i) for i in range(12))))]}
+
+
+def ch_roundup():
+    def setup(wb):
+        c = wb["Challenge"]
+        clear_all(c, range(7, 207), "BCDF")
+        put_all(c, {"D7": 4.35, "D8": 12.00, "D9": 7.01, "F7": "✓", "I6": 1})
+    return {"slug": "round-up-challenge", "setup": setup,
+            "scenario": "Purchases of 4.35, 12.00 and 7.01 rounded up to the next dollar; the first moved to savings.",
+            "checks": [chk("Spare change total (0.65 + 0 + 0.99)", "Challenge!H12", 1.64),
+                       chk("Moved to savings", "Challenge!H15", 0.65),
+                       chk("Purchases logged", "Challenge!H9", 3, kind="number")]}
+
+
+def ch_pack():
+    def setup(wb):
+        pass
+    return {"slug": "savings-challenge-bundle", "setup": setup,
+            "scenario": "Savings Challenge Pack as shipped: 52-week at 1, 26-paycheck at 10, 100 envelopes at 1, 365-day penny.",
+            "checks": [chk("Combined challenge total", "Pack Total!C12", 1378 + 3510 + 5050 + 667.95)]}
+
+
+def _arrears_ref(bal, apr, pen, pay):
+    months, extra = 0, 0.0
+    while bal > 0 and months < 1000:
+        i = cents(bal * apr / 12) + cents(bal * pen)
+        p = min(bal + i, pay)
+        bal = cents(bal + i - p)
+        extra += i
+        months += 1
+    return months, cents(extra)
+
+
+def arrears_case(slug, apr, pen, kind="dates"):
+    def setup(wb):
+        a = wb["Arrears"]
+        put_all(a, {"C7": 1800, "C8": apr, "C9": pen, "C10": 400, "C11": D(2027, 1, 1), "C12": 12})
+        clear_all(a, range(16, 28), "BCDGH")
+        put_all(a, {"B16": D(2026, 11, 1) if kind == "dates" else "2024", "C16": 2000, "D16": 0,
+                    "B17": D(2026, 12, 1) if kind == "dates" else "2025", "C17": 2000, "D17": 500,
+                    "G16": "Fees", "H16": 200})
+    bal = 2000 + 1500 + 200
+    months, extra = _arrears_ref(bal, apr, pen, 400)
+    r = apr / 12 + pen
+    need = bal / 12 if r == 0 else pmt(r, 12, bal)
+    return {"slug": slug, "setup": setup,
+            "scenario": f"Regular payment 1,800; missed 2,000 and short 1,500, fees 200 (arrears 3,700); "
+                        f"interest {apr:.2%} a year + penalty {pen:.2%} a month; catch-up 400 a month.",
+            "checks": [chk("Arrears balance", "Arrears!C31", float(bal)),
+                       chk("Catch-up needed to clear in 12 months", "Arrears!C32", need),
+                       chk("Total each month while catching up", "Dashboard!D7", 2200.0),
+                       chk("Months to catch up", "Dashboard!F7", months, kind="number"),
+                       chk("Interest & penalty in the plan", "Dashboard!D10", extra, tol=0.011)]}
+
+
+def overdraft_case():
+    def setup(wb):
+        put_all(wb["Overdraft"], {"C7": 1000, "C8": 1500, "C9": 0.24, "C10": 5, "C11": 100, "C12": D(2027, 1, 1), "C13": 300})
+    bal, months, cost = 1000.0, 0, 0.0
+    while bal > 0:
+        i = cents(bal * 0.02)
+        p = min(bal + i + 5, 100)
+        bal = cents(bal + i + 5 - p)
+        cost += i + 5
+        months += 1
+    return {"slug": "overdraft-exit-planner", "setup": setup,
+            "scenario": "Overdrawn 1,000 at 24% a year plus a 5 monthly fee; 100 a month toward it; cushion target 300.",
+            "checks": [chk("Months to exit", "Dashboard!B7", months, kind="number"),
+                       chk("Interest + fees on the way out", "Dashboard!F7", cents(cost), tol=0.011),
+                       chk("Cost of staying overdrawn a year (240 + 60)", "Overdraft!C18", 300.0)]}
+
+
+def title_loan_case():
+    def setup(wb):
+        put_all(wb["Title Loan"], {"C7": 1000, "C8": 0.25, "C14": 6, "C17": 400, "C20": 0.18, "C21": 12, "C22": 50})
+    bal, months, fees = 1000.0, 0, 0.0
+    while bal > 0:
+        f = cents(bal * 0.25)
+        p = min(bal + f, 400)
+        bal = cents(bal + f - p)
+        fees += f
+        months += 1
+    return {"slug": "car-title-loan-exit-planner", "setup": setup,
+            "scenario": "Owe 1,000 at 25% a month. A: renew 6 months. B: pay 400 a month. C: refinance at 18% over 12 months with a 50 fee.",
+            "checks": [chk("A: finance charges over 6 renewals", "Exit Options!C10", 1500.0),
+                       chk("B: months until the title is back", "Exit Options!D8", months, kind="number"),
+                       chk("B: finance charges", "Exit Options!D10", cents(fees), tol=0.011),
+                       chk("C: interest + fee", "Exit Options!E10", pmt(0.015, 12, 1000) * 12 - 1000 + 50),
+                       chk("Cheapest way out", "Exit Options!C13", "C: refinance", kind="text")]}
+
+
+def timeshare_case():
+    def setup(wb):
+        put_all(wb["Timeshare"], {"C7": 1000, "C8": 0.0, "C9": 0, "C10": 0, "C11": 0.1, "C12": 100, "C13": 10,
+                                  "C16": 1500, "C17": 1000, "C18": 700, "C19": 4000})
+    return {"slug": "timeshare-exit-planner", "setup": setup,
+            "scenario": "Maintenance 1,000 a year with no increase, no assessments, no loan, 10-year horizon; "
+                        "deed-back 1,500; resale 1,000 less 700 costs; exit company 4,000.",
+            "checks": [chk("Cost of keeping for 10 years", "Keep vs Exit!C7", 10000.0),
+                       chk("Deed-back net cost", "Keep vs Exit!C8", 1500.0),
+                       chk("Resale net cost (proceeds exceed costs)", "Keep vs Exit!C9", 0.0),
+                       chk("Deed-back breakeven year", "Keep vs Exit!E8", 2, kind="number"),
+                       chk("Cheapest route", "Keep vs Exit!C14", "Resale", kind="text")]}
+
+
+def prepay_case():
+    amt, rate, yrs, lump, inc = 100000, 0.05, 25, 5000, 0.10
+
+    def setup(wb):
+        put_all(wb["Calculator"], {"C7": amt, "C8": rate, "C9": yrs, "C10": 12, "C11": "Semi-annual (Canadian)",
+                                   "C12": D(2027, 1, 1), "C13": 0, "C14": lump, "C15": inc, "C16": 0.15})
+    pr = (1 + rate / 2) ** (1 / 6) - 1
+    base = pmt(pr, yrs * 12, amt)
+    pay = base * (1 + inc)
+    bal, n, interest = float(amt), 0, 0.0
+    while bal > 0 and n < 1040:
+        n += 1
+        i = cents(bal * pr)
+        d = min(pay, bal + i)
+        extra = min(lump if n % 12 == 0 else 0, bal + i - d)
+        bal = cents(bal - (d + extra - i))
+        interest += i
+    return {"slug": "mortgage-prepayment-calculator-canada", "setup": setup,
+            "scenario": "100,000 at 5% compounded semi-annually over 25 years; payment raised 10% and a 5,000 lump sum "
+                        "on each anniversary.",
+            "checks": [chk("Rate per monthly payment, semi-annual compounding", "Calculator!F7", pr, tol=1e-9, kind="pct"),
+                       chk("Regular payment +10%", "Calculator!F8", pay),
+                       chk("Payments to pay off", "Calculator!F9", n, kind="number"),
+                       chk("Total interest", "Calculator!F11", cents(interest), tol=0.6)]}
+
+
+def rent_buy_ca_case():
+    def setup(wb):
+        put_all(wb["Calculator"], {"C7": 500000, "C8": 0.20, "C9": 0.05, "C10": 25})
+    pr = (1 + 0.05 / 2) ** (1 / 6) - 1
+    return {"slug": "rent-vs-buy-calculator-canada", "setup": setup,
+            "scenario": "Home 500,000, 20% down, 5% mortgage over 25 years, compounded semi-annually as in Canada.",
+            "checks": [chk("Monthly mortgage payment", "Calculator!F7", pmt(pr, 300, 400000))]}
+
+
+def binder_bills_case():
+    def setup(wb):
+        b = wb["Bills"]
+        clear_all(b, range(7, 47), "BCDEFG")
+        put_all(b, {"B7": "Insurance", "D7": 1200, "E7": "Yearly", "B8": "Tax", "D8": 300, "E8": "Quarterly",
+                    "B9": "Phone", "D9": 50, "E9": "Monthly", "B10": "Lessons", "D10": 30, "E10": "Weekly"})
+    return {"slug": "family-financial-binder", "setup": setup,
+            "scenario": "Bills: 1,200 yearly, 300 quarterly, 50 monthly, 30 weekly.",
+            "checks": [chk("Recurring bills per month (100 + 100 + 50 + 130)", "Summary!F7", 100 + 100 + 50 + 30 * 52 / 12)]}
+
+
+def hsa_case():
+    def setup(wb):
+        lg = wb["Log"]
+        clear_all(lg, range(7, 407), cols("B", "I"))
+        put_all(lg, {"B7": D(2027, 1, 5), "F7": 120, "I7": "No", "B8": D(2027, 1, 9), "F8": 80, "I8": "Yes",
+                     "B9": D(2027, 2, 1), "F9": 45.5, "I9": "No"})
+    return {"slug": "hsa-receipts-tracker", "setup": setup,
+            "scenario": "Three receipts: 120 and 45.50 not yet reimbursed, 80 reimbursed.",
+            "checks": [chk("Not yet reimbursed from the HSA", "Summary!B10", 165.5),
+                       chk("Already reimbursed", "Summary!D10", 80.0)]}
+
+
+def r3_cases():
+    return [ch_52week(), ch_26pay(), ch_penny(False), ch_penny(True), ch_envelopes(), ch_kids(), ch_grid(), ch_couples(),
+            ch_months(), ch_days(), ch_countdown(), ch_pct(), ch_roundup(), ch_pack(),
+            arrears_case("mortgage-arrears-planner", 0.06, 0.0), arrears_case("rent-arrears-planner", 0.0, 0.0),
+            arrears_case("cra-tax-debt-payoff-planner", 0.09, 0.0, kind="years"),
+            arrears_case("irs-tax-debt-payoff-planner", 0.07, 0.0025, kind="years"),
+            arrears_case("utility-arrears-planner", 0.0, 0.0),
+            overdraft_case(), title_loan_case(), timeshare_case(), prepay_case(), rent_buy_ca_case(), binder_bills_case(),
+            hsa_case()]

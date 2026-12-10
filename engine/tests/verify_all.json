@@ -1,10 +1,9 @@
 {
- "run_at": "2026-12-10T03:25:01+00:00",
+ "run_at": "2026-12-10T04:12:59+00:00",
  "method": "openpyxl reload; function allow-list lint; LibreOffice headless recalculation; every formula cell scanned for #REF!, #NAME?, #DIV/0!, #VALUE!, #N/A, #NUM!, #NULL!, Err:",
  "files": 1000,
  "clean": 1000,
  "issues": [],
- "formula_cells": 786494,
- "uncomputed": 244261,
- "errors": {}
+ "formula_cells": 769048,
+ "uncomputed": 247742
 }

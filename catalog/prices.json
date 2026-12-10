@@ -4148,11 +4148,6 @@
    "launch_usd": 4.99,
    "regular_usd": 6.99
   },
-  "emergency-fund-size": {
-   "tier": "C",
-   "launch_usd": 4.99,
-   "regular_usd": 6.99
-  },
   "pension-bridge-canada": {
    "tier": "C",
    "launch_usd": 4.99,
@@ -4999,6 +4994,11 @@
    "regular_usd": 6.99
   },
   "college-first-year-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "savings-rate-tracker": {
    "tier": "C",
    "launch_usd": 4.99,
    "regular_usd": 6.99

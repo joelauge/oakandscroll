@@ -10,7 +10,7 @@ LO = 'pdf:calc_pdf_Export:{"SinglePageSheets":{"type":"boolean","value":"true"}}
 DPI = 288; S = DPI / 72.0
 
 def make_cal(slug):
-    wb = openpyxl.load_workbook(f"{ROOT}/templates/{slug}.xlsx")
+    wb = openpyxl.load_workbook(f"{TDIR}/{slug}.xlsx")
     for ws in wb:
         mr, mc = ws.max_row, ws.max_column
         f = Font(name='Arial', size=4, color='FFFFFF')
@@ -30,9 +30,9 @@ def pagesize(pdf, page):
     m = re.search(r'Page\s+%d size:\s+([\d.]+) x ([\d.]+)' % page, o); return float(m.group(1)), float(m.group(2))
 
 def geometry(slug):
-    wb = openpyxl.load_workbook(f"{ROOT}/templates/{slug}.xlsx", read_only=True)
+    wb = openpyxl.load_workbook(f"{TDIR}/{slug}.xlsx", read_only=True)
     names = wb.sheetnames; geo = {}
-    wbf = openpyxl.load_workbook(f"{ROOT}/templates/{slug}.xlsx")
+    wbf = openpyxl.load_workbook(f"{TDIR}/{slug}.xlsx")
     for i, name in enumerate(names, 1):
         cw = words(f"{CALPDF}/{slug}.pdf", i); ow = words(f"{PDF}/{slug}.pdf", i)
         X = {int(t[1:-1]): x0 for x0, y0, x1, y1, t in cw if re.fullmatch(r'X\d+Q', t)}
@@ -82,6 +82,9 @@ def raster(slug, geo, maxh=1700):
 
 if __name__ == '__main__':
     slugs = [x['slug'] for x in kept()]
+    if 'pdf' in sys.argv:  # plain renders of the delivered (Etsy-edition) files
+        os.makedirs(PDF, exist_ok=True)
+        subprocess.run(['soffice', '--headless', '--convert-to', LO, '--outdir', PDF] + [f"{TDIR}/{s}.xlsx" for s in slugs], capture_output=True)
     if 'cal' in sys.argv:
         for s in slugs: make_cal(s)
         subprocess.run(['soffice', '--headless', '--convert-to', LO, '--outdir', CALPDF] + [f"{CAL}/{s}.xlsx" for s in slugs], capture_output=True)

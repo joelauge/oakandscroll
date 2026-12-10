@@ -3,6 +3,77 @@ import openpyxl, re, json, sys
 from openpyxl.utils import get_column_letter as L
 from common import *
 
+def _qt(expl):
+    return dict(sheet='Quarterly Tax', r1=6, r2=11, c1=5, c2=13, hl=[7, 9, 10, 11], header='Tax to set aside, by quarter', cell='I7', explain=expl)
+QT_GEN = "Each quarter: profit from the P&L, contributions on year-to-date profit and income tax at your rate, with payments made and what is still to pay."
+FEAT = {
+ 'emergency-fund-tracker': [dict(sheet='Fund Size', r1=6, r2=19, c1=2, c2=6, hl=[14, 5, 14, 6], header='Your emergency fund target', cell='F14',
+                                 explain="Essential costs per month times the months of cover you choose; the result becomes your goal's target."),
+                            ('Goals', 'M9')],
+ 'rrsp-vs-tfsa-calculator': [dict(sheet='Calculator', r1=6, r2=17, c1=5, c2=6, hl=[13, 5, 17, 6], header='RRSP route vs TFSA route, after tax', cell='F15',
+                                  explain="Both routes start from the same after-tax cash. It compares what each is worth after tax at withdrawal, and the retirement tax rate where they break even."),
+                             ('Projection', 'C7')],
+ 'retirement-savings-projection-us': [dict(sheet='Calculator', r1=6, r2=17, c1=5, c2=6, hl=[16, 5, 17, 6], header='Income gap', cell='F16',
+                                           explain="Income your accounts can provide after tax, plus benefits, compared with your target; the last line is the extra yearly saving that closes the gap."),
+                                      ('Accounts', 'H7')],
+ 'retirement-savings-projection-canada': [dict(sheet='Calculator', r1=6, r2=17, c1=5, c2=6, hl=[16, 5, 17, 6], header='Income gap', cell='F16',
+                                               explain="Income your accounts can provide after tax, plus benefits, compared with your target; the last line is the extra yearly saving that closes the gap."),
+                                          ('Accounts', 'H7')],
+ 'freelancer-tax-set-aside-us': [('P&L', 'C10'), _qt("Each quarter: profit from the P&L, self-employment tax on year-to-date profit and income tax at your rate, with the due date and what is still to pay.")],
+ 'self-employed-tax-set-aside-canada': [('P&L', 'C10'), _qt("Each quarter: profit from the P&L, CPP (both halves) on year-to-date profit and income tax at your rate, with instalments paid and what is still to pay.")],
+ 'etsy-seller-profit-tracker': [('P&L', 'C10'), _qt(QT_GEN)],
+ 'side-hustle-income-tracker': [('P&L', 'C10'), _qt(QT_GEN)],
+ 'gig-driver-mileage-expense-tracker': [('P&L', 'C33'), _qt(QT_GEN)],
+ 'small-business-bookkeeping': [('P&L', 'C10'), _qt(QT_GEN)],
+ 'rental-property-tracker': [('P&L', 'C10'), _qt(QT_GEN)],
+ 'house-down-payment-savings-planner': [dict(sheet='Home Target', r1=6, r2=13, c1=2, c2=3, hl=[11, 2, 13, 3], header='Total cash needed', cell='C13',
+                                             explain="Down payment and closing costs worked out from the home price and the percentages you enter; Goals uses them as targets."),
+                                        ('Goals', 'M9')],
+ 'couples-budget': [dict(sheet='Split', r1=6, r2=15, c1=2, c2=6, hl=[12, 5, 15, 6], header='Who owes whom', cell='F14',
+                          explain="Shared spending for the month, what each partner paid, each one's share under your split, and who owes whom."), ('Transactions', 'K8')],
+ 'single-income-family-budget': [('Priorities', 'G10'), ('Safety Net', 'C16')],
+ 'irregular-income-budget': [('Income Plan', 'I7'), ('Income Plan', 'C15')],
+ 'parental-leave-budget-canada': [dict(sheet='Leave Plan', r1=21, r2=33, c1=5, c2=13, hl=[22, 12, 33, 12], header='Income during leave, month by month', cell='F22', explain="Each month: leave income, any top-up, tax, other household income and spending, with the surplus or shortfall and a running total."), ('Priorities', 'G10')],
+ 'parental-leave-budget-us': [dict(sheet='Leave Plan', r1=22, r2=34, c1=5, c2=13, hl=[23, 12, 34, 12], header='Income during leave, month by month', cell='F23', explain="Each month: leave income, any top-up, tax, other household income and spending, with the surplus or shortfall and a running total."), ('Priorities', 'G10')],
+ 'cross-border-cad-usd-budget': [('Transactions', 'J7'), ('Rates', 'F7')],
+ 'car-lease-vs-buy-calculator': [('Calculator', 'H11'), ('Calculator', 'G10')],
+ 'debt-consolidation-calculator': [('Calculator', 'F8'), dict(sheet='Calculator', r1=19, r2=27, c1=2, c2=9, hl=[26, 2, 26, 8], header='Verdict', cell='C26',
+                                  explain="Payment, debt-free date and interest plus fees side by side, with a plain-language verdict.")],
+ 'resp-cesg-planner': [('Calculator', 'F11'), dict(sheet='Plan', r1=6, r2=18, c1=2, c2=9, hl=[7, 6, 18, 6], header='CESG Paid', cell='F7')],
+ 'mortgage-amortization-calculator': [('Calculator', 'E40'), dict(sheet='Calculator', r1=6, r2=14, c1=2, c2=6, hl=[13, 5, 14, 6], header='Interest saved by paying extra', cell='F14', explain="Interest with no extra payments minus the interest with your extra payment each period.")],
+ 'mortgage-prepayment-calculator-canada': [('Calculator', 'E40'), dict(sheet='Calculator', r1=6, r2=14, c1=2, c2=6, hl=[13, 5, 14, 6], header='Interest saved by paying extra', cell='F14', explain="Interest with no extra payments minus the interest with your extra payment each period.")],
+ 'student-loan-payoff-planner': [('Calculator', 'F15'), ('Income-Driven', 'G7')],
+}
+EXPLAIN = {
+ 'biweekly-paycheck-budget': {1: "Each bill is matched to the paycheck that lands before its due date."},
+ 'semi-monthly-paycheck-budget': {1: "Each bill is matched to the paycheck that lands before its due date."},
+ 'couples-budget': {0: "Shared spending each month, what each partner paid, each one's share under your split, and who owes whom.",
+                    1: "Each shared cost is split by the default rule (50/50, by income or custom) or the rule you pick on that line."},
+ 'single-income-family-budget': {0: "Income is assigned to categories in the order you rank them; each line reads Funded, Partly funded or Not funded.",
+                                 1: "Months until the emergency fund reaches its target at the monthly amount you set."},
+ 'irregular-income-budget': {0: "Each month reads Short, Building or Buffer full as extra income fills the buffer.",
+                             1: "Your baseline: the lowest, average or median month you logged, whichever you choose."},
+ 'parental-leave-budget-canada': {0: "Leave income for each month, spread across the calendar days of each benefit phase.",
+                                  1: "Income is assigned to categories in the order you rank them; each line reads Funded, Partly funded or Not funded."},
+ 'parental-leave-budget-us': {0: "Leave income for each month, spread across the calendar days of each paid-leave phase.",
+                              1: "Income is assigned to categories in the order you rank them; each line reads Funded, Partly funded or Not funded."},
+ 'cross-border-cad-usd-budget': {0: "Each foreign-currency line uses the latest rate on or before its date from the Rates sheet.",
+                                 1: "Spending by currency, in the original currency and converted to your home currency."},
+ 'car-lease-vs-buy-calculator': {0: "What you would still owe on the loan at the end of the comparison, from the rate, term and amount financed.",
+                                 1: "The buyout price plus sales tax, counted only when the lease ends inside your horizon."},
+ 'debt-consolidation-calculator': {0: "Months left on each current debt at today's payment, or Never if the payment does not cover the interest.",
+                                   1: "A plain-language verdict from the payment, debt-free date and interest plus fees."},
+ 'resp-cesg-planner': {0: "Grant room you have not used yet, carried forward from earlier years.",
+                       1: "CESG for the year: your contribution times the grant rate, capped by the room available and the lifetime limit."},
+ 'student-loan-payoff-planner': {0: "Names the plan with the lowest total cost once any tax on forgiveness is included.",
+                                 1: "Each year's income-driven payment from your income, the protected amount and the payment %, capped at the standard payment if you choose."},
+ 'portfolio-rebalancing-calculator': {0: "The buy (+) or sell (-) amount for each holding, from the full rebalance or the new-cash-only plan you choose."},
+ 'retirement-savings-projection-us': {1: "Each account's balance at retirement, from today's balance, your contributions, employer match, salary growth and return."},
+ 'retirement-savings-projection-canada': {1: "Each account's balance at retirement, from today's balance, your contributions, employer match, salary growth and return."},
+}
+HEADER = {('student-loan-payoff-planner', 'F15'): 'Lowest total cost', ('debt-consolidation-calculator', 'C26'): 'Verdict',
+          ('couples-budget', 'K8'): 'Partner A share %', ('cross-border-cad-usd-budget', 'J7'): 'Rate used',
+          ('car-lease-vs-buy-calculator', 'H11'): 'Loan balance still owed at the end', ('car-lease-vs-buy-calculator', 'G10'): 'Lease and buy out: buyout price'}
 MAIN_PREF = ['Dashboard','Summary','Calculator','Savings Rate','Weekly Check-in','Projection','Cash Flow Plan','Calendar','Limits','Budget','Balances','Holdings','Debts']
 
 def start_here(ws):
@@ -149,7 +220,7 @@ def blocks(ws):
     return res
 
 def analyze(x):
-    wb = openpyxl.load_workbook(f"{ROOT}/templates/{x['slug']}.xlsx")
+    wb = openpyxl.load_workbook(f"{TDIR}/{x['slug']}.xlsx")
     sh = start_here(wb['Start Here'])
     names = wb.sheetnames
     main = next((n for n in MAIN_PREF if n in names), names[1])
@@ -158,11 +229,32 @@ def analyze(x):
         if ws.title in ('Lists', 'Contents', 'Tax Tables'): continue
         cands += blocks(ws)
     cands.sort(key=lambda b: -b['score'])
-    f1 = next((b for b in cands if b['sheet'] == main and b['score'] >= 5), cands[0] if cands else None)
+    if x['slug'] in FEAT:  # hand-picked features (sheet, cell) where the automatic pick misses the template's main logic
+        pick = []
+        for spec in FEAT[x['slug']]:
+            if isinstance(spec, dict):  # hand-drawn block: sheet, r1, r2, c1, c2, hl, header, cell
+                ws_ = wb[spec['sheet']]
+                b = dict(kind='manual', score=99, **spec)
+                b['formula'] = ws_[spec['cell']].value
+                pick.append(b); continue
+            sh_, cell_ = spec
+            b = next((b for b in cands if b['sheet'] == sh_ and b['cell'] == cell_), None)
+            if b is None:
+                b = next((b for b in cands if b['sheet'] == sh_ and cell_.lower() in b['header'].lower()), None)
+            if b is None: raise SystemExit(f"FEAT not found {x['slug']} {sh_} {cell_}")
+            pick.append(b)
+        cands = pick + [b for b in cands if b not in pick]
+    f1 = cands[0] if x['slug'] in FEAT else next((b for b in cands if b['sheet'] == main and b['score'] >= 5), cands[0] if cands else None)
+    if x['slug'] in FEAT and len(FEAT[x['slug']]) > 1:
+        f2 = cands[1]
+        return finish(x, wb, sh, names, main, f1, f2, cands)
     f2 = next((b for b in cands if f1 and b['sheet'] != f1['sheet']), None)
     if not f2:
         base = lambda b: b['header'].split('·')[-1].strip()
         f2 = next((b for b in cands if f1 and b is not f1 and base(b) != base(f1) and b['cell'][0] != f1['cell'][0]), None)
+    return finish(x, wb, sh, names, main, f1, f2, cands)
+
+def finish(x, wb, sh, names, main, f1, f2, cands):
     dims = {}
     for ws in wb.worksheets:
         widths = []
@@ -171,8 +263,9 @@ def analyze(x):
         dims[ws.title] = {'max_row': ws.max_row, 'max_col': ws.max_column}
     know = sh['know']
     return {'rank': x['rank'], 'slug': x['slug'], 'sheets': names, 'main': main, 'start': sh,
-            'features': [dict(b, explain=explain(b['formula'], b['header'])) for b in (f1, f2) if b], 'dims': dims,
-            'currency_note': know.get('Currency', ''), 'charts': sum(len(ws._charts) for ws in wb.worksheets)}
+            'features': [dict(b, header=HEADER.get((x['slug'], b['cell']), b['header']), explain=b.get('explain') or EXPLAIN.get(x['slug'], {}).get(i) or explain(b['formula'], b['header'])) for i, b in enumerate([f for f in (f1, f2) if f])], 'dims': dims,
+            'currency_note': know.get('Currency', ''), 'charts': sum(len(ws._charts) for ws in wb.worksheets),
+            'cands': [(b['sheet'], b['cell'], b['header'], round(b['score'], 1), b['formula'][:90]) for b in cands[:25]]}
 
 if __name__ == '__main__':
     out = {}

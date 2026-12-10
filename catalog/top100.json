@@ -856,7 +856,7 @@
     "Miscellaneous"
    ]
   },
-  "summary": "Breaks spending into 52 weekly budgets with a weekly allowance and carry-over for unspent money.",
+  "summary": "Plans and tracks spending week by week across the year, with planned vs actual by category for the selected week and a view of every week.",
   "audience": "Weekly earners and close spenders",
   "region": "ALL",
   "inputs": [

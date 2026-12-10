@@ -90,7 +90,7 @@ REGION_HUBS = [
      "summary": "Templates set up with 401(k), IRA, HSA, 529, Social Security and sales-tax terms."},
 ]
 FAMILY_LIST_CAP = 12
-HUB_GROUP_CAP = 24
+HUB_GROUP_CAP = 12
 
 
 def slugify(s):
@@ -331,6 +331,20 @@ def static_card(it, colname, imgs, lazy=True):
             f'<div class="meta"><span class="price">{money(it["price_usd"])}</span><span class="out">{E(it["out"])}</span></div></a>')
 
 
+def family_card(fs, fam, lead, imgs):
+    """One hub card for a family of versions: the lead version's render, the family name, and 'N versions'."""
+    ms = fam["members"]
+    ps = [m["price_usd"] for m in ms if m["price_usd"]]
+    pr = money(min(ps)) if min(ps) == max(ps) else f"{money(min(ps))}–{money(max(ps))}"
+    img = (f'<img src="/previews/cards/{E(lead["slug"])}.webp" alt="" width="720" height="540" loading="lazy" decoding="async">'
+           if lead["slug"] in imgs["cards"] else "")
+    return (f'<a class="card fam-card" href="/templates/{E(fs)}/"><div class="thumb">{img}<span class="chip">{len(ms)} versions</span></div>'
+            f'<div class="meta"><span>Compare the versions</span><span>{len(lead["sheets"])} sheets</span></div>'
+            f'<h3>{EN(fam["rule"]["name"])} <span class="arrow" aria-hidden="true">&rarr;</span></h3>'
+            f'<p>{len(ms)} versions of one layout, including {EN(lead["name"])}.</p>'
+            f'<div class="meta"><span class="price">{pr}</span><span class="out">{E(lead["out"])}</span></div></a>')
+
+
 CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
 CONSENT_NOTIFY = (f'Yes, email me when this is listed, from {ADDRESS} (hello@oakandscroll.com). One email per template, '
                   'and every email has an unsubscribe link. <a href="/privacy.html">Privacy policy</a>.')
@@ -339,7 +353,7 @@ CONSENT_NEWS = (f'Yes, send me The Ledger, a monthly email from {ADDRESS} (hello
 
 
 def notify_form(fid, slug, heading, text, consent_id="etsy-listing-notify-v1", consent_html=CONSENT_NOTIFY,
-                done="Thank you. We will email you once, when it is listed on Etsy.", button="Notify me"):
+                done="Thank you. We will email you once, when it is listed on Etsy.", button="Get notified"):
     return (f'<form class="notify" data-newsletter data-consent="{consent_id}" data-slug="{E(slug)}" '
             f'data-done="{E(done)}" action="/api/subscribe" method="post" novalidate aria-labelledby="{fid}-h">'
             f'<p class="notify-h" id="{fid}-h">{heading}</p><p class="notify-p">{text}</p>'
@@ -390,6 +404,32 @@ def test_table(case, caption=None, limit=None):
 
 
 # ---------------------------------------------------------------- product page
+def clip(text, n=158):
+    text = re.sub(r"\s+", " ", text or "").strip()
+    return text if len(text) <= n else text[:n - 3].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def product_faq(etsy):
+    """The visible product FAQ; the same pairs feed the page's FAQPage JSON-LD."""
+    return [
+        ("Which versions of Excel does it work in?",
+         "Excel 2016 or later, including Microsoft 365 on Windows and Mac. Every formula uses functions from a list that exists in "
+         "both Excel and Google Sheets, with no macros and no dynamic arrays; each file is checked against that list before release. "
+         "It is easiest to edit on a computer; phone apps can view it."),
+        ("Does it work in Google Sheets, Numbers or LibreOffice?",
+         "Google Sheets: choose File, then Import, then Upload the .xlsx. Apple Numbers is not supported. Our tests recalculate every "
+         "file in LibreOffice Calc, but Excel and Google Sheets are the two apps we support."),
+        ("How does buying on Etsy work?",
+         "Templates are sold only through our Etsy shop. "
+         + ("The button opens this template's Etsy listing. " if etsy else "This template is not listed yet; leave your email above and we will tell you when it is. ")
+         + "Etsy handles payment, receipts and sales tax where required, and the file is an instant digital download that stays in your "
+           "Etsy Purchases. Our fix-it promise covers the file."),
+        ("What if it does not work for me?",
+         'Message us on Etsy or write to <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a>. We fix the file and send you '
+         'the corrected version. If we cannot fix it, we refund you through Etsy. Details: <a href="/refunds.html">refunds and our fix-it promise</a>.'),
+    ]
+
+
 def gallery_html(it, imgs):
     slug, name = it["slug"], it["name"]
     hero = imgs["hero"].get(slug)
@@ -436,9 +476,7 @@ def product_page(it, f, ctx):
     etsy = it.get("etsy_url")
     tested = ctx["tests"].get(slug, [])
 
-    desc = it["summary"]
-    if len(desc) > 158:
-        desc = desc[:155].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    desc = it.get("meta") or clip(it["summary"])
     crumbs = [("Templates", "/templates.html"), (col["name"], f'/collections/{col["slug"]}/')]
     if fam:
         crumbs.append((fam["rule"]["name"], f"/templates/{fam_slug}/"))
@@ -454,6 +492,9 @@ def product_page(it, f, ctx):
         if slug in imgs["hero"]:
             prod["image"] = f"{ORIGIN}/previews/{slug}.webp"
         ld_graph.insert(0, prod)
+    ld_graph.append({"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q_, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a_)}}
+        for q_, a_ in product_faq(etsy)]})
     ld = {"@context": "https://schema.org", "@graph": ld_graph}
     og_image = f"{ORIGIN}/previews/og/{slug}.jpg" if slug in imgs["og"] else None
     extra_head = (f'<meta property="product:price:amount" content="{it["price_usd"] or 0}">\n'
@@ -573,17 +614,8 @@ def product_page(it, f, ctx):
                     + f'</ul><p><a class="link-arrow" href="/templates/{E(fam_slug)}/">All {len(fam["members"])} versions compared <span class="arrow" aria-hidden="true">&rarr;</span></a></p></section>')
 
     faq = ('<section class="pfaq" aria-labelledby="pfaq-title"><p class="eyebrow">Before you buy</p><h2 id="pfaq-title">Compatibility and questions</h2><div class="faq">'
-           '<details><summary>Which versions of Excel does it work in?</summary><div class="answer"><p>Excel 2016 or later, including Microsoft 365 on Windows and Mac. '
-           'Every formula uses functions from a list that exists in both Excel and Google Sheets, with no macros and no dynamic arrays; each file is checked against that list before release. It is easiest to edit on a computer; phone apps can view it.</p></div></details>'
-           '<details><summary>Does it work in Google Sheets, Numbers or LibreOffice?</summary><div class="answer"><p>Google Sheets: choose File, then Import, then Upload the .xlsx. '
-           'Apple Numbers is not supported. Our tests recalculate every file in LibreOffice Calc, but Excel and Google Sheets are the two apps we support.</p></div></details>'
-           '<details><summary>How does buying on Etsy work?</summary><div class="answer"><p>Templates are sold only through our Etsy shop. '
-           + ("The button opens this template's Etsy listing. " if etsy else "This template is not listed yet; leave your email above and we will tell you when it is. ")
-           + 'Etsy handles payment, receipts and sales tax where required, and the file is an instant digital download that stays in your Etsy Purchases. '
-           'Our fix-it promise covers the file.</p></div></details>'
-           '<details><summary>What if it does not work for me?</summary><div class="answer"><p>Message us on Etsy or write to <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a>. '
-           'We fix the file and send you the corrected version. If we cannot fix it, we refund you through Etsy. Details: <a href="/refunds.html">refunds and our fix-it promise</a>.</p></div></details>'
-           "</div></section>")
+           + "".join(f'<details><summary>{E(q_)}</summary><div class="answer"><p>{a_}</p></div></details>' for q_, a_ in product_faq(etsy))
+           + "</div></section>")
 
     rel = ctx["complements"](it)
     rel_html = ""
@@ -683,10 +715,43 @@ def family_page(fslug, fam, ctx):
         main = next((s for s in fx["sheets"] if s not in ("Start Here", "Lists")), "")
         return D.lc(", ".join(D.fields(fx, "inputs", main, 5)))
 
+    from collections import Counter as _C
+    _sc = _C(x for m in members for x in set(ctx["facts"][m["slug"]]["sheets"]))
+    common = {x for x, k in _sc.items() if k * 2 > len(members)}  # the family's usual layout
+
+    def differs(m):
+        """What sets this version apart, read from its file: extra sheets, a distinctive sheet subtitle, else sample rows."""
+        fx = ctx["facts"][m["slug"]]
+        parts = []
+        extra = [x for x in fx["sheets"] if x not in common and x not in ("Lists",)]
+        if extra:
+            parts.append("Adds " + D.oxford(extra))
+        subs = fx.get("subtitles") or {}
+        for sh in fx["sheets"]:
+            sub = subs.get(sh)
+            if not sub or sh == "Start Here" or sub == m["name"]:
+                continue
+            same = sum(1 for o in members if (ctx["facts"][o["slug"]].get("subtitles") or {}).get(sh) == sub)
+            if same < len(members):
+                parts.append(f"{sh}: {sub}")
+                break
+        if not parts:
+            parts.append("Opens with " + setup_with(m))
+        return "; ".join(parts)
+
+    cand = [("Region", lambda m: REGION_LABEL[m["region"]], ""),
+            ("Key output", lambda m: ctx["by_slug"][m["slug"]]["out"], "c-out"),
+            ("What's different", differs, "c-diff"),
+            ("Price", lambda m: money(m["price_usd"]), "num")]
+    vals = {lab: [fn(m) for m in members] for lab, fn, _ in cand}
+    keep = [(lab, cls) for lab, _, cls in cand if len(set(vals[lab])) > 1 or lab == "What's different"]
+    same_note = [f"{lab.lower()}: {vals[lab][0]}" for lab, _, _ in cand if len(set(vals[lab])) == 1 and lab != "What's different"]
+    head_cells = "".join(f'<th scope="col"{" class=num" if cls == "num" else ""}>{E(lab)}</th>' for lab, cls in keep)
     rows = "".join(
         f'<tr><th scope="row"><a href="/templates/{E(m["slug"])}/">{EN(m["name"])}</a></th>'
-        f'<td>{E(REGION_LABEL[m["region"]])}</td><td>{E(ctx["by_slug"][m["slug"]]["out"])}</td>'
-        f'<td>{E(setup_with(m))}</td><td class="num">{money(m["price_usd"])}</td></tr>' for m in members)
+        + "".join(f'<td data-label="{E(lab)}"{" class=" + chr(34) + cls + chr(34) if cls else ""}>{E(vals[lab][i])}</td>' for lab, cls in keep)
+        + "</tr>" for i, m in enumerate(members))
+    same_line = ("Same in every version: " + "; ".join(same_note) + ".") if same_note else ""
     flagships = [m for m in members if m["slug"] in ctx["indexed"]][:3] or members[:3]
     cards = "".join(static_card(m, colmap[m["collection"]]["name"], imgs) for m in flagships)
     tested = [m for m in members if m["slug"] in ctx["tests"]]
@@ -716,8 +781,8 @@ def family_page(fslug, fam, ctx):
   <div class="wrap family">
     <section aria-labelledby="var-title">
       <h2 id="var-title" class="h3">Compare the versions</h2>
-      <p class="fine">Key output, region, the sample rows each file opens with, and price. Sample rows can be renamed or cleared.</p>
-      <div class="table-scroll"><table class="var-table"><thead><tr><th scope="col">Template</th><th scope="col">Region</th><th scope="col">Key output</th><th scope="col">Comes set up with</th><th scope="col">Price</th></tr></thead><tbody>{rows}</tbody></table></div>
+      <p class="fine">What each version adds or changes, read from its file. {E(same_line)}</p>
+      <div class="table-scroll"><table class="var-table stack"><thead><tr><th scope="col">Template</th>{head_cells}</tr></thead><tbody>{rows}</tbody></table></div>
     </section>
     <section class="family-shared" aria-labelledby="shared-title">
       <h2 id="shared-title" class="h3">What every version includes</h2>
@@ -730,6 +795,7 @@ def family_page(fslug, fam, ctx):
       <div class="cards">{cards}</div>
     </section>
   </div>
+  {capture_band("fam", "family-" + fslug, "New versions, once a month.", "One email a month with new templates and a worked example. We will also tell you when these versions reach our Etsy shop.")}
 </main>'''
     out = page(path, h, main)
     body = out[out.index('<main id="main">'):out.index("</main>")]
@@ -763,13 +829,24 @@ def collection_page(slug, title, summary, question, items, ctx, kind="collection
     group_html = ""
     for arch, its in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         its = sorted(its, key=lambda x: (x["slug"] not in ctx["indexed"], x["rank"]))
-        shown = its[:HUB_GROUP_CAP]
+        cards_, seen_f = [], set()
+        for it in its:  # at most one card per family; it links to the family comparison
+            fs = ctx["of"].get(it["slug"])
+            if fs and len(ctx["fams"][fs]["members"]) > 1:
+                if fs in seen_f:
+                    continue
+                seen_f.add(fs)
+                cards_.append(family_card(fs, ctx["fams"][fs], it, imgs))
+            else:
+                cards_.append(static_card(it, colmap[it["collection"]]["name"], imgs))
+        shown = cards_[:HUB_GROUP_CAP]
         more = (f'<p class="group-more"><a class="link-arrow" href="{E(lib)}&amp;archetype={E(arch)}">Show all {len(its)} '
                 f'{E(ARCH_PLURAL[arch].lower())} in the library <span class="arrow" aria-hidden="true">&rarr;</span></a></p>'
                 if len(its) > len(shown) else "")
+        n_cards = len(cards_)
         group_html += (f'<section class="hub-group" aria-labelledby="g-{E(arch)}"><h2 id="g-{E(arch)}" class="h3">{E(ARCH_PLURAL[arch])} '
                        f'<span class="num">{len(its)}</span></h2><div class="cards">'
-                       + "".join(static_card(it, colmap[it["collection"]]["name"], imgs) for it in shown) + f"</div>{more}</section>")
+                       + "".join(shown) + f"</div>{more}</section>")
     fams_here = sorted({ctx["of"][it["slug"]] for it in items if it["slug"] in ctx["of"]})
     fam_links = ""
     if fams_here:
@@ -821,9 +898,24 @@ def collection_page(slug, title, summary, question, items, ctx, kind="collection
 def testing_page(tests_report, verify_report):
     path = "/testing.html"
     r = tests_report
+    by = {}
+    for c in r["results"]:
+        by.setdefault(c["slug"], []).append(c)
+    summ = "".join(
+        f'<tr><th scope="row"><a href="#t-{E(sl)}">{EN(cs[0]["name"])}</a></th><td class="num">{len(cs)}</td>'
+        f'<td class="num">{sum(len(c["checks"]) for c in cs)}</td>'
+        f'<td class="{"ok" if all(c["pass"] for c in cs) else "bad"}">{"✓ all match" if all(c["pass"] for c in cs) else "✗ see details"}</td></tr>'
+        for sl, cs in by.items())
+    summary_table = ('<div class="checks test-summary" tabindex="0" role="region" aria-label="Summary of every worked example">'
+                     f'<table><caption>Every tested template ({len(by)}), with the number of cases and checks</caption>'
+                     '<thead><tr><th scope="col">Template</th><th scope="col" class="num">Cases</th><th scope="col" class="num">Checks</th>'
+                     f'<th scope="col">Result</th></tr></thead><tbody>{summ}</tbody></table></div>')
     rows = "".join(
-        f'<section class="test-case" id="{E(c["id"])}"><h2 class="h3"><a href="/templates/{E(c["slug"])}/">{EN(c["name"])}</a></h2>'
-        f'<p class="scenario">{E(c["scenario"])}</p>{test_table(c)}</section>' for c in r["results"])
+        f'<details class="test-case" id="t-{E(sl)}"><summary><span class="h3">{EN(cs[0]["name"])}</span>'
+        f'<span class="tc-n">{sum(len(c["checks"]) for c in cs)} checks · {"all match" if all(c["pass"] for c in cs) else "some differ"}</span></summary>'
+        f'<p><a href="/templates/{E(sl)}/">Template page</a></p>'
+        + "".join(f'<div id="{E(c["id"])}"><p class="scenario">{E(c["scenario"])}</p>{test_table(c)}</div>' for c in cs)
+        + "</details>" for sl, cs in by.items())
     v = verify_report or {}
     date = r.get("run_day", r["run_at"][:10])
     summary = (f'{r["templates"]} templates, {r["cases"]} worked examples, {r["checks"]} checks: '
@@ -840,16 +932,23 @@ def testing_page(tests_report, verify_report):
     <p class="lede" style="max-width:62ch">Two checks, published as they ran. {r["templates"]} templates are tested against worked examples; every file is recalculated and scanned for formula errors.</p>
   </header>
   <div class="wrap testing">
+    <section aria-labelledby="ts-title"><h2 id="ts-title" class="h3">Results at a glance</h2>
+      <p class="fine">{E(summary)} Select a template to jump to its cases below.</p>
+      {summary_table}
+    </section>
     <div class="prose">
       <h2>1. Worked examples for {r["templates"]} templates</h2>
-      <p>For each of these {r["templates"]} templates, chosen from the highest-ranked in the catalog, a script types a small set of known inputs into a copy of the shipped file, recalculates it headless in LibreOffice ({E(r.get("libreoffice", "")).split(" ")[0] or "LibreOffice"} {E(" ".join(r.get("libreoffice", "").split(" ")[1:2]))}), and compares named result cells with answers worked out separately: by plain arithmetic, a closed-form formula such as the number-of-payments formula, or a month-by-month loop written in the test. The shipped files are not changed. Source: <code>engine/tests/worked_examples.py</code>.</p>
+      <p>For each of these {r["templates"]} templates (the highest-ranked in the catalog, plus the purpose-built calculators, challenges and catch-up planners), a script types a small set of known inputs into a copy of the shipped file, recalculates it headless in LibreOffice ({E(r.get("libreoffice", "")).split(" ")[0] or "LibreOffice"} {E(" ".join(r.get("libreoffice", "").split(" ")[1:2]))}), and compares named result cells with answers worked out separately: by plain arithmetic, a closed-form formula such as the number-of-payments formula, or a month-by-month loop written in the test. The shipped files are not changed. Source: <code>engine/tests/worked_examples.py</code>.</p>
       <p><strong>Result:</strong> {E(summary)}</p>
       <h2>2. Recalculation and error scan for all files</h2>
       <p>Every workbook is reopened, each formula is checked against a list of functions that exist in both Excel and Google Sheets, the file is recalculated in LibreOffice, and every formula cell is scanned for error codes (#REF!, #NAME?, #DIV/0!, #VALUE!, #N/A, #NUM!). {E(vline)}</p>
       <h2>What these tests do not cover</h2>
       <p>The tests run in LibreOffice. We have not run the worked examples inside Microsoft Excel or Google Sheets themselves; the function list keeps formulas to functions both apps have. Templates without a worked example are error-scanned but have no worked example yet. Tax rates, limits and benefit amounts in the files are editable example figures and are not tested for currency. If you find a wrong result, our <a href="/refunds.html">fix-it promise</a> applies.</p>
     </div>
-    {rows}
+    <section aria-labelledby="td-title"><h2 id="td-title" class="h3">Every case, in full</h2>
+      <p class="fine">Open a template to see each scenario and every check.</p>
+      {rows}
+    </section>
   </div>
 </main>'''
     return page(path, h, main)
@@ -933,6 +1032,64 @@ def refresh_static(items, cols, ctx):
         replace_marker("about.html", "evidence-summary",
                        f'{t["templates"]} templates tested against worked examples ({t["checks"] - t["failed"]} of {t["checks"]} checks match); '
                        f'all {v.get("files", 0):,} files recalculated and error-scanned ({v.get("clean", 0):,} clean).')
+    # every test count on hand-written pages comes from engine/tests/results.json
+    if t:
+        n = str(t["templates"])
+        for pth in ("index.html", "about.html"):
+            replace_marker(pth, "tested-n", n)
+            replace_marker(pth, "tested-n-2", n)
+        ip = os.path.join(SITE, "index.html")
+        s_ = open(ip, encoding="utf-8").read()
+        md = ("Budget, debt payoff, savings and net-worth templates for Excel and Google Sheets. No macros, and your data stays "
+              f"on your device. {n} templates are tested against published worked examples.")
+        s2 = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*'
+                    r'tested against published worked examples\.(")', lambda m: m.group(1) + md + m.group(2), s_)
+        if s2 != s_:
+            open(ip, "w", encoding="utf-8").write(s2)
+    # journal: inline product cards from the catalog and catalog/prices.json (never hand-typed)
+    by = {i["slug"]: i for i in items}
+    jdir = os.path.join(SITE, "journal")
+    for fn in sorted(os.listdir(jdir)):
+        if not fn.endswith(".html"):
+            continue
+        jp = os.path.join(jdir, fn)
+        s_ = open(jp, encoding="utf-8").read()
+
+        def card(m):
+            it = by.get(m.group(1))
+            if not it:
+                raise SystemExit(f"[sync] FAIL: journal/{fn} links to unknown template {m.group(1)}")
+            img = (f'<div class="thumb"><img src="/previews/cards/{E(it["slug"])}.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></div>'
+                   if it["slug"] in ctx["imgs"]["cards"] else '<div class="thumb"></div>')
+            where = "on Etsy" if it.get("etsy_url") else "when listed on Etsy"
+            return (f'<a class="inline-product" href="/templates/{E(it["slug"])}/">{img}<div><p class="ip-k">Run your own numbers</p>'
+                    f'<p class="ip-n">{EN(it["name"])}</p><p class="ip-p">{len(it["sheets"])} worksheets · {E(it["out"])} · '
+                    f'{money(it["price_usd"])} {where}</p></div></a>')
+        s2 = re.sub(r'<a class="inline-product" href="/templates/([a-z0-9-]+)/">.*?</a>', card, s_, flags=re.S)
+        if s2 != s_:
+            open(jp, "w", encoding="utf-8").write(s2)
+    # About: Person + Organization JSON-LD
+    ap_ = os.path.join(SITE, "about.html")
+    s_ = open(ap_, encoding="utf-8").read()
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": ORIGIN + "/#org", "name": "Oak & Scroll", "url": ORIGIN + "/",
+         "logo": ORIGIN + "/assets/img/apple-touch-icon.png", "email": "hello@oakandscroll.com",
+         "founder": {"@id": ORIGIN + "/about.html#joel"},
+         "address": {"@type": "PostalAddress", "streetAddress": "815 Safari Rd.", "addressLocality": "Millgrove",
+                     "addressRegion": "ON", "postalCode": "L8B 1A4", "addressCountry": "CA"},
+         "sameAs": [ETSY_SHOP_URL]},
+        {"@type": "Person", "@id": ORIGIN + "/about.html#joel", "name": "Joel Augé", "jobTitle": "Founder",
+         "worksFor": {"@id": ORIGIN + "/#org"}, "url": ORIGIN + "/about.html",
+         "address": {"@type": "PostalAddress", "addressRegion": "ON", "addressCountry": "CA"}},
+        {"@type": "AboutPage", "url": ORIGIN + "/about.html", "name": "About Oak & Scroll", "about": {"@id": ORIGIN + "/#org"}}]}
+    block = ('<!-- @about-ld --><script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
+             + "</script><!-- /@about-ld -->")
+    if "<!-- @about-ld -->" in s_:
+        s2 = re.sub(r"<!-- @about-ld -->.*?<!-- /@about-ld -->", lambda m: block, s_, flags=re.S)
+    else:
+        s2 = s_.replace("</head>", block + "\n</head>", 1)
+    if s2 != s_:
+        open(ap_, "w", encoding="utf-8").write(s2)
     # founder portrait: swaps in automatically when the owner adds assets/img/joel.jpg
     photo = os.path.exists(os.path.join(SITE, "assets", "img", "joel.jpg"))
     mark = ('<img class="portrait" src="/assets/img/joel.jpg" alt="Joel Augé" width="400" height="500">' if photo else
@@ -1052,12 +1209,45 @@ def main():
         if fs in by_slug:
             raise SystemExit(f"[sync] FAIL: family slug {fs} collides with a template slug")
     indexed = {it["slug"] for it in items if FAM.indexable(it, of)}
+    # A page whose name repeats a higher-ranked indexed page is the same product under the same title: keep one indexed.
+    seen_names, demoted = set(), []
+    for it in sorted(items, key=lambda x: x["rank"]):
+        if it["slug"] in indexed:
+            if it["name"] in seen_names:
+                indexed.discard(it["slug"]); demoted.append(it["slug"])
+            seen_names.add(it["name"])
+    if demoted:
+        print(f"[sync] {len(demoted)} pages repeat a higher-ranked page's name; set to noindex,follow: {demoted}")
     for it in items:
         if it["slug"] in of:
             it["fam"] = of[it["slug"]]
     print(f"[sync] {len(fams)} families hold {len(of)} templates; {len(indexed)} product pages indexable")
     if a.dry_run:
         return 0
+
+    # Name-vs-file gate: every promise in a name or summary must be backed by the file.
+    sys.path.insert(0, ENGINE)
+    import namecheck
+    missed = namecheck.selftest()
+    nc = namecheck.run()
+    if missed or nc["failed"]:
+        raise SystemExit(f"[sync] FAIL: namecheck: {len(nc['failed'])} templates promise what the file lacks "
+                         f"({sorted(nc['failed'])[:8]}); selftest misses {missed}")
+    print(f"[sync] namecheck: {nc['checked']} templates, {nc['rules']} rules, 0 failing")
+
+    # Meta descriptions: unique across indexed product pages. Shared summaries get the template's own name in front.
+    from collections import Counter
+    base = {it["slug"]: clip(it["summary"]) for it in items}
+    cnt = Counter(base[s_] for s_ in indexed)
+    for it in items:
+        d_ = base[it["slug"]]
+        if cnt[d_] > 1:
+            d_ = clip(f'{it["name"]}: {it["summary"]}')
+        it["meta"] = d_
+    dup = [d_ for d_, k in Counter(it["meta"] for it in items if it["slug"] in indexed).items() if k > 1]
+    if dup:
+        raise SystemExit(f"[sync] FAIL: {len(dup)} indexed product pages share a meta description, e.g. {dup[0]!r}")
+    print(f"[sync] meta descriptions: {sum(1 for x in cnt.values() if x > 1)} shared summaries made unique with the template name")
 
     imgs = sync_images(items, indexed, skip=a.skip_images)
     bundles = build_bundles(items, by_slug)
@@ -1116,6 +1306,18 @@ def main():
         out, wc = family_page(fs, fam, ctx)
         fam_words[fs] = wc
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(out)
+    # Old URLs of moved templates: GitHub Pages has no server redirects, so a meta-refresh page with a canonical link.
+    for rec in raw:
+        for old in rec.get("redirect_from") or []:
+            new = f"/templates/{rec['slug']}/"
+            d = os.path.join(tdir, old); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+                '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+                f'<title>{E(rec["name"])} | Oak &amp; Scroll</title>\n'
+                f'<link rel="canonical" href="{ORIGIN}{new}">\n<meta name="robots" content="noindex,follow">\n'
+                f'<meta http-equiv="refresh" content="0; url={new}">\n</head>\n<body>\n'
+                f'<p>This template has moved to <a href="{new}">{E(rec["name"])}</a>.</p>\n</body>\n</html>\n')
+            print(f"[sync] redirect /templates/{old}/ -> {new}")
     print(f"[sync] family pages: {len(fams)}, words of copy min {min(fam_words.values())}, median {sorted(fam_words.values())[len(fam_words) // 2]}")
 
     cdir = os.path.join(SITE, "collections")

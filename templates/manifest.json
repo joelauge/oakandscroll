@@ -1,7 +1,7 @@
 {
   "generator": "oakandscroll-engine 1.0",
   "catalog": "catalog/portfolio1000.json",
-  "built_at": "2026-12-10T03:18:42+00:00",
+  "built_at": "2026-12-10T04:10:58+00:00",
   "count": 1000,
   "templates": [
     {
@@ -89,7 +89,7 @@
       "name": "Debt Snowball & Avalanche Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 158242,
+      "bytes": 158158,
       "sheets": [
         "Start Here",
         "Debts",
@@ -103,7 +103,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "420f28ca3c50ff80fe6d0c67bf40fdc1ab6e04b5c807524506ac48aeaea5d693",
+      "sha": "fa31b5abcbdfdb7ac4f754dbb8c0b2080c5fd350ca74e4c2b1f18004fc3cd14f",
       "rank": 4
     },
     {
@@ -300,7 +300,7 @@
       "name": "Weekly Budget Planner",
       "archetype": "budget",
       "region": "ALL",
-      "bytes": 38040,
+      "bytes": 38068,
       "sheets": [
         "Start Here",
         "Setup",
@@ -316,7 +316,7 @@
         "Periods"
       ],
       "charts": 3,
-      "sha": "4447a8090e89aebe49aa36e5ad13715893e170b41e6898b20c5d5f0eb4a679d0",
+      "sha": "eb0b28d913bd1cb9071f2e5ce94a90c8fb3e4c835d78b8806d27418af3d139b2",
       "rank": 13
     },
     {
@@ -494,7 +494,7 @@
       "name": "Mortgage Amortization Calculator",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 99393,
+      "bytes": 99392,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -506,8 +506,17 @@
         "Schedule"
       ],
       "charts": 2,
-      "sha": "fd5d26f11b03ea1fe0abb12eedc10bbbe605e5cdbe8ca5b4f832ebcde98a1108",
-      "rank": 21
+      "sha": "934a5e5716e05ef392ed253c3664b39b55ee14083048bd0b6f9ba7b4f2e03f3a",
+      "rank": 21,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 8450,
+        "errors": [],
+        "lint": [],
+        "validations": 2,
+        "cond_formats": 1
+      }
     },
     {
       "slug": "budget-starter-bundle",
@@ -540,7 +549,7 @@
       "name": "Student Loan Repayment Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 34304,
+      "bytes": 34280,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -552,8 +561,17 @@
         "Income-Driven"
       ],
       "charts": 0,
-      "sha": "80727b4a12f614e1b9fe6cbe92d14bb9ba78515a55ada8bd70441b6ede242a3d",
-      "rank": 23
+      "sha": "14c7d7c3822302b7141f67d693d83dbd12a3769864d3d8e18886a52219a7c45f",
+      "rank": 23,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 1833,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 1
+      }
     },
     {
       "slug": "dividend-tracker",
@@ -632,7 +650,7 @@
       "name": "RRSP vs TFSA Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 15801,
+      "bytes": 15792,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -644,7 +662,7 @@
         "Projection"
       ],
       "charts": 1,
-      "sha": "4c0d7e204dac18805329afbd605c71ff9923a679d290069c9049dc9be1f940dc",
+      "sha": "b83015fe309a1d40391d29423b1b86dc96de765096dcba2ec98989e4114e4229",
       "rank": 27
     },
     {
@@ -846,7 +864,7 @@
       "name": "52-Week Savings Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27333,
+      "bytes": 27411,
       "sheets": [
         "Start Here",
         "Goals",
@@ -862,8 +880,17 @@
         "Challenge"
       ],
       "charts": 2,
-      "sha": "a78adb5e15d4c9fa37cb017d7bb1f01662c4c4161e6a861219695abb2bb31896",
-      "rank": 35
+      "sha": "cb4f6f87bf64ecdffb5f91046cfaece9d72fded9815bcbde6eb6ca6404e56512",
+      "rank": 35,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 317,
+        "errors": [],
+        "lint": [],
+        "validations": 4,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "compound-interest-calculator",
@@ -892,7 +919,7 @@
       "name": "Retirement Savings Projector (401k / IRA)",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 22684,
+      "bytes": 22694,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -906,8 +933,17 @@
         "Projection"
       ],
       "charts": 1,
-      "sha": "84d1a760009a832b30945bed654328f4bedf7b968109bb8d3a8b0564e7d5cb45",
-      "rank": 37
+      "sha": "f13cc7906edbd810ac594fc6ff2a0edd168f09ebbe4dd310e30b32feda2cce29",
+      "rank": 37,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 586,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 1
+      }
     },
     {
       "slug": "retirement-savings-projection-canada",
@@ -915,7 +951,7 @@
       "name": "Retirement Savings Projector (RRSP / TFSA / Pension)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 22674,
+      "bytes": 22686,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -929,8 +965,17 @@
         "Projection"
       ],
       "charts": 1,
-      "sha": "18b34144852823308eae50384c1e01fbb31f1cbbc5b453eb524e373062538f05",
-      "rank": 38
+      "sha": "bb025e3a3068660fd12caa1a9b51544009acddf5932c4596c2f172bc13997182",
+      "rank": 38,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 586,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 1
+      }
     },
     {
       "slug": "financial-goals-dashboard",
@@ -1074,7 +1119,7 @@
       "name": "Rent vs Buy Calculator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17089,
+      "bytes": 17161,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -1086,8 +1131,17 @@
         "Comparison"
       ],
       "charts": 1,
-      "sha": "96343cff0d660a044c21c7f8392a28e28860f7f0062f3f5f800aa0f63ba2b453",
-      "rank": 45
+      "sha": "c08aeeb8390791d21d8ac29439c2fbe71a1f94aa4e008f4924d4c7286b8fc331",
+      "rank": 45,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 277,
+        "errors": [],
+        "lint": [],
+        "validations": 0,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "rent-vs-buy-calculator-us",
@@ -1156,7 +1210,7 @@
       "name": "HSA Receipts & Reimbursement Tracker",
       "archetype": "tracker",
       "region": "US",
-      "bytes": 28239,
+      "bytes": 28358,
       "sheets": [
         "Start Here",
         "Log",
@@ -1170,7 +1224,7 @@
         "Lists"
       ],
       "charts": 2,
-      "sha": "b1ecdcbbe82cd14617f014f46b9aa8decc234407b018eaa0623939acdebbab1a",
+      "sha": "79e5d337061f391f267e056d04c26788b9cff1a6914aa76604de8921f309486b",
       "rank": 49
     },
     {
@@ -1307,7 +1361,7 @@
       "name": "Paycheck Calculator (US, All States)",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 25232,
+      "bytes": 25247,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -1321,7 +1375,7 @@
         "By State"
       ],
       "charts": 1,
-      "sha": "9925a62b3058d23d3ff710c39bac7f4a522c542dd88638fe0d8781ae5259bb04",
+      "sha": "dcaa13f43f2993ea874769b8c1b4d4718a104575b0877bec6d05506fbfe0acc6",
       "rank": 56
     },
     {
@@ -1330,7 +1384,7 @@
       "name": "Paycheque Calculator (Canada, All Provinces)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 21824,
+      "bytes": 21838,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -1344,7 +1398,7 @@
         "By Province"
       ],
       "charts": 1,
-      "sha": "9857c352d333f1b8bc63c512a961dbb14fa504a06f02d5b5b0b781b2ef41ba3d",
+      "sha": "5c59e9a651ff0c6cb932c72212396234e26286651b3d167de2e0529e9195217c",
       "rank": 57
     },
     {
@@ -1353,7 +1407,7 @@
       "name": "Mortgage Prepayment Calculator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 99442,
+      "bytes": 103724,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -1365,8 +1419,17 @@
         "Schedule"
       ],
       "charts": 2,
-      "sha": "3af2a3dec2fd746e122861d3279c9b66568eaded130bdf17ad137e455c9d84a0",
-      "rank": 58
+      "sha": "88c50889d12abba993ccc2825c85144c392a72b5f77fd1fc8f1b5dc93edb90e3",
+      "rank": 58,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 8451,
+        "errors": [],
+        "lint": [],
+        "validations": 2,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "mortgage-payoff-extra-payments-us",
@@ -1578,12 +1641,13 @@
       "name": "Annual Financial Plan",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 19751,
+      "bytes": 22625,
       "sheets": [
         "Start Here",
         "Cash Flow Plan",
         "Goals",
-        "Money Calendar"
+        "Money Calendar",
+        "Year Review"
       ],
       "requested_sheets": [
         "Start Here",
@@ -1592,8 +1656,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "5297d67edcd74df1720bcce8fe3a693bc83cd0502eabd85e7873fbc5fd1bda2e",
-      "rank": 67
+      "sha": "701fd50303f4dc4395bced127da69512205fde25775ae91d8ccbcd9c5eb8635b",
+      "rank": 67,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 139,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 4
+      }
     },
     {
       "slug": "savings-challenge-bundle",
@@ -1601,13 +1674,18 @@
       "name": "Savings Challenge Pack",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27610,
+      "bytes": 54368,
       "sheets": [
         "Start Here",
         "Goals",
         "Contributions",
         "Dashboard",
-        "Challenge"
+        "52-Week",
+        "26-Paycheck",
+        "100 Envelope",
+        "No-Spend Month",
+        "365-Day Penny",
+        "Pack Total"
       ],
       "requested_sheets": [
         "Start Here",
@@ -1616,9 +1694,18 @@
         "Dashboard",
         "Challenge"
       ],
-      "charts": 2,
-      "sha": "2578cb0c1758668cae00fb6cf7fae253bada26dd8fc0d7b9d0c480859aab9c1c",
-      "rank": 68
+      "charts": 4,
+      "sha": "69314f8684f4c4a31d291954a322ebd0b8199988a589150d83192cde04047598",
+      "rank": 68,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 1330,
+        "errors": [],
+        "lint": [],
+        "validations": 14,
+        "cond_formats": 110
+      }
     },
     {
       "slug": "100-envelope-challenge",
@@ -1626,7 +1713,7 @@
       "name": "100 Envelope Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 25858,
+      "bytes": 26059,
       "sheets": [
         "Start Here",
         "Goals",
@@ -1642,8 +1729,17 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "e3af476350fd2540356a8a052bb2e767dc497c27b00d4e2e21cfa218e1277aa1",
-      "rank": 69
+      "sha": "a1382f5f4f807b127e4cfe8cdfacbfe4d62f699dd0cfefefa66d59e1b4ac8ddd",
+      "rank": 69,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 262,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 102
+      }
     },
     {
       "slug": "no-spend-challenge-tracker",
@@ -1651,7 +1747,7 @@
       "name": "No-Spend Challenge Tracker",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 26366,
+      "bytes": 26340,
       "sheets": [
         "Start Here",
         "Goals",
@@ -1667,8 +1763,17 @@
         "Challenge"
       ],
       "charts": 2,
-      "sha": "87f0afad0a1bea2f02469fd4c6d4090aed86c58ea2bfca842a3f4db546b5d13d",
-      "rank": 70
+      "sha": "fed4ec288a1c48ab7f715aa6a72e87dcc3dcd5ca272edb08ce011a8ea564cff0",
+      "rank": 70,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 229,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "net-worth-tracker-canada",
@@ -1972,7 +2077,7 @@
       "name": "Debt Consolidation Calculator",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 11950,
+      "bytes": 11959,
       "sheets": [
         "Start Here",
         "Calculator"
@@ -1982,8 +2087,17 @@
         "Calculator"
       ],
       "charts": 0,
-      "sha": "2aec2ab6a4f1dfc48b5592faf43e004be560d388118c2efb1f61a43630faae3c",
-      "rank": 83
+      "sha": "2ad623e0e05e74b3b8b594c8645b0cec23d57c13f4f7112a5afb8e3fa9d26227",
+      "rank": 83,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 52,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "us-tax-deduction-organizer",
@@ -2037,11 +2151,12 @@
       "name": "Family Financial Binder",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 19824,
+      "bytes": 23169,
       "sheets": [
         "Start Here",
         "Accounts",
         "Insurance",
+        "Bills",
         "Contacts",
         "Documents",
         "Summary"
@@ -2055,7 +2170,7 @@
         "Summary"
       ],
       "charts": 1,
-      "sha": "eb92319d62f048ef97dcaaa13ff6796fb12b00337a999692dd66c8234067c39c",
+      "sha": "2a48c9b50da9e7ddc5d547404c657cc9c1ef1971ae615f3aada06c85984d0ddb",
       "rank": 86
     },
     {
@@ -2064,7 +2179,7 @@
       "name": "Coast FIRE Calculator",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 16431,
+      "bytes": 16304,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -2076,8 +2191,17 @@
         "Coast Path"
       ],
       "charts": 1,
-      "sha": "e5e17e05c44c9a3fa5e22f605c8becbfa483d2b146bdec39f055a8cad42379e9",
-      "rank": 87
+      "sha": "815c1548134cb5905d0eeba4a3626a3c0a14c83a7491eae276befb0fe5a7670a",
+      "rank": 87,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 264,
+        "errors": [],
+        "lint": [],
+        "validations": 0,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "safe-withdrawal-rate-calculator",
@@ -2302,7 +2426,7 @@
       "name": "Parental Leave Budget (US)",
       "archetype": "budget",
       "region": "US",
-      "bytes": 51083,
+      "bytes": 51100,
       "sheets": [
         "Start Here",
         "Setup",
@@ -2322,7 +2446,7 @@
         "Leave Plan"
       ],
       "charts": 5,
-      "sha": "55457df827cd2148d52851dd97c9fd9dc018a6c5d9c96ee946fd2519e50247a6",
+      "sha": "10ce84ed529365c06fa0cd655a22c66a61ed867bd5af032a07aa3435d43c4422",
       "rank": 97
     },
     {
@@ -2854,7 +2978,7 @@
         "Schedule"
       ],
       "charts": 2,
-      "sha": "b45eb206a7909de71c6640c83d6336197b2ff83a6ac62d8c5b5c4d74a13aa456",
+      "sha": "05226001bab098bc4f44db7c29cf8a1922dbeb7594f5a04b875c858d1085c28b",
       "rank": 119
     },
     {
@@ -2863,7 +2987,7 @@
       "name": "Mortgage Renewal Rate Comparison (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 12229,
+      "bytes": 12310,
       "sheets": [
         "Start Here",
         "Calculator"
@@ -2873,8 +2997,17 @@
         "Calculator"
       ],
       "charts": 1,
-      "sha": "fcfbd7135ee831be69d053914c9a8db3b3ef9556f497f0021f6e6c7a77841308",
-      "rank": 120
+      "sha": "fed00f92a7cf0a470391765f424dea24228a9836041d3319cde405af8743a175",
+      "rank": 120,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 25,
+        "errors": [],
+        "lint": [],
+        "validations": 0,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "new-car",
@@ -2928,7 +3061,7 @@
       "name": "Reverse 52-Week Savings Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27326,
+      "bytes": 27422,
       "sheets": [
         "Start Here",
         "Goals",
@@ -2944,8 +3077,17 @@
         "Challenge"
       ],
       "charts": 2,
-      "sha": "a4ff866be892178a30c787e0cdd1d73165f97c7a2a9a2e277a68afcfe14219e4",
-      "rank": 123
+      "sha": "69f0e6721c784b3598bd13f78aa90b7f166bb426a54304303ebf9609df84911e",
+      "rank": 123,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 317,
+        "errors": [],
+        "lint": [],
+        "validations": 4,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "26-paycheck-challenge",
@@ -2953,7 +3095,7 @@
       "name": "26-Paycheck Savings Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27336,
+      "bytes": 26506,
       "sheets": [
         "Start Here",
         "Goals",
@@ -2969,8 +3111,17 @@
         "Challenge"
       ],
       "charts": 2,
-      "sha": "3c1da82921f5e78e4ebe523cfceceef66e438e82a12d8d1b8fafb7d917abd8fb",
-      "rank": 124
+      "sha": "c7123732463ae63f3fa053ba316583de86815367038a38f3ad7b1f33244b2a7b",
+      "rank": 124,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 239,
+        "errors": [],
+        "lint": [],
+        "validations": 4,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "micro-wedding-budget",
@@ -3182,7 +3333,7 @@
       "name": "Ontario Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18434,
+      "bytes": 18447,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -3194,7 +3345,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "a0bbc8dbc7e779c5f69674c1e6f2fdb65319bcc12dd87b46d13a8ac4f97a26fb",
+      "sha": "14639ab0d5436550bfe6b4127ce609e43b8013e089bb9cab0dfcf36caaa07dbd",
       "rank": 133
     },
     {
@@ -3203,7 +3354,7 @@
       "name": "Quebec Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18438,
+      "bytes": 18451,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -3215,7 +3366,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "305d4d628efab1ea94afdd21e4155d8cc3182b8fd4e9caf07d386cdd8265b0ba",
+      "sha": "acc2e400aebd9e349f848eeafebdae1da440bff83cde0bad46419115837e9fa6",
       "rank": 134
     },
     {
@@ -3224,7 +3375,7 @@
       "name": "Overtime Pay Calculator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 16708,
+      "bytes": 16711,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -3236,7 +3387,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "759bb10c5cbf641ed4f0b2ed8bd5d5a7d8c9637b6e02fe4be7e1eff42ba01056",
+      "sha": "ae592030be007902b015e045bf1da5027ed9770a170d26abddcd4c8b82754674",
       "rank": 135
     },
     {
@@ -3245,7 +3396,7 @@
       "name": "Overtime Pay Calculator (US)",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 19383,
+      "bytes": 19386,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -3257,7 +3408,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "5e65819c139c84ffc30cfe2db723878d1d43eb7f0e8a9ee36af39ea0c3de8d30",
+      "sha": "2c57ffaebb8552193c9e97b2c5233e4bf79226766560bd37bddb169dc4565235",
       "rank": 136
     },
     {
@@ -3548,7 +3699,7 @@
       "name": "California Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21148,
+      "bytes": 21164,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -3560,7 +3711,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "df54d34c17821951f5b1259f251b7adbe54bbe9e2848a837ad6cb42acd3d88fc",
+      "sha": "709dcc4ca6d42ba064c5ff79552a2be4b9dfcd8576d6597a9e5c6d9eb6a4620e",
       "rank": 149
     },
     {
@@ -3590,7 +3741,7 @@
       "name": "Ontario Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17850,
+      "bytes": 17852,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -3604,7 +3755,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "26fa44bf05509762579c453148e0903e5fa27143d0786ff142c90f9d8327669f",
+      "sha": "10070a8962a13d9650997fed962f78c86f8b17b97e783f0596a98c75ef934f4a",
       "rank": 151
     },
     {
@@ -3661,12 +3812,13 @@
       "name": "Rent Arrears Catch-Up Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 40534,
+      "bytes": 26255,
       "sheets": [
         "Start Here",
-        "Loan",
-        "Schedule",
-        "Dashboard"
+        "Arrears",
+        "Catch-Up Plan",
+        "Dashboard",
+        "Contact Log"
       ],
       "requested_sheets": [
         "Start Here",
@@ -3675,8 +3827,17 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "3d7adc1964102dd4b06540d4a7407afe1128a99e4a0c83c9d862f5e44bf1c5c0",
-      "rank": 154
+      "sha": "4b908788e200f8c653c09e0e7d8155d88cfb88d862fbb8cdcff27cb968cb558b",
+      "rank": 154,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 866,
+        "errors": [],
+        "lint": [],
+        "validations": 2,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "cottage-fund",
@@ -3707,7 +3868,7 @@
       "name": "Return to Work vs Childcare Cost Calculator",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 13799,
+      "bytes": 13804,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -3719,7 +3880,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "cfc2594efb97c1eb7bb64cf3c089b69cb37162c20aad2e6d32bda89b11ed9366",
+      "sha": "1ef33afea2611f78496f2f36a9bf5d2be0ee720a6c2498989c7ca45a20134cbb",
       "rank": 156
     },
     {
@@ -3846,7 +4007,7 @@
         "Solver"
       ],
       "charts": 0,
-      "sha": "7429f91b233ade463f0ff9b6b2d34f4eb0e2524f54a88c7268d56041568aeec5",
+      "sha": "8c6915ef1fd333694af1d66ad58f9f2ef8b125df2437449eea1949e6586bae7d",
       "rank": 161
     },
     {
@@ -3901,7 +4062,7 @@
       "name": "Couples Savings Challenge Grid",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 25919,
+      "bytes": 27298,
       "sheets": [
         "Start Here",
         "Goals",
@@ -3917,8 +4078,17 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "5a50d318ca087adb5aa6af74546c697476c6ab04635b1561ac130e52c35c1c73",
-      "rank": 164
+      "sha": "d110ecfd6ece4899315963e8eb177f604be1a4935e53c120efaff7b0636e5a46",
+      "rank": 164,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 263,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 102
+      }
     },
     {
       "slug": "dividend-snowball-projection",
@@ -4429,7 +4599,7 @@
       "name": "Canada Student Loan Payoff Planner",
       "archetype": "debt",
       "region": "CA",
-      "bytes": 34330,
+      "bytes": 34319,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -4441,7 +4611,7 @@
         "Income-Driven"
       ],
       "charts": 0,
-      "sha": "860f4c2f117cbbc36dc4a4eac98f4f9e9a80e8cf6836984cc37e82df7dbd9405",
+      "sha": "768bd5e5df1245733152a9c50cee75017d5d78d099e2936ab5c0ed0711b490fc",
       "rank": 184
     },
     {
@@ -4473,7 +4643,7 @@
       "name": "Mortgage Offer Comparison",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 12208,
+      "bytes": 12289,
       "sheets": [
         "Start Here",
         "Calculator"
@@ -4483,7 +4653,7 @@
         "Calculator"
       ],
       "charts": 1,
-      "sha": "0bb53a12b5a89551624561acc7dd797fc2e868594cdf7f7fc5d01fde6f2f3ede",
+      "sha": "b95d687cc554f406d4f1994e1e6f346d098316d4d0cdfb14eb687f8b5e436b1d",
       "rank": 186
     },
     {
@@ -4557,7 +4727,7 @@
       "name": "365-Day Penny Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 25841,
+      "bytes": 33139,
       "sheets": [
         "Start Here",
         "Goals",
@@ -4573,8 +4743,17 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "78d0dc04c7e6b9d0be79aed0348b9194b85f38997cfec6835fe30d3673d25c85",
-      "rank": 190
+      "sha": "ae1861e3a14d23bfbaed893268ffe2cb84d8abe587fd88c85c5c1d91fa2d5082",
+      "rank": 190,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 892,
+        "errors": [],
+        "lint": [],
+        "validations": 8,
+        "cond_formats": 7
+      }
     },
     {
       "slug": "12-month-challenge",
@@ -4582,7 +4761,7 @@
       "name": "12-Month Savings Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27318,
+      "bytes": 24096,
       "sheets": [
         "Start Here",
         "Goals",
@@ -4597,9 +4776,18 @@
         "Dashboard",
         "Challenge"
       ],
-      "charts": 2,
-      "sha": "d7073504730681bf0cd6d85d81bf7410fa88647d1f5429c3cd7d1532971ff0ce",
-      "rank": 191
+      "charts": 1,
+      "sha": "e21935b22e82382d2d1f0a8d757df67ff54311a2b1a3e05b377a88c69e59ea48",
+      "rank": 191,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 197,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 4
+      }
     },
     {
       "slug": "destination-wedding-budget",
@@ -4813,7 +5001,7 @@
       "name": "British Columbia Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18460,
+      "bytes": 18474,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -4825,7 +5013,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "1819fd27b5d785360317b2177b7732db762873a7694935c2c290a6e6f7328b42",
+      "sha": "e05750648015d50876e0a99512d1657619ca81fb56246bb858a9e7fbe992ba75",
       "rank": 200
     },
     {
@@ -4834,7 +5022,7 @@
       "name": "Alberta Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18439,
+      "bytes": 18451,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -4846,7 +5034,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "b0dff1585372d36897ef540b391426a823b8217c25fffe497b7cf2501b7ebf1f",
+      "sha": "bdc94ec4abfa97b2bfcb2cfeb82ac1370e93b77af3cddec83025e3ecafc61479",
       "rank": 201
     },
     {
@@ -4855,7 +5043,7 @@
       "name": "Bonus Tax Calculator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 16399,
+      "bytes": 16403,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -4867,7 +5055,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "4117d7f7f069ec48ec4466c3b7670435213fa4aba38857dc0387c4d66822a210",
+      "sha": "a2a138122bd4da240397148ed33ebce60be999569137ca621eed66fbc790f155",
       "rank": 202
     },
     {
@@ -4876,7 +5064,7 @@
       "name": "Bonus Tax Calculator (US)",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 19175,
+      "bytes": 19179,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -4888,7 +5076,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "c46f9425c8a3aace9b73bba95aed46160496afb0ff02e91c26b5be2f1ff0fc01",
+      "sha": "93e86854a63a5921d8f7ae873cd12aa5622d632c2cc7551a4e23281bbf076699",
       "rank": 203
     },
     {
@@ -4962,7 +5150,7 @@
       "name": "Kids Expenses Tracker",
       "archetype": "tracker",
       "region": "ALL",
-      "bytes": 25325,
+      "bytes": 25432,
       "sheets": [
         "Start Here",
         "Log",
@@ -4976,8 +5164,17 @@
         "Lists"
       ],
       "charts": 2,
-      "sha": "b9028124c0b8a0d948a3d8e6901c7e2fd40179f59978e4359dd3e84251baab5d",
-      "rank": 207
+      "sha": "f12d974716db1c862dc8b76adb16020aa90ed1293507c3ac72ce508bdb2f23c6",
+      "rank": 207,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 104,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "retiree-net-worth",
@@ -5104,7 +5301,7 @@
       "name": "Plan de remboursement des dettes (Qu\u00e9bec)",
       "archetype": "debt",
       "region": "CA",
-      "bytes": 158327,
+      "bytes": 158282,
       "sheets": [
         "Start Here",
         "Debts",
@@ -5118,7 +5315,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "7db46fba1c3e22fa98d300e49b2ee43186c8dcd0c5e1ec98fb31e304383adea3",
+      "sha": "416740ab6ec2be1e9964b97ba1e8c01b04c6a8b352eaad7f1a8ab1561b8f1a0a",
       "rank": 213
     },
     {
@@ -5171,7 +5368,7 @@
       "name": "Texas Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21144,
+      "bytes": 21159,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -5183,7 +5380,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "e75d5072aa96a9a47087382c18aa9d97f77c269f3b8ce0eff3e3aa1cbc15beeb",
+      "sha": "5651d48f65b3337c1bee8dbacb2acba5af17939a4030c4bddc21cfecdaf888d2",
       "rank": 216
     },
     {
@@ -5213,7 +5410,7 @@
       "name": "Quebec Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17851,
+      "bytes": 17854,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -5227,7 +5424,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "9ab3bcc9486465c7fa1d65830c295574dc035109bf690d1471948f60a54a0516",
+      "sha": "7352f308e3b3ca372f20721bb2cfad134707375818921826ed1ceafc44b611e7",
       "rank": 218
     },
     {
@@ -5288,12 +5485,13 @@
       "name": "Utility Arrears Catch-Up Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 158180,
+      "bytes": 26370,
       "sheets": [
         "Start Here",
-        "Debts",
-        "Payoff Plan",
-        "Dashboard"
+        "Arrears",
+        "Catch-Up Plan",
+        "Dashboard",
+        "Contact Log"
       ],
       "requested_sheets": [
         "Start Here",
@@ -5302,7 +5500,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "beab744d1d97713c93ab4a55f3e66a9f0246678e20187218b4eb46af8f32c59e",
+      "sha": "b165080aa68d964b14fc45252fb53780eb479365d02fed0a478ef52e06062b4f",
       "rank": 221
     },
     {
@@ -5471,7 +5669,7 @@
         "Solver"
       ],
       "charts": 0,
-      "sha": "64f28781846c8cb019e4d952fe54475264f5c22fa106f3666f4430a509602487",
+      "sha": "adf4f05d9bd683c2be9d4db9ec6a5a52a1bc1b92e0a396219c68d6d5e1814a9c",
       "rank": 228
     },
     {
@@ -5526,7 +5724,7 @@
       "name": "Save 1% More Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27333,
+      "bytes": 24214,
       "sheets": [
         "Start Here",
         "Goals",
@@ -5541,9 +5739,18 @@
         "Dashboard",
         "Challenge"
       ],
-      "charts": 2,
-      "sha": "9faf783925f2a8017e50d27534ea991d5e92baae8558e371c7c0f652a9ebce4e",
-      "rank": 231
+      "charts": 1,
+      "sha": "c74036b9dd0396981bf10b70b526409109d1921ebd45ca0fae0b3acca6bc1850",
+      "rank": 231,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 209,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "portfolio-performance-tracker",
@@ -6048,7 +6255,7 @@
       "name": "Line of Credit Payoff Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 40548,
+      "bytes": 40558,
       "sheets": [
         "Start Here",
         "Loan",
@@ -6062,7 +6269,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "c15d7aded929f4340b501de97dddab369ad8487fc7b7af9441ab564cdc6fd13e",
+      "sha": "fb3d858192a7edc0d7b66ac3a0560a7e995cff59b9a64848f51174f54ef6debe",
       "rank": 251
     },
     {
@@ -6071,7 +6278,7 @@
       "name": "Line of Credit Payoff Planner",
       "archetype": "debt",
       "region": "CA",
-      "bytes": 40518,
+      "bytes": 40520,
       "sheets": [
         "Start Here",
         "Loan",
@@ -6085,7 +6292,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "e2738fc789a9e6a4774e44a9f4f9efc4bb5a9803ba22fcfcc20a0ac408053222",
+      "sha": "1ed4f5843743d36bd283e949d8593ed1f7024b0075f2a446aa4c1dd29f670467",
       "rank": 252
     },
     {
@@ -6094,7 +6301,7 @@
       "name": "Mortgage Offer Comparison",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 12210,
+      "bytes": 12224,
       "sheets": [
         "Start Here",
         "Calculator"
@@ -6104,7 +6311,7 @@
         "Calculator"
       ],
       "charts": 1,
-      "sha": "73e5d6c3aaa2601ef5bb2e9fa9aa5786d3d623a4d7cd0987467ee5fa460291ab",
+      "sha": "d8176d297637a57c82b8aeb6ae7816ad47e4a273b67452eba0de65a2fd9637c2",
       "rank": 253
     },
     {
@@ -6113,7 +6320,7 @@
       "name": "Mortgage Offer Comparison (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 12219,
+      "bytes": 12300,
       "sheets": [
         "Start Here",
         "Calculator"
@@ -6123,7 +6330,7 @@
         "Calculator"
       ],
       "charts": 1,
-      "sha": "e0bb6e3b1985a47076ad147d878754f5b2b0d0601993d273486f6fced71917ed",
+      "sha": "b26f6a270da009445c27ce7150a7359f3a2c89370fd40902631e591f8023423d",
       "rank": 254
     },
     {
@@ -6178,32 +6385,7 @@
       "name": "$1,000 in 30 Days Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27317,
-      "sheets": [
-        "Start Here",
-        "Goals",
-        "Contributions",
-        "Dashboard",
-        "Challenge"
-      ],
-      "requested_sheets": [
-        "Start Here",
-        "Goals",
-        "Contributions",
-        "Dashboard",
-        "Challenge"
-      ],
-      "charts": 2,
-      "sha": "c38ca263522b8fd290a3a135642643c1f81a89594564a0a1dc6f48253eb28519",
-      "rank": 257
-    },
-    {
-      "slug": "10k-savings-challenge",
-      "filename": "10k-savings-challenge.xlsx",
-      "name": "10K Savings Challenge",
-      "archetype": "savings_goal",
-      "region": "ALL",
-      "bytes": 25864,
+      "bytes": 25327,
       "sheets": [
         "Start Here",
         "Goals",
@@ -6219,8 +6401,51 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "ceee82ecd31b272c82eca78139e591577732233cee586d38ab0ffd0cc9564c89",
-      "rank": 258
+      "sha": "31ae316c4b69ed677946755b3cabef8fc36e324a92932c38fb84118a563425ae",
+      "rank": 257,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 251,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 3
+      }
+    },
+    {
+      "slug": "10k-savings-challenge",
+      "filename": "10k-savings-challenge.xlsx",
+      "name": "10K Savings Challenge",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 26103,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "charts": 1,
+      "sha": "89637f26b150194a02e2e229a3ab51d3b49c50cf2f053a450c91e3f37cc75b53",
+      "rank": 258,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 262,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 102
+      }
     },
     {
       "slug": "multi-day-cultural-wedding-budget",
@@ -6428,7 +6653,7 @@
       "name": "Manitoba Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18440,
+      "bytes": 18454,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -6440,7 +6665,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "3ab11819674e32d19876aa3efa2bbd4f896bbc3f3be971526bccc17e902a73c8",
+      "sha": "258cea56731f7f8766b345069c1dc0146f8ed7229d3552db30aeb85ffcfc20e7",
       "rank": 267
     },
     {
@@ -6449,7 +6674,7 @@
       "name": "Saskatchewan Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18449,
+      "bytes": 18463,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -6461,7 +6686,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "7d0b0cda2ed50f758c8ec7e734505551334b0feb2e9acd37ad399f17d88d26f7",
+      "sha": "e9252e0407333cf4d3dea9af37f7949fbc474ecf6e37881cad9ac1bf0f669de5",
       "rank": 268
     },
     {
@@ -6470,7 +6695,7 @@
       "name": "Raise Impact Calculator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 16517,
+      "bytes": 16519,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -6482,7 +6707,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "6201cdf42c6ba2516de49151f74c1fe509110f49c611f4509960ef4de60a4eb8",
+      "sha": "481855c02a43526f73b460cb13000d788f097278e39a951a41a8eabbf41b08f2",
       "rank": 269
     },
     {
@@ -6491,7 +6716,7 @@
       "name": "Raise Impact Calculator (US)",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 19193,
+      "bytes": 19195,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -6503,7 +6728,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "cf184cde530e19178eef2a96db36290059cad3ac389d0ae84353029206bba708",
+      "sha": "6dadda1575c19ae32c280bdff919c4eeea5ac7f1c443d21b17bc6babb66c89f4",
       "rank": 270
     },
     {
@@ -6535,7 +6760,7 @@
       "name": "Insurance Policy Organizer",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 19850,
+      "bytes": 19842,
       "sheets": [
         "Start Here",
         "Accounts",
@@ -6553,7 +6778,7 @@
         "Summary"
       ],
       "charts": 1,
-      "sha": "f6c2835e42f913aa096b220d71e79645ee9a849124d3ac7f1e872bb452e2e9b0",
+      "sha": "9335df3e53e0a4e4a3132010c9446ab987e1d2ca0cbaa77ab334076d34be1c7f",
       "rank": 272
     },
     {
@@ -6794,7 +7019,7 @@
       "name": "Florida Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21144,
+      "bytes": 21164,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -6806,7 +7031,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "e9c465e3e02b06e447be858a7b7feddf0320c65d27d74b36a122e4b20d4706b2",
+      "sha": "10b0f02394df32d09de46605476a9e479f5ad8cc5af25927767039f30720d360",
       "rank": 283
     },
     {
@@ -6836,7 +7061,7 @@
       "name": "British Columbia Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17872,
+      "bytes": 17880,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -6850,7 +7075,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "139cf09bd399327e66d812e04d767482ba093c8ea4ac76d3c4a1595e4726408a",
+      "sha": "9a356e1d490cb9145a3072d4c8ad0d0ce0fdc2d721312be9c4b9212a878a8944",
       "rank": 285
     },
     {
@@ -6907,12 +7132,13 @@
       "name": "Mortgage Arrears Catch-Up Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 40542,
+      "bytes": 26279,
       "sheets": [
         "Start Here",
-        "Loan",
-        "Schedule",
-        "Dashboard"
+        "Arrears",
+        "Catch-Up Plan",
+        "Dashboard",
+        "Contact Log"
       ],
       "requested_sheets": [
         "Start Here",
@@ -6921,8 +7147,17 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "e1ff1f9c1f6fa4d4de8afa37b4977b7a71e72446f7d2e15ca2edf3e40e54207e",
-      "rank": 288
+      "sha": "358c60848586ad7b46d7f44674f078e884a5be9980573fe0dc236049f0be101e",
+      "rank": 288,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 866,
+        "errors": [],
+        "lint": [],
+        "validations": 2,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "boat-fund",
@@ -6953,7 +7188,7 @@
       "name": "Mortgage Prepayment Calculator",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 99454,
+      "bytes": 103730,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -6965,7 +7200,7 @@
         "Schedule"
       ],
       "charts": 2,
-      "sha": "7b30cdcc94711214e8363dca2ed0bb625acda671cb6f9324df5fecf31211ba89",
+      "sha": "60e0af2cc4274196f259f716b56e7d2dbac2d1368dd86ed9fc2184b7b0a7b5a4",
       "rank": 290
     },
     {
@@ -7078,7 +7313,7 @@
       "name": "Marginal Tax Rate Calculator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 20211,
+      "bytes": 20214,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -7090,7 +7325,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "c83c152350b805b6dc8869fc25c75bc6f37c2750e06ae4437d3401b2b3fc27d9",
+      "sha": "b4257d05b555a91ffb6ebbc43a41db31ab04b0523c9117f0ea7cbe940f4665d9",
       "rank": 295
     },
     {
@@ -7145,7 +7380,7 @@
       "name": "Reverse 365-Day Penny Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 25951,
+      "bytes": 33095,
       "sheets": [
         "Start Here",
         "Goals",
@@ -7161,8 +7396,17 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "38d9155a52941c63684040dff3e98ef548e7de9698ec715319efd6628425a258",
-      "rank": 298
+      "sha": "bbe8318ec759067ba4193fb1ee9bbf4c4a6ac1ebb1039887e41f604b09547206",
+      "rank": 298,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 892,
+        "errors": [],
+        "lint": [],
+        "validations": 8,
+        "cond_formats": 7
+      }
     },
     {
       "slug": "fund-fee-impact",
@@ -7703,7 +7947,7 @@
       "name": "Line of Credit Payment Calculator",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 99442,
+      "bytes": 99444,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -7715,7 +7959,7 @@
         "Schedule"
       ],
       "charts": 2,
-      "sha": "9b86f5a8de5f7767f0712dbb2ea31272d18ac0965bcc37f828ea3a0ae9900bd1",
+      "sha": "932de05ffa753d02b948258ba48200bd3c4d8177d9eabed118a106fea3f304e3",
       "rank": 320
     },
     {
@@ -7724,7 +7968,7 @@
       "name": "Personal Loan Calculator",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 99434,
+      "bytes": 99437,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -7736,7 +7980,7 @@
         "Schedule"
       ],
       "charts": 2,
-      "sha": "ec82eb848b8f5c9c03f837e07bae91fe70e8ecbdf40433093a9a7be728cf457f",
+      "sha": "a50b0275cf9b9faabc9fffd9bd3db7fe23ecc79fd860b7778fb66b16ae616b21",
       "rank": 321
     },
     {
@@ -7791,7 +8035,7 @@
       "name": "5K Savings Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 25851,
+      "bytes": 26035,
       "sheets": [
         "Start Here",
         "Goals",
@@ -7807,8 +8051,17 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "72068adff5bf2dcbcd070e20bb4fdd8a2e6a847de1a2c1cdedc91aa30e0334fd",
-      "rank": 324
+      "sha": "db5f4589e1fafb7130d58de6fecd913a28d9b3f7c327d7420d13e7b7c27e408c",
+      "rank": 324,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 262,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 102
+      }
     },
     {
       "slug": "round-up-challenge",
@@ -7816,7 +8069,7 @@
       "name": "Round-Up Savings Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27303,
+      "bytes": 29501,
       "sheets": [
         "Start Here",
         "Goals",
@@ -7831,9 +8084,18 @@
         "Dashboard",
         "Challenge"
       ],
-      "charts": 2,
-      "sha": "0f712732490e7ea14caa04ea5f89f8bcca1509191197d9d69e717365cea085d2",
-      "rank": 325
+      "charts": 1,
+      "sha": "1d33f2d248cf0ed9db09496105e38f4f25e30b17e0f91afafb6529ca552959d1",
+      "rank": 325,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 361,
+        "errors": [],
+        "lint": [],
+        "validations": 4,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "vow-renewal-budget",
@@ -8047,7 +8309,7 @@
       "name": "Nova Scotia Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18448,
+      "bytes": 18463,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -8059,7 +8321,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "46fc846aefabffd494fbfcbb098d5805cc3d45c3182829ad0898e661e503f32a",
+      "sha": "2ba3e3ab1a1f6179a1acd38a7b876ef8df3e8a66651afdc51480d7dc6496bbb4",
       "rank": 334
     },
     {
@@ -8068,7 +8330,7 @@
       "name": "New Brunswick Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18454,
+      "bytes": 18470,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -8080,7 +8342,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "cf0fcea5e4a24fb21788fcbaa30788be80e6c3774f22862835e894545fb3ab06",
+      "sha": "e380a871aa438fe46e15d7d50fb59284b8ae076730e65ac26d93f545a90104c8",
       "rank": 335
     },
     {
@@ -8089,7 +8351,7 @@
       "name": "Hourly to Salary Calculator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 16309,
+      "bytes": 16313,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -8101,7 +8363,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "75f01a7ca5a2f8d9bbf7ac7ce991fff9af7e57e90f948bd35076a5892251cb43",
+      "sha": "02383bfc0f164f4ffeb6a99aae43f70d3d0d76fa36130371d439349dbcbf0b60",
       "rank": 336
     },
     {
@@ -8110,7 +8372,7 @@
       "name": "Hourly to Salary Calculator (US)",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 18993,
+      "bytes": 18997,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -8122,7 +8384,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "b6aae238972459945a3e8d4ff967608bb4f2f55ce3b5963ecc356835f062c874",
+      "sha": "504e2cbf8e4cfe214d911d9678f54e69fb1a47c9f8e5b465d518908a4642e5eb",
       "rank": 337
     },
     {
@@ -8131,7 +8393,7 @@
       "name": "Estate Planning Organizer",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 19805,
+      "bytes": 19799,
       "sheets": [
         "Start Here",
         "Accounts",
@@ -8149,7 +8411,7 @@
         "Summary"
       ],
       "charts": 1,
-      "sha": "1ea269e10af2ded9bfb6ffc34e1885b345f86d62dc298f373cf9eb05c1b76162",
+      "sha": "f73cb91a9c54e0fcee90f69eb1b0da0dee2f3a5a93e6f8961f014dfe1da76268",
       "rank": 338
     },
     {
@@ -8158,7 +8420,7 @@
       "name": "Family Accounts & Documents Binder",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 19859,
+      "bytes": 19856,
       "sheets": [
         "Start Here",
         "Accounts",
@@ -8176,7 +8438,7 @@
         "Summary"
       ],
       "charts": 1,
-      "sha": "5d3875f8c8649cc3cbb1851cc5123218fd9f3528fcd5acf48dcea582404ff7c4",
+      "sha": "b364490ca4b57f6a5a89fa14876eabdcc5b4774ef5bbcff9d17c69dbc8a8b57f",
       "rank": 339
     },
     {
@@ -8350,7 +8612,7 @@
       "name": "Calculateur de paie nette (Qu\u00e9bec)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18507,
+      "bytes": 18523,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -8362,7 +8624,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "eeaf85e6096d508aa2ad571b235a2612f90325365fd66468d129066f28d49558",
+      "sha": "60c6388dc5b460c95f6f40720bb94e1a9c317423f591b4b42dfac0ee38759964",
       "rank": 347
     },
     {
@@ -8415,7 +8677,7 @@
       "name": "New York Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21147,
+      "bytes": 21164,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -8427,7 +8689,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "a65e122ad94d9981ec6d8041f7e425e64aba397f1aac87abeecc9f27e743d35c",
+      "sha": "ee761390940df6c62619b63a1357aa0e23630682fc3511a5640dfd5dbeba0f34",
       "rank": 350
     },
     {
@@ -8457,7 +8719,7 @@
       "name": "Alberta Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17855,
+      "bytes": 17859,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -8471,7 +8733,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "a6327ee4df27dcd2e8d260669862ccba101d48264161c8422170af890792eca0",
+      "sha": "e01326b83df3b6c268c878374a0bb49524d38627aaa38004ecac69f4f0806bef",
       "rank": 352
     },
     {
@@ -8480,7 +8742,7 @@
       "name": "Plan de pago de deudas (Espa\u00f1ol)",
       "archetype": "debt",
       "region": "US",
-      "bytes": 158317,
+      "bytes": 158272,
       "sheets": [
         "Start Here",
         "Debts",
@@ -8494,7 +8756,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "e1c464015411fc303d7944e88629cece0c4c9c04478d5843bcc94a1a4a5dfa2b",
+      "sha": "3131bc1b1415e780f2d10d65cf37cdbce8dedf453c253c98ae83aec22f35ab9b",
       "rank": 353
     },
     {
@@ -8526,7 +8788,7 @@
       "name": "Tuition Payment Plan Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 40532,
+      "bytes": 40564,
       "sheets": [
         "Start Here",
         "Loan",
@@ -8540,7 +8802,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "703d6214c6b03f52807f9cacfb8ba55d80e06545e7340617fd6ceb2ff6494d3c",
+      "sha": "460cf1e15be90977bc9f31e857feaed7e75e0eead3721369320d82f79a256942",
       "rank": 355
     },
     {
@@ -8697,7 +8959,7 @@
       "name": "Marginal Tax Rate Calculator (US)",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 22902,
+      "bytes": 22904,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -8709,7 +8971,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "8a727bf1b94cece7e051255b05a710d51375754d76c1f271d6adfa31d29d4d6a",
+      "sha": "fff23eaebe36d7bf0dd0bbfdfefddb48fe2712d2a17f852cdff0535a57e7acc6",
       "rank": 362
     },
     {
@@ -9236,7 +9498,7 @@
       "name": "Personal Loan Payoff Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 40505,
+      "bytes": 40555,
       "sheets": [
         "Start Here",
         "Loan",
@@ -9250,7 +9512,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "6f692431d84719f5b204db4bd638881c0a29e620e3c75319b1e60530a0e9b033",
+      "sha": "17831c289c84b9f953c114ddeec57d3db8a14c6916db8825d5992f553066da58",
       "rank": 383
     },
     {
@@ -9368,7 +9630,7 @@
       "name": "200 Envelope Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 25855,
+      "bytes": 28048,
       "sheets": [
         "Start Here",
         "Goals",
@@ -9384,8 +9646,17 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "4847c7b334cfb16611b7e405288dfd29e803fee5d245b97b4a0616957096375c",
-      "rank": 389
+      "sha": "733b1567d9e5875c5f9c7a7df353b5c521332d2a4c757fd0ca2e6dfbf990ab56",
+      "rank": 389,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 362,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 202
+      }
     },
     {
       "slug": "50-envelope-kids",
@@ -9393,7 +9664,7 @@
       "name": "50 Envelope Challenge for Kids",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 25887,
+      "bytes": 25181,
       "sheets": [
         "Start Here",
         "Goals",
@@ -9409,7 +9680,7 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "ca7b69bfaf55df7ca8613374a7b0e8b889e31b8dc35a2cfc1546f5dda223ebbb",
+      "sha": "7ebb6ecf955de838f0028d14702a03516f8d0d2e35e0a6bdc423d98c2d60b1ee",
       "rank": 390
     },
     {
@@ -9614,7 +9885,7 @@
       "name": "Newfoundland and Labrador Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18475,
+      "bytes": 18486,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -9626,7 +9897,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "d1651b3ea95975e7fae1de52f7084afa2681557bb87d3c5071025e9a88cba101",
+      "sha": "a7896d2404029b13c3c531dd9f04228888750db4cba27af80930f77519292287",
       "rank": 399
     },
     {
@@ -9635,7 +9906,7 @@
       "name": "Prince Edward Island Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18464,
+      "bytes": 18473,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -9647,7 +9918,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "4545bd61a296db1d1b510f86f8cc38953000930103519715dfc4200288f9c0cf",
+      "sha": "a483365e91d7d4c13b7a7372d608105a7c26252176f33074f522593a2ed2dd9c",
       "rank": 400
     },
     {
@@ -9656,7 +9927,7 @@
       "name": "Account Directory (No Passwords)",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 19794,
+      "bytes": 19787,
       "sheets": [
         "Start Here",
         "Accounts",
@@ -9674,7 +9945,7 @@
         "Summary"
       ],
       "charts": 1,
-      "sha": "5e4e8c9cfcc06d027d7e22dbf3a18e027fd5d4ec33427f830066e4315827e056",
+      "sha": "ea111cd299cebd35481cd5a80e7e10773fcd63a2f97b17753d454268c04d3672",
       "rank": 401
     },
     {
@@ -9735,7 +10006,7 @@
       "name": "Work Reimbursement Tracker",
       "archetype": "tracker",
       "region": "ALL",
-      "bytes": 27397,
+      "bytes": 27506,
       "sheets": [
         "Start Here",
         "Log",
@@ -9749,8 +10020,17 @@
         "Lists"
       ],
       "charts": 2,
-      "sha": "978df8c9b2ed68b824cb11bb2b9d39d7552b545adfc7a39725b3653898319cec",
-      "rank": 404
+      "sha": "c7637050a694ed66d7e636baff96d5bc120d991e997665a16858a35a2ec401b8",
+      "rank": 404,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 104,
+        "errors": [],
+        "lint": [],
+        "validations": 4,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "budget-for-100k-salary-canada",
@@ -9908,7 +10188,7 @@
       "name": "Pennsylvania Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21152,
+      "bytes": 21170,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -9920,7 +10200,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "ad00f079e8041c68d0969dcfe2a94bbcc1cb56a368b6204fb1016a18413eaf17",
+      "sha": "f10dee0bbda487ebd553f3946e8a4a35d9b3d466d6db28b1cbcf83f8bc420279",
       "rank": 411
     },
     {
@@ -9950,7 +10230,7 @@
       "name": "Manitoba Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17856,
+      "bytes": 17860,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -9964,7 +10244,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "51f424541b05778ed3fd655631864dde7d6988119b31a945dfe17d8e5fd65588",
+      "sha": "a9b4f573fc88b56d28e6fb4ef95eac93d4165e7380f725ba04f799a2910776bd",
       "rank": 413
     },
     {
@@ -10088,7 +10368,7 @@
       "name": "Empty Nester Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21499,
+      "bytes": 21533,
       "sheets": [
         "Start Here",
         "Contents",
@@ -10104,7 +10384,7 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "bfc3c5d9b4591128566f8285dbd45dd84222e2b834d71e4c7c75f00deb77a9b9",
+      "sha": "8d30fab3914412552d718db5cd76004bf8e4cfd9f363b39432716bae56a206c4",
       "rank": 419
     },
     {
@@ -10192,7 +10472,7 @@
       "name": "Tax Refund Estimator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 16209,
+      "bytes": 16211,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -10204,7 +10484,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "ebbd8fb29506f18f3abbb47317ece28150fc4a836baa024e6e63a9cb84060b77",
+      "sha": "ea3018229b935095bd5348a733be096547f48bf669c4d2d4934486d2c5b3da77",
       "rank": 423
     },
     {
@@ -10717,12 +10997,13 @@
       "name": "CRA Tax Balance Payoff Planner",
       "archetype": "debt",
       "region": "CA",
-      "bytes": 40526,
+      "bytes": 26351,
       "sheets": [
         "Start Here",
-        "Loan",
-        "Schedule",
-        "Dashboard"
+        "Arrears",
+        "Catch-Up Plan",
+        "Dashboard",
+        "Contact Log"
       ],
       "requested_sheets": [
         "Start Here",
@@ -10731,8 +11012,17 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "dc53410f74d005757b9a51066dff250f7983cf431900a0addfbe259194982b46",
-      "rank": 444
+      "sha": "3a4cb151b2370f28c66f33be3ca514e8473800b9e484c4831395d71debd013d9",
+      "rank": 444,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 866,
+        "errors": [],
+        "lint": [],
+        "validations": 2,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "irs-tax-debt-payoff-planner",
@@ -10740,12 +11030,13 @@
       "name": "IRS Installment Agreement Payoff Planner",
       "archetype": "debt",
       "region": "US",
-      "bytes": 40532,
+      "bytes": 26381,
       "sheets": [
         "Start Here",
-        "Loan",
-        "Schedule",
-        "Dashboard"
+        "Arrears",
+        "Catch-Up Plan",
+        "Dashboard",
+        "Contact Log"
       ],
       "requested_sheets": [
         "Start Here",
@@ -10754,8 +11045,17 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "d2b2bd9d9e88acc18e084261c98f08221c336b611557502670b009ef3de35314",
-      "rank": 445
+      "sha": "6ee5134cf2911ea0a02f4fa0848443f622498f02ceb8f6f77f290185b8eab4d8",
+      "rank": 445,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 866,
+        "errors": [],
+        "lint": [],
+        "validations": 2,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "balance-transfer-calculator",
@@ -10782,7 +11082,7 @@
       "name": "Loan Payoff Calculator with Extra Payments",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 99448,
+      "bytes": 99449,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -10794,7 +11094,7 @@
         "Schedule"
       ],
       "charts": 2,
-      "sha": "770932cfae0bbf6f2758dbb1011ec7cb1ce9cba48bd26347e958a474d408e677",
+      "sha": "d45f6a473635d17afce1265ba249f883d9758723adc4401013104aee7908f389",
       "rank": 447
     },
     {
@@ -10849,7 +11149,7 @@
       "name": "Vacation Savings Grid",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 25864,
+      "bytes": 25183,
       "sheets": [
         "Start Here",
         "Goals",
@@ -10865,8 +11165,17 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "310ec7347c87b92d13b6289cae65caf6daa2bc580be9aabc1545b1cc2a935044",
-      "rank": 450
+      "sha": "014201fa8588ee49bbfd8e6f4417697bc79519061679bc8517e5d5eb293a037a",
+      "rank": 450,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 214,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 52
+      }
     },
     {
       "slug": "christmas-countdown-challenge",
@@ -10874,7 +11183,7 @@
       "name": "Christmas Countdown Savings Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27363,
+      "bytes": 26229,
       "sheets": [
         "Start Here",
         "Goals",
@@ -10889,9 +11198,18 @@
         "Dashboard",
         "Challenge"
       ],
-      "charts": 2,
-      "sha": "f0761b09b4af56673c6ede3c5f8a3f05642444942cca968438ffad6da3459f83",
-      "rank": 451
+      "charts": 1,
+      "sha": "b29b007a7398fa89aff9440271ebf5d0edcffbff2c5753c4a0225bfb2a75f2e1",
+      "rank": 451,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 320,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "diwali-budget",
@@ -11097,7 +11415,7 @@
       "name": "Yukon Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18437,
+      "bytes": 18451,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -11109,7 +11427,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "0fb54414bce1d7df2f7d0363636d065e18aa7caf8d65b483f07a2ee49134e3b9",
+      "sha": "920ec61732574dfda5817012a6f11a43823f128ba097ac47ba18959d2f1885e5",
       "rank": 460
     },
     {
@@ -11118,7 +11436,7 @@
       "name": "Northwest Territories Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18466,
+      "bytes": 18479,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -11130,7 +11448,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "5cab7f04e359f68371824b398b91d73b48faaaa3bcc1c05e394b87972af901af",
+      "sha": "16eee7ca4848256d99ae58ed563a27f4b7aec5d1882dca7dd5d25231b64dc826",
       "rank": 461
     },
     {
@@ -11371,7 +11689,7 @@
       "name": "Illinois Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21143,
+      "bytes": 21159,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -11383,7 +11701,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "652dd7a2f5defd9a3db88a3085f2e47760a5e3a29b1969ba469092512a9b1fca",
+      "sha": "2a18d29a90cb64051fcd1bbe843ca74f40aa9fd8ae405df776c8c0957d899a52",
       "rank": 472
     },
     {
@@ -11413,7 +11731,7 @@
       "name": "Saskatchewan Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17866,
+      "bytes": 17869,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -11427,7 +11745,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "688292ba2f0198d485f2cdf05ad8d02ab960ddedf2bd43420de440dd8f05392c",
+      "sha": "a0ce11b5d5a0a3350e69dd63f5af8b4f11327d9830995f280a6b75a361929610",
       "rank": 474
     },
     {
@@ -11484,12 +11802,12 @@
       "name": "Title Loan Exit Planner",
       "archetype": "debt",
       "region": "US",
-      "bytes": 40507,
+      "bytes": 15960,
       "sheets": [
         "Start Here",
-        "Loan",
-        "Schedule",
-        "Dashboard"
+        "Title Loan",
+        "Payoff Schedule",
+        "Exit Options"
       ],
       "requested_sheets": [
         "Start Here",
@@ -11497,9 +11815,18 @@
         "Schedule",
         "Dashboard"
       ],
-      "charts": 1,
-      "sha": "1a385261de31db4a345b9a1ed78dbda53117c948ecac8ff8e334806d2021fef2",
-      "rank": 477
+      "charts": 0,
+      "sha": "df40d08da4a9f9a7d127106e586d2556deb86285c36a96974dd8c6c9c53ff089",
+      "rank": 477,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 256,
+        "errors": [],
+        "lint": [],
+        "validations": 0,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "mission-trip-fund",
@@ -11655,7 +11982,7 @@
       "name": "Tax Refund Estimator (US)",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 18923,
+      "bytes": 18926,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -11667,7 +11994,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "2c311e1bca891942c4a5d77146846234500e71a9ce4efda42ef0547e58d66f10",
+      "sha": "9f91e89cf8a424905386a57c3de799737a752a25cf334ac30a1d9974c306172f",
       "rank": 484
     },
     {
@@ -12261,7 +12588,7 @@
       "name": "TFSA Growth Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 16262,
+      "bytes": 16637,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -12273,7 +12600,7 @@
         "Projection"
       ],
       "charts": 1,
-      "sha": "e75d18697ea3ddc52e4ebd054fcc12b658b95624cc97e55d3c6a47d989f59af2",
+      "sha": "de8c9a47651bba4ef9b98d0aefd8824fc887bfb0b7b9ccef83adefda9692550e",
       "rank": 508
     },
     {
@@ -12328,7 +12655,7 @@
       "name": "$20 a Week Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 27302,
+      "bytes": 27405,
       "sheets": [
         "Start Here",
         "Goals",
@@ -12344,8 +12671,17 @@
         "Challenge"
       ],
       "charts": 2,
-      "sha": "208a2a780190f181784f0dc48a3771fff723d3577b34978e6ff00f320ee48f8b",
-      "rank": 511
+      "sha": "b2965609e6d2a8ed45ac0ac2d99d18779401bf65b97900c984175325eb2a1d58",
+      "rank": 511,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 317,
+        "errors": [],
+        "lint": [],
+        "validations": 4,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "no-spend-weekends",
@@ -12353,7 +12689,7 @@
       "name": "No-Spend Weekends Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 26364,
+      "bytes": 25640,
       "sheets": [
         "Start Here",
         "Goals",
@@ -12368,9 +12704,18 @@
         "Dashboard",
         "Challenge"
       ],
-      "charts": 2,
-      "sha": "349f93d3d1de505215cdbdd9772e1932d9b526fae6fd67de7ce9cd9ff09ce785",
-      "rank": 512
+      "charts": 1,
+      "sha": "d55f43e86148a593f555840666007e619aee53a8c47d9e526a9e523d5aff3154",
+      "rank": 512,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 317,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "lunar-new-year-budget",
@@ -12578,7 +12923,7 @@
       "name": "Nunavut Paycheque Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 18442,
+      "bytes": 18456,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -12590,7 +12935,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "c86d8c24f41528ee6f79e696a8679b08da9a1f69ebe8190bb236a93fd9f38281",
+      "sha": "e5a83b17d4f6e8382c8aa323893a608dba30d8320fb8b022d65073a683980da4",
       "rank": 521
     },
     {
@@ -12599,7 +12944,7 @@
       "name": "Retirement Readiness Checklist",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 15953,
+      "bytes": 16033,
       "sheets": [
         "Start Here",
         "Roadmap",
@@ -12611,7 +12956,7 @@
         "Progress"
       ],
       "charts": 1,
-      "sha": "8975348cec552019a11b146fe2dee38f0deb7b891ae55a96c5bf47a98c573229",
+      "sha": "b89e1fb47431f8ccafd0116888165195f1a61907019ae24c501c18e99917816d",
       "rank": 522
     },
     {
@@ -12731,7 +13076,7 @@
       "name": "Ohio Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21133,
+      "bytes": 21148,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -12743,7 +13088,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "5147a9ffdb54ffe087d18705bdb0b3928fe80cc99406979cd92a76198daffc84",
+      "sha": "f68f0aac879c9ab2a911fc5456bb740d910fe89de300bb44ae208df075bf21dc",
       "rank": 528
     },
     {
@@ -12773,7 +13118,7 @@
       "name": "Nova Scotia Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17865,
+      "bytes": 17869,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -12787,7 +13132,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "16cc5908e84ff8af620532855ac354ccfa6ff8fab4015f750258b48ea682fbe9",
+      "sha": "b152145c5fc4059b788f9e0dd6b309f0bdfda78317ba1183ebec72392c456207",
       "rank": 530
     },
     {
@@ -12843,15 +13188,15 @@
     {
       "slug": "timeshare-exit-planner",
       "filename": "timeshare-exit-planner.xlsx",
-      "name": "Timeshare Loan Payoff Planner",
+      "name": "Timeshare Exit Cost Calculator",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 40548,
+      "bytes": 16411,
       "sheets": [
         "Start Here",
-        "Loan",
-        "Schedule",
-        "Dashboard"
+        "Timeshare",
+        "Year by Year",
+        "Keep vs Exit"
       ],
       "requested_sheets": [
         "Start Here",
@@ -12860,8 +13205,17 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "a8c027cd6c3b70cea9d9ab9430aa691feec1a3d9cb174cb0815b0c057ffd9326",
-      "rank": 533
+      "sha": "500d87c56e35862f9ccf79d41ee7403549436c94d54d76f9f07a62d28c732958",
+      "rank": 533,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 114,
+        "errors": [],
+        "lint": [],
+        "validations": 0,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "retirement-travel-fund",
@@ -13015,7 +13369,7 @@
       "name": "Job Offer Comparison Calculator",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 15766,
+      "bytes": 15767,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -13027,7 +13381,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "1d61247dba9eb435ca7de2e00d8a541c102135325a713e4fa54a2c69730f435f",
+      "sha": "d04249141f8ad4c1c21cdcda43af61a64741f8b406178ad41519885d0a8949eb",
       "rank": 540
     },
     {
@@ -13534,10 +13888,10 @@
     {
       "slug": "balance-transfer-payoff-planner",
       "filename": "balance-transfer-payoff-planner.xlsx",
-      "name": "Balance Transfer Countdown Payoff Planner",
+      "name": "Balance Transfer Payoff Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 40562,
+      "bytes": 40555,
       "sheets": [
         "Start Here",
         "Loan",
@@ -13551,7 +13905,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "9d9aa3d91c45ce4cfe57872aff56ee275a59460ee32aa59291dae75e03426faa",
+      "sha": "80e77263c64fc0c61a2683eb8caf1cc604f16ba02bb48c3027869077e8a5ec90",
       "rank": 560
     },
     {
@@ -13581,7 +13935,7 @@
       "name": "Roth IRA Growth Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 16272,
+      "bytes": 16649,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -13593,7 +13947,7 @@
         "Projection"
       ],
       "charts": 1,
-      "sha": "cfd00d204f0316ed236e78fb9846747f4ebccf4b2e36c5829d31574a7567c774",
+      "sha": "b3f8f5bd8f48d65fc798f24a6ae54b2c4acac47c96c4d3917c3d5b4804ee5091",
       "rank": 562
     },
     {
@@ -13648,7 +14002,7 @@
       "name": "Emergency Fund Challenge",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 25882,
+      "bytes": 25242,
       "sheets": [
         "Start Here",
         "Goals",
@@ -13664,8 +14018,17 @@
         "Challenge"
       ],
       "charts": 1,
-      "sha": "b092a4e2a9d3a2da147ce848d8fcf073dbc96d3346a96e4115b0843de5a97126",
-      "rank": 565
+      "sha": "affcc6870a336e3725046817c1cd20b6d74d11d970c8c2dbe26ab3349148d38f",
+      "rank": 565,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 213,
+        "errors": [],
+        "lint": [],
+        "validations": 3,
+        "cond_formats": 52
+      }
     },
     {
       "slug": "self-employed-emergency-fund",
@@ -13876,10 +14239,10 @@
     {
       "slug": "dink-savings-goals",
       "filename": "dink-savings-goals.xlsx",
-      "name": "DINK Couple Savings Goals",
+      "name": "DINK Savings Goals",
       "archetype": "savings_goal",
       "region": "ALL",
-      "bytes": 21976,
+      "bytes": 21971,
       "sheets": [
         "Start Here",
         "Goals",
@@ -13893,7 +14256,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "6ed09f27293ef8c8b189337074a7e2893f21d912483285e8395d16ba9a809f2d",
+      "sha": "8cb9d80a83bb9d2fbfff1bd6850ca9462a938af6e4cb1ea5b082b2c4f589648c",
       "rank": 574
     },
     {
@@ -14038,7 +14401,7 @@
       "name": "Georgia Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21141,
+      "bytes": 21158,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -14050,7 +14413,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "de73772f7d53300d252694d33cd8538ba75519bedc15371bd2907d1c9efd6a61",
+      "sha": "7f97792287b8b07639aa3f55c69061a409765ab34e331dfaeba8f4a0cc3358f9",
       "rank": 581
     },
     {
@@ -14080,7 +14443,7 @@
       "name": "New Brunswick Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17872,
+      "bytes": 17873,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -14094,7 +14457,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "119ebbe67baef352bc1f95a0bc8067d9b4f388fe03a90c832cfd46438862e9f5",
+      "sha": "51c05fc7827b81e69b2aafa8321a804fef2171b30d3ff54ed7871b176192ea30",
       "rank": 583
     },
     {
@@ -14153,11 +14516,11 @@
       "name": "Overdraft Exit Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 40540,
+      "bytes": 20040,
       "sheets": [
         "Start Here",
-        "Loan",
-        "Schedule",
+        "Overdraft",
+        "Exit Plan",
         "Dashboard"
       ],
       "requested_sheets": [
@@ -14167,8 +14530,17 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "fee04cca2dbfc4417b5a8d9fd662dc971a9cf944e9de3068afd5f086bd1ef753",
-      "rank": 586
+      "sha": "0aaaa1d45165f5306c11bed46567875bdb0a8b460428fb40b470d01169d85bf4",
+      "rank": 586,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 488,
+        "errors": [],
+        "lint": [],
+        "validations": 0,
+        "cond_formats": 2
+      }
     },
     {
       "slug": "car-replacement-fund",
@@ -14836,7 +15208,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "07939464e396ce7937441e74b341d900d61e5d49d0d4824deedf537c2d8a9b94",
+      "sha": "1db4116e4c86e62a581c5969883696d9149eb3788d1da536ad9209be1d98c63d",
       "rank": 613
     },
     {
@@ -14845,7 +15217,7 @@
       "name": "HSA Growth Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 16262,
+      "bytes": 16638,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -14857,7 +15229,7 @@
         "Projection"
       ],
       "charts": 1,
-      "sha": "a4dd1a664dc52febe1e93c4927eff3d9d80b856ebf8337f143096b402e9ff5e1",
+      "sha": "f5d1a277e54b6fd75357617ec07d0b922da97e37b801ded072b3467c6fbce4dd",
       "rank": 614
     },
     {
@@ -15137,7 +15509,7 @@
       "name": "Couples Money Binder",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 19853,
+      "bytes": 19848,
       "sheets": [
         "Start Here",
         "Accounts",
@@ -15155,7 +15527,7 @@
         "Summary"
       ],
       "charts": 1,
-      "sha": "aa1df40a78ddc98f9adab48a2260b74da7d9060317741bdcd553d6036cfc524c",
+      "sha": "57a9a456885b3c5961d000a9e784effa4a97d20928c3e5b930580f4fd2a38441",
       "rank": 626
     },
     {
@@ -15275,7 +15647,7 @@
       "name": "North Carolina Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21159,
+      "bytes": 21174,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -15287,7 +15659,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "68a68e264109bb212ba6bbcd59b2b5e4910b1acfce394b4ee45c3c3ae09d4314",
+      "sha": "dfd2a5513fba65b134038870fbf5315ba81dab9e8e2f493d6b8ec091d3a66d36",
       "rank": 632
     },
     {
@@ -15317,7 +15689,7 @@
       "name": "Newfoundland and Labrador Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17893,
+      "bytes": 17896,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -15331,7 +15703,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "cb5432bb0169dfcdf77e70a871a10231d9c52ecec1f0f56cfd1b77b7ee42a065",
+      "sha": "01c4139244f554ab4e8cb6403a01bd7c527549e5158751fed0708aa8febd9712",
       "rank": 634
     },
     {
@@ -16269,7 +16641,7 @@
       "name": "Michigan Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21144,
+      "bytes": 21160,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -16281,7 +16653,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "79b3f8a3658e31662bc2913fe1f519fd2259d6e0383c7c249152e580a3ad532e",
+      "sha": "6e2040c94a0f78aa2784c91e799da4d9637811e5660ac8017814a708d8ba00dd",
       "rank": 674
     },
     {
@@ -16311,7 +16683,7 @@
       "name": "Prince Edward Island Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17882,
+      "bytes": 17885,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -16325,7 +16697,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "c608d6fded8213dd8c5ee8d0de73def265f42cfee19dc2fd91c473898579e7b9",
+      "sha": "3e867c7c81fc604e7016f7cdf206823dbaa8e61bfa743446831dbfb79c263f7b",
       "rank": 676
     },
     {
@@ -16380,7 +16752,7 @@
       "name": "Capital Gains Tax Estimator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 16011,
+      "bytes": 16007,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -16392,7 +16764,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "d15489a40aa0b891c13acacb534471baef9392f97916c23d037a54584819353a",
+      "sha": "eb6ed6cc3829938a15146f8214eb73a3dc2dbbfad271265afb198637da4bb908",
       "rank": 679
     },
     {
@@ -16516,13 +16888,14 @@
       "name": "DINK Couple Budget (Canada)",
       "archetype": "budget",
       "region": "CA",
-      "bytes": 38401,
+      "bytes": 76232,
       "sheets": [
         "Start Here",
         "Setup",
         "Transactions",
         "Dashboard",
-        "Year View"
+        "Year View",
+        "Split"
       ],
       "requested_sheets": [
         "Start Here",
@@ -16531,8 +16904,8 @@
         "Dashboard",
         "Year View"
       ],
-      "charts": 3,
-      "sha": "c589ec0999d44b56182aec728f1723cc74738fbfac90389e1e7008aea24e4873",
+      "charts": 4,
+      "sha": "13734f90aeede7e6066cef65fd702d3d696a26d548d3302be7059308aef596cd",
       "rank": 685
     },
     {
@@ -16541,13 +16914,14 @@
       "name": "DINK Couple Budget (US)",
       "archetype": "budget",
       "region": "US",
-      "bytes": 38436,
+      "bytes": 76236,
       "sheets": [
         "Start Here",
         "Setup",
         "Transactions",
         "Dashboard",
-        "Year View"
+        "Year View",
+        "Split"
       ],
       "requested_sheets": [
         "Start Here",
@@ -16556,8 +16930,8 @@
         "Dashboard",
         "Year View"
       ],
-      "charts": 3,
-      "sha": "213745eaa2ebad460bc87fac586fd2666f3587626f07e6181a876c4215638c8c",
+      "charts": 4,
+      "sha": "b22adef5baa96fc20495efa1cc975de62fd741e79d3014f69b210bdb7a090bc6",
       "rank": 686
     },
     {
@@ -16811,7 +17185,7 @@
       "name": "Debt Payoff Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 158275,
+      "bytes": 158273,
       "sheets": [
         "Start Here",
         "Debts",
@@ -16825,7 +17199,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "4519f29031ecfd45f91abe8038531d8814bae336939eff7adedd968c053f46b2",
+      "sha": "1474161b9175cf7437358f0d5ab1df9cbae79e372ee62b3f3fffc38c57aa13c6",
       "rank": 696
     },
     {
@@ -16834,7 +17208,7 @@
       "name": "Custom-Order Debt Payoff Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 158313,
+      "bytes": 158256,
       "sheets": [
         "Start Here",
         "Debts",
@@ -16848,7 +17222,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "c5849d78ed27500c4db7d80f0836764ea52d0c6a28699333f363f56c563a0031",
+      "sha": "85a9ccd1d1516dc4cdf9ce9ec6d7bebd3b172a0f2402999e00f5c6c454d7e070",
       "rank": 697
     },
     {
@@ -17122,7 +17496,7 @@
       "name": "Aging Parent Financial Plan",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 19864,
+      "bytes": 19855,
       "sheets": [
         "Start Here",
         "Accounts",
@@ -17140,7 +17514,7 @@
         "Summary"
       ],
       "charts": 1,
-      "sha": "57cfa048c07bf810d90102d0d05d5b98517e661d851ac41598be463dec4927da",
+      "sha": "725b0929b1bb5d84a6435c8888378d5b88c1b0661f26bdaff8bd7c3b5584a8c6",
       "rank": 709
     },
     {
@@ -17239,7 +17613,7 @@
       "name": "New Jersey Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21151,
+      "bytes": 21163,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -17251,7 +17625,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "9e6ec5292377d4b92ef571e48fd7f951bdf3af1acae7b887b283b1b44c184865",
+      "sha": "858fb5ca0cd21238e8c8443e0c6ea95b93b897664dbfd66ec7ea6356cf356edb",
       "rank": 714
     },
     {
@@ -17281,7 +17655,7 @@
       "name": "Yukon Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17853,
+      "bytes": 17854,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -17295,7 +17669,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "ba07a7908f6220a4f47e34e5be555522bfad6c24c33022c4d61495251ada1833",
+      "sha": "7c14bb1d952e74d30bf5a7c053b121d2bebe100d23444e5bfe2f01510023554f",
       "rank": 716
     },
     {
@@ -17327,7 +17701,7 @@
       "name": "Capital Gains Tax Estimator (US)",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 18944,
+      "bytes": 18945,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -17339,7 +17713,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "b7c541a97b8b3e0abdfacc6f3d5f4b3ceb49115747b5ce11e0599d9d5ce57e00",
+      "sha": "dfdea9cd1b3c904eb656b37a6fc96f94c724a2ce68378c190f3cfde9b345420c",
       "rank": 718
     },
     {
@@ -17692,7 +18066,7 @@
       "name": "Couples Debt Payoff Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 158285,
+      "bytes": 158627,
       "sheets": [
         "Start Here",
         "Debts",
@@ -17706,7 +18080,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "ddc52867dde90195ca79a60823840b31d65eb85969fcae1753fecaeda9825287",
+      "sha": "3cd8e793f50fce5119961dc1609104155772a8728bd9f8228e46d2a8198ed5bf",
       "rank": 733
     },
     {
@@ -17715,7 +18089,7 @@
       "name": "Debt Payoff Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 158287,
+      "bytes": 158235,
       "sheets": [
         "Start Here",
         "Debts",
@@ -17729,7 +18103,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "3c219c93d51173c6198a9e80aba382aaa852aef2d14403637ef41c2b8d6e84ef",
+      "sha": "fc6a69d327cc00892e2c629d4a720ef57e534c293f901f6c21437c5a015e53b6",
       "rank": 734
     },
     {
@@ -18070,7 +18444,7 @@
       "name": "Virginia Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21145,
+      "bytes": 21158,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -18082,7 +18456,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "91263df71a06ec066f52a790bc59181d7412a815887b68330e923b80357eee94",
+      "sha": "9567c54b88b27d0aa915408bde841246081157e22abb2cd69fd8b3358100a1bb",
       "rank": 749
     },
     {
@@ -18091,7 +18465,7 @@
       "name": "Northwest Territories Self-Employed Tax Calculator",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 17880,
+      "bytes": 17881,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -18105,7 +18479,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "2ebe934697570e5ad39cba013ff782800b64c99a883af9f472ffa5ccd3b2b787",
+      "sha": "18d34504b589899b5d5f88bba4a03bb57bcfa9afc22c4f1a2d2a6b82dc99423c",
       "rank": 750
     },
     {
@@ -18482,7 +18856,7 @@
       "name": "Debt-Free Countdown",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 158287,
+      "bytes": 158235,
       "sheets": [
         "Start Here",
         "Debts",
@@ -18496,7 +18870,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "455813d8ef46143661a649507374f7ca58163cb2ba1c7d248ccd34f3c254604b",
+      "sha": "122cc5bbd86309922cee76a2c2920d4039ea3b8c296fa00aa81e2e51f88cabb0",
       "rank": 765
     },
     {
@@ -18505,7 +18879,7 @@
       "name": "Debt Avalanche Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 158240,
+      "bytes": 158190,
       "sheets": [
         "Start Here",
         "Debts",
@@ -18519,16 +18893,16 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "4263afe91c7f08f72b775023008ede210646830a4923cb75ba86b7bcf5f5e2e2",
+      "sha": "7a9bdeb1dfcebe0d56767034a6c991ab667ef108f5bd524770acbbac4b652d37",
       "rank": 766
     },
     {
       "slug": "fire-couples-calculator",
       "filename": "fire-couples-calculator.xlsx",
-      "name": "FIRE Calculator for Couples",
+      "name": "Household FIRE Calculator",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 15233,
+      "bytes": 15210,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -18540,7 +18914,7 @@
         "Projection"
       ],
       "charts": 1,
-      "sha": "e93e01312bd035ff9d91b44deff2f84e2e1d02afcd7cc02d51da22c8bfb2d866",
+      "sha": "d84a6d8688135b6125ccb03b830ba61c1b2f3767e06b93f23683d118ab762d8a",
       "rank": 767
     },
     {
@@ -18814,7 +19188,7 @@
       "name": "Washington Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21153,
+      "bytes": 21168,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -18826,7 +19200,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "1ac088e6ff04ce3d06bfaaeffe8e70d9f94ee89164a8f218636e7a82166f85d6",
+      "sha": "15cfe69e91da96c034513c023f26859d46a669d520512175b7506c24a02c264c",
       "rank": 779
     },
     {
@@ -18849,7 +19223,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "4dad6e6ebdf47b43d5e5e68b58e312117eb11997496710d7e6d9a24d1d176f8f",
+      "sha": "d7593b8e4092434d21a721275442ffa0df2f41fd26d5e8926c1f76bdeaca661e",
       "rank": 780
     },
     {
@@ -19145,7 +19519,7 @@
       "name": "Debt Snowball Planner",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 158217,
+      "bytes": 158162,
       "sheets": [
         "Start Here",
         "Debts",
@@ -19159,7 +19533,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "c3d4ef4d6d07d6ad8f71f9d4a939ace59d70962a667c07e2680ef2e676f2eb72",
+      "sha": "232efb4589ce843d6fb557355c0c44093cecbde4f1abe9907eae44f500a38c23",
       "rank": 792
     },
     {
@@ -19431,7 +19805,7 @@
       "name": "Arizona Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21143,
+      "bytes": 21155,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -19443,7 +19817,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "9746d702b76868633da1f9e0b843b84473b08a5386c3af1ff71b6571bb4234b5",
+      "sha": "3363e27ede15f8af8807c13434772412165644d35d61c406181b9a1f3b909c59",
       "rank": 804
     },
     {
@@ -19466,7 +19840,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "ad519d94585f19c608fa098d776f355ed12ac3584b0832a97ffa6e3d3d2af000",
+      "sha": "feb0ed77ab4a9997325e44a48cc9073bbe580f952fe3e36827bb153b2c610ca7",
       "rank": 805
     },
     {
@@ -20002,7 +20376,7 @@
       "name": "Tennessee Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21149,
+      "bytes": 21164,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -20014,7 +20388,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "7e96c6061543d934eaf88019b3c064300a3bba07adf93e8c9b5ba08068495a50",
+      "sha": "e8beeb347ae80495ad909e11a625d1ae214d94d6c50eab8d0541d8e8d3df6d9b",
       "rank": 827
     },
     {
@@ -20023,7 +20397,7 @@
       "name": "Texas Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20589,
+      "bytes": 20591,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -20037,7 +20411,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "57fceb8188a0e4a2908528ff38c160fe95cc99d06260640e1d91379a590171e2",
+      "sha": "92ff1a70428a53a9ecff363543251dccb0f69a86f07b9e14fa38d709a5ff4f8f",
       "rank": 828
     },
     {
@@ -20064,12 +20438,12 @@
       "rank": 829
     },
     {
-      "slug": "emergency-fund-size",
-      "filename": "emergency-fund-size.xlsx",
+      "slug": "savings-rate-tracker",
+      "filename": "savings-rate-tracker.xlsx",
       "name": "Savings Rate Tracker",
       "archetype": "calculator",
       "region": "ALL",
-      "bytes": 12832,
+      "bytes": 12837,
       "sheets": [
         "Start Here",
         "Savings Rate"
@@ -20079,8 +20453,17 @@
         "Savings Rate"
       ],
       "charts": 1,
-      "sha": "2748f646e7e3773250ced3c37acdf08738d3385fabbedc96d07ec86f9a66da75",
-      "rank": 830
+      "sha": "436a63ebfa75a16b1eefbf0a052331f36513f7762fb9feb21efa91eb1906aaf1",
+      "rank": 830,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 51,
+        "errors": [],
+        "lint": [],
+        "validations": 0,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "pension-bridge-canada",
@@ -20456,7 +20839,7 @@
       "name": "Massachusetts Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21155,
+      "bytes": 21169,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -20468,7 +20851,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "14a91bf1b515a28e0f1ba409ebf1fd2459003d6378a92c54e127c6139b65d104",
+      "sha": "9b6637afc71913c5a2cfdb313fd6d9c078f2bc432012de8569782dff1deaa11f",
       "rank": 845
     },
     {
@@ -20477,7 +20860,7 @@
       "name": "Florida Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20593,
+      "bytes": 20595,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -20491,7 +20874,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "b6cbded3534cb5a0a727a396bf3d405cf88f682b1699108d2b82743431b59e53",
+      "sha": "bd951972b9c8d973b9036ca36443524bbe8d500b1754fcbd912a505708491f69",
       "rank": 846
     },
     {
@@ -20843,7 +21226,7 @@
       "name": "Indiana Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21141,
+      "bytes": 21155,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -20855,7 +21238,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "9e79f6a50a38407b7d2b32e42a3517639b07c1e2defe2bbd9da74f8ddb3471c3",
+      "sha": "b45fb7f7f3964b91d03b64c52d5199202337434e4f1a7da6ea7030b5afa2a083",
       "rank": 860
     },
     {
@@ -20864,7 +21247,7 @@
       "name": "New York Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20600,
+      "bytes": 20602,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -20878,7 +21261,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "919f563aea6e44febd13487246916fc440fe1662f185ad3ba62916ee32a4d542",
+      "sha": "fe7d9b7edd7ccfc783f3a4a3de93a00e6bf130683f2d813b9622fd2c76bbee7e",
       "rank": 861
     },
     {
@@ -21197,7 +21580,7 @@
       "name": "Missouri Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21144,
+      "bytes": 21158,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -21209,7 +21592,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "e2eac8b4c028cafca4ed3c9fbec32b5973580de370cae3bd5278fc46f2f884fc",
+      "sha": "6f5d23fe0bbc5d81a0fb1ce5443e31c5d9374a0c8e2deb08eecb115c721e9ed6",
       "rank": 874
     },
     {
@@ -21218,7 +21601,7 @@
       "name": "Pennsylvania Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20607,
+      "bytes": 20609,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -21232,7 +21615,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "da1e3ac6ff538b9b6a5460545840c9085cdd4d929c7473f117e7f6bab8507efa",
+      "sha": "c05de240d0389c93357646e7177ef0e86721cf6ed853635ae484515826a0d663",
       "rank": 875
     },
     {
@@ -21498,7 +21881,7 @@
       "name": "Maryland Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21141,
+      "bytes": 21157,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -21510,7 +21893,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "0b28fb423e85acc9c48d31565cf4916381f48e71841392c3c36a0644162a673e",
+      "sha": "0a1c1fe82044ec1601e95eb5608e9a0dc5a18898bc99a3a6e96a2f7a95ea9231",
       "rank": 887
     },
     {
@@ -21519,7 +21902,7 @@
       "name": "Illinois Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20594,
+      "bytes": 20595,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -21533,7 +21916,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "ac31867de18d93644e701bdec8f84931ab4b14dcc111c07908f1e306274712b8",
+      "sha": "3962d5fe1ad7e818da29e8c354af8b68d7b1d0e41e7c5a4465b9d5ccb2737f2c",
       "rank": 888
     },
     {
@@ -21774,7 +22157,7 @@
       "name": "Wisconsin Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21145,
+      "bytes": 21160,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -21786,7 +22169,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "43777b6fa1d6f4e7c97eeacba7f40ce1d8e501d0ac01fe78ff559e25fdaac2b6",
+      "sha": "2ce95547a500f1e460799bf565cb9066bbf843d9d5a56fe7bc987998e79fd8db",
       "rank": 899
     },
     {
@@ -21795,7 +22178,7 @@
       "name": "Ohio Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20583,
+      "bytes": 20585,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -21809,7 +22192,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "16fb8c1a0a79ba510d65952a187c536206870d525a8c852eb1655d78cf4aa49f",
+      "sha": "62f51af9df22e3a2817cec6bca347b575fe83188a5b471ea6ea46cd48c809efb",
       "rank": 900
     },
     {
@@ -22082,7 +22465,7 @@
       "name": "Colorado Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21140,
+      "bytes": 21154,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -22094,7 +22477,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "6600f258f4492d7d90c7542a66420dae6da513d9d73762064a642f7d824c824e",
+      "sha": "97df3da6cf144b92795d079c68f4036e8bb9069d3394f99b2471b4058d8dae74",
       "rank": 911
     },
     {
@@ -22103,7 +22486,7 @@
       "name": "Georgia Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20594,
+      "bytes": 20596,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -22117,7 +22500,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "0e25642197ebcb8b43db92f6534eb8f1a61ac64a4ae41e41c3f7e8f055624973",
+      "sha": "89fd1fc8c749b5c9c9e5c508aa159ee5494328afa46c862bf37beefef2e26835",
       "rank": 912
     },
     {
@@ -22126,7 +22509,7 @@
       "name": "Commission Sales Rep Budget (Canada)",
       "archetype": "budget",
       "region": "CA",
-      "bytes": 42129,
+      "bytes": 42205,
       "sheets": [
         "Start Here",
         "Setup",
@@ -22144,7 +22527,7 @@
         "Income Plan"
       ],
       "charts": 4,
-      "sha": "77d5bc375e74a9a0f964e8d91e4e58f91ca08508908bdb1cef486475a07398a0",
+      "sha": "d1943b7297896201af2245c2e09bcdb36a7dad418d69d2db779280928a60a57a",
       "rank": 913
     },
     {
@@ -22153,7 +22536,7 @@
       "name": "Commission Sales Rep Budget (US)",
       "archetype": "budget",
       "region": "US",
-      "bytes": 42155,
+      "bytes": 42247,
       "sheets": [
         "Start Here",
         "Setup",
@@ -22171,7 +22554,7 @@
         "Income Plan"
       ],
       "charts": 4,
-      "sha": "831217623a7bd5b484821fb43af9f8e7de47f1c6e9d405bcf13d3b42421cf7d0",
+      "sha": "ccec99c852efbc2d8cb471c31b1efffbfcf26544c7bc140257e611951a60b064",
       "rank": 914
     },
     {
@@ -22358,7 +22741,7 @@
       "name": "Minnesota Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21145,
+      "bytes": 21159,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -22370,7 +22753,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "3c99ab4dffc60a5a5f82b084e686b9488137f7767d320915dbb9b2fdbb804d96",
+      "sha": "ced7730ba3e95ba998169110b546d5be3db932eec4ce1527c117dac18fee47b0",
       "rank": 923
     },
     {
@@ -22379,7 +22762,7 @@
       "name": "North Carolina Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20610,
+      "bytes": 20611,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -22393,7 +22776,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "2e8b76ee91cbf87ecc5df7c12d5680102853d08d0a955e28276be9ff7a3f8557",
+      "sha": "57ca76ac3dd64493227bc55d969f175913fa019eab1d7689dc8b0aa4e31e3a40",
       "rank": 924
     },
     {
@@ -22656,7 +23039,7 @@
       "name": "South Carolina Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21158,
+      "bytes": 21171,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -22668,7 +23051,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "4ae2a963509c7616a483c4b2aefb9187025e0b72a187ca6e431c7a129929fc51",
+      "sha": "895187c159b55e4917ecf3cb539b705ef14d2f1ebf9f40aeaada4ef4c41639cc",
       "rank": 935
     },
     {
@@ -22691,7 +23074,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "96262a42be298a141631132df85a397f39b8e8bb102e6c7414961d02b9567f2f",
+      "sha": "0561d5e7b8aba94ced64529eae0557d3c4a3e05f4beb1da064c84c813cffe50a",
       "rank": 936
     },
     {
@@ -22926,7 +23309,7 @@
       "name": "Alabama Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21141,
+      "bytes": 21156,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -22938,7 +23321,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "5257a8385f8b8f3727710c937c059224020be3774795f764666d2d5c22e82d3b",
+      "sha": "3fa37a2069a64ca91045c0735beed130a5319f032d353272394bf48a8cd702b8",
       "rank": 947
     },
     {
@@ -22947,7 +23330,7 @@
       "name": "New Jersey Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20604,
+      "bytes": 20606,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -22961,7 +23344,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "56279012472948977d05201f0fe8ee5eafc8f41b40bb04214ef915d73985fb8a",
+      "sha": "1a32a8b5cdef0877913d42300aaf0c51049d3065f6ca5f28b8b9448989dba66c",
       "rank": 948
     },
     {
@@ -23120,7 +23503,7 @@
       "name": "Employee vs Contractor Pay Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 19136,
+      "bytes": 19139,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -23132,7 +23515,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "864f73dbacc727a5ae4e43a1fd8e42d3efe658f746f5599ec4e45394fe33f969",
+      "sha": "774a4db43b3789621086c95e3db50ff892747d8c7bda393fb3215304306a4a4e",
       "rank": 955
     },
     {
@@ -23210,7 +23593,7 @@
       "name": "Louisiana Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21146,
+      "bytes": 21161,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -23222,7 +23605,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "808cc1a9ca60d81129638a9dc2ef5ae71c5f4088223d4a906f1e45339e044eb7",
+      "sha": "6317a846e2d7ab893dff4f755a4e4cb47b430d443cf23a1aa16bbc12721a6618",
       "rank": 959
     },
     {
@@ -23231,7 +23614,7 @@
       "name": "Virginia Self-Employment Tax Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 20596,
+      "bytes": 20599,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -23245,7 +23628,7 @@
         "Quarterly"
       ],
       "charts": 0,
-      "sha": "8e38a1f71d1c9f460203169228ac26d42be5d7ba8ba66bf8258877f46b67f5b7",
+      "sha": "53ba6993ccb07cc142b5cb62696a0a63abd4bc85729a9eceadd5a99d0d3becec",
       "rank": 960
     },
     {
@@ -23370,7 +23753,7 @@
       "name": "Employee vs Contractor Pay Calculator (Canada)",
       "archetype": "calculator",
       "region": "CA",
-      "bytes": 16477,
+      "bytes": 16479,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -23382,7 +23765,7 @@
         "Tax Tables"
       ],
       "charts": 0,
-      "sha": "9b6e798fdf457b66309b8eed8f3328b7bd690676c0bcb548c2ff61e584ad73cb",
+      "sha": "e1777570e95ca5fd89efe3f3f93dc0d386f1b1d84f8b4b6d1c88907375e370f9",
       "rank": 965
     },
     {
@@ -23479,7 +23862,7 @@
       "name": "Kentucky Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21144,
+      "bytes": 21159,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -23491,7 +23874,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "63460d5031aa8523a29a7edc8ba273857043a71942ecb607ee07fc44cf9f8b51",
+      "sha": "011eed820b8f5623582e91ccd698c085b50dbd0ac47746c5f576764f0cfd3cd1",
       "rank": 970
     },
     {
@@ -23669,7 +24052,7 @@
       "name": "Oregon Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21135,
+      "bytes": 21152,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -23681,7 +24064,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "c5fb50ec98ce90055f686a39aabf4c5e043b8bfe749157c7a97eb43d748e97e2",
+      "sha": "d5bdac9bd56a63a5bb9ddf030807d12337a05923be84a042007dad34ab8f30fd",
       "rank": 978
     },
     {
@@ -23774,7 +24157,7 @@
       "name": "Oklahoma Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21141,
+      "bytes": 21156,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -23786,7 +24169,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "1fa4699dcd3839269dddbb7e51dcf6f5d13fe8349885113ff85ddfd72e0bc630",
+      "sha": "12109d5224dff8e0bc52daf1b2bd477a69345874664b68b12b74cc0ca71c7922",
       "rank": 983
     },
     {
@@ -23841,7 +24224,7 @@
       "name": "Connecticut Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21150,
+      "bytes": 21165,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -23853,7 +24236,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "b483c172e439df9d8929bba18ad811186a75aaaaffc2ac92bf55f27a8a41cc1f",
+      "sha": "c4d7d60b13e53e0917871158c5e6a049c7c82b1e31f0ed27762f988e099e234e",
       "rank": 986
     },
     {
@@ -23912,7 +24295,7 @@
       "name": "Utah Paycheck Calculator",
       "archetype": "calculator",
       "region": "US",
-      "bytes": 21136,
+      "bytes": 21149,
       "sheets": [
         "Start Here",
         "Calculator",
@@ -23924,7 +24307,7 @@
         "Tax Tables"
       ],
       "charts": 1,
-      "sha": "8d217ba664ee2cc8987586d65b4263bd9a07a67f70934d09ecb9cc4de5ee1cf6",
+      "sha": "923389204250d588cc9093b6be5ee9f8768a68b3344e22a201be7047b4cec660",
       "rank": 989
     },
     {
@@ -24195,5 +24578,11 @@
       "rank": 1000
     }
   ],
-  "failures": []
+  "failures": [],
+  "verification": {
+    "verified": 41,
+    "clean": 41,
+    "formula_cells": 33270,
+    "method": "openpyxl reload + function-whitelist lint + LibreOffice headless recalc; every formula cell scanned for #REF!/#NAME?/#DIV/0!/#VALUE!/#N/A/#NUM!/Err:"
+  }
 }

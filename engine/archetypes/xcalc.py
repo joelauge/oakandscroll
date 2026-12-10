@@ -37,7 +37,7 @@ def rrsp_vs_tfsa(book):
         ("tc", "TFSA contribution per year", f"={a['amt']}", book.cur0),
         ("rg", "RRSP value at withdrawal (before tax)", f"=FV({a['r']},{a['yrs']},-F7)", book.cur0),
         ("rt", "Tax due on the RRSP withdrawal", f"=F10*{a['later']}", book.cur0),
-        ("ri", "Refunds spent, not invested (total)", f'=IF({a["reinv"]}="Yes",0,F8*{a["yrs"]})', book.cur0),
+        ("ri", "Refunds spent (total)", f'=IF({a["reinv"]}="Yes",0,F8*{a["yrs"]})', book.cur0),
         ("ra", "RRSP route, after tax", "=F10-F11", book.cur0),
         ("ta", "TFSA route, after tax (tax-free)", f"=FV({a['r']},{a['yrs']},-F9)", book.cur0),
         ("diff", "Difference (RRSP - TFSA)", "=F13-F14", book.cur0),
@@ -232,8 +232,8 @@ def debt_consolidation(book):
     book.cf_cell(ws, "E21:E24", "greaterThan", [0], CLAY, CLAY_TINT, True)
     book.label(ws, 26, 2, "Verdict", bold=True, serif=True)
     book.calc(ws, 26, 3, '=IF(COUNTIF(F8:F15,"Never")>0,"Consolidate: at least one debt never pays off as is",'
-                         'IF(E24<0,"Consolidating saves "&ROUND(-E24,0)&" in interest and fees",'
-                         '"Consolidating costs "&ROUND(E24,0)&" more in interest and fees"))', bold=True, color=OAK)
+                         f'IF(E24<0,"Consolidating saves "&TEXT(-E24,"{book.region['symbol']}#,##0")&" in interest and fees",'
+                         f'"Consolidating costs "&TEXT(E24,"{book.region['symbol']}#,##0")&" more in interest and fees"))', bold=True, color=OAK)
     book.label(ws, 28, 2, "Keep paying today's total on the new loan:")
     book.calc(ws, 29, 2, "Months to debt-free")
     book.calc(ws, 29, 3, f"=IFERROR(NPER({a['rate']}/12,-E16,J12),\"\")", book.num1, bold=True)
@@ -444,7 +444,7 @@ def retirement_projection(book):
         book.inp(ws, 7 + i, 3, v, fmt, align="right")
         a[k] = f"$C${7 + i}"
     book.note(ws, 7 + len(rows), 2, "Benefit amounts are your own estimates" + (" (My Service Canada Account)."
-                                    if ca else " (your my Social Security statement)."))
+                                    if ca else " (your Social Security Statement)."))
     AC = "Accounts"
     acw = book.sheet(AC, "Accounts", "Balances, your contributions and employer match",
                      desc="Each account: tax treatment, balance, your contribution % and employer match.",
@@ -486,7 +486,7 @@ def retirement_projection(book):
     book.header(pr, 6, 2, ["Age", "Salary"] + [f"Account {i + 1}" for i in range(6)] +
                 ["Total", "In today's $", "Contributions"])
     for i in range(6):
-        pr.cell(6, 4 + i).value = f"=IF('{AC}'!B{a0 + 1 + i}=\"\",\"-\",'{AC}'!B{a0 + 1 + i})"
+        pr.cell(6, 4 + i).value = f"=IF('{AC}'!B{a0 + 1 + i}=\"\",\"(empty slot)\",'{AC}'!B{a0 + 1 + i})"
     for y in range(nyears + 1):
         r = 7 + y
         book.calc(pr, r, 2, f"={Cq('age')}+{y}", book.num, align="center")
@@ -814,7 +814,7 @@ def coast_fire(book):
         ("coast", "Coast FIRE number today", f"=F7/(1+{a['r']})^MAX(0,{a['ret']}-{a['age']})", book.cur0),
         ("gap", "Gap to Coast FIRE today", f"=MAX(0,F8-{a['inv']})", book.cur0),
         ("ok", "Coasting already?", f'=IF({a["inv"]}>=F8,"Yes: you can stop contributing","Not yet")', None),
-        ("cage", "Coast FIRE age (stop saving at)", f'=IFERROR(INDEX(\'{P}\'!$C$7:$C$57,MATCH(1,\'{P}\'!$G$7:$G$57,0)),"Not before retirement")', None),
+        ("cage", "Coast FIRE age (stop saving at)", f'=IFERROR(IF(INDEX(\'{P}\'!$C$7:$C$57,MATCH("Yes",\'{P}\'!$G$7:$G$57,0))>{a["ret"]},"Not before retirement",INDEX(\'{P}\'!$C$7:$C$57,MATCH("Yes",\'{P}\'!$G$7:$G$57,0))),"Not before retirement")', None),
         ("cyrs", "Years of saving left", f'=IF(ISNUMBER(F11),F11-{a["age"]},"—")', book.num),
         ("atret", "Portfolio at retirement if you stop at that age",
          f'=IF(ISNUMBER(F11),INDEX(\'{P}\'!$D$7:$D$57,F12+1)*(1+{a["r"]})^({a["ret"]}-F11),"—")', book.cur0),
@@ -833,10 +833,10 @@ def coast_fire(book):
         book.calc(pr, r, 2, y, align="center")
         book.calc(pr, r, 3, f"={Cq('age')}+B{r}", book.num, align="center")
         book.calc(pr, r, 4, f"={Cq('inv')}" if y == 0 else f"=D{r - 1}*(1+{Cq('r')})+{Cq('save')}", book.cur0)
-        book.calc(pr, r, 5, f"=IF(C{r}>{Cq('ret')},\"\",'Calculator'!$F$7/(1+{Cq('r')})^({Cq('ret')}-C{r}))", book.cur0)
+        book.calc(pr, r, 5, f"=IF(C{r}>={Cq('ret')},'Calculator'!$F$7,'Calculator'!$F$7/(1+{Cq('r')})^({Cq('ret')}-C{r}))", book.cur0)
         book.calc(pr, r, 6, f'=IF(E{r}="","",D{r}-E{r})', book.cur0)
-        book.calc(pr, r, 7, f'=IF(E{r}="","",IF(D{r}>=E{r},1,0))', "0", align="center")
-    book.cf_cell(pr, "G7:G57", "equal", [1], MOSS, MOSS_TINT, True)
+        book.calc(pr, r, 7, f'=IF(D{r}>=E{r},"Yes","No")', None, align="center")
+    book.cf_expr(pr, "G7:G57", 'G7="Yes"', MOSS, MOSS_TINT, True)
     pr.freeze_panes = "A7"
     book.line_chart(ws, "B21", Reference(pr, min_col=3, min_row=7, max_row=57), [(pr, 4, 6, 57), (pr, 5, 6, 57)],
                     "Portfolio vs Coast FIRE number, by age", w=24, h=9, colors=[MOSS, CLAY], numfmt=book.cur0)
@@ -1076,9 +1076,14 @@ def student_loan_compare(book):
                     widths=[34, 15, 12, 3, 30, 16, 16, 16, 16], ncols=10)
     book.section(ws, 6, 2, "Your loans", 3)
     book.header(ws, 7, 2, ["Loan", "Balance", "Rate"])
-    loans = [("Direct subsidized" if us else "Federal portion", 12500, 0.0499),
-             ("Direct unsubsidized" if us else "Provincial portion", 18000, 0.0653),
-             ("Grad PLUS" if us else "Line of credit", 9000, 0.0808)]
+    ca = book.region["key"] == "CA"
+    if us:
+        names = ("Direct subsidized", "Direct unsubsidized", "Grad PLUS")
+    elif ca:
+        names = ("Canada Student Loan", "Provincial student loan", "Student line of credit")
+    else:
+        names = ("Government loan A", "Government loan B", "Private loan")
+    loans = [(names[0], 12500, 0.0499), (names[1], 18000, 0.0653), (names[2], 9000, 0.0808)]
     for i in range(8):
         r = 8 + i
         ln = loans[i] if i < len(loans) else (None,) * 3
@@ -1091,9 +1096,10 @@ def student_loan_compare(book):
     book.section(ws, 18, 2, "Plan settings", 3)
     rows = [("std", "Standard term (years)", 10, book.num), ("ext", "Extended term (years)", 25, book.num),
             ("extra", "Extra payment per month (standard plan)", 100, book.cur0),
-            ("agi", "Income (AGI) this year", 52000, book.cur0), ("g", "Income growth per year", 0.03, "0.0%"),
-            ("pov", "Poverty guideline for your household", 15650, book.cur0),
-            ("mult", "Protected income (% of guideline)", 1.5, "0%"),
+            ("agi", "Income (AGI) this year" if us else "Income this year", 52000, book.cur0),
+            ("g", "Income growth per year", 0.03, "0.0%"),
+            ("pov", "Poverty guideline for your household" if us else "Income threshold set by your plan", 15650, book.cur0),
+            ("mult", "Protected income (% of guideline)" if us else "Protected income (% of threshold)", 1.5, "0%"),
             ("pct", "Payment (% of discretionary income)", 0.10, "0%"),
             ("cap", "Cap payment at the standard amount?", "Yes", None),
             ("fy", "Forgiveness after (years)", 20, book.num),

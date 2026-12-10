@@ -21,7 +21,7 @@ SITE_ORIGIN = "https://oakandscroll.com"
 API_ORIGIN = "https://api.oakandscroll.com"
 RESEND_FROM = "Oak & Scroll <ledger@oakandscroll.com>"
 # Resend segment for The Ledger (set after creating it in Resend > Audience).
-RESEND_SEGMENT_ID = ""
+RESEND_SEGMENT_ID = "19bb4a69-32a2-4ca7-92d6-441dd9ccc49f"
 
 # Optional: comma-separated slugs that download without a signed link (price 0 templates only).
 FREE_SLUGS = ""

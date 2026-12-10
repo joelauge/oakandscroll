@@ -400,7 +400,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .table-scroll { overflow-x: auto; }
 .callout { background: var(--paper-2); border-radius: var(--radius); padding: 1.25rem 1.5rem; font-size: .9375rem; color: var(--muted); margin: 2rem 0; }
 .callout strong { color: var(--ink); }
-.article-head { padding-block: clamp(3rem, 6vw, 5rem) 2rem; max-width: 900px; }
+.article-head { padding-block: clamp(3rem, 6vw, 5rem) 2rem; }
+.article-head > * { max-width: 900px; }
 .article-head h1 { font-size: var(--fs-l); margin: 1rem 0 1.25rem; }
 .article-meta { font-size: var(--fs-small); color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; }
 .article-body { padding-bottom: var(--section); }
@@ -717,8 +718,6 @@ figure.preview.real img { height: auto; object-fit: contain; }
 .var-table th, .var-table td { text-align: left; padding: .65rem .75rem .65rem 0; border-top: 1px solid var(--line); vertical-align: top; }
 .var-table thead th { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-top: 0; border-bottom: 1px solid var(--ink); font-weight: 600; }
 .var-table tbody th { font-weight: 500; }
-.var-table td:nth-child(3) { color: var(--oak); font-size: .8125rem; }
-.var-table td:nth-child(4) { color: var(--muted); font-size: .875rem; }
 .var-table .num { text-align: right; white-space: nowrap; }
 .family-shared .sheet-list { margin: 1rem 0; }
 .hub .guide { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
@@ -769,3 +768,40 @@ figure.preview.real img { height: auto; object-fit: contain; }
 .testing .prose { max-width: 68ch; overflow-wrap: anywhere; }
 .notify .field-row { min-width: 0; }
 .checks { position: relative; }
+
+/* ---- round 4 fixes ---- */
+/* product gallery: one swipeable row on phones; keep content clear of the fixed buy bar */
+@media (max-width: 600px) {
+  .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.2rem) / 3.3);
+             overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; -webkit-overflow-scrolling: touch; }
+  .gallery li { scroll-snap-align: start; }
+  .product-page { padding-bottom: 84px; }
+  .product-media { scroll-margin-bottom: 84px; }
+}
+/* family comparison: stacked cards under 600px instead of a clipped table */
+.var-table td.c-out { color: var(--oak); font-size: .8125rem; }
+.var-table td.c-diff { color: var(--muted); font-size: .875rem; }
+@media (max-width: 600px) {
+  .table-scroll:has(.var-table.stack) { overflow: visible; }
+  .var-table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .var-table.stack tr { display: block; border-top: 1px solid var(--line); padding: .75rem 0; }
+  .var-table.stack th, .var-table.stack td { display: block; border: 0; padding: .15rem 0; text-align: left; }
+  .var-table.stack td::before { content: attr(data-label) ": "; color: var(--muted); font-size: .75rem; letter-spacing: .06em;
+                                text-transform: uppercase; }
+  .var-table.stack .num { text-align: left; }
+}
+/* hub family cards */
+.fam-card .thumb .chip { color: var(--oak); }
+/* testing: summary first, cases collapsed */
+.test-summary table { width: 100%; }
+.test-summary .num { text-align: right; }
+details.test-case { border-top: 1px solid var(--line); padding: .9rem 0; }
+details.test-case > summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; list-style: none; }
+details.test-case > summary::-webkit-details-marker { display: none; }
+details.test-case > summary::before { content: "+"; font-family: var(--serif); color: var(--oak); margin-right: .5rem; }
+details.test-case[open] > summary::before { content: "\2212"; }
+details.test-case > summary .h3 { flex: 1; }
+details.test-case .tc-n { color: var(--muted); font-size: .875rem; white-space: nowrap; }
+details.test-case[open] { padding-bottom: 1.5rem; }
+details.test-case .checks { margin-top: .75rem; }
+.checks + .checks, .tested .checks + .scenario { margin-top: 1.5rem; }

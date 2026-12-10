@@ -86,8 +86,8 @@ def _start(book, w, extra=None):
     base = [("Check the Tax Tables", "Tax Tables holds the federal brackets, payroll rates and a column for each "
                                      f"{'province' if book.region['key'] == 'CA' else 'state'}. They are example "
                                      "values: update them each year."),
-            ("Read the result", "Results recalculate instantly. Everything is an estimate for planning, "
-                                "not payroll-exact.")]
+            ("Read the result", "Results recalculate instantly. Estimates for planning; "
+                                "your pay stub is the final word.")]
     book.build_start((steps + base)[:4])
 
 
@@ -126,7 +126,7 @@ def _standard(book):
     book.label(ws, r + 1, 5, "Combined marginal income-tax rate")
     book.calc(ws, r + 1, 7, f"=(({tm.income_tax('($G$12+100)')})-({tm.income_tax('$G$12')}))/100", book.pct)
     book.kpi(ws, end + 2, 2, f"Take-home per {w['pay'].lower()}", f"=F{net_r}", book.cur, span=1)
-    book.note(ws, end + 5, 2, "An estimate for planning, not payroll-exact. Credits other than the basic "
+    book.note(ws, end + 5, 2, "Estimates for planning; your pay stub is the final word. Credits other than the basic "
                               "amounts are not modelled.")
     pr = r + 4
     book.header(ws, pr, 5, ["Where your pay goes", "", "Per year"])

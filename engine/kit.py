@@ -44,7 +44,7 @@ ALLOWED_FUNCTIONS = {
     "IF", "IFERROR", "AND", "OR", "NOT", "INDEX", "MATCH", "EOMONTH", "EDATE", "DATE", "YEAR",
     "MONTH", "DAY", "TODAY", "WEEKDAY", "PMT", "IPMT", "PPMT", "FV", "PV", "NPER", "RATE", "LN",
     "POWER", "INT", "MOD", "LEFT", "RIGHT", "LEN", "UPPER", "ISNUMBER", "ISBLANK", "CEILING", "FLOOR",
-    "LARGE", "SMALL", "ROW", "COLUMN", "RANK", "NA", "VLOOKUP", "MEDIAN", "SQRT", "EXP", "ROWS", "COLUMNS", "N",
+    "LARGE", "SMALL", "ROW", "COLUMN", "RANK", "NA", "VLOOKUP", "MEDIAN", "SQRT", "EXP", "ROWS", "COLUMNS", "N", "TEXT",
 }
 
 

@@ -65,9 +65,32 @@ def build(book: Book):
     return _multi(book, method)
 
 
+FLAGSHIP = {  # the published worked example (journal + /testing.html) is what the flagship opens with
+    "debt-snowball-avalanche-planner": [("Furniture plan", 1500, 0.099, 50, ""), ("Credit card", 7000, 0.2299, 175, ""),
+                                        ("Line of credit", 4000, 0.085, 100, "")],
+}
+COUPLE = [("Visa", 5200, 0.2199, 156, "Alex"), ("Car loan", 16400, 0.0699, 410, "Jordan"),
+          ("Student loan", 21000, 0.055, 230, "Jordan"), ("Line of credit", 6800, 0.095, 140, "Joint"),
+          ("Store card", 900, 0.2999, 35, "Alex")]
+
+
+def varied(book, rows):
+    """Seeded per slug: scale balances and minimums, keep rates, sometimes drop a debt, so clones differ."""
+    rng = __import__("random").Random(book.slug + ":debts")
+    out = []
+    for (n, bal, apr, mn, note) in rows:
+        k = rng.uniform(0.6, 1.4)
+        out.append((n, round(bal * k, -1), apr, max(25, round(mn * k / 5) * 5), note))
+    if len(out) > 3 and rng.random() < 0.6:
+        out.pop(rng.randrange(len(out)))
+    return out
+
+
 def _multi(book, method):
     reg = book.region
-    debts = themed(book) or [d + ("",) for d in SAMPLE.get(reg["key"], SAMPLE["US"])]
+    couple = "couple" in book.slug
+    debts = FLAGSHIP.get(book.slug) or (COUPLE if couple else None) or themed(book) or \
+        varied(book, [d + ("",) for d in SAMPLE.get(reg["key"], SAMPLE["US"])])
     custom = "custom" in str(book.params.get("method", "")).lower()
     if custom:
         label = "Custom"
@@ -87,7 +110,7 @@ def _multi(book, method):
     book.note(ws, 7, 4, "Snowball = smallest balance first. Avalanche = highest rate first. Custom = your order "
                         "(column 'Your order').")
     book.label(ws, 8, 2, "Extra payment each month")
-    book.inp(ws, 8, 3, 250, book.cur)
+    book.inp(ws, 8, 3, 275 if book.slug in FLAGSHIP else 250, book.cur)
     book.label(ws, 9, 2, "First payment month")
     book.inp(ws, 9, 3, book.anchor, book.month)
     book.label(ws, 10, 2, "Total monthly budget", bold=True)
@@ -108,7 +131,9 @@ def _multi(book, method):
         book.calc(ws, r, 6, f'=IF(B{r}="","",C{r}*D{r}/12)', book.cur)
         ws.cell(r, 12, f'=IF(B{r}="","",IF(C{r}<=0,"",IF($C$7="Avalanche",-D{r},IF($C$7="Custom",'
                        f'IF(ISNUMBER(N{r}),N{r},100)+C{r}/1E9,C{r}))))')
-        book.inp(ws, r, 13, d[4] if d[4] else None)
+        book.inp(ws, r, 13, None if couple else (d[4] if d[4] else None))
+        if couple:
+            book.inp(ws, r, 15, d[4] if d[0] else None, align="center")
         book.inp(ws, r, 14, (i + 1) if (custom and d[0]) else None, "0", align="center")
         book.calc(ws, r, 7, f'=IF(L{r}="","",COUNTIF($L${r0}:$L${rN},"<"&L{r})+COUNTIF($L${r0}:L{r},L{r}))',
                   align="center")
@@ -122,6 +147,23 @@ def _multi(book, method):
     ws.column_dimensions["M"].width = 34
     ws.column_dimensions["N"].width = 10
     book.header(ws, 13, 13, ["Notes / due dates", "Your order"])
+    if couple:
+        book.header(ws, 13, 15, ["Whose debt"])
+        ws.column_dimensions["O"].width = 14
+        ws.column_dimensions["Q"].width = 16
+        ws.column_dimensions["R"].width = 14
+        ws.column_dimensions["S"].width = 14
+        book.section(ws, 6, 17, "Two partners", 3)
+        book.input_block(ws, 7, 17, [("Partner 1", "Alex", None), ("Partner 2", "Jordan", None),
+                                     ("Shared debts label", "Joint", None)])
+        book.dv_list(ws, f"O{r0}:O{rN}", "$R$7:$R$9")
+        book.header(ws, 13, 17, ["Whose", "Balance", "Minimums"])
+        for i, who in enumerate(("R7", "R8", "R9")):
+            rr = 14 + i
+            book.calc(ws, rr, 17, f"={who}")
+            book.calc(ws, rr, 18, f"=SUMIF($O${r0}:$O${rN},Q{rr},$C${r0}:$C${rN})", book.cur)
+            book.calc(ws, rr, 19, f"=SUMIF($O${r0}:$O${rN},Q{rr},$E${r0}:$E${rN})", book.cur)
+        book.note(ws, 17, 17, "One plan for the household: the order and payoff dates cover every debt.")
     book.label(ws, rN + 1, 2, "Total", bold=True)
     book.total(ws, rN + 1, 3, f"=SUM(C{r0}:C{rN})", book.cur)
     book.total(ws, rN + 1, 5, f"=SUM(E{r0}:E{rN})", book.cur)
@@ -264,7 +306,16 @@ def _single(book):
     reg = book.region
     L, S, D = "Loan", "Schedule", "Dashboard"
     nm = book.name.lower()
-    if "car" in nm or "auto" in nm:
+    dt_ = str(book.params.get("debt_type") or "")
+    SINGLE = {"heloc": ("Home equity line of credit", 48000, 0.0745, 520, 200),
+              "line-of-credit": ("Line of credit", 12500, 0.0945, 250, 150),
+              "tuition": ("Tuition instalment plan", 7400, 0.069, 640, 120),
+              "balance-transfer": ("Balance transfer card", 8600, 0.0399, 360, 140),
+              "rv-boat": ("RV loan", 62000, 0.0849, 690, 150)}
+    hit = next((v for k, v in SINGLE.items() if k in dt_ or k in book.slug), None)
+    if hit:
+        sample = hit
+    elif "car" in nm or "auto" in nm:
         sample = ("Car loan", 24500, 0.0699, 485, 100)
     elif "student" in nm:
         sample = ("Student loan", 32000, 0.055, 350, 150)

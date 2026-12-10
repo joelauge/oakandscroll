@@ -39,19 +39,17 @@ def target_for(name):
 def build(book: Book):
     p = book.params
     goals = as_list(p.get("goals"), default_goals(book.region))[:GOAL_ROWS]
-    challenge = pick(p.get("challenge_type") or p.get("challenge"),
-                     ["none", "52_week", "100_envelope", "no_spend"], "none")
-    raw = str(p.get("challenge_type") or "").lower()
-    direction, weeks_label = "Ascending", "52-Week"
-    if raw.startswith("52") or raw in ("multi", "round_up"):
-        challenge = "52_week"
-    elif raw.startswith("100") or raw in ("dice_or_grid", "365_day_penny"):
-        challenge = "100_envelope"
-    elif raw.startswith("reverse"):
-        challenge, direction = "52_week", "Descending"
-    elif raw in ("fixed_amount", "26_biweekly"):
-        challenge, direction = "52_week", "Fixed"
-    book._challenge_direction = direction
+    from archetypes import challenges as CH_
+    cspec = CH_.spec_for(book)
+    # goal rows that a challenge sheet sizes: {goal index: python total}
+    linked = {}
+    if cspec and cspec["kind"] == "pack":
+        for i, (t, s_) in enumerate(CH_.pack_specs()):
+            if CH_.py_total(s_):
+                linked[i] = CH_.py_total(s_)
+        goals = [t + " Challenge" for t, _ in CH_.pack_specs()]
+    elif cspec and CH_.py_total(cspec):
+        linked[0] = CH_.py_total(cspec)
     rng = book.rng
     G, C, D = "Goals", "Contributions", "Dashboard"
 
@@ -70,8 +68,8 @@ def build(book: Book):
     for i in range(GOAL_ROWS):
         r = g0 + i
         has = i < len(goals)
-        tgt = target_for(goals[i]) if has else None
-        start = round(tgt * rng.uniform(0.05, 0.35), -1) if has else None
+        tgt = (linked[i] if i in linked else target_for(goals[i])) if has else None
+        start = (0 if i in linked else round(tgt * rng.uniform(0.05, 0.35), -1)) if has else None
         months = rng.choice([8, 12, 18, 24, 36]) if has else None
         tdate = dt.date(book.anchor.year + (book.anchor.month - 1 + months) // 12,
                         (book.anchor.month - 1 + months) % 12 + 1, 1) if has else None
@@ -161,128 +159,16 @@ def build(book: Book):
     extra = savings_extras.extras(book, g0)
     if extra:
         steps = [steps[0]] + extra[:1] + steps[2:]
-    if challenge != "none":
-        _challenge(book, challenge)
-        steps[3] = ("Play the challenge", "Mark each completed step on the Challenge sheet with ✓ "
-                                          "and watch the total grow.")
+    if cspec:
+        built = CH_.build(book, cspec)
+        steps[3] = built[-1]["step"] if cspec["kind"] == "pack" else built[0]["step"]
+        for i, o in enumerate(built):
+            gi = i if cspec["kind"] == "pack" else 0
+            if o.get("total") and gi in linked:
+                book.inp(ws, g0 + gi, 3, f"={o['total']}", book.cur0)
+        if linked:
+            book.note(ws, gN + 4, 2, "A challenge goal's target is linked to its challenge sheet total; type over it "
+                                     "to set your own.")
     book.build_start(steps)
     return book
 
-
-def _challenge(book, kind):
-    rng = book.rng
-    CH = "Challenge"
-    if kind == "52_week":
-        ws = book.sheet(CH, "52-Week Savings Challenge", "Save a little more each week",
-                        desc="Week-by-week challenge. Mark ✓ when you make each deposit.",
-                        widths=[8, 14, 12, 10, 14, 3, 26, 14], ncols=9)
-        book.input_block(ws, 6, 7, [("Starting amount (week 1)", 50 if getattr(book, "_challenge_direction", "") == "Fixed" else 5,
-                                     book.cur),
-                                    ("Direction", getattr(book, "_challenge_direction", "Ascending"), None),
-                                    ("Challenge start", book.anchor, book.date)])
-        ws.column_dimensions["G"].width = 26
-        book.dv_list(ws, "H7", ["Ascending", "Descending", "Fixed"], strict=True)
-        book.header(ws, 6, 2, ["Week", "Week of", "Deposit", "Done", "Saved to date"])
-        for i in range(52):
-            r = 7 + i
-            book.calc(ws, r, 2, i + 1, align="center")
-            book.calc(ws, r, 3, f"=$H$8+7*(B{r}-1)", book.date)
-            book.calc(ws, r, 4, f'=$H$6*IF($H$7="Descending",53-B{r},IF($H$7="Fixed",1,B{r}))', book.cur)
-            book.inp(ws, r, 5, "✓" if i < 9 else None, align="center")
-            book.calc(ws, r, 6, f'=SUMIF($E$7:E{r},"✓",$D$7:D{r})', book.cur)
-        book.dv_list(ws, "E7:E58", ["✓"])
-        book.cf_expr(ws, "B7:F58", '$E7="✓"', MOSS, "E3EBE3")
-        book.kpi(ws, 11, 7, "Challenge total", "=SUM(D7:D58)", book.cur0)
-        book.kpi(ws, 14, 7, "Saved so far", "=SUMIF(E7:E58,\"✓\",D7:D58)", book.cur0)
-        book.kpi(ws, 17, 7, "Weeks done", "=COUNTIF(E7:E58,\"✓\")&\" / 52\"", None)
-        ws.freeze_panes = "A7"
-        book.line_chart(ws, "G21", Reference(ws, min_col=2, min_row=7, max_row=58),
-                        [(ws, 6, 6, 58)], "Saved to date", w=12, h=7, colors=[MOSS],
-                        numfmt=book.cur0)
-    elif kind == "100_envelope":
-        ws = book.sheet(CH, "100 Envelope Challenge", "Pick an envelope, deposit its number",
-                        desc="100 envelopes: fill each one and mark it ✓.",
-                        widths=[7, 4] * 10 + [3, 22], ncols=22)
-        book.label(ws, 6, 2, "Amount per envelope number", size=9, color=OAK)
-        book.inp(ws, 6, 8, 1, book.cur)
-        book.inp(ws, 6, 9)
-        ws.merge_cells("H6:I6")
-        ws.merge_cells("B6:F6")
-        for rr in range(10):
-            for cc in range(10):
-                n = rr * 10 + cc + 1
-                r, c = 8 + rr * 2, 2 + cc * 2
-                amt = ws.cell(r, c, f"={n}*$H$6")
-                amt.number_format = '"$"#,##0' if book.region["symbol"] == "$" else book.cur0
-                amt.font = font(11, serif=True)
-                amt.alignment = Alignment(horizontal="center", vertical="center")
-                amt.border = __import__("openpyxl").styles.Border(
-                    left=__import__("openpyxl").styles.Side(style="thin", color=LINE),
-                    top=__import__("openpyxl").styles.Side(style="thin", color=LINE),
-                    bottom=__import__("openpyxl").styles.Side(style="thin", color=LINE))
-                lab = ws.cell(r + 1, c, f"#{n}")
-                lab.font = font(7, color="9A917F")
-                lab.alignment = Alignment(horizontal="center")
-                book.inp(ws, r, c + 1, "✓" if rng.random() < 0.22 else None, align="center")
-                book.cf_expr(ws, f"{CL(c)}{r}", f'{CL(c + 1)}{r}="✓"', MOSS, "E3EBE3", True)
-            ws.row_dimensions[8 + rr * 2].height = 24
-            ws.row_dimensions[9 + rr * 2].height = 11
-        marks = "C8:U27"
-        amts = "B8:T27"
-        book.dv_list(ws, marks, ["✓"])
-        book.kpi(ws, 7, 23, "Challenge total", "=SUMIF(B8:T27,\">0\")", book.cur0, span=1)
-        book.kpi(ws, 11, 23, "Saved so far", f'=SUMIF({marks},"✓",{amts})', book.cur0, span=1)
-        book.kpi(ws, 15, 23, "Envelopes filled", f'=COUNTIF({marks},"✓")&" / 100"', None, span=1)
-        book.kpi(ws, 19, 23, "Progress", "=W12/W8", book.pct0, span=1)
-        for rr in range(10):
-            ws.row_dimensions[8 + rr * 2].height = 26
-            ws.row_dimensions[9 + rr * 2].height = 13
-        ws.column_dimensions["W"].width = 22
-    else:  # no_spend
-        ws = book.sheet(CH, "No-Spend Challenge", "Mark each day you spend nothing extra",
-                        desc="A month calendar: ✓ for a no-spend day, ✗ if you spent.",
-                        widths=[14] * 7 + [3, 26, 14], ncols=10)
-        book.input_block(ws, 6, 9, [("Challenge month", book.anchor, book.month),
-                                    ("Typical daily spend", 35, book.cur)])
-        days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-        book.header(ws, 8, 2, days, height=20)
-        for w in range(6):
-            for d in range(7):
-                r, c = 9 + w * 2, 2 + d
-                off = w * 7 + d
-                cell = ws.cell(r, c, f'=IF(MONTH($J$6-WEEKDAY($J$6)+1+{off})=MONTH($J$6),'
-                                     f'$J$6-WEEKDAY($J$6)+1+{off},"")')
-                cell.number_format = "d"
-                cell.font = font(9, color=OAK)
-                cell.alignment = Alignment(horizontal="left", vertical="top", indent=1)
-                mark = None
-                a0 = book.anchor.replace(day=1)
-                first_sun = a0 - dt.timedelta(days=(a0.weekday() + 1) % 7)
-                day = first_sun + dt.timedelta(days=off)
-                if day.month == a0.month and day.day <= 20:
-                    mark = "✓" if rng.random() < 0.7 else "✗"
-                book.inp(ws, r + 1, c, mark, align="center")
-                ws.cell(r + 1, c).font = font(16, serif=True)
-            ws.row_dimensions[9 + w * 2].height = 16
-            ws.row_dimensions[10 + w * 2].height = 30
-        grid = "B10:H20"
-        book.cf_expr(ws, "B9:H20", 'B9="✓"', MOSS, MOSS_TINT, True)
-        book.cf_expr(ws, "B9:H20", 'B9="✗"', CLAY, CLAY_TINT, True)
-        book.dv_list(ws, "B10:H20", ["✓", "✗"])
-        book.kpi(ws, 9, 9, "No-spend days", f'=COUNTIF({grid},"✓")', book.num)
-        book.kpi(ws, 12, 9, "Spend days", f'=COUNTIF({grid},"✗")', book.num)
-        book.kpi(ws, 15, 9, "Estimated saved", "=I10*J7", book.cur0)
-        book.kpi(ws, 18, 9, "Success rate", '=IF(I10+I13=0,0,I10/(I10+I13))', book.pct0)
-        # year log
-        book.header(ws, 23, 2, ["Month", "No-spend days", "Saved"])
-        for m in range(12):
-            r = 24 + m
-            book.calc(ws, r, 2, f"=DATE(YEAR($J$6),{m + 1},1)", book.month)
-            book.inp(ws, r, 3, (book.rng.randint(8, 18) if m < 1 else None), book.num)
-            book.calc(ws, r, 4, f'=IF(C{r}="","",C{r}*$J$7)', book.cur0)
-        book.total(ws, 36, 2, "Year")
-        book.total(ws, 36, 3, "=SUM(C24:C35)", book.num)
-        book.total(ws, 36, 4, "=SUM(D24:D35)", book.cur0)
-        book.bar_chart(ws, "F23", Reference(ws, min_col=2, min_row=24, max_row=35),
-                       [(ws, 3, 23, 35)], "No-spend days by month", w=14, h=7, colors=[MOSS])
-        book.note(ws, 22, 2, "Copy each month's total from the calendar into this table.")

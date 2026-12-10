@@ -67,6 +67,7 @@ def _amortization(book):
     yrs = 6 if car else (25 if ca else 30)
     rate = 0.0699 if car else (0.0479 if ca else 0.0625)
     comp_default = "Semi-annual (Canadian)" if (ca and not car) else "Monthly"
+    prepay = bool(book.params.get("prepayment"))
     a, end = _inputs(book, ws, [
         ("amt", "Loan amount", amt, book.cur0),
         ("rate", "Interest rate (annual)", rate, "0.00%"),
@@ -75,22 +76,33 @@ def _amortization(book):
         ("comp", "Interest compounding", comp_default, None, ["Monthly", "Semi-annual (Canadian)"]),
         ("start", "First payment date", book.anchor, book.date),
         ("extra", "Extra payment each period", 100 if not car else 50, book.cur),
-    ])
+    ] + ([
+        ("lump", "Lump sum on each anniversary", 10000, book.cur0),
+        ("inc", "Increase regular payment by", 0.10, book.pct0),
+        ("lim", "Lender's yearly prepayment limit (% of original amount)", 0.15, book.pct0),
+    ] if prepay else []))
     book.note(ws, end, 2, "Canadian fixed-rate mortgages compound semi-annually by law; most other "
                           "loans compound monthly.")
     S = "Schedule"
     pr = f"IF({a['comp']}=\"Monthly\",{a['rate']}/{a['ppy']},(1+{a['rate']}/2)^(2/{a['ppy']})-1)"
     res = _results(book, ws, [
         ("pr", "Interest rate per payment", f"={pr}", "0.0000%"),
-        ("pmt", "Regular payment", f"=PMT(F7,{a['yrs']}*{a['ppy']},-{a['amt']})", book.cur),
+        ("pmt", "Regular payment", f"=PMT(F7,{a['yrs']}*{a['ppy']},-{a['amt']})" + (f"*(1+{a['inc']})" if prepay else ""),
+         book.cur),
         ("n", "Payments to pay off", f'=IFERROR(MATCH(0,{RNG(S, 8, 7, 8, 1046)},0),"40+ yrs")', book.num),
         ("payoff", "Payoff date", f'=IFERROR(INDEX({RNG(S, 3, 7, 3, 1046)},F9),"—")', book.date),
         ("int", "Total interest", f"=SUM({RNG(S, 6, 7, 6, 1046)})", book.cur0),
         ("paid", "Total paid", f"={a['amt']}+F11", book.cur0),
-        ("base", "Interest with no extra payments", f"=F8*{a['yrs']}*{a['ppy']}-{a['amt']}", book.cur0),
+        ("base", "Interest with no extra payments", f"=PMT(F7,{a['yrs']}*{a['ppy']},-{a['amt']})*{a['yrs']}*{a['ppy']}-{a['amt']}", book.cur0),
         ("saved", "Interest saved by paying extra", "=MAX(0,F13-F11)", book.cur0),
     ])
     book.cf_cell(ws, "F14", "greaterThan", [0], MOSS, MOSS_TINT, True)
+    if prepay:
+        book.label(ws, 15, 5, "Prepaid in year 1 vs your limit")
+        book.calc(ws, 15, 6, f'=IF(SUMIFS({RNG(S, 7, 7, 7, 1046)},{RNG(S, 10, 7, 10, 1046)},1)+'
+                             f'(F8-PMT(F7,{a["yrs"]}*{a["ppy"]},-{a["amt"]}))*{a["ppy"]}<={a["lim"]}*{a["amt"]},'
+                             f'"Within limit","Over limit")')
+        book.cf_status(ws, "F15", "F15", good=("Within limit",), bad=("Over limit",))
     book.kpi(ws, 17, 5, "Your payment", "=F8+" + a["extra"], book.cur, span=1)
     book.kpi(ws, 17, 6, "Debt-free", "=F10", book.month, span=2)
 
@@ -110,7 +122,8 @@ def _amortization(book):
                             f'{C("start")}+(B{r}-1)*ROUND(365/{C("ppy")},0)))', book.date, border=False)
         book.calc(sc, r, 6, f"=IF({prev}<=0,0,ROUND({prev}*{R('Calculator', 6, 7)},2))", zfmt, border=False)
         book.calc(sc, r, 4, f"=IF({prev}<=0,0,MIN({R('Calculator', 6, 8)},{prev}+F{r}))", zfmt, border=False)
-        book.calc(sc, r, 7, f"=IF({prev}<=0,0,MIN({C('extra')},{prev}+F{r}-D{r}))", zfmt, border=False)
+        lump = f"+IF(MOD(B{r},{C('ppy')})=0,{C('lump')},0)" if prepay else ""
+        book.calc(sc, r, 7, f"=IF({prev}<=0,0,MIN({C('extra')}{lump},{prev}+F{r}-D{r}))", zfmt, border=False)
         book.calc(sc, r, 5, f"=D{r}+G{r}-F{r}", zfmt, border=False)
         book.calc(sc, r, 8, f"=IF({prev}<=0,0,ROUND({prev}-E{r},2))", zfmt, border=False, bold=True)
         book.calc(sc, r, 9, f"=F{r}" if i == 0 else f"=I{r - 1}+F{r}", zfmt, border=False)
@@ -156,6 +169,22 @@ def _compound_growth(book):
         ("yrs", "Years to grow", yrs, book.num),
         ("inf", "Inflation (for today's-dollars view)", 0.025, "0.0%"),
     ])
+    acct = str(book.params.get("account") or "").strip()
+    if acct in ("TFSA", "HSA", "RRSP", "Roth IRA", "IRA", "FHSA"):
+        lim = {"TFSA": 7000, "HSA": 4400, "RRSP": 32490, "Roth IRA": 7000, "IRA": 7000, "FHSA": 8000}[acct]
+        r0 = int(end) + 1 if str(end).isdigit() else 15
+        book.section(ws, r0, 2, f"{acct} contribution limit", 2)
+        book.label(ws, r0 + 1, 2, f"Your {acct} limit this year")
+        book.inp(ws, r0 + 1, 3, lim, book.cur0)
+        book.label(ws, r0 + 2, 2, "Year-1 contributions")
+        book.calc(ws, r0 + 2, 3, f"={a['mon']}*12", book.cur0)
+        book.label(ws, r0 + 3, 2, "Within your limit?", bold=True)
+        book.calc(ws, r0 + 3, 3, f'=IF(C{r0 + 2}<=C{r0 + 1},"Yes","Over by "&TEXT(C{r0 + 2}-C{r0 + 1},"#,##0"))',
+                  bold=True)
+        book.cf_expr(ws, f"C{r0 + 3}", f'C{r0 + 3}="Yes"', MOSS, MOSS_TINT, True)
+        book.cf_expr(ws, f"C{r0 + 3}", f'C{r0 + 3}<>"Yes"', CLAY, CLAY_TINT, True)
+        book.note(ws, r0 + 4, 2, f"Type your own {acct} limit: it changes by year and by situation. "
+                                 "Growth inside the account is not taxed.")
     P = "Projection"
     pr = book.sheet(P, "Year-by-Year Projection", "Contributions vs growth",
                     desc="Year-by-year balance, split into what you put in and what it earned.",
@@ -188,7 +217,7 @@ def _compound_growth(book):
     ])
     book.kpi(ws, 15, 5, "In " + str(yrs) + " years (edit above)", "=F7", book.cur0, span=2)
     book.label(ws, 15, 5, "YOUR BALANCE AT THE END", size=8, bold=True, color=OAK)
-    book.bar_chart(ws, "B17", Reference(pr, min_col=2, min_row=8, max_row=7 + yrs),
+    book.bar_chart(ws, "B20" if acct in ("TFSA", "HSA", "RRSP", "Roth IRA", "IRA", "FHSA") else "B17", Reference(pr, min_col=2, min_row=8, max_row=7 + yrs),
                    [(pr, 4, 6, 7 + yrs), (pr, 5, 6, 7 + yrs)], "Contributions vs growth", w=24, h=9,
                    stacked=True, colors=["C9BBA0", MOSS], numfmt=book.cur0)
     book.build_start([
@@ -355,12 +384,14 @@ def _rent_vs_buy(book):
                            "Buy ahead?"])
     Cc = lambda k: R("Calculator", 3, int(a[k].split("$")[2]))
     loan = f"({Cc('price')}*(1-{Cc('down')}))"
-    pmt = f"PMT({Cc('rate')}/12,{Cc('amort')}*12,-{loan})"
+    # Canadian fixed-rate mortgages compound semi-annually (Interest Act); others monthly
+    mr = f"((1+{Cc('rate')}/2)^(1/6)-1)" if ca else f"{Cc('rate')}/12"
+    pmt = f"PMT({mr},{Cc('amort')}*12,-{loan})"
     for y in range(1, 31):
         r = 6 + y
         book.calc(pr, r, 2, y, align="center")
         book.calc(pr, r, 3, f"={Cc('price')}*(1+{Cc('app')})^B{r}", book.cur0)
-        book.calc(pr, r, 4, f"=IF(B{r}*12>={Cc('amort')}*12,0,-FV({Cc('rate')}/12,B{r}*12,-{pmt},{loan}))",
+        book.calc(pr, r, 4, f"=IF(B{r}*12>={Cc('amort')}*12,0,-FV({mr},B{r}*12,-{pmt},{loan}))",
                   book.cur0)
         prevval = f"{Cc('price')}*(1+{Cc('app')})^(B{r}-1)"
         book.calc(pr, r, 5, f"=IF(B{r}<={Cc('amort')},{pmt}*12,0)+{prevval}*({Cc('tax')}+{Cc('maint')})"
@@ -396,7 +427,8 @@ def _rent_vs_buy(book):
         ("Set your horizon", "How many years will you stay? Investments earn the return you set."),
         ("Read the verdict", "Compare net worth either way, and the year buying pulls ahead."),
     ], tips=[("Method", "Whichever path costs less each year invests the difference. The renter "
-                        "also invests the down payment and closing costs on day one.")])
+                        "also invests the down payment and closing costs on day one.")]
+       + ([("Compounding", "The mortgage compounds semi-annually, as Canadian fixed-rate mortgages do.")] if ca else []))
 
 
 # ------------------------------------------------------------------ loan compare
@@ -406,15 +438,21 @@ def _loan_compare(book):
                     widths=[30, 17, 17, 17, 17, 3, 16], ncols=10)
     offers = [("Credit union", 30000, 0.0649, 60, 0), ("Big bank", 30000, 0.0599, 60, 495),
               ("Dealer financing", 30000, 0.0399, 72, 895), ("Online lender", 30000, 0.0749, 48, 0)]
+    nm = book.name.lower()
+    ca_mort = book.region["key"] == "CA" and "mortgage" in nm and "variable" not in nm
+    if "mortgage" in nm:
+        offers = [("Current lender renewal", 412000, 0.0479, 264, 0), ("Big bank switch", 412000, 0.0449, 264, 250),
+                  ("Credit union", 412000, 0.0459, 264, 0), ("Mortgage broker", 412000, 0.0429, 264, 600)]
+    rate_expr = "((1+{c}9/2)^(1/6)-1)" if ca_mort else "{c}9/12"
     book.header(ws, 6, 2, ["", "Offer A", "Offer B", "Offer C", "Offer D"])
     ins = [("Lender", None), ("Loan amount", book.cur0), ("Interest rate (APR)", "0.00%"),
-           ("Term (months)", book.num), ("Upfront fees", book.cur0)]
+           ("Amortization left (months)" if "mortgage" in nm else "Term (months)", book.num), ("Upfront fees", book.cur0)]
     for i, (lab, fmt) in enumerate(ins):
         r = 7 + i
         book.label(ws, r, 2, lab)
         for j, off in enumerate(offers):
             book.inp(ws, r, 3 + j, off[i], fmt, align="right" if i else "center", bold=(i == 0))
-    calc_rows = [("Monthly payment", "=IFERROR(PMT({c}9/12,{c}10,-{c}8),0)", book.cur),
+    calc_rows = [("Monthly payment", "=IFERROR(PMT(" + rate_expr + ",{c}10,-{c}8),0)", book.cur),
                  ("Total of payments", "={c}12*{c}10", book.cur0),
                  ("Total interest", "={c}13-{c}8", book.cur0),
                  ("True cost (interest + fees)", "={c}14+{c}11", book.cur0),
@@ -431,7 +469,8 @@ def _loan_compare(book):
     book.cf_expr(ws, "C6:F6", "C15=MIN($C$15:$F$15)", MOSS, MOSS_TINT, True)
     book.label(ws, 19, 2, "Best offer", bold=True, serif=True)
     book.calc(ws, 19, 3, "=INDEX(C7:F7,MATCH(MIN(C15:F15),C15:F15,0))", bold=True, color=MOSS, size=12)
-    book.note(ws, 20, 2, "Best = lowest true cost. A lower payment over a longer term can cost more.")
+    book.note(ws, 20, 2, "Best = lowest true cost. A lower payment over a longer term can cost more."
+                         + (" Payments use semi-annual compounding, as Canadian fixed-rate mortgages do." if ca_mort else ""))
     book.bar_chart(ws, "B22", Reference(ws, min_col=3, max_col=6, min_row=7), [],
                    "True cost: interest + fees", w=20, h=8.5, stacked=True, numfmt=book.cur0)
     ch = ws._charts[-1]
@@ -734,7 +773,7 @@ def _paycheck(book):
     book.label(ws, 19, 5, "Federal marginal rate")
     book.calc(ws, 19, 7, f"=INDEX({rt},MATCH({taxable.replace('G9', '$G$9')},{lo},1))", book.pct)
     book.kpi(ws, 15, 2, "Take-home per pay", "=F16", book.cur, span=1)
-    book.note(ws, 17, 2, "An estimate for planning, not payroll-exact. Credits and other "
+    book.note(ws, 17, 2, "Estimates for planning; your pay stub is the final word. Credits and other "
                          "deductions vary.")
     # where it goes (for chart)
     book.header(ws, 22, 5, ["Where your pay goes", "", "Per year"])

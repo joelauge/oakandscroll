@@ -13,3 +13,5 @@ for _name in ("ladder", "fee_impact", "rental_deal"):
     register(_name, "invest_extra", _name)
 register("pay_log", "logs", "pay_log")
 register("expense_split", "logs", "expense_split")
+for _name in ("arrears", "overdraft_exit", "title_loan_exit", "timeshare_exit"):
+    register(_name, "arrears", _name)

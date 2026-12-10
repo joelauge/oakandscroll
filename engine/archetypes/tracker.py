@@ -255,6 +255,12 @@ def build(book: Book):
         book.kpi(ws, 6, 9, "Month to review", None, book.month, span=2)
         book.inp(ws, 7, 9, book.anchor, book.month)
 
+    ri = next((i for i, c in enumerate(cols) if c.lower().startswith("reimburs")), None)
+    if ri is not None and valR:
+        reimR = RNG(LOG, 2 + ri, r0, 2 + ri, rN)
+        acct = "HSA" if "hsa" in nm else "FSA" if "fsa" in nm else ""
+        book.kpi(ws, 9, 2, "Not yet reimbursed" + (f" from {acct}" if acct else ""), f'=SUMIF({reimR},"No",{valR})', book.cur0)
+        book.kpi(ws, 9, 4, "Already reimbursed", f'=SUMIF({reimR},"Yes",{valR})', book.cur0)
     h = 26
     track_month = dateR is not None and valR is not None and not (key == "mileage")
     hdr = ["Category", "Entries", vlabel, "Share"]
