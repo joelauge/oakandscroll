@@ -26,7 +26,7 @@
       if (pop) {
         var top = items.slice(0, 3);
         pop.innerHTML = top.map(function (it) { return OS.card(it); }).join("");
-        OS.hydrateCards(pop, top);
+        OS.hydrateCards(pop);
       }
     }).catch(function () {
       if (redirecting) redirecting.hidden = true;

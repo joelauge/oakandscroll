@@ -1,0 +1,3499 @@
+{
+ "run_at": "2026-12-10T03:27:09+00:00",
+ "engine": "LibreOffice headless recalculation",
+ "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
+ "templates": 67,
+ "cases": 74,
+ "checks": 362,
+ "failed": 0,
+ "results": [
+  {
+   "id": "c01",
+   "slug": "biweekly-paycheck-budget",
+   "scenario": "Biweekly classic budget starting 1 Jan 2027: income 4,000 + 1,000; plan rent 2,000, groceries 800, dining 400, savings 1,800; seven transactions in January and February.",
+   "checks": [
+    {
+     "label": "Total planned",
+     "ref": "Dashboard!D7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income received in the period",
+     "ref": "Dashboard!B7",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in the period",
+     "ref": "Dashboard!F7",
+     "expected": 2123.45,
+     "actual": 2123.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in plan",
+     "ref": "Dashboard!I7",
+     "expected": 2876.55,
+     "actual": 2876.55,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Groceries, actual in the period",
+     "ref": "Dashboard!E32",
+     "expected": 123.45,
+     "actual": 123.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Planned surplus (5,000 income minus 5,000 planned)",
+     "ref": "Setup!H9",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 1 income",
+     "ref": "Periods!E7",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 1 spent",
+     "ref": "Periods!F7",
+     "expected": 2123.45,
+     "actual": 2123.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 2 spent",
+     "ref": "Periods!F8",
+     "expected": 136.55,
+     "actual": 136.55,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c02",
+   "slug": "monthly-budget-spreadsheet",
+   "scenario": "Monthly classic budget starting 1 Jan 2027: income 4,000 + 1,000; plan rent 2,000, groceries 800, dining 400, savings 1,800; seven transactions in January and February.",
+   "checks": [
+    {
+     "label": "Total planned",
+     "ref": "Dashboard!D7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income received in the period",
+     "ref": "Dashboard!B7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in the period",
+     "ref": "Dashboard!F7",
+     "expected": 2260.0,
+     "actual": 2260,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in plan",
+     "ref": "Dashboard!I7",
+     "expected": 2740.0,
+     "actual": 2740,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Groceries, actual in the period",
+     "ref": "Dashboard!E32",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Planned surplus (5,000 income minus 5,000 planned)",
+     "ref": "Setup!H9",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in January",
+     "ref": "Year View!C8",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in February",
+     "ref": "Year View!D8",
+     "expected": 50.0,
+     "actual": 50,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c03",
+   "slug": "all-in-one-finance-planner",
+   "scenario": "Contents workbook of the bundle. Cash Flow Plan for 2027: take-home 5,000 a month; housing 2,000 and groceries 800 a month; travel 1,500 in July.",
+   "checks": [
+    {
+     "label": "January total out",
+     "ref": "Cash Flow Plan!C31",
+     "expected": 2800.0,
+     "actual": 2800,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "January surplus",
+     "ref": "Cash Flow Plan!C33",
+     "expected": 2200.0,
+     "actual": 2200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "July surplus (with travel)",
+     "ref": "Cash Flow Plan!I33",
+     "expected": 700.0,
+     "actual": 700,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year surplus",
+     "ref": "Cash Flow Plan!O33",
+     "expected": 24900.0,
+     "actual": 24900,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Running total, December",
+     "ref": "Cash Flow Plan!N34",
+     "expected": 24900.0,
+     "actual": 24900,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Goal progress (4,500 of 9,000)",
+     "ref": "Goals!F7",
+     "expected": 0.5,
+     "actual": 0.5,
+     "kind": "pct",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c04",
+   "slug": "debt-snowball-avalanche-planner",
+   "scenario": "Snowball: furniture 1,500 at 9.90%, card 7,000 at 22.99%, line of credit 4,000 at 8.50%; minimums 325 plus 275 extra = 600 a month (the journal example).",
+   "checks": [
+    {
+     "label": "Total debt today",
+     "ref": "Dashboard!B7",
+     "expected": 12500.0,
+     "actual": 12500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Monthly budget (minimums + extra)",
+     "ref": "Dashboard!D7",
+     "expected": 600.0,
+     "actual": 600,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Months to debt-free",
+     "ref": "Dashboard!F7",
+     "expected": 26,
+     "actual": 26,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Total interest (cents rounded monthly)",
+     "ref": "Dashboard!J7",
+     "expected": 2870.5,
+     "actual": 2870.5,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c05",
+   "slug": "debt-snowball-avalanche-planner",
+   "scenario": "Avalanche: furniture 1,500 at 9.90%, card 7,000 at 22.99%, line of credit 4,000 at 8.50%; minimums 325 plus 275 extra = 600 a month (the journal example).",
+   "checks": [
+    {
+     "label": "Total debt today",
+     "ref": "Dashboard!B7",
+     "expected": 12500.0,
+     "actual": 12500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Monthly budget (minimums + extra)",
+     "ref": "Dashboard!D7",
+     "expected": 600.0,
+     "actual": 600,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Months to debt-free",
+     "ref": "Dashboard!F7",
+     "expected": 25,
+     "actual": 25,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Total interest (cents rounded monthly)",
+     "ref": "Dashboard!J7",
+     "expected": 2090.49,
+     "actual": 2090.49,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c06",
+   "slug": "sinking-funds-tracker",
+   "scenario": "Car repairs: target 2,000, 500 already saved, due Dec 2027, 150 a month planned, deposits of 100 and 150. Annual fees: 600 of 600 saved. Today pinned to 15 Jan 2027.",
+   "checks": [
+    {
+     "label": "Car repairs, deposits logged",
+     "ref": "Goals!G9",
+     "expected": 250.0,
+     "actual": 250,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, saved",
+     "ref": "Goals!H9",
+     "expected": 750.0,
+     "actual": 750,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, progress",
+     "ref": "Goals!I9",
+     "expected": 0.375,
+     "actual": 0.375,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, months left",
+     "ref": "Goals!J9",
+     "expected": 11,
+     "actual": 11,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, needed per month",
+     "ref": "Goals!K9",
+     "expected": 113.63636363636364,
+     "actual": 113.636363636364,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, status",
+     "ref": "Goals!M9",
+     "expected": "On track",
+     "actual": "On track",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Annual fees, status",
+     "ref": "Goals!M10",
+     "expected": "Funded",
+     "actual": "Funded",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Saved so far, all goals",
+     "ref": "Dashboard!B7",
+     "expected": 1350.0,
+     "actual": 1350,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Overall progress",
+     "ref": "Dashboard!F7",
+     "expected": 0.5192307692307693,
+     "actual": 0.519230769230769,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Goals funded",
+     "ref": "Dashboard!H7",
+     "expected": "1 of 2",
+     "actual": "1 of 2",
+     "kind": "text",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c07",
+   "slug": "zero-based-budget",
+   "scenario": "Monthly zero-based budget starting 1 Jan 2027: income 4,000 + 1,000; plan rent 2,000, groceries 800, dining 400, savings 1,800; seven transactions in January and February.",
+   "checks": [
+    {
+     "label": "Total planned",
+     "ref": "Dashboard!D7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income received in the period",
+     "ref": "Dashboard!B7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in the period",
+     "ref": "Dashboard!F7",
+     "expected": 2260.0,
+     "actual": 2260,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in plan",
+     "ref": "Dashboard!I7",
+     "expected": 2740.0,
+     "actual": 2740,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Groceries, actual in the period",
+     "ref": "Dashboard!E32",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left to assign (income 5,000 minus 5,000 assigned)",
+     "ref": "Setup!H9",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Status line",
+     "ref": "Setup!G10",
+     "expected": "Every dollar has a job",
+     "actual": "Every dollar has a job",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in January",
+     "ref": "Year View!C8",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in February",
+     "ref": "Year View!D8",
+     "expected": 50.0,
+     "actual": 50,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c08",
+   "slug": "annual-budget-dashboard",
+   "scenario": "Annual classic budget starting 1 Jan 2027: income 4,000 + 1,000; plan rent 2,000, groceries 800, dining 400, savings 1,800; seven transactions in January and February.",
+   "checks": [
+    {
+     "label": "Total planned",
+     "ref": "Dashboard!D7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income received in the period",
+     "ref": "Dashboard!B7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in the period",
+     "ref": "Dashboard!F7",
+     "expected": 2310.0,
+     "actual": 2310,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in plan",
+     "ref": "Dashboard!I7",
+     "expected": 2690.0,
+     "actual": 2690,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Groceries, actual in the period",
+     "ref": "Dashboard!E32",
+     "expected": 250.0,
+     "actual": 250,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Planned surplus (5,000 income minus 5,000 planned)",
+     "ref": "Setup!H9",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in January",
+     "ref": "Year View!C8",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in February",
+     "ref": "Year View!D8",
+     "expected": 50.0,
+     "actual": 50,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c09",
+   "slug": "expense-tracker",
+   "scenario": "Three entries: 100.00 and 50.50 in January (first category), 30.25 in February (third category).",
+   "checks": [
+    {
+     "label": "Entries",
+     "ref": "Summary!B7",
+     "expected": 3,
+     "actual": 3,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Total amount",
+     "ref": "Summary!D7",
+     "expected": 180.75,
+     "actual": 180.75,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Average entry",
+     "ref": "Summary!F7",
+     "expected": 60.25,
+     "actual": 60.25,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "First category, all time",
+     "ref": "Summary!D27",
+     "expected": 150.5,
+     "actual": 150.5,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "First category, January",
+     "ref": "Summary!G27",
+     "expected": 150.5,
+     "actual": 150.5,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "January total",
+     "ref": "Summary!K27",
+     "expected": 150.5,
+     "actual": 150.5,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "February total",
+     "ref": "Summary!K28",
+     "expected": 30.25,
+     "actual": 30.25,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c10",
+   "slug": "net-worth-tracker",
+   "scenario": "January: cash 10,000, investments 50,000, mortgage 200,000. February: 11,000, 52,000, 199,000.",
+   "checks": [
+    {
+     "label": "Total assets, January",
+     "ref": "Balances!E39",
+     "expected": 60000.0,
+     "actual": 60000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Net worth, January",
+     "ref": "Balances!E41",
+     "expected": -140000.0,
+     "actual": -140000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Change vs last month, February",
+     "ref": "Balances!F42",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Latest month with data",
+     "ref": "Dashboard!C9",
+     "expected": 2,
+     "actual": 2,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Net worth, latest",
+     "ref": "Dashboard!B7",
+     "expected": -136000.0,
+     "actual": -136000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Change this year",
+     "ref": "Dashboard!I7",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c11",
+   "slug": "50-30-20-budget",
+   "scenario": "Monthly 50/30/20 budget starting 1 Jan 2027: income 4,000 + 1,000; plan rent 2,000, groceries 800, dining 400, savings 1,800; seven transactions in January and February.",
+   "checks": [
+    {
+     "label": "Total planned",
+     "ref": "Dashboard!D7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income received in the period",
+     "ref": "Dashboard!B7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in the period",
+     "ref": "Dashboard!F7",
+     "expected": 2260.0,
+     "actual": 2260,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in plan",
+     "ref": "Dashboard!I7",
+     "expected": 2740.0,
+     "actual": 2740,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Groceries, actual in the period",
+     "ref": "Dashboard!E32",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Needs target, 50% of 5,000",
+     "ref": "Setup!I8",
+     "expected": 2500.0,
+     "actual": 2500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Wants target, 30% of 5,000",
+     "ref": "Setup!I9",
+     "expected": 1500.0,
+     "actual": 1500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Savings & debt target, 20% of 5,000",
+     "ref": "Setup!I10",
+     "expected": 1000.0,
+     "actual": 1000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Needs planned (rent + groceries)",
+     "ref": "Setup!J8",
+     "expected": 2800.0,
+     "actual": 2800,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Wants planned (dining out)",
+     "ref": "Setup!J9",
+     "expected": 400.0,
+     "actual": 400,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in January",
+     "ref": "Year View!C8",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in February",
+     "ref": "Year View!D8",
+     "expected": 50.0,
+     "actual": 50,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c12",
+   "slug": "savings-goals-tracker",
+   "scenario": "Car repairs: target 2,000, 500 already saved, due Dec 2027, 150 a month planned, deposits of 100 and 150. Annual fees: 600 of 600 saved. Today pinned to 15 Jan 2027.",
+   "checks": [
+    {
+     "label": "Car repairs, deposits logged",
+     "ref": "Goals!G9",
+     "expected": 250.0,
+     "actual": 250,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, saved",
+     "ref": "Goals!H9",
+     "expected": 750.0,
+     "actual": 750,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, progress",
+     "ref": "Goals!I9",
+     "expected": 0.375,
+     "actual": 0.375,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, months left",
+     "ref": "Goals!J9",
+     "expected": 11,
+     "actual": 11,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, needed per month",
+     "ref": "Goals!K9",
+     "expected": 113.63636363636364,
+     "actual": 113.636363636364,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, status",
+     "ref": "Goals!M9",
+     "expected": "On track",
+     "actual": "On track",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Annual fees, status",
+     "ref": "Goals!M10",
+     "expected": "Funded",
+     "actual": "Funded",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Saved so far, all goals",
+     "ref": "Dashboard!B7",
+     "expected": 1350.0,
+     "actual": 1350,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Overall progress",
+     "ref": "Dashboard!F7",
+     "expected": 0.5192307692307693,
+     "actual": 0.519230769230769,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Goals funded",
+     "ref": "Dashboard!H7",
+     "expected": "1 of 2",
+     "actual": "1 of 2",
+     "kind": "text",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c13",
+   "slug": "bill-calendar-tracker",
+   "scenario": "January 2027 (starts on a Friday), income 5,000; rent 1,500 due on the 1st, phone 80 and insurance 120 due on the 15th.",
+   "checks": [
+    {
+     "label": "Friday 1 Jan: bills due",
+     "ref": "Calendar!G10",
+     "expected": 1500.0,
+     "actual": 1500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Friday 15 Jan: bills due (phone + insurance)",
+     "ref": "Calendar!G14",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Bills this month",
+     "ref": "Calendar!I10",
+     "expected": 1700.0,
+     "actual": 1700,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left after bills",
+     "ref": "Calendar!I13",
+     "expected": 3300.0,
+     "actual": 3300,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c14",
+   "slug": "weekly-budget-planner",
+   "scenario": "Weekly classic budget starting 1 Jan 2027: income 4,000 + 1,000; plan rent 2,000, groceries 800, dining 400, savings 1,800; seven transactions in January and February.",
+   "checks": [
+    {
+     "label": "Total planned",
+     "ref": "Dashboard!D7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income received in the period",
+     "ref": "Dashboard!B7",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in the period",
+     "ref": "Dashboard!F7",
+     "expected": 2000.0,
+     "actual": 2000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in plan",
+     "ref": "Dashboard!I7",
+     "expected": 3000.0,
+     "actual": 3000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Groceries, actual in the period",
+     "ref": "Dashboard!E32",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Planned surplus (5,000 income minus 5,000 planned)",
+     "ref": "Setup!H9",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 1 income",
+     "ref": "Periods!E7",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 1 spent",
+     "ref": "Periods!F7",
+     "expected": 2000.0,
+     "actual": 2000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 2 spent",
+     "ref": "Periods!F8",
+     "expected": 123.45,
+     "actual": 123.45,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c15",
+   "slug": "emergency-fund-tracker",
+   "scenario": "Car repairs: target 2,000, 500 already saved, due Dec 2027, 150 a month planned, deposits of 100 and 150. Annual fees: 600 of 600 saved. Today pinned to 15 Jan 2027.",
+   "checks": [
+    {
+     "label": "Car repairs, deposits logged",
+     "ref": "Goals!G9",
+     "expected": 250.0,
+     "actual": 250,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, saved",
+     "ref": "Goals!H9",
+     "expected": 750.0,
+     "actual": 750,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, progress",
+     "ref": "Goals!I9",
+     "expected": 0.375,
+     "actual": 0.375,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, months left",
+     "ref": "Goals!J9",
+     "expected": 11,
+     "actual": 11,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, needed per month",
+     "ref": "Goals!K9",
+     "expected": 113.63636363636364,
+     "actual": 113.636363636364,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, status",
+     "ref": "Goals!M9",
+     "expected": "On track",
+     "actual": "On track",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Annual fees, status",
+     "ref": "Goals!M10",
+     "expected": "Funded",
+     "actual": "Funded",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Saved so far, all goals",
+     "ref": "Dashboard!B7",
+     "expected": 1350.0,
+     "actual": 1350,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Overall progress",
+     "ref": "Dashboard!F7",
+     "expected": 0.5192307692307693,
+     "actual": 0.519230769230769,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Goals funded",
+     "ref": "Dashboard!H7",
+     "expected": "1 of 2",
+     "actual": "1 of 2",
+     "kind": "text",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c16",
+   "slug": "subscription-tracker",
+   "scenario": "Four subscriptions: 10 monthly, 120 a year, 6 a week, 30 a quarter.",
+   "checks": [
+    {
+     "label": "Weekly 6.00 as a monthly cost (x 52 / 12)",
+     "ref": "Log!I9",
+     "expected": 26.0,
+     "actual": 26,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Annual 120 as a monthly cost",
+     "ref": "Log!I8",
+     "expected": 10.0,
+     "actual": 10,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Total monthly cost",
+     "ref": "Summary!D7",
+     "expected": 56.0,
+     "actual": 56,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Per year",
+     "ref": "Summary!F7",
+     "expected": 672.0,
+     "actual": 672,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c17",
+   "slug": "credit-card-payoff-calculator",
+   "scenario": "Balance 1,000 at 12% APR, 100 a month, plus 50 extra. Closed form: NPER = 10.59 and 6.93 payments.",
+   "checks": [
+    {
+     "label": "Months to pay off, regular",
+     "ref": "Dashboard!C7",
+     "expected": 11,
+     "actual": 11,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Months to pay off, with extra",
+     "ref": "Dashboard!D7",
+     "expected": 7,
+     "actual": 7,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Total interest, regular",
+     "ref": "Dashboard!C9",
+     "expected": 58.98,
+     "actual": 58.98,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Total interest, with extra",
+     "ref": "Dashboard!D9",
+     "expected": 40.12,
+     "actual": 40.12,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Interest saved",
+     "ref": "Dashboard!B13",
+     "expected": 18.86,
+     "actual": 18.86,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "First month's interest (1% of 1,000)",
+     "ref": "Schedule!E8",
+     "expected": 10.0,
+     "actual": 10,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c18",
+   "slug": "fire-calculator",
+   "scenario": "Age 30, spending 40,000 a year, 4% withdrawal rate, 100,000 invested, 20,000 added a year, 5% real return.",
+   "checks": [
+    {
+     "label": "FIRE number (40,000 / 4%)",
+     "ref": "Calculator!F7",
+     "expected": 1000000.0,
+     "actual": 1000000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Years to financial independence",
+     "ref": "Calculator!F8",
+     "expected": 21.10301194326036,
+     "actual": 21.1030119432604,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Age at FI",
+     "ref": "Calculator!F9",
+     "expected": 51.103011943260356,
+     "actual": 51.1030119432604,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Coast FIRE number today (1,000,000 / 1.05^35)",
+     "ref": "Calculator!F12",
+     "expected": 181290.285352577,
+     "actual": 181290.285352577,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Progress to FIRE number",
+     "ref": "Calculator!F14",
+     "expected": 0.1,
+     "actual": 0.1,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Portfolio after year 1",
+     "ref": "Projection!D8",
+     "expected": 125000.0,
+     "actual": 125000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Portfolio after year 2",
+     "ref": "Projection!D9",
+     "expected": 151250.0,
+     "actual": 151250,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c19",
+   "slug": "wedding-budget-planner",
+   "scenario": "Budget 30,000 for 100 guests. Venue 10,000 estimated (2,000 paid); catering 8,000 estimated, 8,500 actual and paid; photography 3,000 estimated. Four invitations totalling 7 people.",
+   "checks": [
+    {
+     "label": "Expected total (actual where known, else estimate)",
+     "ref": "Dashboard!D7",
+     "expected": 21500.0,
+     "actual": 21500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paid so far",
+     "ref": "Dashboard!F7",
+     "expected": 10500.0,
+     "actual": 10500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in budget",
+     "ref": "Dashboard!H7",
+     "expected": 8500.0,
+     "actual": 8500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Still to pay",
+     "ref": "Dashboard!B10",
+     "expected": 11000.0,
+     "actual": 11000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Cost per guest",
+     "ref": "Dashboard!F10",
+     "expected": 215.0,
+     "actual": 215,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "People invited",
+     "ref": "Guest List!K7",
+     "expected": 7,
+     "actual": 7,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "People attending",
+     "ref": "Guest List!K8",
+     "expected": 3,
+     "actual": 3,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Awaiting reply",
+     "ref": "Guest List!K10",
+     "expected": 3,
+     "actual": 3,
+     "kind": "number",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c20",
+   "slug": "cash-envelope-budget",
+   "scenario": "Biweekly envelope budget starting 1 Jan 2027: income 4,000 + 1,000; plan rent 2,000, groceries 800, dining 400, savings 1,800; seven transactions in January and February.",
+   "checks": [
+    {
+     "label": "Total planned",
+     "ref": "Dashboard!D7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income received in the period",
+     "ref": "Dashboard!B7",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in the period",
+     "ref": "Dashboard!F7",
+     "expected": 2123.45,
+     "actual": 2123.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in plan",
+     "ref": "Dashboard!I7",
+     "expected": 2876.55,
+     "actual": 2876.55,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Groceries, actual in the period",
+     "ref": "Dashboard!E32",
+     "expected": 123.45,
+     "actual": 123.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Cash to withdraw (two cash envelopes)",
+     "ref": "Setup!H7",
+     "expected": 1200.0,
+     "actual": 1200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Number of cash envelopes",
+     "ref": "Setup!H8",
+     "expected": 2,
+     "actual": 2,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Unallocated income",
+     "ref": "Setup!H9",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 1 income",
+     "ref": "Periods!E7",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 1 spent",
+     "ref": "Periods!F7",
+     "expected": 2123.45,
+     "actual": 2123.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 2 spent",
+     "ref": "Periods!F8",
+     "expected": 136.55,
+     "actual": 136.55,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c21",
+   "slug": "couples-budget",
+   "scenario": "Monthly classic budget starting 1 Jan 2027: income 4,000 + 1,000; plan rent 2,000, groceries 800, dining 400, savings 1,800; seven transactions in January and February.",
+   "checks": [
+    {
+     "label": "Total planned",
+     "ref": "Dashboard!D7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income received in the period",
+     "ref": "Dashboard!B7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in the period",
+     "ref": "Dashboard!F7",
+     "expected": 2260.0,
+     "actual": 2260,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in plan",
+     "ref": "Dashboard!I7",
+     "expected": 2740.0,
+     "actual": 2740,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Groceries, actual in the period",
+     "ref": "Dashboard!E32",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Planned surplus (5,000 income minus 5,000 planned)",
+     "ref": "Setup!H9",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in January",
+     "ref": "Year View!C8",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Year view: groceries in February",
+     "ref": "Year View!D8",
+     "expected": 50.0,
+     "actual": 50,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c22",
+   "slug": "paycheck-calculator-us",
+   "scenario": "Salary 60,000 in Texas, monthly pay, no deductions. Federal tax on 60,000 - 16,100 standard deduction.",
+   "checks": [
+    {
+     "label": "Federal income tax",
+     "ref": "Calculator!G13",
+     "expected": 5020.0,
+     "actual": 5020,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "State tax (Texas)",
+     "ref": "Calculator!G14",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Social Security + Medicare",
+     "ref": "Calculator!G15",
+     "expected": 4590.0,
+     "actual": 4590,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Take-home per year",
+     "ref": "Calculator!G18",
+     "expected": 50390.0,
+     "actual": 50390,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Take-home per month",
+     "ref": "Calculator!F18",
+     "expected": 4199.166666666667,
+     "actual": 4199.16666666667,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "By State: Texas row equals the calculator",
+     "ref": "By State!F33",
+     "expected": 50390.0,
+     "actual": 50390,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "By State: Illinois take-home",
+     "ref": "By State!F15",
+     "expected": 47561.075,
+     "actual": 47561.075,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c23",
+   "slug": "paycheck-calculator-new-york",
+   "scenario": "Salary 90,000 in New York (8,000 state deduction, 4%-6% brackets), bi-weekly.",
+   "checks": [
+    {
+     "label": "New York income tax",
+     "ref": "Calculator!G14",
+     "expected": 4351.75,
+     "actual": 4351.75,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Federal income tax",
+     "ref": "Calculator!G13",
+     "expected": 10970.0,
+     "actual": 10970,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Take-home per pay",
+     "ref": "Calculator!F18",
+     "expected": 2607.4326923076924,
+     "actual": 2607.43269230769,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c24",
+   "slug": "paycheque-calculator-ontario",
+   "scenario": "Salary 75,000 in Ontario, 5% RRSP, bi-weekly. Taxable 71,250.",
+   "checks": [
+    {
+     "label": "Federal tax",
+     "ref": "Calculator!G13",
+     "expected": 8498.975,
+     "actual": 8498.975,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Ontario tax",
+     "ref": "Calculator!G14",
+     "expected": 3707.325500000001,
+     "actual": 3707.3255,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "CPP + EI",
+     "ref": "Calculator!G15",
+     "expected": 5369.5199999999995,
+     "actual": 5369.52,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Take-home per pay",
+     "ref": "Calculator!F18",
+     "expected": 2064.3915192307695,
+     "actual": 2064.39151923077,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c25",
+   "slug": "paycheque-calculator-quebec",
+   "scenario": "Salary 60,000 in Quebec: 16.5% federal abatement, QPP 6.4%, EI 1.31%, QPIP 0.494%.",
+   "checks": [
+    {
+     "label": "Federal tax after the 16.5% abatement",
+     "ref": "Calculator!G13",
+     "expected": 5170.925375,
+     "actual": 5170.925375,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Quebec tax",
+     "ref": "Calculator!G14",
+     "expected": 6137.31,
+     "actual": 6137.31,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "QPP + EI + QPIP",
+     "ref": "Calculator!G15",
+     "expected": 4698.4,
+     "actual": 4698.4,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Take-home per year",
+     "ref": "Calculator!G18",
+     "expected": 43993.364624999995,
+     "actual": 43993.364625,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c26",
+   "slug": "self-employed-tax-calculator-ontario",
+   "scenario": "Revenue 80,000, expenses 10,000 in Ontario: CPP both halves on 70,000, employer half deducted.",
+   "checks": [
+    {
+     "label": "Net business income",
+     "ref": "Calculator!F7",
+     "expected": 70000.0,
+     "actual": 70000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "CPP both halves",
+     "ref": "Calculator!F8",
+     "expected": 7913.5,
+     "actual": 7913.5,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Taxable income",
+     "ref": "Calculator!F11",
+     "expected": 66043.25,
+     "actual": 66043.25,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Total tax & CPP",
+     "ref": "Calculator!F14",
+     "expected": 18575.999125,
+     "actual": 18575.999125,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Quarterly instalment",
+     "ref": "Calculator!F16",
+     "expected": 4643.99978125,
+     "actual": 4643.99978125,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c27",
+   "slug": "self-employed-tax-calculator-texas",
+   "scenario": "1099 revenue 100,000, expenses 20,000 in Texas, no QBI: SE tax on 92.35% of 80,000, half deducted.",
+   "checks": [
+    {
+     "label": "Self-employment tax",
+     "ref": "Calculator!F8",
+     "expected": 11303.640000000001,
+     "actual": 11303.64,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Taxable income",
+     "ref": "Calculator!F11",
+     "expected": 74348.18,
+     "actual": 74348.18,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Federal income tax",
+     "ref": "Calculator!F12",
+     "expected": 7526.599599999999,
+     "actual": 7526.5996,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Quarterly payment",
+     "ref": "Calculator!F16",
+     "expected": 4707.5599,
+     "actual": 4707.5599,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c28",
+   "slug": "overtime-calculator-us",
+   "scenario": "20/hour, 40 regular + 5 overtime hours a week at 1.5x, Texas, weekly pay.",
+   "checks": [
+    {
+     "label": "Overtime gross per year",
+     "ref": "Calculator!G20",
+     "expected": 7800.0,
+     "actual": 7800,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Overtime take-home per year",
+     "ref": "Calculator!G21",
+     "expected": 6267.300000000003,
+     "actual": 6267.3,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Take-home per pay with overtime",
+     "ref": "Calculator!G24",
+     "expected": 805.248076923077,
+     "actual": 805.248076923077,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c29",
+   "slug": "bonus-calculator-us",
+   "scenario": "Salary 80,000 plus a 10,000 bonus in Texas; nothing sheltered.",
+   "checks": [
+    {
+     "label": "Extra tax & payroll on the bonus",
+     "ref": "Calculator!G22",
+     "expected": 2965.0,
+     "actual": 2965,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Bonus cash kept",
+     "ref": "Calculator!G23",
+     "expected": 7035.0,
+     "actual": 7035,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c30",
+   "slug": "reverse-paycheck-canada",
+   "scenario": "Need 2,500 take-home every two weeks in Ontario; the check row recomputes take-home at the answer.",
+   "checks": [
+    {
+     "label": "Take-home at the gross found (per pay)",
+     "ref": "Calculator!F24",
+     "expected": 2500.0,
+     "actual": 2500,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c31",
+   "slug": "marginal-tax-rate-canada",
+   "scenario": "Taxable income 95,000 in Ontario: 20.5% federal + 9.15% Ontario bracket.",
+   "checks": [
+    {
+     "label": "Total income tax",
+     "ref": "Calculator!F9",
+     "expected": 19248.1755,
+     "actual": 19248.1755,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Combined marginal rate",
+     "ref": "Calculator!F12",
+     "expected": 0.2965,
+     "actual": 0.2965,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Average rate",
+     "ref": "Calculator!F10",
+     "expected": 0.20261237368421053,
+     "actual": 0.202612373684211,
+     "kind": "pct",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c32",
+   "slug": "tax-refund-estimator-canada",
+   "scenario": "Employment income 60,000, RRSP deduction 5,000, tax withheld 9,000, Ontario.",
+   "checks": [
+    {
+     "label": "Tax owed",
+     "ref": "Calculator!F11",
+     "expected": 7617.170500000001,
+     "actual": 7617.1705,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Refund / (owing)",
+     "ref": "Calculator!F13",
+     "expected": 1382.829499999999,
+     "actual": 1382.8295,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c33",
+   "slug": "capital-gains-canada",
+   "scenario": "Sell for 20,000 with ACB 10,000; other income 50,000; 50% inclusion, Ontario.",
+   "checks": [
+    {
+     "label": "Taxable capital gain",
+     "ref": "Calculator!F8",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Tax on the gain",
+     "ref": "Calculator!F11",
+     "expected": 1039.174,
+     "actual": 1039.174,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c34",
+   "slug": "rrsp-vs-tfsa-calculator",
+   "scenario": "4,900 after-tax cash a year for 20 years at 5%; 30% rate now, 20% in retirement; refund recycled into the RRSP (7,000 gross contribution).",
+   "checks": [
+    {
+     "label": "RRSP contribution per year",
+     "ref": "Calculator!F7",
+     "expected": 7000.0,
+     "actual": 7000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "RRSP after tax",
+     "ref": "Calculator!F13",
+     "expected": 185169.34297617528,
+     "actual": 185169.342976175,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "TFSA after tax",
+     "ref": "Calculator!F14",
+     "expected": 162023.17510415337,
+     "actual": 162023.175104153,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Difference",
+     "ref": "Calculator!F15",
+     "expected": 23146.167872021906,
+     "actual": 23146.1678720219,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Winner",
+     "ref": "Calculator!F16",
+     "expected": "RRSP",
+     "actual": "RRSP",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Breakeven retirement rate",
+     "ref": "Calculator!F17",
+     "expected": 0.29999999999999993,
+     "actual": 0.3,
+     "kind": "pct",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c35",
+   "slug": "rrsp-vs-tfsa-calculator",
+   "scenario": "4,900 after-tax cash a year for 20 years at 5%; 30% rate now, 20% in retirement; refund spent.",
+   "checks": [
+    {
+     "label": "RRSP contribution per year",
+     "ref": "Calculator!F7",
+     "expected": 4900.0,
+     "actual": 4900,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "RRSP after tax",
+     "ref": "Calculator!F13",
+     "expected": 129618.5400833227,
+     "actual": 129618.540083323,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "TFSA after tax",
+     "ref": "Calculator!F14",
+     "expected": 162023.17510415337,
+     "actual": 162023.175104153,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Difference",
+     "ref": "Calculator!F15",
+     "expected": -32404.63502083067,
+     "actual": -32404.6350208307,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Winner",
+     "ref": "Calculator!F16",
+     "expected": "TFSA",
+     "actual": "TFSA",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Breakeven retirement rate",
+     "ref": "Calculator!F17",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "pct",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c36",
+   "slug": "car-lease-vs-buy-calculator",
+   "scenario": "30,000 car, 10% tax, 36-month horizon, 15%/yr depreciation. Lease 400/mo, 2,000 down, 500 fees, 300 disposition, 18,000 residual. Finance 3,000 down at 6% over 60 months.",
+   "checks": [
+    {
+     "label": "Lease & return, net cost",
+     "ref": "Calculator!F13",
+     "expected": 18640.0,
+     "actual": 18640,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Lease & buy out, net cost",
+     "ref": "Calculator!G13",
+     "expected": 19716.250000000004,
+     "actual": 19716.25,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Finance & own, net cost",
+     "ref": "Calculator!H13",
+     "expected": 18541.778089795775,
+     "actual": 18541.7780897958,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Cheapest",
+     "ref": "Calculator!F17",
+     "expected": "Finance & own",
+     "actual": "Finance & own",
+     "kind": "text",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c37",
+   "slug": "debt-consolidation-calculator",
+   "scenario": "5,000 at 18% paying 200 and 3,000 at 24% paying 150, vs a 10% 36-month loan with a 2% fee rolled in.",
+   "checks": [
+    {
+     "label": "Months left, debt 1",
+     "ref": "Calculator!F8",
+     "expected": 31.567993958000983,
+     "actual": 31.5679939580008,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Interest to go, today",
+     "ref": "Calculator!H16",
+     "expected": 2182.9764463359743,
+     "actual": 2182.97644633594,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Loan amount (fee rolled in)",
+     "ref": "Calculator!J12",
+     "expected": 8163.265306122449,
+     "actual": 8163.26530612245,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "New monthly payment",
+     "ref": "Calculator!J14",
+     "expected": 263.40560974561294,
+     "actual": 263.405609745612,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Interest + fees difference",
+     "ref": "Calculator!E24",
+     "expected": -700.3744954939095,
+     "actual": -700.3744954939,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c38",
+   "slug": "mortgage-affordability-calculator-canada",
+   "scenario": "Income 100,000; tax 300 + heat 100 a month; debts 400; 50,000 down; 5% rate -> 7% qualifying rate.",
+   "checks": [
+    {
+     "label": "Qualifying rate",
+     "ref": "Calculator!F7",
+     "expected": 0.07,
+     "actual": 0.07,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Max mortgage payment",
+     "ref": "Calculator!F10",
+     "expected": 2850.0000000000005,
+     "actual": 2850,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Max mortgage at qualifying rate",
+     "ref": "Calculator!F12",
+     "expected": 406901.1845166629,
+     "actual": 406901.184516663,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Maximum home price (5,000 steps)",
+     "ref": "Calculator!F13",
+     "expected": 440000,
+     "actual": 440000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "CMHC premium",
+     "ref": "Calculator!F16",
+     "expected": 12090.0,
+     "actual": 12090,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c39",
+   "slug": "home-affordability-calculator-us",
+   "scenario": "Income 90,000, debts 500/mo, 30,000 down, 6% 30-year, 1.2% tax, 1,200 insurance, PMI 0.5%, 28/36 DTI.",
+   "checks": [
+    {
+     "label": "Max housing payment",
+     "ref": "Calculator!F9",
+     "expected": 2100.0,
+     "actual": 2100,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Maximum home price",
+     "ref": "Calculator!F13",
+     "expected": 295779.0485356058,
+     "actual": 295779.048535607,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Total payment at that price",
+     "ref": "Calculator!F19",
+     "expected": 2100.0,
+     "actual": 2100,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c40",
+   "slug": "retirement-savings-projection-us",
+   "scenario": "Age 40 to 45, salary 100,000 flat, 401(k) 100,000 + 10% with 50% match up to 6%, 5% return; 4% in retirement, 2% inflation, to age 75; Social Security 20,000; 10% tax.",
+   "checks": [
+    {
+     "label": "401(k) at retirement",
+     "ref": "Accounts!H7",
+     "expected": 199461.3625000001,
+     "actual": 199461.3625,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income savings support (today's $)",
+     "ref": "Calculator!F11",
+     "expected": 7868.661165932719,
+     "actual": 7868.66116593271,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Total retirement income",
+     "ref": "Calculator!F14",
+     "expected": 27081.795049339446,
+     "actual": 27081.7950493394,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income gap",
+     "ref": "Calculator!F16",
+     "expected": 22918.204950660554,
+     "actual": 22918.2049506606,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c41",
+   "slug": "realtor-commission-income-planner",
+   "scenario": "70/30 split, 10,000 cap, 395 per deal, 150/month desk fee. Deals: 500,000 at 2.5% and 1,000,000 at 3%.",
+   "checks": [
+    {
+     "label": "Deal 1 brokerage paid",
+     "ref": "Deals!N7",
+     "expected": 3750.0,
+     "actual": 3750,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Deal 2 brokerage paid (capped)",
+     "ref": "Deals!N8",
+     "expected": 6250.0,
+     "actual": 6250,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Deal 2 net",
+     "ref": "Deals!P8",
+     "expected": 23355,
+     "actual": 23355,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Cap remaining",
+     "ref": "Summary!C13",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Net commission income (after desk fees)",
+     "ref": "Summary!C16",
+     "expected": 29910,
+     "actual": 29910,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Tax set-aside",
+     "ref": "Summary!C17",
+     "expected": 8973.0,
+     "actual": 8973,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c42",
+   "slug": "resp-cesg-planner",
+   "scenario": "Born 2020. Contributions: 5,000 at age 2, 2,500 at age 3, 7,500 at age 10; 5% return.",
+   "checks": [
+    {
+     "label": "CESG at age 2 (catch-up, capped at 1,000)",
+     "ref": "Plan!F9",
+     "expected": 1000.0,
+     "actual": 1000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "CESG at age 10",
+     "ref": "Plan!F17",
+     "expected": 1000,
+     "actual": 1000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Total CESG",
+     "ref": "Calculator!F8",
+     "expected": 2500.0,
+     "actual": 2500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Balance at 18",
+     "ref": "Calculator!F10",
+     "expected": 31892.40334073276,
+     "actual": 31892.4033407328,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c43",
+   "slug": "fhsa-home-savings-tracker",
+   "scenario": "Opened 2025: contribute 8,000, 3,000, then 10,000 in 2027 (8,000 + 5,000 carried); 30% rate, 4%.",
+   "checks": [
+    {
+     "label": "Room in 2027",
+     "ref": "Calculator!F7",
+     "expected": 13000,
+     "actual": 13000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Room left in 2027",
+     "ref": "Calculator!F8",
+     "expected": 3000,
+     "actual": 3000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Lifetime room left",
+     "ref": "Calculator!F9",
+     "expected": 19000,
+     "actual": 19000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Tax saved",
+     "ref": "Calculator!F11",
+     "expected": 6300.0,
+     "actual": 6300,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "FHSA at purchase (2028)",
+     "ref": "Calculator!F12",
+     "expected": 23549.460480000005,
+     "actual": 23549.46048,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Still to save",
+     "ref": "Calculator!F15",
+     "expected": 16450.53951999999,
+     "actual": 16450.53952,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c44",
+   "slug": "coast-fire-calculator",
+   "scenario": "Age 30, retire at 60 on 40,000 (4% rule), 50,000 invested, 20,000 a year, 5% real.",
+   "checks": [
+    {
+     "label": "FIRE number",
+     "ref": "Calculator!F7",
+     "expected": 1000000.0,
+     "actual": 1000000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Coast FIRE number today",
+     "ref": "Calculator!F8",
+     "expected": 231377.44865585785,
+     "actual": 231377.448655858,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Coast FIRE age",
+     "ref": "Calculator!F11",
+     "expected": 43,
+     "actual": 43,
+     "kind": "number",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c45",
+   "slug": "portfolio-rebalancing-calculator",
+   "scenario": "Holdings 6,000 / 3,000 / 1,000 with targets 50/30/20 and 1,000 new cash; Full rebalance.",
+   "checks": [
+    {
+     "label": "Trade, fund 1",
+     "ref": "Calculator!K12",
+     "expected": -500.0,
+     "actual": -500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Trade, fund 2",
+     "ref": "Calculator!K13",
+     "expected": 300.0,
+     "actual": 300,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Trade, fund 3",
+     "ref": "Calculator!K14",
+     "expected": 1200.0,
+     "actual": 1200,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c46",
+   "slug": "portfolio-rebalancing-calculator",
+   "scenario": "Holdings 6,000 / 3,000 / 1,000 with targets 50/30/20 and 1,000 new cash; New cash only.",
+   "checks": [
+    {
+     "label": "Trade, fund 1",
+     "ref": "Calculator!K12",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Trade, fund 2",
+     "ref": "Calculator!K13",
+     "expected": 200.0,
+     "actual": 200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Trade, fund 3",
+     "ref": "Calculator!K14",
+     "expected": 800.0,
+     "actual": 800,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c47",
+   "slug": "mortgage-payoff-extra-payments-us",
+   "scenario": "225,000 on a 250,000 home at 6% for 30 years; 200 extra a month; PMI 0.5% until 80% LTV.",
+   "checks": [
+    {
+     "label": "Months with extra",
+     "ref": "Calculator!F10",
+     "expected": 260,
+     "actual": 260,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Interest regular",
+     "ref": "Calculator!F13",
+     "expected": 260635.0600000001,
+     "actual": 260635.06,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Interest with extra",
+     "ref": "Calculator!F14",
+     "expected": 177392.81999999992,
+     "actual": 177392.82,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "PMI months regular",
+     "ref": "Calculator!F16",
+     "expected": 89,
+     "actual": 89,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "PMI months with extra",
+     "ref": "Calculator!F17",
+     "expected": 52,
+     "actual": 52,
+     "kind": "number",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c48",
+   "slug": "rrsp-contribution-deduction-tracker",
+   "scenario": "Income 80,000 in Ontario, 15,000 withheld, limit 20,000; contributions 5,000 + 3,000 (first 60 days).",
+   "checks": [
+    {
+     "label": "Deduction claimed",
+     "ref": "Calculator!F9",
+     "expected": 8000.0,
+     "actual": 8000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Tax saved",
+     "ref": "Calculator!F13",
+     "expected": 2372.0,
+     "actual": 2372,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Overall refund",
+     "ref": "Calculator!F15",
+     "expected": 2571.324499999999,
+     "actual": 2571.3245,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c49",
+   "slug": "student-loan-payoff-planner",
+   "scenario": "30,000 at 6%: standard 10 years, extended 25, income-driven at 10% of (40,000 - 150% x 15,000), forgiveness after 20 years; extra 100/month on standard.",
+   "checks": [
+    {
+     "label": "Standard payment",
+     "ref": "Calculator!F7",
+     "expected": 333.0615058249536,
+     "actual": 333.061505824948,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Extended payment",
+     "ref": "Calculator!G7",
+     "expected": 193.29042044565435,
+     "actual": 193.290420445653,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income-driven payment",
+     "ref": "Calculator!H7",
+     "expected": 145.83333333333334,
+     "actual": 145.833333333333,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income-driven total paid",
+     "ref": "Calculator!H9",
+     "expected": 34999.99999999993,
+     "actual": 35000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Forgiven",
+     "ref": "Calculator!H11",
+     "expected": 31925.100000000268,
+     "actual": 31925.1000000003,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Months with extra",
+     "ref": "Calculator!I8",
+     "expected": 85.25554196572033,
+     "actual": 85.2555419657198,
+     "kind": "number",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c50",
+   "slug": "commission-calculator",
+   "scenario": "Sales 10,000 a month for 11 months then 60,000; tiers 4/7/10/12%; recoverable 3,000 draw at 8%.",
+   "checks": [
+    {
+     "label": "Tiered, year",
+     "ref": "Calculator!G19",
+     "expected": 8150.0,
+     "actual": 8150,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Flat 5%, year",
+     "ref": "Calculator!H19",
+     "expected": 8500.0,
+     "actual": 8500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paid under draw, year",
+     "ref": "Calculator!J19",
+     "expected": 36000,
+     "actual": 36000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Owed back at year end",
+     "ref": "Calculator!G22",
+     "expected": 22400.0,
+     "actual": 22400,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c51",
+   "slug": "ei-benefits-budget",
+   "scenario": "Average weekly insurable earnings 1,000 at 55% (max 695), 20 weeks, 10% tax.",
+   "checks": [
+    {
+     "label": "Weekly benefit",
+     "ref": "Calculator!C17",
+     "expected": 550.0,
+     "actual": 550,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Benefit per month after tax",
+     "ref": "Calculator!C19",
+     "expected": 2145.0,
+     "actual": 2145,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Total benefits",
+     "ref": "Calculator!C20",
+     "expected": 9900.0,
+     "actual": 9900,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c52",
+   "slug": "quebec-paycheque-qpip",
+   "scenario": "Insured earnings 52,000 (1,000 a week); birth parent and paternity weeks taken.",
+   "checks": [
+    {
+     "label": "Basic plan total",
+     "ref": "Calculator!H18",
+     "expected": 34750.0,
+     "actual": 34750,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Special plan total",
+     "ref": "Calculator!I18",
+     "expected": 32250.0,
+     "actual": 32250,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c53",
+   "slug": "biweekly-paycheck-budget",
+   "scenario": "Paid 2,500 every two weeks from 1 Jan 2027. Rent 1,500 due 1st, phone 80 due 15th, insurance 120 due 30th (28 Feb in February).",
+   "checks": [
+    {
+     "label": "Paycheck 1 (Jan 1): rent",
+     "ref": "Paycheck Plan!F7",
+     "expected": 1500.0,
+     "actual": 1500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paycheck 2 (Jan 15): phone",
+     "ref": "Paycheck Plan!F8",
+     "expected": 80.0,
+     "actual": 80,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paycheck 3 (Jan 29): insurance Jan 30 + rent Feb 1",
+     "ref": "Paycheck Plan!F9",
+     "expected": 1620.0,
+     "actual": 1620,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paycheck 5 (Feb 26): insurance Feb 28 + rent Mar 1",
+     "ref": "Paycheck Plan!F11",
+     "expected": 1620.0,
+     "actual": 1620,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left after bills, paycheck 3",
+     "ref": "Paycheck Plan!G9",
+     "expected": 880.0,
+     "actual": 880,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Insurance is paid from the Jan 29 paycheck",
+     "ref": "Bills!H9",
+     "expected": "2027-01-29 00:00:00",
+     "actual": "2027-01-29 00:00:00",
+     "kind": "date",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c54",
+   "slug": "couples-budget",
+   "scenario": "Alex earns 6,000, Sam 4,000 (split by income = 60/40). January: Alex pays rent 2,000; Sam pays groceries 200 (50/50) and dining 60 (Alex only).",
+   "checks": [
+    {
+     "label": "Alex's share in January",
+     "ref": "Split!F10",
+     "expected": 1360.0,
+     "actual": 1360,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Balance (Alex paid - Alex's share)",
+     "ref": "Split!F12",
+     "expected": 640.0,
+     "actual": 640,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Settle-up",
+     "ref": "Split!F14",
+     "expected": "Sam owes Alex",
+     "actual": "Sam owes Alex",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "February: Alex's share of 100 groceries",
+     "ref": "Split!F21",
+     "expected": 60.0,
+     "actual": 60,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c55",
+   "slug": "irregular-income-budget",
+   "scenario": "Monthly budget 3,000; income 2,500, 4,000, 3,000, 3,500; baseline = lowest month; buffer starts at 1,000.",
+   "checks": [
+    {
+     "label": "Baseline (lowest month)",
+     "ref": "Income Plan!C15",
+     "expected": 2500.0,
+     "actual": 2500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Pay yourself each month",
+     "ref": "Income Plan!C17",
+     "expected": 2500.0,
+     "actual": 2500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Buffer target (3 x 3,000)",
+     "ref": "Income Plan!C18",
+     "expected": 9000.0,
+     "actual": 9000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Buffer now",
+     "ref": "Income Plan!C19",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Months of pay in the buffer",
+     "ref": "Income Plan!C20",
+     "expected": 1.6,
+     "actual": 1.6,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Budget gap",
+     "ref": "Income Plan!C21",
+     "expected": 500.0,
+     "actual": 500,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c56",
+   "slug": "single-income-family-budget",
+   "scenario": "Income 2,500 assigned in order to rent 1,500, groceries 600, fun 300, savings 500. Essentials = priorities 1-2 (2,100/month); emergency fund 6,300, target 6 months, adding 300/month.",
+   "checks": [
+    {
+     "label": "Savings funded (what's left)",
+     "ref": "Priorities!E13",
+     "expected": 100.0,
+     "actual": 100,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Savings status",
+     "ref": "Priorities!G13",
+     "expected": "Partly funded",
+     "actual": "Partly funded",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Shortfall",
+     "ref": "Priorities!I13",
+     "expected": 400.0,
+     "actual": 400,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Essential costs per month",
+     "ref": "Safety Net!C8",
+     "expected": 2100.0,
+     "actual": 2100,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Months covered",
+     "ref": "Safety Net!C13",
+     "expected": 3.0,
+     "actual": 3,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Months to target",
+     "ref": "Safety Net!C16",
+     "expected": 21,
+     "actual": 21,
+     "kind": "number",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c57",
+   "slug": "cross-border-cad-usd-budget",
+   "scenario": "Home CAD. Rates: 1 USD = 1.40 CAD from 1 Jan, 1.35 from 1 Feb. Rent 1,000 CAD; groceries 100 USD in January and in February.",
+   "checks": [
+    {
+     "label": "January groceries in CAD",
+     "ref": "Transactions!K9",
+     "expected": 140.0,
+     "actual": 140,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "February groceries in CAD",
+     "ref": "Transactions!K10",
+     "expected": 135.0,
+     "actual": 135,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in January (CAD)",
+     "ref": "Dashboard!F7",
+     "expected": 1140.0,
+     "actual": 1140,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "USD spending converted",
+     "ref": "Rates!G8",
+     "expected": 275.0,
+     "actual": 275,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c58",
+   "slug": "parental-leave-budget-canada",
+   "scenario": "Leave from 1 Mar 2027 on 52,000 salary: 1 waiting week, 15 maternity + 35 standard parental weeks at 55%; partner 2,000/month; spending 4,000; 3,500/month once back at work; 10% tax on benefits.",
+   "checks": [
+    {
+     "label": "Weekly benefit",
+     "ref": "Leave Plan!I9",
+     "expected": 550.0,
+     "actual": 550,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "March leave income (24 days of maternity)",
+     "ref": "Leave Plan!F22",
+     "expected": 1885.7142857142856,
+     "actual": 1885.71428571429,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "July surplus / shortfall",
+     "ref": "Leave Plan!L26",
+     "expected": 192.14285714285688,
+     "actual": 192.142857142857,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Savings needed before leave",
+     "ref": "Leave Plan!F18",
+     "expected": 302.8571428571431,
+     "actual": 302.857142857143,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c59",
+   "slug": "all-in-one-finance-planner",
+   "scenario": "A goal that starts in 2099 reads 'Not started' instead of 'Behind'.",
+   "checks": [
+    {
+     "label": "Status of a future-dated goal",
+     "ref": "Goals!G7",
+     "expected": "Not started",
+     "actual": "Not started",
+     "kind": "text",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c60",
+   "slug": "newlywed-money-roadmap",
+   "scenario": "Start date moved back to 1 Jan 2020 so every task is past due; the first task is marked Done.",
+   "checks": [
+    {
+     "label": "Tasks",
+     "ref": "Roadmap!H7",
+     "expected": 20,
+     "actual": 20,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Done",
+     "ref": "Roadmap!H8",
+     "expected": 1,
+     "actual": 1,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Overdue",
+     "ref": "Roadmap!H9",
+     "expected": 19,
+     "actual": 19,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "First target date = start date",
+     "ref": "Roadmap!F12",
+     "expected": "2020-01-01 00:00:00",
+     "actual": "2020-01-01 00:00:00",
+     "kind": "date",
+     "pass": true
+    },
+    {
+     "label": "First task status flag cleared once done",
+     "ref": "Roadmap!H12",
+     "expected": "",
+     "actual": null,
+     "kind": "text",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c61",
+   "slug": "gic-ladder",
+   "scenario": "One 2-year GIC of 10,000 at 4% bought 15 Jan 2027; coverage limit set to 10,000.",
+   "checks": [
+    {
+     "label": "Maturity date",
+     "ref": "Ladder!H10",
+     "expected": "2029-01-15 00:00:00",
+     "actual": "2029-01-15 00:00:00",
+     "kind": "date",
+     "pass": true
+    },
+    {
+     "label": "Value at maturity",
+     "ref": "Ladder!I10",
+     "expected": 10816.000000000002,
+     "actual": 10816,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Coverage check",
+     "ref": "Ladder!F32",
+     "expected": "Over by 816",
+     "actual": "Over by 816",
+     "kind": "text",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c62",
+   "slug": "fund-fee-impact",
+   "scenario": "10,000 for 10 years at 6% before fees: 1% fee vs no fee, compounded monthly.",
+   "checks": [
+    {
+     "label": "Higher-fee balance",
+     "ref": "Calculator!F7",
+     "expected": 16470.0949769028,
+     "actual": 16470.0949769028,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Lower-fee balance",
+     "ref": "Calculator!F8",
+     "expected": 18193.9673403229,
+     "actual": 18193.9673403229,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Cost of the fee",
+     "ref": "Calculator!F9",
+     "expected": 1723.8723634200978,
+     "actual": 1723.87236342012,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c63",
+   "slug": "rental-deal-analyzer",
+   "scenario": "200,000 rental, 25% down at 6% over 25 years; rent 2,000, 5% vacancy, tax 2,400, insurance 1,200, maintenance and capital reserve 5% each.",
+   "checks": [
+    {
+     "label": "NOI",
+     "ref": "Calculator!F12",
+     "expected": 16800.0,
+     "actual": 16800,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Cap rate",
+     "ref": "Calculator!F13",
+     "expected": 0.084,
+     "actual": 0.084,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Cash flow per year",
+     "ref": "Calculator!F15",
+     "expected": 5202.57477326074,
+     "actual": 5202.57477326085,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Cash-on-cash",
+     "ref": "Calculator!F17",
+     "expected": 0.10405149546521479,
+     "actual": 0.104051495465217,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Break-even occupancy",
+     "ref": "Calculator!F18",
+     "expected": 0.7332260511141357,
+     "actual": 0.733226051114131,
+     "kind": "pct",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c64",
+   "slug": "closing-costs-ontario",
+   "scenario": "Ontario, 500,000 price, 50,000 down, first-time buyer, no other costs.",
+   "checks": [
+    {
+     "label": "Ontario land transfer tax",
+     "ref": "Calculator!F7",
+     "expected": 6475.0,
+     "actual": 6475,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "First-time buyer rebate (max 4,000)",
+     "ref": "Calculator!F8",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Cash needed to close",
+     "ref": "Calculator!F13",
+     "expected": 52475.0,
+     "actual": 52475,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c65",
+   "slug": "nurse-pay-log",
+   "scenario": "80 hours at 40 plus 5 overtime hours at 1.5x and a 100 premium; the stub shows 3,500.",
+   "checks": [
+    {
+     "label": "Expected gross",
+     "ref": "Pay Log!H10",
+     "expected": 3600.0,
+     "actual": 3600,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Difference",
+     "ref": "Pay Log!J10",
+     "expected": -100.0,
+     "actual": -100,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Check",
+     "ref": "Pay Log!K10",
+     "expected": "Short",
+     "actual": "Short",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Short-paid periods",
+     "ref": "Pay Log!J7",
+     "expected": 1,
+     "actual": 1,
+     "kind": "number",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c66",
+   "slug": "roommate-expense-splitter",
+   "scenario": "Rent 1,000 paid by Jordan, split by weights 2/1/1/0; groceries 100 paid by Priya, split equally between Jordan and Priya.",
+   "checks": [
+    {
+     "label": "Jordan's balance",
+     "ref": "People!G7",
+     "expected": 450,
+     "actual": 450,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Priya's balance",
+     "ref": "People!G8",
+     "expected": -200,
+     "actual": -200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Sam's balance",
+     "ref": "People!G9",
+     "expected": -250.0,
+     "actual": -250,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Lee's balance",
+     "ref": "People!G10",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c67",
+   "slug": "freelancer-tax-set-aside-us",
+   "scenario": "One 20,000 payment in January, no expenses; 15% income-tax estimate plus SE tax.",
+   "checks": [
+    {
+     "label": "Q1 profit",
+     "ref": "Quarterly Tax!G7",
+     "expected": 20000.0,
+     "actual": 20000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Q1 self-employment tax",
+     "ref": "Quarterly Tax!I7",
+     "expected": 2825.91,
+     "actual": 2825.91,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Q1 total to set aside",
+     "ref": "Quarterly Tax!K7",
+     "expected": 5825.91,
+     "actual": 5825.91,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c68",
+   "slug": "emergency-fund-tracker",
+   "scenario": "Essentials 1,500 a month, 6 months of cover.",
+   "checks": [
+    {
+     "label": "Target",
+     "ref": "Fund Size!F14",
+     "expected": 9000.0,
+     "actual": 9000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Goal target on Goals",
+     "ref": "Goals!C9",
+     "expected": 9000.0,
+     "actual": 9000,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c69",
+   "slug": "house-down-payment-savings-planner",
+   "scenario": "500,000 home, 10% down, 2% closing costs.",
+   "checks": [
+    {
+     "label": "Down payment",
+     "ref": "Home Target!C11",
+     "expected": 50000.0,
+     "actual": 50000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Total cash",
+     "ref": "Home Target!C13",
+     "expected": 60000.0,
+     "actual": 60000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Goal target",
+     "ref": "Goals!C9",
+     "expected": 50000.0,
+     "actual": 50000,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c70",
+   "slug": "529-college-savings-planner",
+   "scenario": "Age 8 (10 years to go), 10,000 saved, 200 a month at 5%; 20,000 a year today for 4 years, 3% cost inflation.",
+   "checks": [
+    {
+     "label": "Projected cost",
+     "ref": "College Projection!J9",
+     "expected": 112448.89700732638,
+     "actual": 112448.897007326,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Projected balance",
+     "ref": "College Projection!K9",
+     "expected": 47526.55086603624,
+     "actual": 47526.5508660362,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Deposit needed per month",
+     "ref": "College Projection!M9",
+     "expected": 618.0924338118456,
+     "actual": 618.092433811843,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c71",
+   "slug": "kids-savings-allowance-tracker",
+   "scenario": "Ana puts 6 in the save jar and spends 2 from the spend jar; goal 60.",
+   "checks": [
+    {
+     "label": "Save jar",
+     "ref": "Allowance!H7",
+     "expected": 6.0,
+     "actual": 6,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spend jar",
+     "ref": "Allowance!G7",
+     "expected": -2.0,
+     "actual": -2,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Goal progress",
+     "ref": "Allowance!K7",
+     "expected": 0.1,
+     "actual": 0.1,
+     "kind": "pct",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c72",
+   "slug": "custom-order-debt",
+   "scenario": "Custom order: B first, then A; 150 extra on top of minimums (300 a month).",
+   "checks": [
+    {
+     "label": "Priority of A",
+     "ref": "Debts!G14",
+     "expected": 2,
+     "actual": 2,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Priority of B",
+     "ref": "Debts!G15",
+     "expected": 1,
+     "actual": 1,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Months to debt-free",
+     "ref": "Dashboard!F7",
+     "expected": 6,
+     "actual": 6,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Total interest",
+     "ref": "Dashboard!J7",
+     "expected": 46.63,
+     "actual": 46.63,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c73",
+   "slug": "barista-fire-calculator",
+   "scenario": "Spending 50,000, part-time income 20,000, 4% withdrawal rate.",
+   "checks": [
+    {
+     "label": "FIRE number",
+     "ref": "Calculator!F7",
+     "expected": 750000.0,
+     "actual": 750000,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c74",
+   "slug": "monthly-70-20-10-budget",
+   "scenario": "70/20/10 buckets are labelled spending, savings, debt & giving.",
+   "checks": [
+    {
+     "label": "Bucket 1",
+     "ref": "Setup!G8",
+     "expected": "Spending",
+     "actual": "Spending",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Bucket 2",
+     "ref": "Setup!G9",
+     "expected": "Savings",
+     "actual": "Savings",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Bucket 3",
+     "ref": "Setup!G10",
+     "expected": "Debt & giving",
+     "actual": "Debt & giving",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Spending target %",
+     "ref": "Setup!H8",
+     "expected": 0.7,
+     "actual": 0.7,
+     "kind": "pct",
+     "pass": true
+    }
+   ],
+   "pass": true
+  }
+ ]
+}

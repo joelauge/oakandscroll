@@ -46,19 +46,24 @@
     var countLbl = document.querySelector("[data-count-label]");
     var sortEl = document.querySelector("[data-sort]");
     var priceEl = form.querySelector("#price");
-    var priceOut = form.querySelector("[data-price-out]");
     var qEl = form.querySelector("#q");
     var regionSw = document.querySelector("[data-region-switch]");
     var notice = document.querySelector("[data-notice]");
     var noticeText = document.querySelector("[data-notice-text]");
-    var all = [], cols = [], bySlug = {}, shown = PAGE, priceMax = 60, unknown = [];
+    var all = [], cols = [], bySlug = {}, shown = PAGE, unknown = [];
 
     var toggle = document.querySelector("[data-filters-toggle]");
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") !== "true";
+    // Below 900px the filters open as a bottom sheet with a sticky "Show N templates" button.
+    function setSheet(open) {
       toggle.setAttribute("aria-expanded", String(open));
       form.classList.toggle("is-open", open);
-    });
+      document.body.classList.toggle("sheet-open", open);
+      if (open) { var first = form.querySelector("input"); if (first) first.focus(); } else toggle.focus();
+    }
+    toggle.addEventListener("click", function () { setSheet(toggle.getAttribute("aria-expanded") !== "true"); });
+    var done = form.querySelector("[data-filters-done]");
+    if (done) done.addEventListener("click", function () { setSheet(false); results.scrollIntoView({ block: "start" }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && form.classList.contains("is-open")) setSheet(false); });
 
     function group(name, values, labels) {
       var el = form.querySelector('[data-group="' + name + '"]');
@@ -103,7 +108,7 @@
       if (reg && ["CA", "US", "ALL"].indexOf(reg) < 0) { unknown.push({ kind: "region", value: reg }); reg = "__none__"; }
       setRegion(reg === "__none__" ? "" : reg);
       if (reg === "__none__") regionSw.dataset.none = "1"; else delete regionSw.dataset.none;
-      if (p.get("max")) priceEl.value = p.get("max");
+      if (p.get("max")) { priceEl.value = p.get("max"); if (priceEl.value !== p.get("max")) priceEl.value = ""; }
       if (p.get("sort")) sortEl.value = p.get("sort");
     }
     function writeURL() {
@@ -111,7 +116,7 @@
       if (qEl.value.trim()) p.set("q", qEl.value.trim());
       ["collection", "archetype"].forEach(function (n) { var v = checked(n); if (v.length) p.set(n, v.join(",")); });
       if (region()) p.set("region", region());
-      if (+priceEl.value < priceMax) p.set("max", priceEl.value);
+      if (priceEl.value) p.set("max", priceEl.value);
       if (sortEl.value !== "rank") p.set("sort", sortEl.value);
       var qs = p.toString();
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
@@ -132,13 +137,12 @@
       var terms = norm(qEl.value).split(/\s+/).filter(function (t) { return t && !IGNORE[t]; });
       var cs = checked("collection"), arcs = checked("archetype"), reg = region();
       var none = regionSw.dataset.none === "1";
-      var max = +priceEl.value;
-      priceOut.textContent = max >= priceMax ? "Any" : "$" + max;
+      var max = priceEl.value ? +priceEl.value : Infinity;
       var list = none ? [] : all.filter(function (it) {
         if (cs.length && cs.indexOf(it.collection) < 0) return false;
         if (arcs.length && arcs.indexOf(it.archetype) < 0) return false;
         if (reg && it.region !== reg) return false;
-        if (max < priceMax && it.price_usd != null && +it.price_usd > max) return false;
+        if (it.price_usd != null && +it.price_usd > max + 0.001) return false;
         for (var i = 0; i < terms.length; i++) {
           var alts = expand(terms[i]), ok = false;
           for (var j = 0; j < alts.length && !ok; j++) ok = alts[j].length <= 3 ? it._hay.indexOf(" " + alts[j] + " ") > -1 : it._hay.indexOf(alts[j]) > -1;
@@ -154,10 +158,12 @@
         return a.rank - b.rank;
       });
       countEl.textContent = OS.fmt(list.length);
+      var cs2 = form.querySelector("[data-count-sheet]");
+      if (cs2) cs2.textContent = OS.fmt(list.length);
       countLbl.textContent = list.length === 1 ? "template" : "templates";
       var page = list.slice(0, shown);
       results.innerHTML = page.map(function (it) { return OS.card(it, bySlug); }).join("");
-      OS.hydrateCards(results, page);
+      OS.hydrateCards(results);
       empty.hidden = list.length > 0;
       if (!list.length) {
         var picks = cols.slice().sort(function (a, b) {
@@ -178,18 +184,16 @@
       setRegion("");
       delete regionSw.dataset.none;
       unknown = [];
-      setTimeout(function () { priceEl.value = priceMax; apply(true); }, 0);
+      setTimeout(function () { priceEl.value = ""; apply(true); }, 0);
     }
 
     OS.collections().then(function (c) {
       all = c.items; bySlug = c.bySlug; cols = c.list;
       all.forEach(function (it) {
         it._hay = " " + norm([it.name, it.summary, OS.label("archetype", it.archetype), OS.label("region", it.region),
-          (c.bySlug[it.collection] || {}).name, it.sheets.join(" ")].join(" ")) + " ";
+          (c.bySlug[it.collection] || {}).name, it.sheets.join(" "), it.card || "", it.out || "", it.kw || ""].join(" ")) + " ";
       });
       document.querySelectorAll("[data-total]").forEach(function (el) { el.textContent = OS.fmt(all.length); });
-      priceMax = Math.max(10, Math.ceil(Math.max.apply(null, all.map(function (i) { return +i.price_usd || 0; })) / 5) * 5);
-      priceEl.max = priceMax; priceEl.value = priceMax;
       group("collection", c.list.map(function (x) { return [x.slug, x.count]; }), function (s) { return c.bySlug[s] ? c.bySlug[s].name : s; });
       group("archetype", tally("archetype"), function (v) { return OS.label("archetype", v); });
       readURL();
@@ -205,10 +209,9 @@
     qEl.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { apply(true); }, 120); });
     form.addEventListener("change", function () { apply(true); });
     regionSw.addEventListener("change", function () { delete regionSw.dataset.none; unknown = unknown.filter(function (u) { return u.kind !== "region"; }); apply(true); });
-    priceEl.addEventListener("input", function () { apply(true); });
     sortEl.addEventListener("change", function () { apply(true); });
     form.addEventListener("submit", function (e) { e.preventDefault(); });
-    form.addEventListener("reset", function () { unknown = []; setTimeout(function () { priceEl.value = priceMax; apply(true); }, 0); });
+    form.addEventListener("reset", function () { unknown = []; setTimeout(function () { priceEl.value = ""; apply(true); }, 0); });
     document.querySelector("[data-clear-all]").addEventListener("click", clearAll);
     document.querySelector("[data-notice-clear]").addEventListener("click", clearAll);
     moreBtn.addEventListener("click", function () { shown += PAGE; apply(false); });

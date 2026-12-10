@@ -1,0 +1,175 @@
+N listings: 93 | with item review count: 76 | shops: 60
+Listing type counts: {'single': 75, 'bundle': 15, 'all_in_one_single': 3}
+Category counts: {'bundle': 17, 'biweekly': 13, 'annual': 13, 'networth': 10, 'sinking': 8, 'monthly': 8, 'debt': 7, 'bill': 5, 'expense': 3, 'canada': 3, 'subscription': 2, 'tracker': 1, 'investment': 1, 'zero': 1, 'budget': 1}
+Shop tier counts: {'large (10k+)': 41, 'new (<1k sales)': 23, 'unknown': 21, 'mid (1k-10k)': 8}
+
+== Price distribution (all, USD) ==
+{'count': 93.0, 'mean': 10.33, 'std': 17.05, 'min': 0.69, '25%': 3.03, '50%': 6.3, '75%': 11.99, 'max': 149.0}
+by band: {'<$3': 22, '$3-6': 22, '$6-10': 15, '$10-15': 21, '$15-25': 10, '$25+': 3}
+singles median price: 5.69 | singles original (pre-discount) median: 7.825
+
+== Discounting ==
+share discounted (all): 0.645
+share discounted by shop tier: {'unknown': 0.57, 'new (<1k sales)': 0.3, 'mid (1k-10k)': 0.75, 'large (10k+)': 0.85}
+pct_off among discounted: {'count': 60.0, 'mean': 44.3, 'std': 10.7, 'min': 20.0, '25%': 40.0, '50%': 47.5, '75%': 50.0, 'max': 70.0}
+pct_off mode values: {50.0: 21, 40.0: 15, 30.0: 10, 60.0: 5, 35.0: 2, 55.0: 2}
+
+== Reviews by price band (listings with review count) ==
+         n  median_reviews  mean_reviews  share_50plus  median_rev_proxy
+band                                                                    
+<$3     15            11.0        356.73          0.40             18.08
+$3-6    19            14.0         80.16          0.26             57.57
+$6-10   12            18.5        114.92          0.33            150.90
+$10-15  18             1.5         64.22          0.17             20.66
+$15-25   9            29.0         43.78          0.33            599.72
+$25+     3             0.0         67.67          0.33              0.00
+
+-- established shops only (shop sales >= 10k) --
+         n  median_reviews  share_50plus  median_rev_proxy  mean_rev_proxy
+band                                                                      
+<$3     11            43.0           0.5              62.8           775.8
+$3-6     6            84.5           0.7             394.5          1135.2
+$6-10    7            74.0           0.6             452.9          1583.5
+$10-15   8             5.5           0.4              62.0          1953.3
+$15-25   6            55.0           0.5             880.8          1071.9
+
+== Within-shop comparisons (same shop = same traffic/age) ==
+HayeCreativesCo: n=5 spearman(price,reviews)=-0.70 spearman(price,reviews*price)=-0.20
+ price_usd  item_reviews  rev_proxy      listing_type
+      1.69        4200.0    7098.00            single
+      2.39         222.0     530.58            single
+     10.24           7.0      71.68            single
+     11.95         199.0    2378.05            single
+     15.02         106.0    1592.12 all_in_one_single
+JrenDigital: n=5 spearman(price,reviews)=-0.87 spearman(price,reviews*price)=-0.56
+ price_usd  item_reviews  rev_proxy listing_type
+      5.79         655.0    3792.45       single
+     12.41         349.0    4331.09       single
+     14.89         583.0    8680.87       single
+     20.68          10.0     206.80       bundle
+     20.68          29.0     599.72       bundle
+NeatRecordTools: n=4 spearman(price,reviews)=-0.77 spearman(price,reviews*price)=-0.77
+ price_usd  item_reviews  rev_proxy listing_type
+      2.69           1.0       2.69       single
+      2.71           0.0       0.00       single
+      5.36           0.0       0.00       single
+      8.37           0.0       0.00       bundle
+PlanDigitalCrew: n=4 spearman(price,reviews)=0.60 spearman(price,reviews*price)=0.80
+ price_usd  item_reviews  rev_proxy listing_type
+      1.35          11.0      14.85       single
+      1.99           4.0       7.96       single
+      2.03          81.0     164.43       single
+      6.12          74.0     452.88       bundle
+PrioriDigitalStudio: n=3 spearman(price,reviews)=1.00 spearman(price,reviews*price)=1.00
+ price_usd  item_reviews  rev_proxy listing_type
+      1.85           5.0       9.25       single
+      9.51          21.0     199.71       single
+     16.46          41.0     674.86       bundle
+TheWeeklyCrew: n=5 spearman(price,reviews)=-0.20 spearman(price,reviews*price)=0.20
+ price_usd  item_reviews  rev_proxy listing_type
+      5.15         114.0     587.10       single
+      6.30         402.0    2532.60       single
+      9.95         324.0    3223.80       single
+     15.75          69.0    1086.75       single
+     16.95         134.0    2271.30       single
+
+== Log-linear model: log(1+reviews) ~ log(price) + log(1+shop_sales) + listing age + bundle + discounted ==
+  const           -1.080 (se 0.666, t -1.62)
+  log_price       -0.081 (se 0.232, t -0.35)
+  log_shop_sales  +0.322 (se 0.073, t +4.41)
+  listing_age     +1.599 (se 0.859, t +1.86)
+  bundle          -0.314 (se 0.560, t -0.56)
+  discounted      +0.732 (se 0.464, t +1.58)
+  n=68, R2=0.61
+
+== Bundles vs singles ==
+                   count   mean    std   min   25%    50%    75%     max
+listing_type                                                            
+all_in_one_single    3.0  10.80   6.79  2.97  8.68  14.40  14.71   15.02
+bundle              15.0  27.47  37.39  4.93  9.88  16.00  20.68  149.00
+single              75.0   6.89   4.89  0.69  2.62   5.69  10.36   19.98
+                   count   mean    std  min   25%   50%   75%     max
+listing_type                                                         
+all_in_one_single    2.0   53.5   74.2  1.0  27.2  53.5  79.8   106.0
+bundle              14.0   26.6   55.1  0.0   0.0   3.5  24.2   203.0
+single              60.0  158.8  556.8  0.0   0.0   7.5  83.5  4200.0
+bundle price per template:                shop  price_usd  template_count   ppt
+                NaN       5.52             5.0  1.10
+      paperandspark     149.00             2.0 74.50
+    PlanDigitalCrew       6.12             6.0  1.02
+   DesignStudioTeti      11.38             4.0  2.84
+   DesignStudioTeti      11.99             4.0  3.00
+   SmartFinanceCore      16.00            12.0  1.33
+    NeatRecordTools       8.37             4.0  2.09
+       MadeByMatzCo      14.00             4.0  3.50
+      SaturniaGrove      18.00             3.0  6.00
+PrioriDigitalStudio      16.46             4.0  4.12
+EZSpreadsheets4Life       4.93             4.0  1.23
+  LineworkTemplates      69.00            10.0  6.90
+           LizaraCo      39.97             4.0  9.99
+        JrenDigital      20.68             4.0  5.17
+        JrenDigital      20.68             4.0  5.17
+
+== Discounted vs not (reviews) ==
+            count   mean    std  min  25%   50%    75%     max
+discounted                                                    
+0            31.0   26.5  100.3  0.0  0.0   0.0    4.0   530.0
+1            45.0  204.1  633.7  0.0  5.0  29.0  125.0  4200.0
+established shops:             count   mean    std  min   25%   50%    75%     max
+discounted                                                     
+0             6.0   95.2  213.3  1.0   2.2   3.5   24.2   530.0
+1            32.0  279.4  741.0  4.0  17.0  71.5  247.5  4200.0
+
+== Badges by price band ==
+         n  bestseller  popular_now  etsys_pick
+band                                           
+<$3     22           5            0           0
+$3-6    22           2            0           0
+$6-10   15           0            0           0
+$10-15  21           2            0           0
+$15-25  10           2            0           0
+$25+     3           0            0           0
+bestseller listings:                shop  price_usd  item_reviews  pct_off
+        JrenDigital      12.41         349.0     40.0
+ ExclusiveDesignLab       0.99         558.0     50.0
+          MaplePlan       0.69          91.0     25.0
+      TheWeeklyCrew       5.15         114.0     30.0
+    HayeCreativesCo       2.39         222.0     40.0
+    PlanDigitalCrew       1.99           4.0     60.0
+PrioriDigitalStudio      16.46          41.0     50.0
+    HayeCreativesCo       1.69        4200.0     40.0
+        JrenDigital       5.79         655.0     40.0
+        JrenDigital      14.89         583.0     40.0
+    HayeCreativesCo      15.02         106.0     40.0
+buy-X promos seen:             shop        listing_promo                                    shop_promo
+SerenatasJourney buy together 60% off                   50% off + buy 2 get 60% off
+   TheWeeklyCrew                 none buy 2+ save 40% (code) + all listings 30% off
+    MadeByMatzCo       buy 2 save 10%                                           NaN
+    MossAndOrder       buy 2 save 20%                                           NaN
+     MomMoneyMap       buy 3 save 25%                                           NaN
+         UNVERCO       buy 2 save 25%                                           NaN
+
+== Shop level ==
+               shop  shop_sales  since  median_price_usd  typical_pct_off                   promo
+ ExclusiveDesignLab      214979 2023.0              3.99               50          sitewide % off
+PrioriDigitalStudio      180900    NaN              9.51               50          sitewide % off
+      TheWeeklyCrew      159038 2022.0              5.95               30 % off + buy 2+ save 40%
+    HayeCreativesCo       96400 2022.0              3.16               40          sitewide % off
+        PLANcontent       85048 2021.0              3.59               70          sitewide % off
+   DesignStudioTeti       84685 2013.0              5.80                0                    none
+        JrenDigital       83749 2023.0             10.14               40          sitewide % off
+    HerStoryDigital       40500    NaN              5.53               30         % off (listing)
+   SerenatasJourney       38758 2023.0             13.83               50  % off + buy 2 save 60%
+       TheSheetCode       29200    NaN              8.85               60         % off (listing)
+          MaplePlan       24575 2021.0              0.68               25          sitewide % off
+       Crafted2Plan       23300    NaN              3.89                0                    none
+        MomMoneyMap       19000    NaN             14.99                0          buy 3 save 25%
+      LowStressLife       17939 2020.0             13.09               40          sitewide % off
+    PlanDigitalCrew       14632 2023.0              2.50               60          sitewide % off
+      paperandspark        3570 2014.0             29.00                0                    none
+     SimplyOnBudget         263 2023.0              5.11                0                    none
+    EasyDocsDigital         146 2025.0              3.89                0                    none
+          TallyGrid          81 2026.0              3.71               60          sitewide % off
+large shops (10k+ sales): n= 15 share running % off: 0.8 median of median prices: 5.8
+spearman(shop_sales, median_price) large shops: -0.07
+spearman(shop_sales, pct_off) large shops: 0.18

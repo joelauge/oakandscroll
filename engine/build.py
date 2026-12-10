@@ -46,10 +46,10 @@ def sha256(path):
     return h.hexdigest()
 
 
-def build_one(spec, out_dir, anchor):
+def build_one(spec, out_dir, anchor, edition=None):
     slug = str(spec.get("slug") or slugify(spec.get("name") or "template"))
     spec = dict(spec, slug=slug)
-    book, arch = build_workbook(spec, anchor=anchor)
+    book, arch = build_workbook(spec, anchor=anchor, edition=edition)
     path = os.path.join(out_dir, f"{slug}.xlsx")
     book.save(path)
     with zipfile.ZipFile(path) as z:
@@ -79,7 +79,12 @@ def main(argv=None):
     ap.add_argument("--verify", action="store_true", help="LibreOffice recalc + error scan")
     ap.add_argument("--previews", action="store_true", help="render preview PNGs")
     ap.add_argument("--manifest", default=None, help="manifest path (default <out>/manifest.json)")
+    ap.add_argument("--edition", default="site", choices=["site", "etsy"],
+                    help="etsy: no oakandscroll.com in headers/footers/Start Here; output to <out>/etsy/")
+    ap.add_argument("--ranks", default=None, help="only build catalog ranks in this range, e.g. 1-100")
     args = ap.parse_args(argv)
+    if args.edition == "etsy" and args.out == os.path.join(ROOT, "templates"):
+        args.out = os.path.join(ROOT, "templates", "etsy")
 
     anchor = dt.date.fromisoformat(args.anchor)
     entries = load_catalog(args.catalog)
@@ -95,6 +100,10 @@ def main(argv=None):
     if args.slug:
         want = set(args.slug)
         entries = [e for e in entries if str(e.get("slug")) in want]
+    if args.ranks:
+        lo, _, hi = args.ranks.partition("-")
+        lo, hi = int(lo), int(hi or lo)
+        entries = [e for e in entries if isinstance(e.get("rank"), int) and lo <= e["rank"] <= hi]
     if args.limit:
         entries = entries[: args.limit]
     os.makedirs(args.out, exist_ok=True)
@@ -112,7 +121,7 @@ def main(argv=None):
     t0 = time.time()
     for spec in entries:
         try:
-            info = build_one(dict(spec, _catalog_index=index), args.out, anchor)
+            info = build_one(dict(spec, _catalog_index=index), args.out, anchor, edition=args.edition)
             existing[info["slug"]] = info
             built.append(info)
             print(f"  ok  {info['slug']:<55} {info['archetype']:<13} {info['bytes']:>8,d} B  "
@@ -156,7 +165,7 @@ def main(argv=None):
         json.dump(manifest, fh, indent=2, default=str)
     print(f"manifest: {manifest_path} ({len(existing)} templates)")
 
-    if args.previews and built:
+    if args.previews and built and args.edition != "etsy":
         import verify
         verify.default_previews(args.out)
     return 1 if failed else 0

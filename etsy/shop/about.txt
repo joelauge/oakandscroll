@@ -1,0 +1,22 @@
+SHOP TITLE (55 chars max)
+Budget, debt and savings spreadsheets for Excel & Sheets
+
+ABOUT / STORY HEADLINE
+Spreadsheets that do the arithmetic
+
+STORY
+Oak & Scroll is run by Joel Augé, a Canadian founder and technology leader based just west of Toronto. He builds software companies, and he started Oak & Scroll to make the household money tools he wanted: plain spreadsheets that show their working. Each template:
+- opens in Excel 2016 or later and in Google Sheets
+- uses standard formulas only: no macros, add-ins or scripts
+- ships with sample data so you can see it working before you type a number
+- marks the cells you fill in (shaded) and the cells that calculate (unshaded)
+- comes with a one-page Start Here guide
+
+The shop covers budgets, debt payoff, savings goals, net worth and side-income tracking, with separate Canadian (CAD, TFSA/RRSP/FHSA) and US (USD, 401(k)/IRA/HSA) editions where the rules differ.
+
+The name: oak for slow, durable growth; scroll for the written ledger.
+
+HOW THE TEMPLATES ARE MADE
+We design each template (what it tracks, the layout, the formulas and the sample data) and build the workbooks with software, including AI tools. Every file is recalculated and scanned for formula errors before release, and the screenshots in our listings are real renders of the file you download.
+
+[OWNER REVIEW: confirm the biography details and the "how they are made" paragraph before publishing.]

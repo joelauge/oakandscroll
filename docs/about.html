@@ -16,9 +16,8 @@
 <meta property="og:url" content="https://oakandscroll.com/about.html">
 <meta property="og:image" content="https://oakandscroll.com/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -49,12 +48,12 @@
 
   <section class="section band-paper2" id="founder" aria-labelledby="founder-title">
     <div class="wrap founder">
-      <div class="founder-mark"><div class="seal" aria-hidden="true"><span>JA</span></div></div>
+      <div class="founder-mark"><!-- PORTRAIT SLOT: add site/assets/img/joel.jpg (4:5) and rebuild; it replaces the monogram automatically. --><!-- @founder-photo --><div class="seal" aria-hidden="true"><span>JA</span></div><!-- /@founder-photo --></div>
       <div class="founder-body">
         <p class="eyebrow">Who makes these</p>
         <h2 id="founder-title" class="display-m" style="margin-bottom:1.25rem">Joel Augé, near Toronto.</h2>
         <!-- Owner: review this note; replace with a first-person paragraph if preferred. -->
-        <p>Oak &amp; Scroll is built by Joel Augé, a Canadian entrepreneur and technology leader based just west of Toronto, Ontario. The library started from one rule: a household template should answer one question, show its working, and give the same answer in Excel and in Google Sheets.</p>
+        <p>Oak &amp; Scroll is built by Joel Augé, a Canadian entrepreneur and technology leader based just west of Toronto, Ontario. The library started from one rule: a household template should answer one question, show its working, and use only formulas that Excel and Google Sheets both support.</p>
         <p>Every template in the library follows the method below. When one falls short, the fix goes into the file and the updated version goes to everyone who bought it.</p>
         <p class="sig">Write any time: <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a><span>Oak &amp; Scroll, Millgrove, Ontario, Canada · started 2026</span></p>
       </div>
@@ -79,15 +78,15 @@
       <div class="standard-intro">
         <p class="eyebrow">Method</p>
         <h2 id="made-title" class="display-m">How a template is made.</h2>
-        <p class="lede" style="margin-top:1.25rem">Six steps, in this order, for every file in the library.</p>
+        <p class="lede" style="margin-top:1.25rem">Six steps for every file in the library. Current status: <!-- @evidence-summary -->67 templates tested against worked examples (362 of 362 checks match); all 1,000 files recalculated and error-scanned (1,000 clean).<!-- /@evidence-summary --></p>
       </div>
       <ol class="standard-list">
         <li><div><h3>One question</h3><p>Every template starts with a single question a household asks, such as "When will this card be paid off?" Anything that does not help answer it stays out.</p></div></li>
-        <li><div><h3>A worked example first</h3><p>Before any formula is written, the answer is worked for a sample household. That example becomes the test the finished template must match.</p></div></li>
-        <li><div><h3>Plain formulas</h3><p>Functions that behave the same way in Excel and Google Sheets. No macros, scripts, add-ons or external links.</p></div></li>
-        <li><div><h3>Edge cases</h3><p>Each formula is checked with empty rows, zero balances, negative numbers and a full year of entries.</p></div></li>
+        <li><div><h3>Sample figures that add up</h3><p>Every file opens with example figures, so you can see each summary working before you clear them and type your own.</p></div></li>
+        <li><div><h3>Plain formulas</h3><p>Every formula is checked against a list of functions that exist in both Excel and Google Sheets. No macros, scripts, add-ons or external links.</p></div></li>
+        <li><div><h3>Recalculated and scanned</h3><p>Before release, every file is recalculated in LibreOffice and every formula cell is scanned for error codes such as #REF! and #DIV/0!.</p></div></li>
         <li><div><h3>A Start Here sheet</h3><p>Every file opens on a page that explains what to type, where, and what each summary means.</p></div></li>
-        <li><div><h3>Both apps, side by side</h3><p>The file is opened in Excel and in Google Sheets, and the totals are compared before it is published.</p></div></li>
+        <li><div><h3>Worked examples for the top 20</h3><p>For the 20 most-requested templates, known inputs are typed into a copy of the file and the results compared with answers worked out separately. Every result is on <a href="/testing.html">How we test</a>.</p></div></li>
       </ol>
     </div>
   </section>
@@ -100,7 +99,7 @@
       </div>
       <div class="prose">
         <p>Bank connections, account sign-ups, upsells inside the file, and advice dressed up as a feature. A template organises your own information. Decisions about tax, investing and debt belong with you and, where it matters, a qualified professional.</p>
-        <p>The five rules every template passes are on the <a href="/#standard">home page</a>, with the worked-example checks we publish. Templates are sold through Etsy, so Etsy's buyer protection applies, and our <a href="/refunds.html">fix-it promise</a> covers every file.</p>
+        <p>The five rules every template follows are on the <a href="/#standard">home page</a>, and every test result is on <a href="/testing.html">How we test</a>. Templates are paid through Etsy checkout: Etsy handles payment, receipts and sales tax where required, and our <a href="/refunds.html">fix-it promise</a> covers the file.</p>
         <p style="margin-top:2rem"><a class="link-arrow" href="/templates.html">Browse the library <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
       </div>
     </div>
@@ -127,6 +126,7 @@
           <ul>
             <li><a href="/about.html">About</a></li>
             <li><a href="/#standard">Our standard</a></li>
+            <li><a href="/testing.html">How we test</a></li>
             <li><a href="/journal/">Journal</a></li>
             <li><a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></li>
           </ul>
@@ -156,6 +156,7 @@
       <a class="brand" href="/" aria-label="Oak &amp; Scroll, home"><img src="/assets/logo-paper.svg" alt="" width="127" height="28"></a>
       <p class="footer-disclaimer">Spreadsheet templates for personal record-keeping. Not financial, tax or legal advice.</p>
       <p>&copy; <span data-year>2026</span> Oak &amp; Scroll · 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada</p>
+      <p class="footer-etsy">This site is operated by Oak &amp; Scroll and is not affiliated with or endorsed by Etsy, Inc. Etsy is a trademark of Etsy, Inc.</p>
     </div>
   </div>
 </footer>

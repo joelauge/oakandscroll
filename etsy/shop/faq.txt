@@ -1,0 +1,31 @@
+FAQ (Etsy allows up to 10 FAQ entries)
+
+1. Does this work in Google Sheets?
+Yes. Upload the .xlsx to Google Drive, open it, then choose File > Save as Google Sheets. Formulas are limited to functions available in both Excel and Google Sheets.
+
+2. Which versions of Excel work?
+Excel 2016 or later, including Microsoft 365, Excel 2019 and 2021 on Windows and Mac, and Excel for the web. There are no macros to enable.
+
+3. Will it work on my phone or iPad?
+The files open in the Excel and Google Sheets apps, but the dashboards are built for a computer screen. Apple Numbers is not supported.
+
+4. How do I download my file?
+After checkout, go to You > Purchases and reviews and choose Download files. Etsy also emails you a link. Download on a computer for the easiest setup.
+
+5. Can I change the categories, currency or colours?
+Yes. Categories and dropdown lists are editable, and amounts use a number format you can change via Format > Number.
+
+6. How do I clear the sample data?
+Select the shaded cells and press Delete. The unshaded cells hold formulas; leave those as they are.
+
+7. Is a Canadian or US version available?
+Where rules differ (registered accounts, tax, mortgages), we sell separate Canada (CAD) and US (USD) editions. Other templates work in any currency.
+
+8. Something isn't calculating right. What now?
+Message us through Etsy with a screenshot. If a formula is wrong, we fix it and send you the corrected file.
+
+9. Can I share the file with a friend or my clients?
+Each purchase is for personal use by you and your household. Please don't resell or redistribute it.
+
+10. Is this financial advice?
+No. The templates are planning tools for personal use and education. Check important decisions with a qualified professional.

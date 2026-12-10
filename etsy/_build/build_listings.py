@@ -64,6 +64,7 @@ def files_for(x):
             zf.write(f"{ROOT}/templates/{s}.xlsx", f"{s}.xlsx")
             for b in BUNDLE_FILES[s]: zf.write(f"{ROOT}/templates/{b}.xlsx", f"{b}.xlsx")
         out = [z]
+        zipped_pdf = True
     else:
         shutil.copy(f"{ROOT}/templates/{s}.xlsx", f"{d}/{s}.xlsx"); out = [f"{d}/{s}.xlsx"]
     return d, out, pdf
@@ -117,7 +118,7 @@ def description(x, p, L, files):
     t, lines, tags, _ = C[x['slug']]
     inside = '\n'.join(f"  - {i['sheet']}: {i['text']}" for i in [{'sheet': 'Start Here', 'text': 'setup steps, colour key and Google Sheets notes'}] + p['start']['inside'])
     if x['slug'] in BUNDLE_FILES:
-        inc = (f"- 1 ZIP file ({files[0][1]}) with {len(BUNDLE_FILES[x['slug']]) + 1} Excel workbooks (.xlsx):\n"
+        inc = (f"- 1 ZIP file ({files[0][1]}) holding {len(BUNDLE_FILES[x['slug']])} separate template workbooks plus a contents and planner workbook (.xlsx), and Start-Here.pdf:\n"
                f"  - {L['display_name']} hub workbook, {len(p['sheets'])} sheets:\n" + '\n'.join('    ' + l.strip() for l in inside.split('\n')) + '\n'
                + '\n'.join(f"  - {NAMES[b]}" for b in BUNDLE_FILES[x['slug']]))
     else:
@@ -138,7 +139,7 @@ WHAT'S INCLUDED
 WORKS IN
 - Microsoft Excel 2016 or later: Microsoft 365, Excel 2019 and 2021, on Windows and Mac, plus Excel for the web
 - Google Sheets, with a free Google account
-- No macros, add-ins or scripts. Standard formulas only.
+- No macros, add-ins or scripts. Formulas are limited to functions available in both Excel and Google Sheets, and every file is recalculated and scanned for errors before release.
 
 HOW DELIVERY WORKS
 This is a digital download; nothing is shipped. Once payment clears, Etsy shows a Download files button under You > Purchases and reviews, and emails you a link. Download on a computer for the easiest setup.
@@ -175,6 +176,8 @@ def build(slugs=None, images=True):
             n_sheets = len(p['sheets'])
             hp = WORK + '/crops/_start.html'; open(hp, 'w').write(start_pdf_html(x, p, L))
             pg.goto('file://' + hp); pg.evaluate('document.fonts.ready'); pg.pdf(path=pdf, format='Letter', print_background=True, margin={'top': '0', 'bottom': '0', 'left': '0', 'right': '0'})
+            if x['slug'] in BUNDLE_FILES:
+                with zipfile.ZipFile(deliver[0], 'a', zipfile.ZIP_DEFLATED) as zf: zf.write(pdf, 'Start-Here.pdf')
             files = [(os.path.basename(f), kb(os.path.getsize(f))) for f in deliver + [pdf]]
             # fallback zip of everything (for when .xlsx upload is refused)
             if x['slug'] not in BUNDLE_FILES:
@@ -182,7 +185,8 @@ def build(slugs=None, images=True):
                 with zipfile.ZipFile(f"{d}/fallback/{x['slug']}.zip", 'w', zipfile.ZIP_DEFLATED) as zf:
                     for f in deliver + [pdf]: zf.write(f, os.path.basename(f))
             charts = p['charts']
-            L.update({'hero_line': f"{n_sheets} sheets" + (f" · {charts} charts" if charts else '') + " · sample data included · no macros",
+            hl0 = f"{len(BUNDLE_FILES[x['slug']]) + 1} workbooks in one ZIP" if x['slug'] in BUNDLE_FILES else f"{n_sheets} sheets"
+            L.update({'hero_line': hl0 + (f" · {charts} chart{'s' if charts > 1 else ''}" if charts else '') + " · sample data included · no macros",
                       'inside_line': f"A Start Here guide plus {n_sheets - 1} working sheet{'s' if n_sheets > 2 else ''}, with sample data filled in.",
                       'files': files, 'bundle_files': [NAMES[b] for b in BUNDLE_FILES.get(x['slug'], [])]})
             listings[x['slug']] = L
@@ -204,11 +208,12 @@ def build(slugs=None, images=True):
                 'digital_files_to_upload': [f for f, _ in files],
                 'fallback_upload_if_xlsx_refused': None if x['slug'] in BUNDLE_FILES else f"files/fallback/{x['slug']}.zip",
                 'images': [n + '.jpg' for n, _ in compose.BUILDERS],
+                'unedited_image': '02-unedited-sheet.jpg (plain render of the workbook, no overlays or retouching)',
                 'image_alt_text': [f"{L['display_name']} spreadsheet: {p['main']} sheet with sample data",
+                                   f"Unedited render of the {p['main']} sheet as it opens",
                                    f"What's inside: {', '.join(p['sheets'])}",
                                    f"Close-up of the {p['features'][0]['sheet'] if p['features'] else p['main']} sheet",
-                                   'Second feature close-up', 'How it works in three steps', 'Works in Excel and Google Sheets; files you download',
-                                   f"Unedited render of the {p['main']} sheet"],
+                                   'Second feature close-up', 'How it works', 'Works in Excel and Google Sheets; files you download'],
                 'source_workbook': f"templates/{x['slug']}.xlsx",
                 'owner_review': ['Confirm the AI disclosure wording matches how the files were made.',
                                  'Read the Start Here sheet and Start-Here.pdf so the instructions are your own work (Etsy bans AI-generated instructions).',

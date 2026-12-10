@@ -78,76 +78,19 @@
     });
   };
 
-  /* ---------- previews: real PNG when listed in the manifest, otherwise generated art ---------- */
-  OS.previews = function () {
-    return getJSON("/previews/manifest.json").then(function (m) {
-      var set = {};
-      (Array.isArray(m) ? m : m.slugs || []).forEach(function (s) { set[s] = 1; });
-      return set;
-    }).catch(function () { return {}; });
-  };
-  OS.art = function (item, opts) {
-    return window.OSArt ? window.OSArt.svg(item, opts) : "";
-  };
-  OS.mountPreview = function (el, item, opts) {
-    if (!item) return;
-    el.innerHTML = OS.art(item, opts);
-    OS.previews().then(function (set) { if (set[item.slug]) loadPNG(el, item, opts); });
-  };
-  function loadPNG(el, item, opts) {
-    var img = new Image();
-    img.decoding = "async";
-    img.onload = function () {
-      img.alt = opts && opts.decorative ? "" : "Dashboard sheet of the " + item.name + " template";
-      img.width = 1200; img.height = 900;
-      el.innerHTML = "";
-      el.appendChild(img);
-    };
-    img.src = "/previews/" + encodeURIComponent(item.slug) + ".png";
-  }
-
+  /* ---------- previews: every template has a real render of its main sheet ---------- */
+  OS.nbh = function (s) { return String(s || "").replace(/-/g, "\u2011"); };
   OS.card = function (it, bySlug) {
     var col = bySlug && bySlug[it.collection] ? bySlug[it.collection].name : OS.label("collection", it.collection);
     var region = it.region === "CA" || it.region === "US" ? '<span class="chip">' + OS.esc(OS.label("region", it.region)) + "</span>" : "";
     return '<a class="card reveal" href="' + OS.url(it.slug) + '">' +
-      '<div class="thumb" data-preview="' + OS.esc(it.slug) + '">' + region + "</div>" +
+      '<div class="thumb"><img src="/previews/cards/' + encodeURIComponent(it.slug) + '.webp" alt="" width="720" height="540" loading="lazy" decoding="async">' + region + "</div>" +
       '<div class="meta"><span>' + OS.esc(col) + "</span><span>" + OS.esc(it.sheets.length) + " sheets</span></div>" +
-      '<h3>' + OS.esc(it.name) + ' <span class="arrow" aria-hidden="true">&rarr;</span></h3>' +
-      "<p>" + OS.esc(it.summary) + "</p>" +
-      '<div class="meta"><span class="price">' + OS.money(it.price_usd) + "</span><span>Excel + Google Sheets</span></div></a>";
+      '<h3>' + OS.esc(OS.nbh(it.name)) + ' <span class="arrow" aria-hidden="true">&rarr;</span></h3>' +
+      "<p>" + OS.esc(it.card || "") + "</p>" +
+      '<div class="meta"><span class="price">' + OS.money(it.price_usd) + '</span><span class="out">' + OS.esc(it.out || "") + "</span></div></a>";
   };
-  OS.hydrateCards = function (root, items) {
-    var map = {};
-    items.forEach(function (i) { map[i.slug] = i; });
-    root.querySelectorAll("[data-preview]").forEach(function (el) {
-      if (el.dataset.done) return;
-      el.dataset.done = "1";
-      var chip = el.querySelector(".chip");
-      OS.mountPreview(el, map[el.dataset.preview], { decorative: true });
-      if (chip) el.appendChild(chip);
-    });
-    OS.observe(root);
-  };
-
-  /* Static pages (templates/<slug>/, collections/<slug>/) carry the art inputs in data-art;
-     draw each preview when it nears the viewport. */
-  OS.hydrateArt = function (root) {
-    var els = (root || document).querySelectorAll("[data-art]:not([data-art-done])");
-    if (!els.length || !window.OSArt) return;
-    var draw = function (el) {
-      el.setAttribute("data-art-done", "1");
-      try {
-        var item = JSON.parse(el.getAttribute("data-art"));
-        var label = el.getAttribute("data-art-label");
-        el.insertAdjacentHTML("afterbegin", window.OSArt.svg(item, label ? { label: label } : { decorative: true }));
-      } catch (e) { /* leave the empty frame */ }
-    };
-    if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(els, draw); return; }
-    var aio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { aio.unobserve(e.target); draw(e.target); } });
-    }, { rootMargin: "600px 0px" });
-    Array.prototype.forEach.call(els, function (el) { aio.observe(el); });
-  };
+  OS.hydrateCards = function (root) { OS.observe(root); };
 
   /* ---------- reveal on scroll ---------- */
   var io = !reduce && "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
@@ -227,7 +170,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     initHeader();
     initForms();
-    OS.hydrateArt(document);
     OS.observe(document);
   });
 })();

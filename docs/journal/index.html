@@ -16,9 +16,8 @@
 <meta property="og:url" content="https://oakandscroll.com/journal/">
 <meta property="og:image" content="https://oakandscroll.com/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -46,12 +45,13 @@
     <p class="eyebrow">Journal</p>
     <h1>Worked numbers, <em>plainly explained.</em></h1>
     <p class="lede">Guides to the methods behind our templates. Each one shows the arithmetic, so you can check it against your own.</p>
+    <p class="article-meta">First three guides published <time datetime="2026-12-09">9 December 2026</time>.</p>
   </header>
   <div class="wrap" style="padding-bottom:var(--section)">
     <ol class="journal-list">
-      <li class="reveal"><a href="/journal/zero-based-budget.html"><span class="j-n">01 · Budgeting</span><div><h2>How to build a zero-based budget</h2><p>Five steps and a worked $5,200 month in which every dollar is assigned until the remainder reads zero.</p></div><span class="j-meta"><time datetime="2026-12-09">9 Dec 2026</time><br>6 min read</span><svg class="j-art" viewBox="0 0 144 80" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="96" height="8" rx="4"/><rect x="0" y="24" width="52" height="8" rx="4" opacity=".7"/><rect x="0" y="40" width="70" height="8" rx="4" opacity=".55"/><rect x="0" y="56" width="34" height="8" rx="4" opacity=".4"/></g><text x="144" y="66" text-anchor="end" font-family="Instrument Serif, Georgia, serif" font-size="26" fill="#3F5B45">$0</text></svg></a></li>
-      <li class="reveal"><a href="/journal/debt-snowball-vs-avalanche.html"><span class="j-n">02 · Debt</span><div><h2>Debt snowball vs avalanche, with worked numbers</h2><p>Three debts, $600 a month, both orders calculated month by month. The difference: $780.02 in interest.</p></div><span class="j-meta"><time datetime="2026-12-09">9 Dec 2026</time><br>7 min read</span><svg class="j-art" viewBox="0 0 144 80" aria-hidden="true"><path d="M0 6C40 10 80 40 128 74" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M0 6C50 8 96 30 140 74" fill="none" stroke="#5E584D" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0 76h144" stroke="#DCD5C7"/></svg></a></li>
-      <li class="reveal"><a href="/journal/tfsa-vs-rrsp.html"><span class="j-n">03 · Canada</span><div><h2>TFSA vs RRSP: the basics</h2><p>Deductions, withdrawals, room and over-contribution rules side by side, with 2026 limits from the CRA.</p></div><span class="j-meta"><time datetime="2026-12-09">9 Dec 2026</time><br>7 min read</span><svg class="j-art" viewBox="0 0 144 80" aria-hidden="true"><g fill="currentColor"><rect x="8" y="30" width="22" height="46" rx="2" opacity=".5"/><rect x="38" y="20" width="22" height="56" rx="2"/><rect x="84" y="40" width="22" height="36" rx="2" opacity=".5"/><rect x="114" y="10" width="22" height="66" rx="2"/></g><path d="M0 76h144" stroke="#DCD5C7"/></svg></a></li>
+      <li class="reveal"><a href="/journal/zero-based-budget.html"><span class="j-n">01 · Budgeting</span><div><h2>How to build a zero-based budget</h2><p>Five steps and a worked $5,200 month in which every dollar is assigned until the remainder reads zero.</p></div><span class="j-meta">6 min read</span><svg class="j-art" viewBox="0 0 144 80" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="96" height="8" rx="4"/><rect x="0" y="24" width="52" height="8" rx="4" opacity=".7"/><rect x="0" y="40" width="70" height="8" rx="4" opacity=".55"/><rect x="0" y="56" width="34" height="8" rx="4" opacity=".4"/></g><text x="144" y="66" text-anchor="end" font-family="Instrument Serif, Georgia, serif" font-size="26" fill="#3F5B45">$0</text></svg></a></li>
+      <li class="reveal"><a href="/journal/debt-snowball-vs-avalanche.html"><span class="j-n">02 · Debt</span><div><h2>Debt snowball vs avalanche, with worked numbers</h2><p>Three debts, $600 a month, both orders calculated month by month. The difference: $780.02 in interest.</p></div><span class="j-meta">7 min read</span><svg class="j-art" viewBox="0 0 144 80" aria-hidden="true"><path d="M0 6C40 10 80 40 128 74" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M0 6C50 8 96 30 140 74" fill="none" stroke="#5E584D" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0 76h144" stroke="#DCD5C7"/></svg></a></li>
+      <li class="reveal"><a href="/journal/tfsa-vs-rrsp.html"><span class="j-n">03 · Canada</span><div><h2>TFSA vs RRSP: the basics</h2><p>Deductions, withdrawals, room and over-contribution rules side by side, with 2026 limits from the CRA.</p></div><span class="j-meta">7 min read</span><svg class="j-art" viewBox="0 0 144 80" aria-hidden="true"><g fill="currentColor"><rect x="8" y="30" width="22" height="46" rx="2" opacity=".5"/><rect x="38" y="20" width="22" height="56" rx="2"/><rect x="84" y="40" width="22" height="36" rx="2" opacity=".5"/><rect x="114" y="10" width="22" height="66" rx="2"/></g><path d="M0 76h144" stroke="#DCD5C7"/></svg></a></li>
     </ol>
     <p class="fine" style="margin-top:2rem;color:var(--muted)">Journal articles are for education and are not financial, tax or legal advice.</p>
   </div>
@@ -77,6 +77,7 @@
           <ul>
             <li><a href="/about.html">About</a></li>
             <li><a href="/#standard">Our standard</a></li>
+            <li><a href="/testing.html">How we test</a></li>
             <li><a href="/journal/">Journal</a></li>
             <li><a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></li>
           </ul>
@@ -106,6 +107,7 @@
       <a class="brand" href="/" aria-label="Oak &amp; Scroll, home"><img src="/assets/logo-paper.svg" alt="" width="127" height="28"></a>
       <p class="footer-disclaimer">Spreadsheet templates for personal record-keeping. Not financial, tax or legal advice.</p>
       <p>&copy; <span data-year>2026</span> Oak &amp; Scroll · 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada</p>
+      <p class="footer-etsy">This site is operated by Oak &amp; Scroll and is not affiliated with or endorsed by Etsy, Inc. Etsy is a trademark of Etsy, Inc.</p>
     </div>
   </div>
 </footer>

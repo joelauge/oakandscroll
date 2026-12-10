@@ -235,6 +235,8 @@ def build(book: Book):
     book.cf_signed(wp, f"C{rows_map['profit']}:O{rows_map['profit']}")
     wp.freeze_panes = f"C{hr + 1}"
 
+    _quarterly_tax(book, P, rows_map["profit"], kind)
+
     # ------------------------------------------------------------- Dashboard
     wd = book.sheet(D, "Business Dashboard", "Year to date",
                     desc="Year-to-date revenue, expenses, profit and tax set-aside, with charts.",
@@ -293,3 +295,72 @@ def build(book: Book):
     ], tips=[("Tax note", f"Categories mirror the {reg['biz_form']} layout to make filing easier. "
                           "Confirm deductibility with a tax professional.")])
     return book
+
+
+def _quarterly_tax(book, P, prow, kind):
+    """Quarterly tax sheet: profit by quarter from the P&L, contributions on self-employment income
+    (CPP both halves in Canada, SE tax in the US), income tax at an editable rate, payments and balance."""
+    reg = book.region
+    ca, us = reg["key"] == "CA", reg["key"] == "US"
+    Q = "Quarterly Tax"
+    ws = book.sheet(Q, "Quarterly Tax Set-Aside", "Profit by quarter, contributions, income tax and instalments",
+                    desc=("Quarterly profit from the P&L with CPP (both halves) and income tax, and instalments paid."
+                          if ca else "Quarterly profit from the P&L with self-employment tax and income tax, and "
+                                     "estimated payments made." if us else
+                          "Quarterly profit from the P&L with an income tax estimate and payments made."),
+                    widths=[38, 14, 3, 14, 14, 14, 14, 14, 14, 14, 14], ncols=12)
+    rental = kind == "rental"
+    book.section(ws, 6, 2, "Rates (example values)", 2)
+    if ca:
+        rows = [("Income tax rate on profit (your estimate)", 0.20, "0.0%"), ("CPP rate (each half)", 0.0595, "0.00%"),
+                ("CPP basic exemption", 3500, book.cur0), ("Max pensionable earnings (YMPE)", 74600, book.cur0),
+                ("CPP2 rate (each half)", 0.04, "0.00%"), ("Second ceiling (YAMPE)", 85000, book.cur0)]
+    elif us:
+        rows = [("Income tax rate on profit (your estimate)", 0.15, "0.0%"),
+                ("Self-employment tax rate (SS + Medicare)", 0.153, "0.0%"),
+                ("Earnings factor", 0.9235, "0.00%"), ("Social Security wage base", 184500, book.cur0),
+                ("Medicare-only rate above the wage base", 0.029, "0.0%"), ("", None, None)]
+    else:
+        rows = [("Income tax rate on profit (your estimate)", 0.20, "0.0%")] + [("", None, None)] * 5
+    for i, (lab, v, fmt) in enumerate(rows):
+        if lab:
+            book.label(ws, 7 + i, 2, lab)
+            book.inp(ws, 7 + i, 3, v, fmt, align="right")
+    book.label(ws, 13, 2, "Include contributions?")
+    book.inp(ws, 13, 3, "No" if (rental or not (ca or us)) else "Yes", align="center")
+    book.dv_list(ws, "C13", ["Yes", "No"], strict=True)
+    book.label(ws, 4, 7, "EXAMPLE VALUES: confirm current rates.", size=9, bold=True, color=CLAY)
+    if ca:
+        contrib = lambda x: (f'IF($C$13="Yes",2*MAX(0,MIN({x},$C$10)-$C$9)*$C$8+2*MAX(0,MIN({x},$C$12)-$C$10)*$C$11,0)')
+        lab_c, due = "CPP (both halves)", ["Mar 15", "Jun 15", "Sep 15", "Dec 15"]
+    elif us:
+        contrib = lambda x: (f'IF($C$13="Yes",MIN(MAX(0,{x})*$C$9,$C$10)*($C$8-$C$11)+MAX(0,{x})*$C$9*$C$11,0)')
+        lab_c, due = "Self-employment tax", ["Apr 15", "Jun 15", "Sep 15", "Jan 15"]
+    else:
+        contrib = lambda x: "0"
+        lab_c, due = "Contributions", ["Q1", "Q2", "Q3", "Q4"]
+    book.header(ws, 6, 5, ["Quarter", "Due", "Profit", "Profit YTD", lab_c, "Income tax", "Total to set aside",
+                           "Paid", "Still to pay"])
+    for q in range(4):
+        r = 7 + q
+        c1, c3 = CL(3 + 3 * q), CL(5 + 3 * q)
+        book.calc(ws, r, 5, f"Q{q + 1}", bold=True, align="center")
+        book.calc(ws, r, 6, due[q], align="center")
+        book.calc(ws, r, 7, f"=SUM('{P}'!{c1}{prow}:{c3}{prow})", book.cur0)
+        book.calc(ws, r, 8, f"=SUM($G$7:G{r})", book.cur0)
+        prev = "0" if q == 0 else contrib(f"H{r - 1}")
+        book.calc(ws, r, 9, f"=MAX(0,{contrib(f'H{r}')}-({prev}))", book.cur0)
+        book.calc(ws, r, 10, f"=MAX(0,G{r})*$C$7", book.cur0)
+        book.calc(ws, r, 11, f"=I{r}+J{r}", book.cur0, bold=True)
+        book.inp(ws, r, 12, None, book.cur0)
+        book.calc(ws, r, 13, f"=K{r}-N(L{r})", book.cur0, bold=True)
+    ws.column_dimensions["L"].width = 13
+    ws.column_dimensions["M"].width = 13
+    book.total(ws, 11, 5, "Year")
+    for c in (7, 9, 10, 11, 12, 13):
+        book.total(ws, 11, c, f"=SUM({CL(c)}7:{CL(c)}10)", book.cur0)
+    book.cf_cell(ws, "M7:M11", "greaterThan", [0], CLAY)
+    book.note(ws, 12, 5, "Contributions are calculated on year-to-date profit, so each quarter pays its share. "
+                         "Income tax uses your own effective rate; your return settles the exact amount.")
+    book.kpi(ws, 15, 5, "Total to set aside this year", "=K11", book.cur0, span=2)
+    book.kpi(ws, 15, 8, "Still to pay", "=M11", book.cur0, span=2)

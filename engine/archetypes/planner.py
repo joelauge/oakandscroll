@@ -237,8 +237,8 @@ def _annual(book):
 
     wg = book.sheet(G, "Goals for the Year", "Three to seven goals, with a number and a date",
                     desc="This year's goals, targets, progress and status.",
-                    widths=[34, 14, 14, 14, 12, 14], ncols=8)
-    book.header(wg, 6, 2, ["Goal", "Target", "Progress", "By", "% done", "Status"])
+                    widths=[34, 14, 14, 14, 12, 14, 14, 14], ncols=9)
+    book.header(wg, 6, 2, ["Goal", "Target", "Progress", "By", "% done", "Status", "Starts", "Expected by now"])
     goals = [("Build emergency fund to 3 months", 9000, 4200), ("Pay off credit card", 3800, 2100),
              ("Max out " + ("TFSA" if reg["key"] == "CA" else "Roth IRA" if reg["key"] == "US" else "tax-free account"), 7000, 2500),
              ("Save for summer trip", 2800, 1900), ("Give 5% of income", 3300, 1100)]
@@ -250,9 +250,15 @@ def _annual(book):
         book.inp(wg, rr, 4, g[2] if g else None, book.cur0)
         book.inp(wg, rr, 5, dt.date(book.anchor.year, 12, 31) if g else None, book.date)
         book.calc(wg, rr, 6, f'=IF(OR(B{rr}="",C{rr}=0),"",MIN(1,D{rr}/C{rr}))', book.pct0, align="center")
-        book.calc(wg, rr, 7, f'=IF(F{rr}="","",IF(F{rr}>=1,"Done",IF(F{rr}>=(MONTH(TODAY())/12)*0.9,"On track","Behind")))',
-                  align="center")
-    book.cf_status(wg, "G7:G16", "$G7", good=("On track", "Done"), bad=("Behind",))
+        book.inp(wg, rr, 8, dt.date(book.anchor.year, 1, 1) if g else None, book.date)
+        # share of the goal's window that has passed (0 before it starts, 1 after the deadline)
+        book.calc(wg, rr, 9, f'=IF(OR(F{rr}="",E{rr}="",H{rr}=""),"",MAX(0,MIN(1,(TODAY()-H{rr})/MAX(1,E{rr}-H{rr}))))',
+                  book.pct0, align="center")
+        book.calc(wg, rr, 7, f'=IF(F{rr}="","",IF(F{rr}>=1,"Done",IF(TODAY()<H{rr},"Not started",'
+                             f'IF(F{rr}>=I{rr}*0.9,"On track","Behind"))))', align="center")
+    book.cf_status(wg, "G7:G16", "$G7", good=("On track", "Done"), bad=("Behind",), warn=("Not started",))
+    book.note(wg, 17, 2, "Status compares % done with the share of time passed between Starts and By. Before a goal "
+                         "starts it reads 'Not started'.")
     book.bar_chart(wg, "B19", Reference(wg, min_col=2, min_row=7, max_row=6 + len(goals)),
                    [(wg, 6, 6, 6 + len(goals))], "Progress by goal", w=18, h=7, horizontal=True,
                    colors=[MOSS], numfmt="0%")

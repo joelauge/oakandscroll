@@ -1,0 +1,1001 @@
+slug,rank,verdict,issue,action
+biweekly-paycheck-budget,1,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+monthly-budget-spreadsheet,2,ok,,none
+all-in-one-finance-planner,3,mismatch,"old text promised: Connects ten templates (budget, paycheck plan, transactions, bills, debt, sinking funds, savings, net worth, subscriptions, annual plan) through one s",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+debt-snowball-avalanche-planner,4,duplicate,identical to utility-arrears-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with debt-snowflake, couples-debt-payoff, debt-free-countdown...: consider merging or unlisting"
+sinking-funds-tracker,5,ok,,none
+zero-based-budget,6,ok,,none
+annual-budget-dashboard,7,ok,,none
+expense-tracker,8,ok,,none
+net-worth-tracker,9,ok,,none
+50-30-20-budget,10,ok,,none
+savings-goals-tracker,11,ok,,none
+bill-calendar-tracker,12,ok,,none
+weekly-budget-planner,13,ok,,none
+emergency-fund-tracker,14,mismatch,no essential-expense x months sizing; generic goals list,implemented: Fund Size sheet feeding the goal target
+subscription-tracker,15,mismatch,old text promised: Lists every subscription with renewal and free-trial end dates and converts each to a monthly and yearly cost.,catalog summary corrected to describe the file
+credit-card-payoff-calculator,16,duplicate,identical to auto-loan-payoff-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with auto-loan-payoff-planner: consider merging or unlisting"
+fire-calculator,17,duplicate,identical workbook to lean-fire-calculator,"implemented: part-time income input; themed spending defaults; still shares an identical workbook with lean-fire-calculator, fat-fire-calculator, barista-fire-calculator...: consider merging or unlisting"
+wedding-budget-planner,18,ok,,none
+cash-envelope-budget,19,ok,,none
+couples-budget,20,mismatch,Workbook is the standard monthly budget; it has no cost-splitting or who-owes-whom logic the name implies (same layout as #2 Monthly Budget).,"implemented: split columns + Split sheet (50/50, by income, custom; who owes whom)"
+mortgage-amortization-calculator,21,duplicate,identical workbook to biweekly-mortgage-calculator,"still shares an identical workbook with biweekly-mortgage-calculator, mortgage-vs-invest, heloc-calculator...: consider merging or unlisting"
+budget-starter-bundle,22,mismatch,"old text promised: Packages the four most-bought pieces: monthly budget, debt payoff, sinking funds and subscription tracker.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+student-loan-payoff-planner,23,mismatch,"Same Snowball/Avalanche debt planner as #4 with generic sample debts (credit cards, auto loan); nothing student-loan specific. Folded into #4.",implemented: standard vs extended vs income-driven repayment with forgiveness; catalog name + summary corrected to describe the file; still shares an identical workbook with canada-student-loans-payoff-planner: consider merging or unlisting
+dividend-tracker,24,ok,,none
+investment-portfolio-tracker,25,duplicate,"identical to portfolio-performance-tracker except the name; old text promised: Tracks holdings across accounts with live prices in Google Sheets, gain/loss and allocation by asset class.","catalog summary corrected to describe the file; still shares an identical workbook with portfolio-performance-tracker, real-estate-portfolio, asset-location-planner...: consider merging or unlisting"
+tfsa-contribution-room-tracker,26,mismatch,RRSP & FHSA sheet column E too narrow (###),"fixed: column widths; still shares an identical workbook with childcare-cost-canada, tfsa-withdrawal-planner, tfsa-vs-fhsa-vs-rrsp-home...: consider merging or unlisting"
+rrsp-vs-tfsa-calculator,27,mismatch,Workbook is the TFSA/RRSP/FHSA room tracker; it does not compare after-tax RRSP vs TFSA outcomes.,implemented: after-tax RRSP vs TFSA comparison with refund recycling and breakeven rate
+fhsa-home-savings-tracker,28,mismatch,Generic savings-goals tracker with an FHSA goal; no FHSA annual/lifetime limit logic. FHSA room is covered by #26.,"implemented: FHSA annual / lifetime room with carry-forward, deductions, tax saved and growth to purchase"
+canadian-household-budget,29,ok,,none
+etsy-seller-profit-tracker,30,mismatch,"old text promised: Calculates profit per product after Etsy listing, transaction, processing and offsite-ad fees and totals monthly P&L.","implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments); catalog summary corrected to describe the file"
+side-hustle-income-tracker,31,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+freelancer-tax-set-aside-us,32,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+self-employed-tax-set-aside-canada,33,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments); catalog summary corrected to describe the file"
+income-tracker,34,mismatch,"old text promised: Records every income deposit by source and shows monthly totals, averages and gross-to-net differences.",catalog summary corrected to describe the file
+52-week-savings-challenge,35,ok,,none
+compound-interest-calculator,36,duplicate,identical workbook to lump-sum-vs-dca,"still shares an identical workbook with lump-sum-vs-dca, tfsa-growth-calculator, resp-growth-calculator...: consider merging or unlisting"
+retirement-savings-projection-us,37,mismatch,Workbook is the single-balance Compound Growth Calculator (#36); no 401(k)/IRA/HSA split or employer match.,"implemented: multi-account projection with employer match, salary growth, benefits and income gap; catalog summary corrected to describe the file"
+retirement-savings-projection-canada,38,mismatch,Workbook is the single-balance Compound Growth Calculator (#36); no RRSP/TFSA/pension split.,"implemented: multi-account projection with employer match, salary growth, benefits and income gap; catalog summary corrected to describe the file"
+financial-goals-dashboard,39,duplicate,"identical to young-professional-money-roadmap except the name; old text promised: Lists short, mid and long-term money goals with targets, deadlines and a single progress dashboard.","catalog name + summary corrected to describe the file; still shares an identical workbook with five-year-financial-plan, ten-year-wealth-plan, financial-independence-roadmap: consider merging or unlisting"
+christmas-holiday-budget,40,mismatch,"old text promised: Sets a per-person gift limit and tracks gifts, food, decor and travel against the holiday budget.",catalog summary corrected to describe the file
+vacation-budget-planner,41,mismatch,"old text promised: Plans trip costs by category, converts foreign-currency spending and tracks daily spend against the budget.",catalog summary corrected to describe the file
+baby-budget-planner,42,mismatch,"old text promised: Estimates one-time and monthly baby costs and the income gap during leave, then tracks actual spending.",catalog summary corrected to describe the file
+moving-budget-planner,43,mismatch,"old text promised: Compares mover quotes and tracks deposits, setup fees and moving-day costs against the moving budget.",catalog summary corrected to describe the file
+home-renovation-budget,44,mismatch,"old text promised: Compares contractor quotes, sets a contingency and tracks each room's costs against the project budget.",catalog summary corrected to describe the file
+rent-vs-buy-calculator-canada,45,duplicate,"identical to rent-vs-buy-calculator-us except the name; old text promised: Compares owning and renting over 5 to 30 years including land transfer tax, CMHC premium and investing the down payment.","catalog summary corrected to describe the file; still shares an identical workbook with rent-vs-buy-calculator-us, rent-increase-calculator, rent-vs-buy-condo...: consider merging or unlisting"
+rent-vs-buy-calculator-us,46,duplicate,"identical to rent-vs-buy-calculator-canada except the name; old text promised: Compares owning and renting over 5 to 30 years including closing costs, PMI, HOA and investing the down payment.","catalog summary corrected to describe the file; still shares an identical workbook with rent-vs-buy-calculator-canada, rent-increase-calculator, rent-vs-buy-condo...: consider merging or unlisting"
+car-loan-calculator,47,duplicate,identical to mortgage-renewal-comparison-canada except the name; old text promised: Compares up to four auto loan offers by payment and total cost including fees and trade-in.,"catalog summary corrected to describe the file; still shares an identical workbook with mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada, refinance-breakeven-us...: consider merging or unlisting"
+us-retirement-contribution-limits-tracker,48,duplicate,identical workbook to ira-vs-roth-calculator,"still shares an identical workbook with ira-vs-roth-calculator, hsa-fsa-limit-tracker, backdoor-roth-tracker...: consider merging or unlisting"
+hsa-receipts-tracker,49,ok,,none
+529-college-savings-planner,50,mismatch,no per-child college cost projection,implemented: College Projection sheet
+resp-cesg-planner,51,mismatch,Generic savings-goals tracker; no CESG grant or carry-forward calculation.,"implemented: CESG by year with carry-forward, annual and lifetime limits, growth to 18; catalog summary corrected to describe the file"
+rrsp-contribution-deduction-tracker,52,duplicate,Same workbook as #26 TFSA room tracker (different sample numbers). RRSP keywords folded into #26.,implemented: RRSP deduction and refund estimator with provincial tax tables; catalog name + summary corrected to describe the file
+cpp-oas-retirement-income-planner,53,duplicate,"identical to commuted-value-vs-pension except the name; old text promised: Models CPP and OAS start ages, RRIF minimum withdrawals and TFSA draws year by year to age 95.","catalog name + summary corrected to describe the file; still shares an identical workbook with commuted-value-vs-pension, rrsp-meltdown, lira-lif-calculator...: consider merging or unlisting"
+social-security-retirement-income-planner,54,duplicate,"identical to aca-early-retirement except the name; old text promised: Models Social Security claiming ages, required minimum distributions and account draw order year by year to age 95.","catalog name + summary corrected to describe the file; still shares an identical workbook with aca-early-retirement, social-security-breakeven, rmd-calculator...: consider merging or unlisting"
+savings-rate-calculator,55,duplicate,identical workbook to emergency-fund-size,"still shares an identical workbook with emergency-fund-size, household-savings-rate, savings-rate-to-fi...: consider merging or unlisting"
+paycheck-calculator-us,56,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+paycheck-calculator-canada,57,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+mortgage-prepayment-calculator-canada,58,mismatch,old text promised: Models lump-sum and payment-increase prepayments within lender limits using semi-annual compounding and shows years saved.,catalog summary corrected to describe the file
+mortgage-payoff-extra-payments-us,59,duplicate,Byte-for-byte same workbook as #21 Mortgage Amortization Calculator.,implemented: extra-principal payoff with PMI removal and a 15-year comparison; catalog summary corrected to describe the file
+family-budget,60,ok,,none
+single-income-family-budget,61,duplicate,Same workbook as #2 Monthly Budget with different sample rows; no single-income features.,"implemented: Priorities sheet (funding in priority order); implemented: Safety Net (emergency-fund months, income-protection checklist); catalog summary corrected to describe the file"
+college-student-budget,62,ok,,none
+retirement-budget,63,ok,,none
+grocery-budget-tracker,64,mismatch,"old text promised: Logs grocery trips by store and shows weekly spend, cost per meal and month-over-month change.",catalog summary corrected to describe the file
+irregular-income-budget,65,mismatch,Standard monthly budget; no baseline-month or income-buffer logic the name promises.,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+semi-monthly-paycheck-budget,66,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+annual-financial-plan,67,duplicate,identical workbook to small-business-annual-plan,"fixed: Goals status uses each goal's own start date ('Not started' before it begins); still shares an identical workbook with small-business-annual-plan, new-year-money-plan, snowbird-planner...: consider merging or unlisting"
+savings-challenge-bundle,68,ok,,none
+100-envelope-challenge,69,ok,,none
+no-spend-challenge-tracker,70,ok,,none
+net-worth-tracker-canada,71,ok,,none
+net-worth-tracker-us,72,ok,,none
+portfolio-rebalancing-calculator,73,duplicate,"Byte-for-byte same workbook as #25 Investment Portfolio Tracker (which already has target, drift and buy/sell columns). Keywords folded into #25.","implemented: target-weight rebalancing: full or new-cash-only trades, drift band, units"
+rental-property-tracker,74,mismatch,"old text promised: Tracks rent, expenses and cash flow per unit with cap rate, cash-on-cash return and a tax-ready expense summary.","implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments); catalog summary corrected to describe the file"
+realtor-commission-income-planner,75,mismatch,Generic side-income P&L workbook; no commission split or brokerage-fee logic.,"implemented: deal log with splits, annual cap, team and referral fees, net income and tax set-aside; catalog summary corrected to describe the file"
+gig-driver-mileage-expense-tracker,76,mismatch,"old text promised: Logs trips, platform earnings, fuel and mileage across apps and shows profit per hour and per mile or km.","implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments); catalog summary corrected to describe the file"
+small-business-bookkeeping,77,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+house-down-payment-savings-planner,78,mismatch,no target from home price and percentage,"implemented: Home Target sheet (price, down %, closing costs)"
+home-closing-costs-budget,79,ok,,none
+car-lease-vs-buy-calculator,80,mismatch,Workbook is the 4-offer car loan comparison (#47); no lease modelling.,implemented: lease (return / buy-out) vs finance-and-own net cost over a horizon; catalog summary corrected to describe the file
+back-to-school-budget,81,mismatch,"old text promised: Budgets supplies, clothes, tech and fees per child with a shopping checklist and price comparison.",catalog summary corrected to describe the file
+birthday-party-budget,82,mismatch,old text promised: Plans party costs per guest with a supplies checklist and RSVP-linked headcount.,catalog summary corrected to describe the file
+debt-consolidation-calculator,83,mismatch,Workbook is the 4-offer car loan comparison (#47); no current-debts vs consolidation comparison.,"implemented: current debts vs consolidation loan: payment, payoff date, interest + fees; catalog summary corrected to describe the file"
+us-tax-deduction-organizer,84,mismatch,old text promised: Collects deductible and credit-eligible expenses through the year with receipt links and a standard vs itemized check.,catalog summary corrected to describe the file
+canada-tax-receipts-organizer,85,mismatch,"old text promised: Collects T-slips, medical, charitable, childcare and RRSP receipts per family member with a slip checklist.",catalog summary corrected to describe the file
+family-financial-binder,86,duplicate,identical workbook to insurance-policy-review,"still shares an identical workbook with insurance-policy-review, estate-planning-organizer, beneficiary-tracker...: consider merging or unlisting"
+coast-fire-calculator,87,duplicate,Byte-for-byte same workbook as #17 FIRE Calculator (which already shows the Coast FIRE number). Keywords folded into #17.,implemented: Coast FIRE number and coast age with a year-by-year path
+safe-withdrawal-rate-calculator,88,duplicate,"identical to annuity-calculator except the name; old text promised: Tests fixed, guardrail and percent-of-portfolio withdrawal rules over a chosen horizon and return sequence.","catalog name + summary corrected to describe the file; still shares an identical workbook with annuity-calculator, life-insurance-needs, bucket-strategy-planner...: consider merging or unlisting"
+kids-savings-allowance-tracker,89,mismatch,no per-child allowance or spend/save/give jars,implemented: Allowance + Jar Ledger sheets
+teen-first-budget,90,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+medical-bills-tracker,91,mismatch,"old text promised: Matches each medical bill to insurance payments and shows what is owed, paid and in dispute.",catalog summary corrected to describe the file
+utility-bills-tracker,92,mismatch,old text promised: Records each utility's usage and cost per month and compares against the same month last year.,catalog summary corrected to describe the file
+credit-card-rewards-tracker,93,mismatch,"old text promised: Calculates points earned per card, net value after annual fees and the highest-earning card for each spending category.",catalog summary corrected to describe the file
+money-date-weekly-check-in,94,ok,,none
+cross-border-cad-usd-budget,95,mismatch,Standard monthly budget; no currency conversion.,"implemented: currency column, dated rate table, home-currency amounts throughout"
+parental-leave-budget-canada,96,mismatch,Canadian household budget with different sample rows; no EI benefit estimate.,"implemented: Priorities sheet (funding in priority order); implemented: Leave Plan (benefit phases month by month, shortfall, savings needed)"
+parental-leave-budget-us,97,mismatch,Standard monthly budget; no leave-income modelling.,"implemented: Priorities sheet (funding in priority order); implemented: Leave Plan (benefit phases month by month, shortfall, savings needed)"
+roommate-expense-splitter,98,mismatch,"was the generic log, which does not do what the name says",implemented: shared-cost splitter (equal or weighted) with balances and settle-up; still shares an identical workbook with grocery-receipt-split: consider merging or unlisting
+mortgage-affordability-calculator-canada,99,mismatch,"Workbook is the mortgage amortization calculator; no GDS/TDS, stress test or CMHC logic.","implemented: GDS/TDS at the stress-test rate, min down payment rules, CMHC premium table, max-price search"
+home-affordability-calculator-us,100,duplicate,Byte-for-byte same workbook as #21; no DTI-based affordability logic.,"implemented: front/back-end DTI with taxes, insurance, HOA and PMI; max price"
+weekly-zero-based-budget,101,ok,,none
+biweekly-zero-based-budget,102,ok,,none
+semi-monthly-zero-based-budget,103,ok,,none
+young-professional-budget-canada,104,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+young-professional-budget-us,105,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+newlywed-budget-canada,106,mismatch,budget method 'shared' was ignored: file was the standard budget,"implemented: split columns + Split sheet (50/50, by income, custom; who owes whom)"
+nurse-budget-canada,107,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+nurse-budget-us,108,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+teacher-budget-canada,109,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+canadian-household-bundle,110,mismatch,"old text promised: 7 linked templates sharing one setup tab: Canadian Household Budget, Net Worth Tracker (Canada) and TFSA Contribution Room Tracker, plus 4 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+us-household-bundle,111,mismatch,"old text promised: 6 linked templates sharing one setup tab: Monthly Budget Spreadsheet, Net Worth Tracker (US) and 401(k), IRA & HSA Contribution Tracker, plus 3 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+debt-freedom-bundle,112,mismatch,"old text promised: 5 linked templates sharing one setup tab: Debt Snowball & Avalanche Planner, Credit Card Payoff Calculator and Debt Consolidation Calculator, plus 2 m",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+large-family-budget,113,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+long-distance-couple-budget,114,mismatch,budget method 'shared' was ignored: file was the standard budget,"implemented: split columns + Split sheet (50/50, by income, custom; who owes whom)"
+nurse-pay-log,115,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+teacher-pay-log,116,mismatch,"was the generic log, which does not do what the name says","implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file; still shares an identical workbook with seasonal-worker-pay-log, retail-hourly-pay-log, apprentice-pay-log: consider merging or unlisting"
+federal-student-loans-payoff-planner,117,duplicate,"identical to private-student-loans-payoff-planner except the name; was the debt payoff planner, which does not do what the name says",implemented: standard vs extended vs income-driven repayment with forgiveness; catalog summary corrected to describe the file; still shares an identical workbook with student-loan-repayment-plans-us: consider merging or unlisting
+private-student-loans-payoff-planner,118,duplicate,identical to federal-student-loans-payoff-planner except the name,"implemented: themed sample debts, notes column; catalog summary corrected to describe the file"
+biweekly-mortgage-calculator,119,duplicate,"identical to mortgage-amortization-calculator except the name; old text promised: Compares monthly, biweekly and accelerated biweekly payments and the years each one takes off the mortgage.","catalog name + summary corrected to describe the file; still shares an identical workbook with mortgage-amortization-calculator, mortgage-vs-invest, heloc-calculator...: consider merging or unlisting"
+mortgage-renewal-comparison-canada,120,duplicate,"identical to car-loan-calculator except the name; old text promised: Compares renewal offers by term, rate type and penalty to show payment and interest over the term.","catalog summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-penalty-calculator-canada, refinance-breakeven-us...: consider merging or unlisting"
+new-car,121,ok,,none
+vacation-fund,122,ok,,none
+reverse-52-week,123,ok,,none
+26-paycheck-challenge,124,ok,,none
+micro-wedding-budget,125,ok,,none
+elopement-budget,126,ok,,none
+tfsa-portfolio-tracker,127,duplicate,identical to rrsp-portfolio-tracker except the name; old text promised: Tracks holdings inside one or more TFSAs with contribution room alongside.,"catalog summary corrected to describe the file; still shares an identical workbook with rrsp-portfolio-tracker, acb-tracker-canada, couch-potato-portfolio...: consider merging or unlisting"
+rrsp-portfolio-tracker,128,duplicate,identical to tfsa-portfolio-tracker except the name; old text promised: Tracks RRSP holdings with contribution history and allocation.,"catalog summary corrected to describe the file; still shares an identical workbook with tfsa-portfolio-tracker, acb-tracker-canada, couch-potato-portfolio...: consider merging or unlisting"
+shopify-store-canada,129,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+shopify-store-us,130,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+young-professional-savings-goals,131,ok,,none
+newlywed-savings-goals,132,ok,,none
+paycheque-calculator-ontario,133,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+paycheque-calculator-quebec,134,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+overtime-calculator-canada,135,mismatch,was the generic paycheck calculator: no overtime logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+overtime-calculator-us,136,mismatch,was the generic paycheck calculator: no overtime logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+quarterly-money-review,137,duplicate,"identical to annual-financial-plan except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+monthly-money-reset,138,duplicate,"identical to bill-calendar-tracker except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+dining-out-tracker,139,ok,,none
+gas-fuel-tracker,140,ok,,none
+young-adult-net-worth,141,ok,,none
+couples-net-worth,142,mismatch,"old text promised: Splits net worth into joint, partner A and partner B ownership with a combined total.",catalog summary corrected to describe the file
+budget-for-35k-salary-canada,143,mismatch,no take-home estimate from the salary band,implemented: take-home estimate feeding the income line
+budget-for-35k-salary-us,144,mismatch,no take-home estimate from the salary band,implemented: take-home estimate feeding the income line
+budget-mensuel-quebec,145,ok,,none
+budget-par-paie-quebec,146,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+young-professional-money-roadmap,147,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+nurse-sinking-funds,148,ok,,none
+paycheck-calculator-california,149,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-ontario,150,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-ontario,151,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+presupuesto-mensual,152,ok,,none
+mission-trip-budget,153,ok,,none
+rent-arrears-planner,154,duplicate,identical to heloc-payoff-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with tuition-payment-plan-planner, personal-loan-payoff-planner, cra-tax-debt-payoff-planner...: consider merging or unlisting"
+cottage-fund,155,ok,,none
+return-to-work-childcare,156,mismatch,was the generic paycheck calculator: no childcare vs work logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+newlywed-bundle,157,mismatch,"old text promised: 5 linked templates sharing one setup tab: Newlywed Savings Goals, Couples Budget & Expense Split and Couples Net Worth Tracker, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+church-treasurer,158,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+subscription-audit-family,159,ok,,none
+ontario-household-budget,160,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+reverse-paycheck-canada,161,mismatch,was the generic paycheck calculator: no net to gross logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+passover-seder-budget,162,ok,,none
+bill-negotiation-tracker,163,ok,,none
+couples-savings-challenge,164,ok,,none
+dividend-snowball-projection,165,ok,,none
+credit-building-plan,166,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+hairstylist-bundle,167,mismatch,"old text promised: 4 linked templates sharing one setup tab: Hairstylist Budget (US), Hairstylist Income & Tax Tracker (US) and Hairstylist Sinking Funds, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+weekly-paycheck-budget,168,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+monthly-paycheck-budget,169,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+weekly-50-30-20-budget,170,ok,,none
+newlywed-budget-us,171,mismatch,budget method 'shared' was ignored: file was the standard budget,"implemented: split columns + Split sheet (50/50, by income, custom; who owes whom)"
+new-parent-budget-canada,172,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+new-parent-budget-us,173,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+teacher-budget-us,174,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+trucker-budget-canada,175,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+trucker-budget-us,176,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+savings-bundle,177,mismatch,"old text promised: 4 linked templates sharing one setup tab: Sinking Funds Tracker, Savings Goals Tracker and Emergency Fund Tracker, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+fire-bundle,178,mismatch,"old text promised: 5 linked templates sharing one setup tab: FIRE Calculator, Coast FIRE Calculator and Savings Rate Calculator, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+fire-bundle-canada,179,mismatch,"old text promised: 5 linked templates sharing one setup tab: FIRE Calculator (Canada), TFSA Growth Calculator and RRSP vs TFSA Calculator, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+long-distance-couple-expense-split,180,mismatch,"was the generic log, which does not do what the name says",implemented: shared-cost splitter (equal or weighted) with balances and settle-up; still shares an identical workbook with unmarried-couple-expense-split: consider merging or unlisting
+unmarried-couple-budget,181,mismatch,budget method 'shared' was ignored: file was the standard budget,"implemented: split columns + Split sheet (50/50, by income, custom; who owes whom)"
+trucker-income-and-tax-tracker-canada,182,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+trucker-income-and-tax-tracker-us,183,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+canada-student-loans-payoff-planner,184,mismatch,"was the debt payoff planner, which does not do what the name says",implemented: standard vs extended vs income-driven repayment with forgiveness; catalog summary corrected to describe the file; still shares an identical workbook with student-loan-payoff-planner: consider merging or unlisting
+auto-loan-payoff-planner,185,duplicate,identical to credit-card-payoff-calculator except the name,"implemented: themed sample debts, notes column; catalog summary corrected to describe the file; still shares an identical workbook with credit-card-payoff-calculator: consider merging or unlisting"
+mortgage-penalty-calculator-canada,186,duplicate,identical to car-loan-calculator except the name; old text promised: Estimates three-month-interest and IRD penalties to break a fixed mortgage and the savings from a lower rate.,"catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, refinance-breakeven-us...: consider merging or unlisting"
+refinance-breakeven-us,187,duplicate,identical to car-loan-calculator except the name; old text promised: Shows the months until closing costs are recovered by a lower refinance payment.,"catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+wedding-fund,188,ok,,none
+baby-fund,189,ok,,none
+365-day-penny,190,ok,,none
+12-month-challenge,191,ok,,none
+destination-wedding-budget,192,ok,,none
+courthouse-wedding-reception-budget,193,ok,,none
+canadian-dividend-tracker,194,ok,,none
+acb-tracker-canada,195,duplicate,"identical to tfsa-portfolio-tracker except the name; old text promised: Tracks adjusted cost base across buys, sells, DRIPs and return of capital for capital-gains reporting.","catalog name + summary corrected to describe the file; still shares an identical workbook with tfsa-portfolio-tracker, rrsp-portfolio-tracker, couch-potato-portfolio...: consider merging or unlisting"
+amazon-fba-canada,196,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+amazon-fba-us,197,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+new-parent-savings-goals,198,ok,,none
+single-parent-savings-goals,199,ok,,none
+paycheque-calculator-british-columbia,200,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+paycheque-calculator-alberta,201,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+bonus-calculator-canada,202,mismatch,was the generic paycheck calculator: no bonus logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+bonus-calculator-us,203,mismatch,was the generic paycheck calculator: no bonus logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+five-year-financial-plan,204,duplicate,identical workbook to financial-goals-dashboard,"still shares an identical workbook with financial-goals-dashboard, ten-year-wealth-plan, financial-independence-roadmap: consider merging or unlisting"
+ten-year-wealth-plan,205,duplicate,identical workbook to financial-goals-dashboard,"still shares an identical workbook with financial-goals-dashboard, five-year-financial-plan, financial-independence-roadmap: consider merging or unlisting"
+vehicle-cost-tracker,206,ok,,none
+kids-expenses-tracker,207,ok,,none
+retiree-net-worth,208,mismatch,old text promised: Tracks retiree assets by income bucket with remaining-years-of-spending coverage.,catalog summary corrected to describe the file
+business-owner-net-worth,209,mismatch,old text promised: Separates personal and business assets and shows net worth with and without business equity.,catalog summary corrected to describe the file
+budget-for-50k-salary-canada,210,mismatch,no take-home estimate from the salary band,implemented: take-home estimate feeding the income line
+budget-for-50k-salary-us,211,mismatch,no take-home estimate from the salary band,implemented: take-home estimate feeding the income line
+suivi-depenses-quebec,212,ok,,none
+remboursement-dettes-quebec,213,ok,,"implemented: themed sample debts, notes column"
+newlywed-money-roadmap,214,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+teacher-sinking-funds,215,ok,,none
+paycheck-calculator-texas,216,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-toronto,217,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-quebec,218,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+presupuesto-quincenal,219,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+summer-camp-budget,220,ok,,none
+utility-arrears-planner,221,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column"
+rv-fund,222,ok,,none
+pay-debt-vs-invest,223,duplicate,identical to car-loan-calculator except the name; old text promised: Compares putting extra cash toward a loan against investing it at an expected return after tax.,"catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+new-parent-bundle-canada,224,mismatch,"old text promised: 5 linked templates sharing one setup tab: New Parent Budget (Canada), Maternity & Parental Leave Budget (Canada) and RESP & CESG Grant Planner, plus 2",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+podcast-income,225,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+coffee-spending-tracker,226,ok,,none
+quebec-household-budget,227,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+reverse-paycheck-us,228,mismatch,was the generic paycheck calculator: no net to gross logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+kwanzaa-budget,229,ok,,none
+returns-refunds-tracker,230,ok,,none
+save-one-percent-more,231,ok,,none
+portfolio-performance-tracker,232,duplicate,identical to investment-portfolio-tracker except the name; old text promised: Tracks time-weighted and money-weighted returns by account and year against a benchmark.,"catalog name + summary corrected to describe the file; still shares an identical workbook with investment-portfolio-tracker, real-estate-portfolio, asset-location-planner...: consider merging or unlisting"
+small-business-annual-plan,233,duplicate,"identical to annual-financial-plan except the name; old text promised: Sets revenue targets, expense budgets and tax dates for a one-person business by month.","fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog name + summary corrected to describe the file; still shares an identical workbook with annual-financial-plan, new-year-money-plan, snowbird-planner...: consider merging or unlisting"
+photographer-bundle,234,mismatch,"old text promised: 4 linked templates sharing one setup tab: Photographer Budget (US), Photographer Income & Tax Tracker (US) and Photographer Sinking Funds, plus 1 more",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+biweekly-50-30-20-budget,235,ok,,none
+semi-monthly-50-30-20-budget,236,ok,,none
+weekly-cash-envelope-budget,237,ok,,none
+single-parent-budget-canada,238,mismatch,budget method 'priority' was ignored: file was the standard budget,"implemented: Priorities sheet (funding in priority order); implemented: Safety Net (emergency-fund months, income-protection checklist)"
+single-parent-budget-us,239,mismatch,budget method 'priority' was ignored: file was the standard budget,"implemented: Priorities sheet (funding in priority order); implemented: Safety Net (emergency-fund months, income-protection checklist)"
+stay-at-home-parent-budget-canada,240,ok,,none
+freelancer-budget-canada,241,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+freelancer-budget-us,242,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+realtor-budget-canada,243,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+fire-bundle-us,244,mismatch,"old text promised: 5 linked templates sharing one setup tab: FIRE Calculator (US), Roth Conversion Planner and Net Worth Tracker (US), plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+retirement-bundle-canada,245,mismatch,"old text promised: 5 linked templates sharing one setup tab: Retirement Savings Projector (RRSP / TFSA / Pension), CPP, OAS & RRIF Retirement Income Planner and RRIF Min",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+retirement-bundle-us,246,mismatch,"old text promised: 5 linked templates sharing one setup tab: Retirement Savings Projector (401k / IRA), Social Security & RMD Retirement Income Planner and Required Mini",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+unmarried-couple-expense-split,247,mismatch,"was the generic log, which does not do what the name says",implemented: shared-cost splitter (equal or weighted) with balances and settle-up; still shares an identical workbook with long-distance-couple-expense-split: consider merging or unlisting
+military-family-budget-us,248,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+freelancer-income-and-tax-tracker-canada,249,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+freelancer-income-and-tax-tracker-us,250,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+heloc-payoff-planner,251,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; catalog name + summary corrected to describe the file; still shares an identical workbook with line-of-credit-payoff-planner: consider merging or unlisting"
+line-of-credit-payoff-planner,252,duplicate,identical workbook to heloc-payoff-planner,"implemented: themed sample debts, notes column; still shares an identical workbook with heloc-payoff-planner: consider merging or unlisting"
+arm-vs-fixed-us,253,duplicate,"identical to car-loan-calculator except the name; old text promised: Compares an adjustable-rate mortgage against a fixed rate under rising, flat and falling rate paths.","catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+variable-vs-fixed-canada,254,duplicate,identical to car-loan-calculator except the name; old text promised: Compares variable and fixed mortgage costs across a 5-year term under three rate paths.,"catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+christmas-fund,255,ok,,none
+pet-emergency-fund,256,ok,,none
+1000-in-30-days,257,ok,,none
+10k-savings-challenge,258,ok,,none
+multi-day-cultural-wedding-budget,259,ok,,none
+wedding-guest-budget,260,ok,,none
+couch-potato-portfolio,261,duplicate,identical to tfsa-portfolio-tracker except the name; old text promised: Tracks a three- or four-ETF Canadian index portfolio with annual rebalancing.,"catalog summary corrected to describe the file; still shares an identical workbook with tfsa-portfolio-tracker, rrsp-portfolio-tracker, acb-tracker-canada...: consider merging or unlisting"
+gic-ladder,262,duplicate,"identical to tfsa-portfolio-tracker except the name; was the holdings tracker, which does not do what the name says","implemented: deposit / bond ladder with maturity dates, values and coverage (or I bond lockup/penalty)"
+airbnb-host-canada,263,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+airbnb-host-us,264,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+stay-at-home-parent-savings-goals,265,ok,,none
+empty-nester-savings-goals,266,ok,,none
+paycheque-calculator-manitoba,267,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+paycheque-calculator-saskatchewan,268,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+raise-calculator-canada,269,mismatch,was the generic paycheck calculator: no raise logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+raise-calculator-us,270,mismatch,was the generic paycheck calculator: no raise logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+new-year-money-plan,271,duplicate,identical workbook to annual-financial-plan,"fixed: Goals status uses each goal's own start date ('Not started' before it begins); still shares an identical workbook with annual-financial-plan, small-business-annual-plan, snowbird-planner...: consider merging or unlisting"
+insurance-policy-review,272,duplicate,"identical to family-financial-binder except the name; old text promised: Lists every policy with coverage, premium, renewal date and a yearly review checklist.","catalog summary corrected to describe the file; still shares an identical workbook with family-financial-binder, estate-planning-organizer, beneficiary-tracker...: consider merging or unlisting"
+child-support-expense-log,273,ok,,none
+pet-expense-tracker,274,ok,,none
+farm-net-worth,275,mismatch,old text promised: Prepares a farm balance sheet by asset class for lenders and year-over-year comparison.,catalog summary corrected to describe the file
+landlord-net-worth,276,mismatch,old text promised: Tracks equity per rental property and total net worth across a portfolio.,catalog summary corrected to describe the file
+budget-for-65k-salary-canada,277,mismatch,no take-home estimate from the salary band,implemented: take-home estimate feeding the income line
+budget-for-65k-salary-us,278,mismatch,no take-home estimate from the salary band,implemented: take-home estimate feeding the income line
+valeur-nette-quebec,279,ok,,none
+fonds-prevoyance-quebec,280,ok,,none
+new-parent-money-roadmap,281,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+trucker-sinking-funds,282,ok,,none
+paycheck-calculator-florida,283,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-british-columbia,284,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-british-columbia,285,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+control-de-gastos,286,ok,,none
+kids-hockey-season-budget,287,ok,,none
+mortgage-arrears-planner,288,ok,,"implemented: themed sample debts, notes column"
+boat-fund,289,ok,,none
+mortgage-vs-invest,290,duplicate,identical to mortgage-amortization-calculator except the name; old text promised: Compares net worth after prepaying the mortgage against investing the same amount.,"catalog name + summary corrected to describe the file; still shares an identical workbook with mortgage-amortization-calculator, biweekly-mortgage-calculator, heloc-calculator...: consider merging or unlisting"
+new-parent-bundle-us,291,mismatch,"old text promised: 5 linked templates sharing one setup tab: New Parent Budget (US), Parental Leave Budget (US) and 529 College Savings Planner, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+coaching-business,292,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+clothing-budget-tracker,293,ok,,none
+british-columbia-household-budget,294,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+marginal-tax-rate-canada,295,mismatch,was the generic paycheck calculator: no marginal rate logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+canada-day-july-4-bbq-budget,296,ok,,none
+cashback-tracker,297,ok,,none
+reverse-penny-challenge,298,ok,,none
+fund-fee-impact,299,duplicate,"identical to investment-portfolio-tracker except the name; was the holdings tracker, which does not do what the name says",implemented: two fee levels compared year by year
+snowbird-planner,300,duplicate,"identical to annual-financial-plan except the name; old text promised: Tracks days outside the country, travel insurance, home-country costs and the winter budget.","fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog name + summary corrected to describe the file; still shares an identical workbook with annual-financial-plan, small-business-annual-plan, new-year-money-plan...: consider merging or unlisting"
+musician-bundle,301,mismatch,"old text promised: 4 linked templates sharing one setup tab: Musician Budget (US), Musician Income & Tax Tracker (US) and Musician Sinking Funds, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+biweekly-cash-envelope-budget,302,ok,,none
+semi-monthly-cash-envelope-budget,303,ok,,none
+monthly-cash-envelope-budget,304,ok,,none
+stay-at-home-parent-budget-us,305,ok,,none
+empty-nester-budget-canada,306,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+empty-nester-budget-us,307,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+realtor-budget-us,308,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+hairstylist-budget-canada,309,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+hairstylist-budget-us,310,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+homebuyer-bundle-canada,311,mismatch,"old text promised: 5 linked templates sharing one setup tab: FHSA First Home Savings Tracker, Mortgage Affordability & Stress Test Calculator (Canada) and Rent vs Buy Ca",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+homebuyer-bundle-us,312,mismatch,"old text promised: 5 linked templates sharing one setup tab: House Down Payment Savings Planner, Home Affordability Calculator (US) and Rent vs Buy Calculator (US), plus",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+wedding-bundle,313,mismatch,"old text promised: 5 linked templates sharing one setup tab: Wedding Budget Planner, Wedding Savings Fund and Honeymoon Budget, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+rural-household-budget,314,ok,,none
+condo-owner-budget,315,ok,,none
+realtor-income-and-tax-tracker-canada,316,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+realtor-income-and-tax-tracker-us,317,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+medical-debt-payoff-planner,318,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column"
+bnpl-payoff-planner,319,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column"
+heloc-calculator,320,duplicate,identical to mortgage-amortization-calculator except the name; old text promised: Shows interest-only and repayment-phase payments for a home equity line of credit.,"catalog name + summary corrected to describe the file; still shares an identical workbook with mortgage-amortization-calculator, biweekly-mortgage-calculator, mortgage-vs-invest...: consider merging or unlisting"
+personal-loan-calculator,321,duplicate,identical to mortgage-amortization-calculator except the name; old text promised: Builds the payment schedule for a personal loan and the interest saved by paying extra.,"catalog summary corrected to describe the file; still shares an identical workbook with mortgage-amortization-calculator, biweekly-mortgage-calculator, mortgage-vs-invest...: consider merging or unlisting"
+home-maintenance-fund,322,ok,,none
+medical-deductible-fund,323,ok,,none
+5k-savings-challenge,324,ok,,none
+round-up-challenge,325,ok,,none
+vow-renewal-budget,326,ok,,none
+engagement-ring-budget,327,ok,,none
+us-dividend-tracker,328,ok,,none
+three-fund-portfolio,329,duplicate,"identical to cost-basis-tracker-us except the name; old text promised: Tracks a US total market, international and bond fund portfolio across 401(k), IRA and taxable accounts.","catalog summary corrected to describe the file; still shares an identical workbook with cost-basis-tracker-us, hsa-investment-tracker, roth-ira-tracker...: consider merging or unlisting"
+reseller-flipper-canada,330,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+reseller-flipper-us,331,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+pre-retiree-savings-goals,332,ok,,none
+retiree-savings-goals,333,ok,,none
+paycheque-calculator-nova-scotia,334,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+paycheque-calculator-new-brunswick,335,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+hourly-to-salary-calculator-canada,336,mismatch,was the generic paycheck calculator: no hourly-to-salary logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+hourly-to-salary-calculator-us,337,mismatch,was the generic paycheck calculator: no hourly-to-salary logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+estate-planning-organizer,338,duplicate,identical workbook to family-financial-binder,"still shares an identical workbook with family-financial-binder, insurance-policy-review, beneficiary-tracker...: consider merging or unlisting"
+beneficiary-tracker,339,duplicate,identical to family-financial-binder except the name; old text promised: Lists beneficiaries on each account and policy with the date last reviewed.,"catalog name + summary corrected to describe the file; still shares an identical workbook with family-financial-binder, insurance-policy-review, estate-planning-organizer...: consider merging or unlisting"
+charitable-giving-tracker,340,ok,,none
+cash-spending-tracker,341,ok,,none
+debt-to-wealth-tracker,342,mismatch,old text promised: Charts the crossover from net debt to positive net worth with milestone dates.,catalog summary corrected to describe the file
+fi-net-worth-tracker,343,mismatch,old text promised: Tracks net worth by tax treatment and shows percent progress to a FIRE number.,catalog summary corrected to describe the file
+budget-for-80k-salary-canada,344,mismatch,no take-home estimate from the salary band,implemented: take-home estimate feeding the income line
+budget-for-80k-salary-us,345,mismatch,no take-home estimate from the salary band,implemented: take-home estimate feeding the income line
+droits-celi-quebec,346,ok,,none
+paie-nette-quebec,347,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+single-parent-money-roadmap,348,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+freelancer-sinking-funds,349,ok,,none
+paycheck-calculator-new-york,350,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-quebec,351,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-alberta,352,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+pago-de-deudas,353,ok,,"implemented: themed sample debts, notes column"
+travel-sports-season-budget,354,ok,,none
+tuition-payment-plan-planner,355,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with rent-arrears-planner, personal-loan-payoff-planner, cra-tax-debt-payoff-planner...: consider merging or unlisting"
+pool-fund,356,ok,,none
+commuted-value-vs-pension,357,duplicate,identical to cpp-oas-retirement-income-planner except the name; old text promised: Compares taking a defined-benefit pension as monthly income against a lump-sum commuted value.,"catalog name + summary corrected to describe the file; still shares an identical workbook with cpp-oas-retirement-income-planner, rrsp-meltdown, lira-lif-calculator...: consider merging or unlisting"
+single-parent-bundle,358,mismatch,"old text promised: 4 linked templates sharing one setup tab: Single Parent Savings Goals, Shared Parenting Expense Log and Single-Income Emergency Fund, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+farm-stand,359,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+beauty-personal-care,360,ok,,none
+alberta-household-budget,361,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+marginal-tax-rate-us,362,mismatch,was the generic paycheck calculator: no marginal rate logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+game-day-party-budget,363,ok,,none
+home-inventory-insurance,364,ok,,none
+stock-watchlist,365,ok,,none
+content-creator-bundle,366,mismatch,"old text promised: 4 linked templates sharing one setup tab: Content Creator Budget (US), Content Creator Income & Tax Tracker (US) and Content Creator Sinking Funds, pl",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+weekly-pay-yourself-first-budget,367,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+biweekly-pay-yourself-first-budget,368,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+semi-monthly-pay-yourself-first-budget,369,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+pre-retiree-budget-canada,370,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+pre-retiree-budget-us,371,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+retiree-budget-canada,372,ok,,none
+server-bartender-budget-canada,373,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+server-bartender-budget-us,374,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+tradesperson-budget-canada,375,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+new-baby-bundle,376,mismatch,"old text promised: 5 linked templates sharing one setup tab: Baby Budget Planner, Nursery Setup Budget and Baby's First Year Cost Planner, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+etsy-seller-bundle,377,mismatch,"old text promised: 5 linked templates sharing one setup tab: Etsy Seller Profit Tracker, Handmade Pricing Calculator and Small Business Inventory Tracker, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+freelancer-bundle-us,378,mismatch,"old text promised: 5 linked templates sharing one setup tab: Freelancer Tax Set-Aside (US), Irregular Income Budget and Freelance Invoice & Payment Tracker, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+renter-household-budget,379,ok,,none
+remote-worker-budget,380,ok,,none
+hairstylist-income-and-tax-tracker-canada,381,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+hairstylist-income-and-tax-tracker-us,382,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+personal-loan-payoff-planner,383,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with rent-arrears-planner, tuition-payment-plan-planner, cra-tax-debt-payoff-planner...: consider merging or unlisting"
+family-loan-payoff-planner,384,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column, custom order; catalog summary corrected to describe the file"
+student-loan-repayment-plans-us,385,mismatch,"was the four-offer loan comparison, which does not do what the name says",implemented: standard vs extended vs income-driven repayment with forgiveness; catalog summary corrected to describe the file; still shares an identical workbook with federal-student-loans-payoff-planner: consider merging or unlisting
+pslf-tracker,386,duplicate,identical to car-loan-calculator except the name; old text promised: Counts qualifying payments toward Public Service Loan Forgiveness and projects the forgiveness date.,"catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+tech-upgrade-fund,387,ok,,none
+furniture-fund,388,ok,,none
+200-envelope,389,ok,,none
+50-envelope-kids,390,ok,,none
+thanksgiving-dinner-budget,391,ok,,none
+hanukkah-budget,392,ok,,none
+cost-basis-tracker-us,393,duplicate,"identical to three-fund-portfolio except the name; old text promised: Tracks lot-level cost basis, holding period and 30-day wash-sale flags.","catalog name + summary corrected to describe the file; still shares an identical workbook with three-fund-portfolio, hsa-investment-tracker, roth-ira-tracker...: consider merging or unlisting"
+cd-treasury-ladder,394,duplicate,"identical to three-fund-portfolio except the name; was the holdings tracker, which does not do what the name says","implemented: deposit / bond ladder with maturity dates, values and coverage (or I bond lockup/penalty)"
+craft-fair-vendor-canada,395,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+craft-fair-vendor-us,396,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+first-time-homebuyer-savings-goals,397,ok,,none
+new-homeowner-savings-goals,398,ok,,none
+paycheque-calculator-newfoundland-and-labrador,399,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+paycheque-calculator-prince-edward-island,400,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+password-free-account-directory,401,duplicate,identical workbook to family-financial-binder,"still shares an identical workbook with family-financial-binder, insurance-policy-review, estate-planning-organizer...: consider merging or unlisting"
+paycheck-calendar,402,duplicate,"identical to annual-financial-plan except the name; was the planner, which does not do what the name says",implemented: every payday and the bills it covers (Bills + Paycheck Plan); fixed: Goals status uses each goal's own start date ('Not started' before it begins)
+home-maintenance-log,403,ok,,none
+reimbursement-tracker,404,ok,,none
+budget-for-100k-salary-canada,405,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup; implemented: take-home estimate feeding the income line
+budget-for-100k-salary-us,406,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup; implemented: take-home estimate feeding the income line
+budget-mariage-quebec,407,ok,,none
+travailleur-autonome-quebec,408,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+stay-at-home-parent-money-roadmap,409,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+realtor-sinking-funds,410,ok,,none
+paycheck-calculator-pennsylvania,411,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-manitoba,412,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-manitoba,413,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+fondos-de-ahorro,414,ok,,none
+dance-competition-season-budget,415,ok,,none
+dental-medical-financing-planner,416,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column, custom order"
+ivf-fund,417,ok,,none
+rrsp-meltdown,418,duplicate,identical to cpp-oas-retirement-income-planner except the name; old text promised: Tests drawing RRSP funds early in retirement to smooth taxes and reduce OAS clawback later.,"catalog name + summary corrected to describe the file; still shares an identical workbook with cpp-oas-retirement-income-planner, commuted-value-vs-pension, lira-lif-calculator...: consider merging or unlisting"
+empty-nester-bundle,419,mismatch,"old text promised: 4 linked templates sharing one setup tab: Empty Nester Savings Goals, Empty Nester Money Roadmap and Retirement Readiness Checklist, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+bed-and-breakfast,420,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+energy-usage-tracker,421,ok,,none
+manitoba-household-budget,422,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+tax-refund-estimator-canada,423,mismatch,was the generic paycheck calculator: no refund logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+housewarming-budget,424,ok,,none
+babysitter-payment-log,425,ok,,none
+rental-deal-analyzer,426,duplicate,"identical to investment-portfolio-tracker except the name; was the holdings tracker, which does not do what the name says","implemented: NOI, cap rate, cash flow, cash-on-cash, break-even occupancy"
+tradesperson-bundle,427,mismatch,"old text promised: 4 linked templates sharing one setup tab: Tradesperson Budget (Canada), Tradesperson Income & Tax Tracker (Canada) and Tradesperson Sinking Funds, plu",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+monthly-pay-yourself-first-budget,428,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+weekly-60-30-10-budget,429,ok,,none
+biweekly-60-30-10-budget,430,ok,,none
+retiree-budget-us,431,ok,,none
+first-time-homebuyer-budget-canada,432,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+first-time-homebuyer-budget-us,433,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+tradesperson-budget-us,434,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+musician-budget-canada,435,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+musician-budget-us,436,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+freelancer-bundle-canada,437,mismatch,"old text promised: 5 linked templates sharing one setup tab: Self-Employed Tax & GST/HST Tracker (Canada), Irregular Income Budget and Freelance Invoice & Payment Tracke",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+landlord-bundle,438,mismatch,"old text promised: 4 linked templates sharing one setup tab: Rental Property Income & Expense Tracker, Landlord Net Worth & Equity Tracker and Home Maintenance Log & Cos",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+investor-bundle,439,mismatch,"old text promised: 5 linked templates sharing one setup tab: Investment Portfolio Tracker, Dividend Income Tracker and Portfolio Rebalancing Calculator, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+shift-work-household-budget,440,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+pet-household-budget,441,ok,,none
+server-bartender-pay-log,442,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+tradesperson-income-and-tax-tracker-canada,443,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+cra-tax-debt-payoff-planner,444,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with rent-arrears-planner, tuition-payment-plan-planner, personal-loan-payoff-planner...: consider merging or unlisting"
+irs-tax-debt-payoff-planner,445,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with rent-arrears-planner, tuition-payment-plan-planner, personal-loan-payoff-planner...: consider merging or unlisting"
+balance-transfer-calculator,446,duplicate,identical to car-loan-calculator except the name; old text promised: Compares keeping a card balance against a balance transfer after the transfer fee and promo period.,"catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+minimum-payment-trap,447,duplicate,identical to mortgage-amortization-calculator except the name; old text promised: Shows how long a card takes to clear at the minimum payment and the total interest that costs.,"catalog name + summary corrected to describe the file; still shares an identical workbook with mortgage-amortization-calculator, biweekly-mortgage-calculator, mortgage-vs-invest...: consider merging or unlisting"
+property-tax-fund,448,ok,,none
+insurance-premium-fund,449,ok,,none
+vacation-savings-grid,450,ok,,none
+christmas-countdown-challenge,451,ok,,none
+diwali-budget,452,ok,,none
+eid-budget,453,ok,,none
+i-bond-tracker,454,duplicate,"identical to three-fund-portfolio except the name; was the holdings tracker, which does not do what the name says","implemented: deposit / bond ladder with maturity dates, values and coverage (or I bond lockup/penalty)"
+rsu-espp-tracker,455,duplicate,"identical to investment-portfolio-tracker except the name; old text promised: Tracks vest dates, shares withheld for tax, ESPP discounts and sell-to-cover lots.",catalog name + summary corrected to describe the file
+youtube-channel,456,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+print-on-demand,457,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+blended-family-savings-goals,458,ok,,none
+multigenerational-savings-goals,459,ok,,none
+paycheque-calculator-yukon,460,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+paycheque-calculator-northwest-territories,461,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+kids-money-milestones,462,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+college-funding-roadmap,463,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+loan-to-family-tracker,464,ok,,none
+gift-tracker,465,ok,,none
+budget-for-150k-salary-canada,466,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup; implemented: take-home estimate feeding the income line
+budget-for-150k-salary-us,467,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup; implemented: take-home estimate feeding the income line
+budget-famille-quebec,468,ok,,none
+reee-quebec,469,ok,,none
+empty-nester-money-roadmap,470,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+hairstylist-sinking-funds,471,ok,,none
+paycheck-calculator-illinois,472,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-nova-scotia,473,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-saskatchewan,474,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+patrimonio-neto,475,ok,,none
+prom-budget,476,ok,,none
+car-title-loan-exit-planner,477,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with rent-arrears-planner, tuition-payment-plan-planner, personal-loan-payoff-planner...: consider merging or unlisting"
+mission-trip-fund,478,ok,,none
+annuity-calculator,479,duplicate,identical to safe-withdrawal-rate-calculator except the name; old text promised: Compares buying an annuity with part of savings against withdrawing the same amount from investments.,"catalog name + summary corrected to describe the file; still shares an identical workbook with safe-withdrawal-rate-calculator, life-insurance-needs, bucket-strategy-planner...: consider merging or unlisting"
+newcomer-bundle-canada,480,mismatch,"old text promised: 4 linked templates sharing one setup tab: Newcomer Budget (Canada), TFSA Contribution Room Tracker and Credit Score & Report Tracker, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+saas-side-project,481,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+tithe-income-tracker,482,ok,,none
+saskatchewan-household-budget,483,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+tax-refund-estimator-us,484,mismatch,was the generic paycheck calculator: no refund logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+gender-reveal-budget,485,ok,,none
+nanny-payroll-canada,486,ok,,none
+brrrr-analyzer,487,duplicate,"identical to investment-portfolio-tracker except the name; was the holdings tracker, which does not do what the name says","implemented: NOI, cap rate, cash flow, cash-on-cash, break-even occupancy"
+snowbird-bundle,488,mismatch,"old text promised: 4 linked templates sharing one setup tab: Cross-Border CAD/USD Budget, Snowbird Winter Budget and Snowbird Season Planner, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+semi-monthly-60-30-10-budget,489,ok,,none
+monthly-60-30-10-budget,490,ok,,none
+weekly-70-20-10-budget,491,mismatch,70/20/10 buckets were labelled Needs/Wants/Savings & Debt,implemented: Spending / Savings / Debt & giving buckets
+new-homeowner-budget-canada,492,ok,,none
+new-homeowner-budget-us,493,ok,,none
+blended-family-budget-canada,494,mismatch,budget method 'shared' was ignored: file was the standard budget,"implemented: split columns + Split sheet (50/50, by income, custom; who owes whom)"
+photographer-budget-canada,495,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+photographer-budget-us,496,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+clergy-budget-canada,497,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+dividend-investor-bundle-canada,498,mismatch,"old text promised: 4 linked templates sharing one setup tab: Canadian Dividend Tracker, Adjusted Cost Base (ACB) Tracker and TFSA Portfolio Tracker, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+college-student-bundle,499,mismatch,"old text promised: 4 linked templates sharing one setup tab: College Student Budget, Student Loan Payoff Planner and College Move-In Fund, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+couples-bundle,500,mismatch,"old text promised: 5 linked templates sharing one setup tab: Couples Budget & Expense Split, Couples Net Worth Tracker and Couples Debt Payoff Planner, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+disability-household-budget-canada,501,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+disability-household-budget-us,502,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+tradesperson-income-and-tax-tracker-us,503,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+musician-income-and-tax-tracker-canada,504,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+payday-loan-exit-payoff-planner,505,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column"
+store-cards-payoff-planner,506,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column"
+lump-sum-vs-dca,507,duplicate,identical to compound-interest-calculator except the name; old text promised: Compares investing a lump sum now against spreading it over 6 to 24 months under several return paths.,"catalog name + summary corrected to describe the file; still shares an identical workbook with compound-interest-calculator, tfsa-growth-calculator, resp-growth-calculator...: consider merging or unlisting"
+tfsa-growth-calculator,508,duplicate,"identical to compound-interest-calculator except the name; old text promised: Projects TFSA growth from current room, yearly contributions and returns.","catalog summary corrected to describe the file; still shares an identical workbook with compound-interest-calculator, lump-sum-vs-dca, resp-growth-calculator...: consider merging or unlisting"
+kids-activities-fund,509,ok,,none
+orthodontics-fund,510,ok,,none
+weekly-20-challenge,511,ok,,none
+no-spend-weekends,512,ok,,none
+lunar-new-year-budget,513,ok,,none
+easter-budget,514,ok,,none
+crypto-portfolio-tracker,515,ok,,none
+real-estate-portfolio,516,duplicate,"identical to investment-portfolio-tracker except the name; old text promised: Tracks property values, mortgages, equity and rental income across properties.","catalog name + summary corrected to describe the file; still shares an identical workbook with investment-portfolio-tracker, portfolio-performance-tracker, asset-location-planner...: consider merging or unlisting"
+digital-products,517,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+cleaning-business-canada,518,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+caregiver-savings-goals,519,ok,,none
+separating-savings-goals,520,ok,,none
+paycheque-calculator-nunavut,521,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+retirement-readiness-checklist,522,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+debt-free-roadmap,523,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+warranty-tracker,524,ok,,none
+price-book,525,ok,,none
+pre-retiree-money-roadmap,526,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+server-bartender-sinking-funds,527,ok,,none
+paycheck-calculator-ohio,528,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-new-brunswick,529,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-nova-scotia,530,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+envio-de-remesas,531,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+baptism-christening-budget,532,ok,,none
+timeshare-exit-planner,533,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; catalog name + summary corrected to describe the file; still shares an identical workbook with rent-arrears-planner, tuition-payment-plan-planner, personal-loan-payoff-planner...: consider merging or unlisting"
+retirement-travel-fund,534,ok,,none
+life-insurance-needs,535,duplicate,"identical to safe-withdrawal-rate-calculator except the name; old text promised: Estimates coverage needed from income replacement, debts, education goals and existing assets.","catalog name + summary corrected to describe the file; still shares an identical workbook with safe-withdrawal-rate-calculator, annuity-calculator, bucket-strategy-planner...: consider merging or unlisting"
+caregiver-bundle,536,mismatch,"old text promised: 4 linked templates sharing one setup tab: Family Caregiver Savings Goals, Aging Parent Financial Plan and Medical Bills Tracker, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+photo-booth-rental,537,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+grocery-receipt-split,538,mismatch,"was the generic log, which does not do what the name says",implemented: shared-cost splitter (equal or weighted) with balances and settle-up; catalog name + summary corrected to describe the file; still shares an identical workbook with roommate-expense-splitter: consider merging or unlisting
+nova-scotia-household-budget,539,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+job-offer-comparison,540,mismatch,was the generic paycheck calculator: no offer compare logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+engagement-party-budget,541,ok,,none
+nanny-payroll-us,542,ok,,none
+biweekly-70-20-10-budget,543,mismatch,70/20/10 buckets were labelled Needs/Wants/Savings & Debt,implemented: Spending / Savings / Debt & giving buckets
+semi-monthly-70-20-10-budget,544,mismatch,70/20/10 buckets were labelled Needs/Wants/Savings & Debt,implemented: Spending / Savings / Debt & giving buckets
+monthly-70-20-10-budget,545,mismatch,70/20/10 buckets were labelled Needs/Wants/Savings & Debt,implemented: Spending / Savings / Debt & giving buckets
+blended-family-budget-us,546,mismatch,budget method 'shared' was ignored: file was the standard budget,"implemented: split columns + Split sheet (50/50, by income, custom; who owes whom)"
+multigenerational-budget-canada,547,mismatch,budget method 'shared' was ignored: file was the standard budget,"implemented: split columns + Split sheet (50/50, by income, custom; who owes whom)"
+multigenerational-budget-us,548,mismatch,budget method 'shared' was ignored: file was the standard budget,"implemented: split columns + Split sheet (50/50, by income, custom; who owes whom)"
+clergy-budget-us,549,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+medical-resident-budget-canada,550,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+medical-resident-budget-us,551,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+holiday-bundle,552,mismatch,"old text promised: 5 linked templates sharing one setup tab: Christmas & Holiday Budget, Gift Giving Tracker and Christmas Savings Fund, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+travel-bundle,553,mismatch,"old text promised: 4 linked templates sharing one setup tab: Vacation Budget Planner, Vacation Fund and Travel Points & Miles Tracker, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+side-hustle-bundle,554,mismatch,"old text promised: 5 linked templates sharing one setup tab: Side Hustle Income Tracker, Irregular Income Budget and Small Business Bookkeeping, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+homeschool-family-budget,555,ok,,none
+frugal-household-budget,556,ok,,none
+musician-income-and-tax-tracker-us,557,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+photographer-income-and-tax-tracker-canada,558,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+promo-financing-payoff-planner,559,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column, custom order; catalog summary corrected to describe the file"
+balance-transfer-payoff-planner,560,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; catalog summary corrected to describe the file; still shares an identical workbook with rent-arrears-planner, tuition-payment-plan-planner, personal-loan-payoff-planner...: consider merging or unlisting"
+resp-growth-calculator,561,duplicate,identical to compound-interest-calculator except the name; old text promised: Projects RESP value at age 18 including CESG grants and any provincial grant.,"catalog name + summary corrected to describe the file; still shares an identical workbook with compound-interest-calculator, lump-sum-vs-dca, tfsa-growth-calculator...: consider merging or unlisting"
+roth-ira-growth-calculator,562,duplicate,identical to compound-interest-calculator except the name; old text promised: Projects Roth IRA tax-free growth from annual contributions to retirement age.,"catalog summary corrected to describe the file; still shares an identical workbook with compound-interest-calculator, lump-sum-vs-dca, tfsa-growth-calculator...: consider merging or unlisting"
+college-move-in-fund,563,ok,,none
+sabbatical-fund,564,ok,,none
+emergency-fund-challenge,565,ok,,none
+self-employed-emergency-fund,566,mismatch,no essential-expense x months sizing; generic goals list,implemented: Fund Size sheet feeding the goal target
+halloween-budget,567,ok,,none
+valentines-budget,568,ok,,none
+drip-tracker,569,ok,,none
+dividend-calendar,570,ok,,none
+cleaning-business-us,571,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+lawn-snow-business-canada,572,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+grad-student-savings-goals,573,ok,,none
+dink-savings-goals,574,ok,,none
+financial-vision-board,575,duplicate,identical to annual-financial-plan except the name; old text promised: Pairs written goals with target numbers and a monthly progress check.,"fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file; still shares an identical workbook with annual-financial-plan, small-business-annual-plan, new-year-money-plan...: consider merging or unlisting"
+annual-fee-renewal-calendar,576,duplicate,identical to annual-financial-plan except the name; old text promised: Lists yearly fees and renewals by month so sinking funds can be sized.,"fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog name + summary corrected to describe the file; still shares an identical workbook with annual-financial-plan, small-business-annual-plan, new-year-money-plan...: consider merging or unlisting"
+meal-plan-cost,577,ok,,none
+credit-score-tracker,578,ok,,none
+retiree-money-roadmap,579,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+tradesperson-sinking-funds,580,ok,,none
+paycheck-calculator-georgia,581,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-prince-edward-island,582,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-new-brunswick,583,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+presupuesto-quinceanera,584,ok,,none
+first-communion-budget,585,ok,,none
+overdraft-exit-planner,586,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; catalog summary corrected to describe the file; still shares an identical workbook with rent-arrears-planner, tuition-payment-plan-planner, personal-loan-payoff-planner...: consider merging or unlisting"
+car-replacement-fund,587,ok,,none
+college-roi,588,duplicate,"identical to car-loan-calculator except the name; old text promised: Compares two schools or programs on total cost, expected earnings and loan payments.","catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+grad-student-bundle,589,mismatch,"old text promised: 4 linked templates sharing one setup tab: Graduate Student Savings Goals, Graduate Student Money Roadmap and Student Loan Payoff Planner, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+musician-merch,590,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+vehicle-mileage-personal,591,ok,,none
+new-brunswick-household-budget,592,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+commission-calculator,593,mismatch,was the generic paycheck calculator: no commission logic,"implemented: tiered, flat and draw-against-commission plans"
+rehearsal-dinner-budget,594,ok,,none
+savings-account-rate-tracker,595,ok,,none
+weekly-80-20-budget,596,ok,,none
+biweekly-80-20-budget,597,ok,,none
+semi-monthly-80-20-budget,598,ok,,none
+caregiver-budget-canada,599,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+caregiver-budget-us,600,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+separating-budget-canada,601,mismatch,budget method 'priority' was ignored: file was the standard budget,"implemented: Priorities sheet (funding in priority order); implemented: Safety Net (emergency-fund months, income-protection checklist)"
+tech-worker-budget-canada,602,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+tech-worker-budget-us,603,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+farmer-budget-canada,604,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+gig-driver-bundle,605,mismatch,"old text promised: 4 linked templates sharing one setup tab: Gig Driver Mileage & Expense Tracker, Delivery Courier Budget (US) and Vehicle Cost of Ownership Tracker, pl",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+teacher-bundle,606,mismatch,"old text promised: 4 linked templates sharing one setup tab: Teacher Budget (US), Teacher Budget (Canada) and Teacher Sinking Funds, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+nurse-bundle,607,mismatch,"old text promised: 4 linked templates sharing one setup tab: Nurse Budget (US), Nurse Budget (Canada) and Nurse Pay & Hours Log, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+high-cost-city-budget,608,ok,,none
+faith-giving-household-budget,609,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+photographer-income-and-tax-tracker-us,610,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+clergy-pay-log,611,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+collections-payoff-planner,612,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column, custom order"
+rv-boat-loan-payoff-planner,613,duplicate,identical to rent-arrears-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with rent-arrears-planner, tuition-payment-plan-planner, personal-loan-payoff-planner...: consider merging or unlisting"
+hsa-retirement-calculator,614,duplicate,identical to compound-interest-calculator except the name; old text promised: Projects an invested HSA and the medical receipts available for tax-free withdrawals in retirement.,"catalog name + summary corrected to describe the file; still shares an identical workbook with compound-interest-calculator, lump-sum-vs-dca, tfsa-growth-calculator...: consider merging or unlisting"
+inflation-calculator,615,duplicate,identical to compound-interest-calculator except the name; old text promised: Shows what today's costs and savings are worth in future years at a chosen inflation rate.,"catalog name + summary corrected to describe the file; still shares an identical workbook with compound-interest-calculator, lump-sum-vs-dca, tfsa-growth-calculator...: consider merging or unlisting"
+career-change-fund,616,ok,,none
+job-loss-fund,617,ok,,none
+single-income-emergency-fund,618,mismatch,no essential-expense x months sizing; generic goals list,implemented: Fund Size sheet feeding the goal target
+starter-emergency-fund,619,mismatch,no essential-expense x months sizing; generic goals list,implemented: Fund Size sheet feeding the goal target
+black-friday-budget,620,ok,,none
+holiday-hosting-budget,621,ok,,none
+asset-location-planner,622,duplicate,identical to investment-portfolio-tracker except the name; old text promised: Tracks which holdings to keep in tax-sheltered versus taxable accounts and the rebalance across them.,"catalog name + summary corrected to describe the file; still shares an identical workbook with investment-portfolio-tracker, portfolio-performance-tracker, real-estate-portfolio...: consider merging or unlisting"
+etf-overlap-checker,623,duplicate,"identical to investment-portfolio-tracker except the name; old text promised: Tracks combined sector, region and top-holding exposure across several ETFs.","catalog name + summary corrected to describe the file; still shares an identical workbook with investment-portfolio-tracker, portfolio-performance-tracker, real-estate-portfolio...: consider merging or unlisting"
+lawn-snow-business-us,624,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+pet-sitting,625,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+marriage-money-planner,626,duplicate,"identical to family-financial-binder except the name; old text promised: Structured worksheets for couples to align on goals, debts, spending and accounts.","catalog name + summary corrected to describe the file; still shares an identical workbook with family-financial-binder, insurance-policy-review, estate-planning-organizer...: consider merging or unlisting"
+year-end-tax-checklist-canada,627,mismatch,"was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area; fixed: Goals status uses each goal's own start date ('Not started' before it begins)"
+credit-utilization-tracker,628,ok,,none
+daily-spending-log,629,ok,,none
+first-time-homebuyer-money-roadmap,630,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+musician-sinking-funds,631,ok,,none
+paycheck-calculator-north-carolina,632,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-alberta,633,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-newfoundland-and-labrador,634,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+spring-break-budget,635,ok,,none
+hockey-fund,636,ok,,none
+second-car-cost,637,duplicate,"identical to car-loan-calculator except the name; old text promised: Compares owning a second vehicle against transit, rideshare and car-share costs.","catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+homeschool-bundle,638,mismatch,"old text promised: 4 linked templates sharing one setup tab: Homeschool Family Budget, Kids Activities Fund and Family Budget Planner, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+sinking-fund-transaction-log,639,ok,,none
+newfoundland-and-labrador-household-budget,640,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+dti-calculator-us,641,duplicate,identical to car-loan-calculator except the name; old text promised: Calculates front- and back-end debt-to-income ratios and the payment room left under lender limits.,"catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+kids-birthday-at-home-budget,642,ok,,none
+monthly-80-20-budget,643,ok,,none
+separating-budget-us,644,mismatch,budget method 'priority' was ignored: file was the standard budget,"implemented: Priorities sheet (funding in priority order); implemented: Safety Net (emergency-fund months, income-protection checklist)"
+grad-student-budget-canada,645,ok,,none
+grad-student-budget-us,646,ok,,none
+farmer-budget-us,647,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+first-responder-budget-canada,648,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+first-responder-budget-us,649,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+trucker-bundle,650,mismatch,"old text promised: 4 linked templates sharing one setup tab: Truck Driver Budget (US), Truck Driver Income & Tax Tracker (US) and Truck Driver Income & Tax Tracker (Cana",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+realtor-bundle,651,mismatch,"old text promised: 4 linked templates sharing one setup tab: Realtor Commission Income Planner, Real Estate Agent Budget (US) and Real Estate Agent Income & Tax Tracker ",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+retiree-bundle,652,mismatch,"old text promised: 5 linked templates sharing one setup tab: Retirement Budget, Retiree Net Worth & Income Tracker and Retiree Cash Bucket, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+medical-resident-pay-log,653,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+tech-worker-pay-log,654,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+credit-cards-multi-payoff-planner,655,duplicate,identical to federal-student-loans-payoff-planner except the name,"implemented: themed sample debts, notes column"
+business-debt-payoff-planner,656,duplicate,identical to federal-student-loans-payoff-planner except the name,"implemented: themed sample debts, notes column"
+millionaire-date-calculator,657,duplicate,identical to compound-interest-calculator except the name; old text promised: Calculates the date a portfolio reaches a target balance at current savings and return.,"catalog name + summary corrected to describe the file; still shares an identical workbook with compound-interest-calculator, lump-sum-vs-dca, tfsa-growth-calculator...: consider merging or unlisting"
+lean-fire-calculator,658,duplicate,identical to fire-calculator except the name; old text promised: Calculates a FIRE number and date for a minimal-spending early retirement.,"implemented: part-time income input; themed spending defaults; catalog summary corrected to describe the file; still shares an identical workbook with fire-calculator, fat-fire-calculator, barista-fire-calculator...: consider merging or unlisting"
+new-roof-fund,659,ok,,none
+appliance-fund,660,ok,,none
+retiree-cash-bucket,661,mismatch,no essential-expense x months sizing; generic goals list,implemented: Fund Size sheet feeding the goal target
+mothers-fathers-day-budget,662,ok,,none
+stocking-stuffers-budget,663,ok,,none
+kids-investment-tracker,664,duplicate,identical to investment-portfolio-tracker except the name; old text promised: Tracks investments held for each child with contributions and growth.,"catalog summary corrected to describe the file; still shares an identical workbook with investment-portfolio-tracker, portfolio-performance-tracker, real-estate-portfolio...: consider merging or unlisting"
+robo-advisor-tracker,665,duplicate,"identical to investment-portfolio-tracker except the name; old text promised: Tracks managed account balances, fees paid and returns net of fees.","catalog name + summary corrected to describe the file; still shares an identical workbook with investment-portfolio-tracker, portfolio-performance-tracker, real-estate-portfolio...: consider merging or unlisting"
+baker-home-food,666,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+wedding-vendor,667,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+year-end-tax-checklist-us,668,duplicate,"identical to open-enrollment-planner except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area; fixed: Goals status uses each goal's own start date ('Not started' before it begins)"
+open-enrollment-planner,669,duplicate,"identical to year-end-tax-checklist-us except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area; fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog name + summary corrected to describe the file"
+impulse-purchase-tracker,670,ok,,none
+bank-account-reconciliation,671,ok,,none
+new-homeowner-money-roadmap,672,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+photographer-sinking-funds,673,ok,,none
+paycheck-calculator-michigan,674,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-saskatchewan,675,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-prince-edward-island,676,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+music-festival-trip-budget,677,ok,,none
+dream-home-fund,678,ok,,none
+capital-gains-canada,679,mismatch,was the generic paycheck calculator: no capital gains logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+french-bundle-quebec,680,mismatch,"old text promised: 5 linked templates sharing one setup tab: Budget mensuel (Québec), Suivi des dépenses (Québec) and Plan de remboursement des dettes (Québec), plus 2 m",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+kids-college-cost-log,681,ok,,none
+prince-edward-island-household-budget,682,mismatch,province-specific income lines (benefits) were missing,implemented: income_lines on Setup
+car-affordability,683,duplicate,"identical to car-loan-calculator except the name; old text promised: Applies down payment, term and percent-of-income rules to find a car price that fits the budget.","catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+teacher-gifts-budget,684,ok,,none
+dink-budget-canada,685,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+dink-budget-us,686,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+solo-living-budget-canada,687,ok,,none
+service-member-budget-us,688,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+virtual-assistant-budget-canada,689,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+virtual-assistant-budget-us,690,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+estate-organizer-bundle,691,mismatch,"old text promised: 5 linked templates sharing one setup tab: Family Financial Binder, Estate Planning Organizer and Beneficiary Designation Tracker, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+family-bundle,692,mismatch,"old text promised: 5 linked templates sharing one setup tab: Family Budget Planner, Kids Expenses Tracker and Kids Activities Fund, plus 2 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+paycheck-budget-bundle,693,mismatch,"old text promised: 4 linked templates sharing one setup tab: Biweekly Paycheck Budget, Semi-Monthly Paycheck Budget and Weekly Paycheck Budget, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+farmer-income-and-tax-tracker-canada,694,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+farmer-income-and-tax-tracker-us,695,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+debt-snowflake,696,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column; catalog name + summary corrected to describe the file; still shares an identical workbook with debt-snowball-avalanche-planner, couples-debt-payoff, debt-free-countdown...: consider merging or unlisting"
+custom-order-debt,697,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column, custom order; catalog summary corrected to describe the file; still shares an identical workbook with debt-and-savings-balance: consider merging or unlisting"
+fat-fire-calculator,698,duplicate,identical to fire-calculator except the name; old text promised: Calculates a FIRE number and date for a higher-spending retirement with travel and gifting.,"implemented: part-time income input; themed spending defaults; catalog summary corrected to describe the file; still shares an identical workbook with fire-calculator, lean-fire-calculator, barista-fire-calculator...: consider merging or unlisting"
+barista-fire-calculator,699,duplicate,identical workbook to fire-calculator,"implemented: part-time income input; themed spending defaults; still shares an identical workbook with fire-calculator, lean-fire-calculator, fat-fire-calculator...: consider merging or unlisting"
+giving-fund,700,ok,,none
+gift-fund,701,ok,,none
+disney-trip-budget,702,ok,,none
+road-trip-budget,703,ok,,none
+precious-metals-tracker,704,duplicate,"identical to investment-portfolio-tracker except the name; old text promised: Tracks gold and silver holdings by weight, purchase premium and current value.","catalog name + summary corrected to describe the file; still shares an identical workbook with investment-portfolio-tracker, portfolio-performance-tracker, real-estate-portfolio...: consider merging or unlisting"
+options-income-log,705,ok,,none
+bookkeeper-va,706,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+mileage-log,707,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+financial-independence-roadmap,708,duplicate,identical workbook to financial-goals-dashboard,"still shares an identical workbook with financial-goals-dashboard, five-year-financial-plan, ten-year-wealth-plan: consider merging or unlisting"
+aging-parent-financial-plan,709,duplicate,"identical to family-financial-binder except the name; old text promised: Organizes a parent's income, accounts, care costs and documents in one file.","catalog summary corrected to describe the file; still shares an identical workbook with family-financial-binder, insurance-policy-review, estate-planning-organizer...: consider merging or unlisting"
+check-register,710,ok,,none
+allowance-ledger,711,ok,,none
+blended-family-money-roadmap,712,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+clergy-sinking-funds,713,ok,,none
+paycheck-calculator-new-jersey,714,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+closing-costs-newfoundland-and-labrador,715,mismatch,"was the event budget, which does not do what the name says","implemented: provincial land/property transfer tax brackets, first-time buyer rebates, cash to close"
+self-employed-tax-calculator-yukon,716,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+hunting-fishing-season-budget,717,ok,,none
+capital-gains-us,718,mismatch,was the generic paycheck calculator: no capital gains logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+spanish-bundle,719,mismatch,"old text promised: 5 linked templates sharing one setup tab: Presupuesto mensual (Español), Control de gastos (Español) and Plan de pago de deudas (Español), plus 2 more",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+childcare-cost-canada,720,duplicate,identical to tfsa-contribution-room-tracker except the name; old text promised: Estimates net childcare cost after provincial fee reductions and the child care expense deduction.,"catalog name + summary corrected to describe the file; still shares an identical workbook with tfsa-contribution-room-tracker, tfsa-withdrawal-planner, tfsa-vs-fhsa-vs-rrsp-home...: consider merging or unlisting"
+retirement-trip-budget,721,ok,,none
+solo-living-budget-us,722,ok,,none
+newcomer-budget-canada,723,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+newcomer-budget-us,724,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+content-creator-budget-canada,725,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+content-creator-budget-us,726,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+consultant-budget-canada,727,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+cash-stuffing-bundle,728,mismatch,"old text promised: 4 linked templates sharing one setup tab: Cash Envelope Budget, Sinking Funds Tracker and 100 Envelope Challenge, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+home-owner-bundle,729,mismatch,"old text promised: 5 linked templates sharing one setup tab: Mortgage Amortization Calculator, Home Maintenance Fund and Home Maintenance Log & Cost Tracker, plus 2 more",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+tax-season-bundle-canada,730,mismatch,"old text promised: 4 linked templates sharing one setup tab: Tax Receipts & Slips Organizer (Canada), Medical Expense Tax Credit Tracker (Canada) and Year-End Tax Checkl",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+first-responder-pay-log,731,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+service-member-pay-log,732,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+couples-debt-payoff,733,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column; catalog summary corrected to describe the file; still shares an identical workbook with debt-snowball-avalanche-planner, debt-snowflake, debt-free-countdown...: consider merging or unlisting"
+debt-and-savings-balance,734,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column, custom order; catalog name + summary corrected to describe the file; still shares an identical workbook with custom-order-debt: consider merging or unlisting"
+fire-calculator-canada,735,duplicate,"identical to fire-calculator except the name; old text promised: FIRE projection with TFSA, RRSP and non-registered buckets and reduced CPP and OAS from 65.","implemented: part-time income input; themed spending defaults; catalog summary corrected to describe the file; still shares an identical workbook with fire-calculator, lean-fire-calculator, fat-fire-calculator...: consider merging or unlisting"
+fire-calculator-us,736,duplicate,"identical to fire-calculator except the name; old text promised: FIRE projection with 401(k), Roth and taxable buckets, a Roth conversion ladder and ACA health costs.","implemented: part-time income input; themed spending defaults; catalog summary corrected to describe the file; still shares an identical workbook with fire-calculator, lean-fire-calculator, fat-fire-calculator...: consider merging or unlisting"
+travel-family-visits,737,ok,,none
+hobby-fund,738,ok,,none
+cruise-budget,739,ok,,none
+all-inclusive-budget,740,ok,,none
+fhsa-investment-tracker,741,duplicate,identical to tfsa-portfolio-tracker except the name; old text promised: Tracks FHSA holdings with the investment horizon matched to the home purchase date.,"catalog summary corrected to describe the file; still shares an identical workbook with tfsa-portfolio-tracker, rrsp-portfolio-tracker, acb-tracker-canada...: consider merging or unlisting"
+resp-investment-tracker,742,duplicate,identical to tfsa-portfolio-tracker except the name; old text promised: Tracks RESP holdings per beneficiary with grants and a glide path toward school.,"catalog summary corrected to describe the file; still shares an identical workbook with tfsa-portfolio-tracker, rrsp-portfolio-tracker, acb-tracker-canada...: consider merging or unlisting"
+long-term-rental-canada,743,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+long-term-rental-us,744,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+tip-income-log,745,ok,,none
+overtime-tracker,746,ok,,none
+multigenerational-money-roadmap,747,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+medical-resident-sinking-funds,748,ok,,none
+paycheck-calculator-virginia,749,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-northwest-territories,750,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+golf-season-budget,751,ok,,none
+tfsa-withdrawal-planner,752,duplicate,identical to tfsa-contribution-room-tracker except the name; old text promised: Plans TFSA withdrawals and shows when that room returns so re-contributions avoid penalties.,"catalog summary corrected to describe the file; still shares an identical workbook with tfsa-contribution-room-tracker, childcare-cost-canada, tfsa-vs-fhsa-vs-rrsp-home...: consider merging or unlisting"
+rent-increase-calculator,753,duplicate,identical to rent-vs-buy-calculator-canada except the name; old text promised: Projects rent over five years under guideline and market increases and the budget impact.,"catalog name + summary corrected to describe the file; still shares an identical workbook with rent-vs-buy-calculator-canada, rent-vs-buy-calculator-us, rent-vs-buy-condo...: consider merging or unlisting"
+anniversary-trip-budget,754,ok,,none
+surviving-spouse-budget-canada,755,mismatch,budget method 'priority' was ignored: file was the standard budget,"implemented: Priorities sheet (funding in priority order); implemented: Safety Net (emergency-fund months, income-protection checklist)"
+surviving-spouse-budget-us,756,mismatch,budget method 'priority' was ignored: file was the standard budget,"implemented: Priorities sheet (funding in priority order); implemented: Safety Net (emergency-fund months, income-protection checklist)"
+college-parent-budget-canada,757,ok,,none
+consultant-budget-us,758,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+tutor-budget-canada,759,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+tutor-budget-us,760,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+tax-season-bundle-us,761,mismatch,"old text promised: 4 linked templates sharing one setup tab: Tax Deduction Organizer (US), Child & Dependent Care Expense Tracker (US) and Year-End Tax Checklist (US), p",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+military-family-bundle,762,mismatch,"old text promised: 4 linked templates sharing one setup tab: Military Family Budget (US), Military Service Member Budget (US) and Military PCS Move Budget, plus 1 more.",fixed: Goals status uses each goal's own start date ('Not started' before it begins); catalog summary corrected to describe the file
+virtual-assistant-income-and-tax-tracker-canada,763,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+virtual-assistant-income-and-tax-tracker-us,764,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+debt-free-countdown,765,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column; catalog summary corrected to describe the file; still shares an identical workbook with debt-snowball-avalanche-planner, debt-snowflake, couples-debt-payoff...: consider merging or unlisting"
+pure-avalanche,766,duplicate,identical to federal-student-loans-payoff-planner except the name,"implemented: themed sample debts, notes column"
+fire-couples-calculator,767,duplicate,"identical to fire-calculator except the name; old text promised: Projects financial independence for two earners with different incomes, ages and retirement dates.","implemented: part-time income input; themed spending defaults; catalog name + summary corrected to describe the file; still shares an identical workbook with fire-calculator, lean-fire-calculator, fat-fire-calculator...: consider merging or unlisting"
+bucket-strategy-planner,768,duplicate,"identical to safe-withdrawal-rate-calculator except the name; old text promised: Splits retirement savings into cash, bond and growth buckets and schedules refills each year.","catalog name + summary corrected to describe the file; still shares an identical workbook with safe-withdrawal-rate-calculator, annuity-calculator, life-insurance-needs...: consider merging or unlisting"
+europe-trip-budget,769,ok,,none
+ski-trip-budget,770,ok,,none
+hsa-investment-tracker,771,duplicate,"identical to three-fund-portfolio except the name; old text promised: Tracks invested HSA balance, cash threshold and unreimbursed receipts as a future withdrawal bank.","catalog summary corrected to describe the file; still shares an identical workbook with three-fund-portfolio, cost-basis-tracker-us, roth-ira-tracker...: consider merging or unlisting"
+roth-ira-tracker,772,duplicate,"identical to three-fund-portfolio except the name; old text promised: Tracks Roth IRA contributions, five-year clocks and holdings.","catalog name + summary corrected to describe the file; still shares an identical workbook with three-fund-portfolio, cost-basis-tracker-us, hsa-investment-tracker...: consider merging or unlisting"
+vending-machines,773,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+event-dj,774,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+receipt-log,775,ok,,none
+property-tax-tracker,776,ok,,none
+caregiver-money-roadmap,777,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+tech-worker-sinking-funds,778,ok,,none
+paycheck-calculator-washington,779,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-nunavut,780,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+surgery-recovery-budget,781,ok,,none
+lira-lif-calculator,782,duplicate,identical to cpp-oas-retirement-income-planner except the name; old text promised: Calculates LIF minimum and maximum withdrawals by age and province.,"catalog name + summary corrected to describe the file; still shares an identical workbook with cpp-oas-retirement-income-planner, commuted-value-vs-pension, rrsp-meltdown...: consider merging or unlisting"
+retirement-age-calculator,783,duplicate,identical to safe-withdrawal-rate-calculator except the name; old text promised: Finds the earliest retirement age at which savings and benefits cover planned spending to age 95.,"catalog name + summary corrected to describe the file; still shares an identical workbook with safe-withdrawal-rate-calculator, annuity-calculator, life-insurance-needs...: consider merging or unlisting"
+college-parent-budget-us,784,ok,,none
+sandwich-generation-budget-canada,785,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+sandwich-generation-budget-us,786,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+personal-trainer-budget-canada,787,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+personal-trainer-budget-us,788,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+home-daycare-budget-canada,789,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+content-creator-income-and-tax-tracker-canada,790,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+content-creator-income-and-tax-tracker-us,791,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+pure-snowball,792,duplicate,identical to debt-snowball-avalanche-planner except the name,"implemented: themed sample debts, notes column; still shares an identical workbook with debt-snowball-avalanche-planner, debt-snowflake, couples-debt-payoff...: consider merging or unlisting"
+guardrails-withdrawal,793,duplicate,identical to safe-withdrawal-rate-calculator except the name; old text promised: Raises or cuts retirement spending when the withdrawal rate crosses upper and lower guardrails.,"catalog name + summary corrected to describe the file; still shares an identical workbook with safe-withdrawal-rate-calculator, annuity-calculator, life-insurance-needs...: consider merging or unlisting"
+rrif-withdrawal-calculator,794,duplicate,identical to cpp-oas-retirement-income-planner except the name; old text promised: Calculates RRIF minimum withdrawals by age and the remaining balance to age 95.,"catalog name + summary corrected to describe the file; still shares an identical workbook with cpp-oas-retirement-income-planner, commuted-value-vs-pension, rrsp-meltdown...: consider merging or unlisting"
+camping-rv-trip-budget,795,ok,,none
+honeymoon-budget,796,ok,,none
+401k-fund-tracker,797,duplicate,"identical to three-fund-portfolio except the name; old text promised: Tracks 401(k) fund menu choices, expense ratios and target allocation.","catalog summary corrected to describe the file; still shares an identical workbook with three-fund-portfolio, cost-basis-tracker-us, hsa-investment-tracker...: consider merging or unlisting"
+handyman-canada,798,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+handyman-us,799,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+insurance-claims-tracker,800,ok,,none
+travel-rewards-tracker,801,ok,,none
+separating-money-roadmap,802,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+farmer-sinking-funds,803,ok,,none
+paycheck-calculator-arizona,804,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-california,805,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+cottage-season-budget,806,ok,,none
+ira-vs-roth-calculator,807,duplicate,identical to us-retirement-contribution-limits-tracker except the name; old text promised: Compares after-tax retirement value of traditional and Roth contributions at current and expected tax rates.,"catalog name + summary corrected to describe the file; still shares an identical workbook with us-retirement-contribution-limits-tracker, hsa-fsa-limit-tracker, backdoor-roth-tracker...: consider merging or unlisting"
+aca-early-retirement,808,duplicate,identical to social-security-retirement-income-planner except the name; old text promised: Estimates marketplace premiums and subsidies from planned retirement income before Medicare.,"catalog name + summary corrected to describe the file; still shares an identical workbook with social-security-retirement-income-planner, social-security-breakeven, rmd-calculator...: consider merging or unlisting"
+living-with-parents-budget-canada,809,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+living-with-parents-budget-us,810,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+new-retiree-budget-canada,811,ok,,none
+home-daycare-budget-us,812,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+flight-attendant-budget-canada,813,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+flight-attendant-budget-us,814,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+consultant-income-and-tax-tracker-canada,815,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+consultant-income-and-tax-tracker-us,816,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+cpp-timing-calculator,817,duplicate,identical to cpp-oas-retirement-income-planner except the name; old text promised: Compares starting CPP from 60 to 70 and shows the break-even age for each choice.,"catalog name + summary corrected to describe the file; still shares an identical workbook with cpp-oas-retirement-income-planner, commuted-value-vs-pension, rrsp-meltdown...: consider merging or unlisting"
+oas-clawback-calculator,818,duplicate,identical to cpp-oas-retirement-income-planner except the name; old text promised: Estimates the OAS recovery tax from projected retirement income and tests ways to reduce it.,"catalog name + summary corrected to describe the file; still shares an identical workbook with cpp-oas-retirement-income-planner, commuted-value-vs-pension, rrsp-meltdown...: consider merging or unlisting"
+girls-trip-bachelorette-budget,819,mismatch,"old text promised: Tracks estimated and actual costs for lodging, activities, food and decor with due dates and a remaining-budget total.",catalog name corrected to describe the file
+snowbird-winter-budget,820,ok,,none
+tiktok-shop-affiliate,821,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+1099-expense-tracker,822,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+medical-expense-tracker-canada,823,ok,,none
+dependent-care-tracker-us,824,ok,,none
+grad-student-money-roadmap,825,duplicate,"identical to financial-goals-dashboard except the name; was the planner, which does not do what the name says","implemented: dated task checklist with status, overdue flags and progress by area"
+first-responder-sinking-funds,826,ok,,none
+paycheck-calculator-tennessee,827,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-texas,828,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+hajj-umrah-budget,829,ok,,none
+emergency-fund-size,830,duplicate,"identical to savings-rate-calculator except the name; old text promised: Sizes an emergency fund from essentials, income stability and household dependants.","catalog name + summary corrected to describe the file; still shares an identical workbook with savings-rate-calculator, household-savings-rate, savings-rate-to-fi...: consider merging or unlisting"
+pension-bridge-canada,831,duplicate,identical to cpp-oas-retirement-income-planner except the name; old text promised: Models a defined-benefit pension bridge and RRSP draws from early retirement until CPP and OAS start.,"catalog name + summary corrected to describe the file; still shares an identical workbook with cpp-oas-retirement-income-planner, commuted-value-vs-pension, rrsp-meltdown...: consider merging or unlisting"
+new-retiree-budget-us,832,ok,,none
+rotational-worker-budget-canada,833,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+rotational-worker-budget-us,834,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+seasonal-worker-budget-canada,835,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+tutor-income-and-tax-tracker-canada,836,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+tutor-income-and-tax-tracker-us,837,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+pension-income-splitting,838,duplicate,identical to cpp-oas-retirement-income-planner except the name; old text promised: Compares household tax with and without splitting eligible pension income between spouses.,"catalog name + summary corrected to describe the file; still shares an identical workbook with cpp-oas-retirement-income-planner, commuted-value-vs-pension, rrsp-meltdown...: consider merging or unlisting"
+social-security-breakeven,839,duplicate,identical to social-security-retirement-income-planner except the name; old text promised: Compares claiming Social Security from 62 to 70 and shows each break-even age.,"catalog name + summary corrected to describe the file; still shares an identical workbook with social-security-retirement-income-planner, aca-early-retirement, rmd-calculator...: consider merging or unlisting"
+family-reunion-budget,840,ok,,none
+japan-trip-budget,841,ok,,none
+invoice-tracker,842,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+inventory-tracker,843,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+service-member-sinking-funds,844,ok,,none
+paycheck-calculator-massachusetts,845,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-florida,846,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+bachelor-party-budget,847,mismatch,"old text promised: Tracks estimated and actual costs for lodging, activities, food & drinks and transport with due dates and a remaining-budget total.",catalog name corrected to describe the file
+seasonal-worker-budget-us,848,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+retail-hourly-budget-canada,849,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+retail-hourly-budget-us,850,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+personal-trainer-income-and-tax-tracker-canada,851,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+personal-trainer-income-and-tax-tracker-us,852,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+rmd-calculator,853,duplicate,identical to social-security-retirement-income-planner except the name; old text promised: Calculates yearly RMDs from IRA and 401(k) balances with the uniform lifetime table.,"catalog name + summary corrected to describe the file; still shares an identical workbook with social-security-retirement-income-planner, aca-early-retirement, social-security-breakeven...: consider merging or unlisting"
+roth-conversion-planner,854,duplicate,identical to social-security-retirement-income-planner except the name; old text promised: Tests yearly Roth conversion amounts against tax brackets before RMDs and Social Security begin.,"catalog name + summary corrected to describe the file; still shares an identical workbook with social-security-retirement-income-planner, aca-early-retirement, social-security-breakeven...: consider merging or unlisting"
+backpacking-budget,855,ok,,none
+theme-park-trip-budget,856,ok,,none
+pricing-calculator,857,ok,,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+food-truck-canada,858,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+virtual-assistant-sinking-funds,859,ok,,none
+paycheck-calculator-indiana,860,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-new-york,861,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+garage-sale-budget,862,ok,,none
+delivery-courier-budget-canada,863,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+delivery-courier-budget-us,864,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+apprentice-budget-canada,865,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+home-daycare-income-and-tax-tracker-canada,866,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+home-daycare-income-and-tax-tracker-us,867,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+medicare-irmaa-budget,868,duplicate,"identical to social-security-retirement-income-planner except the name; old text promised: Estimates Medicare premiums, IRMAA surcharges and out-of-pocket costs from projected income.","catalog name + summary corrected to describe the file; still shares an identical workbook with social-security-retirement-income-planner, aca-early-retirement, social-security-breakeven...: consider merging or unlisting"
+rent-vs-buy-condo,869,duplicate,identical to rent-vs-buy-calculator-canada except the name; old text promised: Compares renting against buying a condo including fees and special assessments.,"catalog summary corrected to describe the file; still shares an identical workbook with rent-vs-buy-calculator-canada, rent-vs-buy-calculator-us, rent-increase-calculator...: consider merging or unlisting"
+nursery-budget,870,ok,,none
+newborn-first-year-budget,871,ok,,none
+food-truck-us,872,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+content-creator-sinking-funds,873,ok,,none
+paycheck-calculator-missouri,874,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-pennsylvania,875,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+christmas-cookie-baking-budget,876,ok,,none
+apprentice-budget-us,877,mismatch,budget method 'priority' was ignored: file was the standard budget,implemented: Priorities sheet (funding in priority order)
+pilot-budget-canada,878,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+pilot-budget-us,879,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+flight-attendant-pay-log,880,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file; still shares an identical workbook with pilot-pay-log: consider merging or unlisting
+rotational-worker-pay-log,881,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+rent-and-invest-calculator,882,duplicate,identical to rent-vs-buy-calculator-canada except the name; old text promised: Projects wealth when renting and investing the down payment and monthly savings versus owning.,"catalog summary corrected to describe the file; still shares an identical workbook with rent-vs-buy-calculator-canada, rent-vs-buy-calculator-us, rent-increase-calculator...: consider merging or unlisting"
+buy-vs-lease-home-office,883,duplicate,identical to rent-vs-buy-calculator-canada except the name; old text promised: Compares owning a small office or studio against leasing over 5 to 15 years.,"catalog name + summary corrected to describe the file; still shares an identical workbook with rent-vs-buy-calculator-canada, rent-vs-buy-calculator-us, rent-increase-calculator...: consider merging or unlisting"
+fertility-ivf-budget,884,ok,,none
+adoption-budget,885,ok,,none
+consultant-sinking-funds,886,ok,,none
+paycheck-calculator-maryland,887,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-illinois,888,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+physician-budget-canada,889,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+physician-budget-us,890,mismatch,budget method 'pay_yourself_first' was ignored: file was the standard budget,implemented: save-first block on Setup
+social-worker-budget-canada,891,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+seasonal-worker-pay-log,892,mismatch,"was the generic log, which does not do what the name says","implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file; still shares an identical workbook with teacher-pay-log, retail-hourly-pay-log, apprentice-pay-log: consider merging or unlisting"
+retail-hourly-pay-log,893,mismatch,"was the generic log, which does not do what the name says","implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file; still shares an identical workbook with teacher-pay-log, seasonal-worker-pay-log, apprentice-pay-log: consider merging or unlisting"
+tfsa-vs-fhsa-vs-rrsp-home,894,duplicate,"identical to tfsa-contribution-room-tracker except the name; old text promised: Compares saving for a first home in an FHSA, an RRSP under the Home Buyers' Plan and a TFSA.","catalog name + summary corrected to describe the file; still shares an identical workbook with tfsa-contribution-room-tracker, childcare-cost-canada, tfsa-withdrawal-planner...: consider merging or unlisting"
+rrsp-hbp-repayment,895,duplicate,identical to tfsa-contribution-room-tracker except the name; old text promised: Tracks Home Buyers' Plan withdrawals and the yearly repayments due to avoid income inclusion.,"catalog name + summary corrected to describe the file; still shares an identical workbook with tfsa-contribution-room-tracker, childcare-cost-canada, tfsa-withdrawal-planner...: consider merging or unlisting"
+twins-budget,896,ok,,none
+baby-shower-budget,897,ok,,none
+tutor-sinking-funds,898,ok,,none
+paycheck-calculator-wisconsin,899,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-ohio,900,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+social-worker-budget-us,901,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+ece-childcare-worker-budget-canada,902,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+ece-childcare-worker-budget-us,903,mismatch,budget method 'paycheck' was ignored: file was the standard budget,implemented: Bills + Paycheck Plan (each bill assigned to the paycheck before it)
+delivery-courier-income-and-tax-tracker-canada,904,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+delivery-courier-income-and-tax-tracker-us,905,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+spousal-rrsp-calculator,906,duplicate,identical to tfsa-contribution-room-tracker except the name; old text promised: Shows the tax saved by contributing to a spousal RRSP and tracks the three-year attribution window.,"catalog name + summary corrected to describe the file; still shares an identical workbook with tfsa-contribution-room-tracker, childcare-cost-canada, tfsa-withdrawal-planner...: consider merging or unlisting"
+rdsp-grant-planner,907,duplicate,identical to tfsa-contribution-room-tracker except the name; old text promised: Plans RDSP contributions to capture Canada Disability Savings Grants and Bonds by income level.,"catalog name + summary corrected to describe the file; still shares an identical workbook with tfsa-contribution-room-tracker, childcare-cost-canada, tfsa-withdrawal-planner...: consider merging or unlisting"
+cross-country-move-budget,908,ok,,none
+move-canada-to-us-budget,909,ok,,none
+personal-trainer-sinking-funds,910,ok,,none
+paycheck-calculator-colorado,911,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-georgia,912,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+sales-rep-budget-canada,913,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+sales-rep-budget-us,914,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+insurance-agent-budget-canada,915,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+apprentice-pay-log,916,mismatch,"was the generic log, which does not do what the name says","implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file; still shares an identical workbook with teacher-pay-log, seasonal-worker-pay-log, retail-hourly-pay-log: consider merging or unlisting"
+pilot-pay-log,917,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file; still shares an identical workbook with flight-attendant-pay-log: consider merging or unlisting
+ccb-estimator,918,duplicate,identical to tfsa-contribution-room-tracker except the name; old text promised: Estimates Canada Child Benefit payments from family net income and children's ages.,"catalog name + summary corrected to describe the file; still shares an identical workbook with tfsa-contribution-room-tracker, childcare-cost-canada, tfsa-withdrawal-planner...: consider merging or unlisting"
+hsa-fsa-limit-tracker,919,duplicate,"identical to us-retirement-contribution-limits-tracker except the name; old text promised: Tracks FSA and dependent care FSA elections, claims and the use-it-or-lose-it deadline.","catalog name + summary corrected to describe the file; still shares an identical workbook with us-retirement-contribution-limits-tracker, ira-vs-roth-calculator, backdoor-roth-tracker...: consider merging or unlisting"
+move-us-to-canada-budget,920,ok,,none
+military-pcs-budget,921,ok,,none
+home-daycare-sinking-funds,922,ok,,none
+paycheck-calculator-minnesota,923,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-north-carolina,924,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+insurance-agent-budget-us,925,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+writer-author-budget-canada,926,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+writer-author-budget-us,927,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+physician-income-and-tax-tracker-canada,928,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+physician-income-and-tax-tracker-us,929,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+backdoor-roth-tracker,930,duplicate,"identical to us-retirement-contribution-limits-tracker except the name; old text promised: Records non-deductible IRA contributions, conversions and the pro-rata check.","catalog name + summary corrected to describe the file; still shares an identical workbook with us-retirement-contribution-limits-tracker, ira-vs-roth-calculator, hsa-fsa-limit-tracker...: consider merging or unlisting"
+529-to-roth-rollover,931,duplicate,identical to us-retirement-contribution-limits-tracker except the name; old text promised: Tracks eligible 529-to-Roth rollovers against the annual IRA limit and lifetime cap.,"catalog name + summary corrected to describe the file; still shares an identical workbook with us-retirement-contribution-limits-tracker, ira-vs-roth-calculator, hsa-fsa-limit-tracker...: consider merging or unlisting"
+downsizing-budget,932,ok,,none
+first-apartment-budget,933,ok,,none
+flight-attendant-sinking-funds,934,ok,,none
+paycheck-calculator-south-carolina,935,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-michigan,936,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+graphic-designer-budget-canada,937,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+graphic-designer-budget-us,938,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+massage-therapist-budget-canada,939,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+social-worker-pay-log,940,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+ece-childcare-worker-pay-log,941,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+household-savings-rate,942,duplicate,identical to savings-rate-calculator except the name; old text promised: Calculates a combined household savings rate for two earners with each partner's share.,"catalog name + summary corrected to describe the file; still shares an identical workbook with savings-rate-calculator, emergency-fund-size, savings-rate-to-fi...: consider merging or unlisting"
+savings-rate-to-fi,943,duplicate,identical to savings-rate-calculator except the name; old text promised: Shows years to financial independence for savings rates from 5% to 75%.,"catalog summary corrected to describe the file; still shares an identical workbook with savings-rate-calculator, emergency-fund-size, household-savings-rate...: consider merging or unlisting"
+dorm-move-in-budget,944,ok,,none
+kitchen-renovation-budget,945,ok,,none
+rotational-worker-sinking-funds,946,ok,,none
+paycheck-calculator-alabama,947,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-new-jersey,948,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+massage-therapist-budget-us,949,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+esthetician-nail-tech-budget-canada,950,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+esthetician-nail-tech-budget-us,951,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+sales-rep-pay-log,952,mismatch,"was the generic log, which does not do what the name says",implemented: expected gross pay vs pay stub with flags; catalog summary corrected to describe the file
+insurance-agent-income-and-tax-tracker-canada,953,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+cost-of-living-comparison,954,duplicate,identical to savings-rate-calculator except the name; old text promised: Compares take-home pay and core costs between two cities to show the salary needed to break even.,"catalog name + summary corrected to describe the file; still shares an identical workbook with savings-rate-calculator, emergency-fund-size, household-savings-rate...: consider merging or unlisting"
+w2-vs-1099,955,mismatch,was the generic paycheck calculator: no w2 vs 1099 logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+bathroom-renovation-budget,956,ok,,none
+basement-finishing-budget,957,ok,,none
+seasonal-worker-sinking-funds,958,ok,,none
+paycheck-calculator-louisiana,959,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+self-employed-tax-calculator-virginia,960,mismatch,was the generic paycheck calculator: no self-employment contributions (both halves) or quarterly instalments,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+tattoo-artist-budget-canada,961,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+tattoo-artist-budget-us,962,mismatch,budget method 'irregular' was ignored: file was the standard budget,"implemented: Income Plan (baseline month, buffer target, pay-yourself amount)"
+insurance-agent-income-and-tax-tracker-us,963,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+writer-author-income-and-tax-tracker-canada,964,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+employee-vs-contractor-canada,965,mismatch,was the generic paycheck calculator: no t4 vs contract logic,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+ei-benefits-budget,966,mismatch,was the generic paycheck calculator: no ei regular logic,implemented: benefit estimate with normal vs bare-bones budget and runway
+deck-patio-budget,967,ok,,none
+roof-replacement-budget,968,ok,,none
+retail-hourly-sinking-funds,969,ok,,none
+paycheck-calculator-kentucky,970,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+writer-author-income-and-tax-tracker-us,971,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+graphic-designer-income-and-tax-tracker-canada,972,mismatch,promised quarterly / self-employment tax; file only had a flat % set-aside,"implemented: Quarterly Tax sheet (contributions + income tax by quarter, payments)"
+unemployment-budget-us,973,mismatch,was the generic paycheck calculator: no ui logic,implemented: benefit estimate with normal vs bare-bones budget and runway
+quebec-paycheque-qpip,974,mismatch,was the generic paycheck calculator: no qpip logic,implemented: QPIP basic vs special plan benefits
+flooring-budget,975,ok,,none
+landscaping-budget,976,ok,,none
+delivery-courier-sinking-funds,977,ok,,none
+paycheck-calculator-oregon,978,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+car-total-cost-ownership,979,duplicate,"identical to car-loan-calculator except the name; old text promised: Compares two or three vehicles on price, financing, fuel, insurance, maintenance and resale over the ownership period.","catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+ev-vs-gas,980,duplicate,"identical to car-loan-calculator except the name; old text promised: Compares electric and gas vehicles on purchase, rebates, energy and maintenance costs per year.","catalog name + summary corrected to describe the file; still shares an identical workbook with car-loan-calculator, mortgage-renewal-comparison-canada, mortgage-penalty-calculator-canada...: consider merging or unlisting"
+secondary-suite-budget,981,ok,,none
+home-office-build-budget,982,ok,,none
+paycheck-calculator-oklahoma,983,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+heat-pump-solar-budget,984,ok,,none
+whole-home-reno-budget,985,ok,,none
+paycheck-calculator-connecticut,986,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+graduation-party-budget,987,ok,,none
+quinceanera-budget,988,ok,,none
+paycheck-calculator-utah,989,mismatch,regional tax was one effective-rate input; no province/state brackets as promised,"implemented: editable federal + province/state bracket tables (Tax Tables), payroll contributions"
+bar-bat-mitzvah-budget,990,ok,,none
+sweet-16-budget,991,ok,,none
+milestone-birthday-budget,992,ok,,none
+anniversary-budget,993,ok,,none
+retirement-party-budget,994,ok,,none
+bridal-shower-budget,995,ok,,none
+funeral-budget,996,ok,,none
+new-puppy-budget,997,ok,,none
+new-car-purchase-budget,998,ok,,none
+starting-a-business-budget,999,ok,,none
+college-first-year-budget,1000,ok,,none

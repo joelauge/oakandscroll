@@ -1,0 +1,12 @@
+Shop sections (10). Etsy section titles are short; all are 24 characters or fewer.
+
+1. Budgets & Trackers       (catalog collection: foundations)
+2. Debt Payoff              (debt-freedom)
+3. Savings & Sinking Funds  (savings-goals)
+4. Investing & Retirement   (wealth-investing + retirement)
+5. Side Income & Business   (side-income)
+6. Life Events              (life-events)
+7. Households & Families    (households)
+8. Canada (CAD)             (canada)
+9. United States (USD)      (usa)
+10. Bundles                 (bundles)

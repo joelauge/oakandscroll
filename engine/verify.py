@@ -269,8 +269,21 @@ def main(argv):
     if argv and argv[0] == "--previews":
         default_previews()
         return 0
+    out_json = None
+    if argv[:1] == ["--json"]:
+        out_json, argv = argv[1], argv[2:]
     paths = argv or sorted(glob.glob(os.path.join(ROOT, "templates", "*.xlsx")))
     rep = verify_files(paths)
+    if out_json:
+        import datetime as _dt
+        bad_ = [k for k, v in rep.items() if not v.get("ok")]
+        with open(out_json, "w") as fh:
+            json.dump({"run_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+                       "method": "openpyxl reload; function allow-list lint; LibreOffice headless recalculation; "
+                                 "every formula cell scanned for #REF!, #NAME?, #DIV/0!, #VALUE!, #N/A, #NUM!, #NULL!, Err:",
+                       "files": len(rep), "clean": len(rep) - len(bad_), "issues": bad_,
+                       "formula_cells": sum(v.get("formula_cells") or 0 for v in rep.values()),
+                       "uncomputed": sum(v.get("uncomputed") or 0 for v in rep.values())}, fh, indent=1)
     bad = {k: v for k, v in rep.items() if not v.get("ok")}
     for k, v in rep.items():
         flag = "OK " if v.get("ok") else "BAD"

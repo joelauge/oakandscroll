@@ -1,0 +1,2391 @@
+{
+  "generator": "oakandscroll-engine 1.0",
+  "catalog": "catalog/top100.json",
+  "built_at": "2026-12-10T03:19:03+00:00",
+  "count": 100,
+  "templates": [
+    {
+      "slug": "biweekly-paycheck-budget",
+      "filename": "biweekly-paycheck-budget.xlsx",
+      "name": "Biweekly Paycheck Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 46713,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods",
+        "Bills",
+        "Paycheck Plan"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods",
+        "Bills",
+        "Paycheck Plan"
+      ],
+      "charts": 4,
+      "sha": "d233ce371118f0fa391842f2f461c68def6f7efb105f14286f848b669ecba129",
+      "rank": 1
+    },
+    {
+      "slug": "monthly-budget-spreadsheet",
+      "filename": "monthly-budget-spreadsheet.xlsx",
+      "name": "Monthly Budget Spreadsheet",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 38363,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "4c88414133ab797c96c29917e6feea3c53f5c0bba03a60ee9befbbff91f81f55",
+      "rank": 2
+    },
+    {
+      "slug": "all-in-one-finance-planner",
+      "filename": "all-in-one-finance-planner.xlsx",
+      "name": "All-in-One Household Finance Planner",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 21952,
+      "sheets": [
+        "Start Here",
+        "Contents",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Contents",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "charts": 2,
+      "sha": "dfa2a206a7055d2b1769ec5db148d408cba3827ca974be8720fbf9e5aedb9c95",
+      "rank": 3
+    },
+    {
+      "slug": "debt-snowball-avalanche-planner",
+      "filename": "debt-snowball-avalanche-planner.xlsx",
+      "name": "Debt Snowball & Avalanche Planner",
+      "archetype": "debt",
+      "region": "ALL",
+      "bytes": 158100,
+      "sheets": [
+        "Start Here",
+        "Debts",
+        "Payoff Plan",
+        "Dashboard"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Debts",
+        "Payoff Plan",
+        "Dashboard"
+      ],
+      "charts": 1,
+      "sha": "77df0b891c09afe889b8e9e669fe6acee0afa359bdac790e6c583ea51950de41",
+      "rank": 4
+    },
+    {
+      "slug": "sinking-funds-tracker",
+      "filename": "sinking-funds-tracker.xlsx",
+      "name": "Sinking Funds Tracker",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 21968,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard"
+      ],
+      "charts": 1,
+      "sha": "738c0c90892f12cecb3487b111785b83df56766a50bc8f49b1e873fd235bc70b",
+      "rank": 5
+    },
+    {
+      "slug": "zero-based-budget",
+      "filename": "zero-based-budget.xlsx",
+      "name": "Zero-Based Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 38552,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "526064b6ddc557551b4d3a3e4e9036593ac5942eead59a3116a3a8b88a94aad5",
+      "rank": 6
+    },
+    {
+      "slug": "annual-budget-dashboard",
+      "filename": "annual-budget-dashboard.xlsx",
+      "name": "Annual Budget Dashboard",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 45176,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "5d907a8c725c48ea3f2c7688d6c8c624d3722045730d4b2443df0580aabaffc4",
+      "rank": 7
+    },
+    {
+      "slug": "expense-tracker",
+      "filename": "expense-tracker.xlsx",
+      "name": "Expense Tracker",
+      "archetype": "tracker",
+      "region": "ALL",
+      "bytes": 26414,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "507ef2afc3d1cc8e2b83ad56ba6d11b04255cc4a47b32b55f97525bf547a3a6b",
+      "rank": 8
+    },
+    {
+      "slug": "net-worth-tracker",
+      "filename": "net-worth-tracker.xlsx",
+      "name": "Net Worth Tracker",
+      "archetype": "net_worth",
+      "region": "ALL",
+      "bytes": 19223,
+      "sheets": [
+        "Start Here",
+        "Balances",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Balances",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "a55e51c71afdab73669fed7a00473190e82033d0ecef3eb9c6086635521c6920",
+      "rank": 9
+    },
+    {
+      "slug": "50-30-20-budget",
+      "filename": "50-30-20-budget.xlsx",
+      "name": "50/30/20 Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 38584,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "20587c2fede5d6fb92897ba92b22bfa2e10863522bfb40107011944ebf8fcb99",
+      "rank": 10
+    },
+    {
+      "slug": "savings-goals-tracker",
+      "filename": "savings-goals-tracker.xlsx",
+      "name": "Savings Goals Tracker",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 21920,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard"
+      ],
+      "charts": 1,
+      "sha": "f0982f2b27b003335b77260cf4ff29c38cc05b13110bed2f472e06d21bb5415a",
+      "rank": 11
+    },
+    {
+      "slug": "bill-calendar-tracker",
+      "filename": "bill-calendar-tracker.xlsx",
+      "name": "Bill Calendar & Payment Tracker",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 16811,
+      "sheets": [
+        "Start Here",
+        "Bills",
+        "Calendar"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Bills",
+        "Calendar"
+      ],
+      "charts": 1,
+      "sha": "32aa9451e8a39d7c1b5281372feb143fa5b508ff8e8b0e278720f4cb09438a86",
+      "rank": 12
+    },
+    {
+      "slug": "weekly-budget-planner",
+      "filename": "weekly-budget-planner.xlsx",
+      "name": "Weekly Budget Planner",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 37894,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods"
+      ],
+      "charts": 3,
+      "sha": "f09a2e40e1a1d478e0187e6b6a02994f63171fc02bec585dfdd47716d657c79d",
+      "rank": 13
+    },
+    {
+      "slug": "emergency-fund-tracker",
+      "filename": "emergency-fund-tracker.xlsx",
+      "name": "Emergency Fund Tracker",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 23312,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Fund Size"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Fund Size"
+      ],
+      "charts": 1,
+      "sha": "433bf9d89b49b2eef3a6e0fe9bc1119231de7d5bc8736c1fa62d23f0ce2e2886",
+      "rank": 14
+    },
+    {
+      "slug": "subscription-tracker",
+      "filename": "subscription-tracker.xlsx",
+      "name": "Subscription Tracker",
+      "archetype": "tracker",
+      "region": "ALL",
+      "bytes": 39145,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "86b85bec6c17c378f2926ef75f5fa6cede5ee675f92628cb79d2bb2cef3299be",
+      "rank": 15
+    },
+    {
+      "slug": "credit-card-payoff-calculator",
+      "filename": "credit-card-payoff-calculator.xlsx",
+      "name": "Credit Card Payoff Calculator",
+      "archetype": "debt",
+      "region": "ALL",
+      "bytes": 40434,
+      "sheets": [
+        "Start Here",
+        "Loan",
+        "Schedule",
+        "Dashboard"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Loan",
+        "Schedule",
+        "Dashboard"
+      ],
+      "charts": 1,
+      "sha": "9b144112b15c3400a4c75c20b4b9b0b03f501ff9b35af7120c35a5afef301106",
+      "rank": 16
+    },
+    {
+      "slug": "fire-calculator",
+      "filename": "fire-calculator.xlsx",
+      "name": "FIRE Calculator",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 15116,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Projection"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Projection"
+      ],
+      "charts": 1,
+      "sha": "0aeb0afa19cb882d4c62cd52a9d86fcf01e184cac0124168773a3f7eacb8a6d4",
+      "rank": 17
+    },
+    {
+      "slug": "wedding-budget-planner",
+      "filename": "wedding-budget-planner.xlsx",
+      "name": "Wedding Budget Planner",
+      "archetype": "event_budget",
+      "region": "ALL",
+      "bytes": 27408,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Guest List",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Guest List",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "3f3afd64ef42094151b76dba2efcc33b1353bd282d7c68d32ce013361f61aa8e",
+      "rank": 18
+    },
+    {
+      "slug": "cash-envelope-budget",
+      "filename": "cash-envelope-budget.xlsx",
+      "name": "Cash Envelope Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 36134,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods"
+      ],
+      "charts": 3,
+      "sha": "07f9fd7ca6b2aa06ffc55e5669785fe7f8c4678f0ee8ce26f6006d7bb005f9ce",
+      "rank": 19
+    },
+    {
+      "slug": "couples-budget",
+      "filename": "couples-budget.xlsx",
+      "name": "Couples Budget & Expense Split",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 76701,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Split"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Split"
+      ],
+      "charts": 4,
+      "sha": "6c2043ecda3aabb45095bfdb97ec2ba4fc442e070894ce1f0c8d37e2faa1813d",
+      "rank": 20
+    },
+    {
+      "slug": "mortgage-amortization-calculator",
+      "filename": "mortgage-amortization-calculator.xlsx",
+      "name": "Mortgage Amortization Calculator",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 99297,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Schedule"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Schedule"
+      ],
+      "charts": 2,
+      "sha": "57bf53f70bbfa8e358aca06635fa8a179b60206d4804a1c2387d4d0ac597b56b",
+      "rank": 21
+    },
+    {
+      "slug": "budget-starter-bundle",
+      "filename": "budget-starter-bundle.xlsx",
+      "name": "Budget Starter Bundle",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 21403,
+      "sheets": [
+        "Start Here",
+        "Contents",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Contents",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "charts": 2,
+      "sha": "16cd5136d718d7748ef2e5222882e9139b086963d85e79c2de0ac4d0f71d1104",
+      "rank": 22
+    },
+    {
+      "slug": "student-loan-payoff-planner",
+      "filename": "student-loan-payoff-planner.xlsx",
+      "name": "Student Loan Repayment Planner",
+      "archetype": "debt",
+      "region": "ALL",
+      "bytes": 34265,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Income-Driven"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Income-Driven"
+      ],
+      "charts": 0,
+      "sha": "ecbfadc2d81a987eb415a8e74c85c7311d8663420842a7e7127c29ac1d4f1b72",
+      "rank": 23
+    },
+    {
+      "slug": "dividend-tracker",
+      "filename": "dividend-tracker.xlsx",
+      "name": "Dividend Income Tracker",
+      "archetype": "investment",
+      "region": "ALL",
+      "bytes": 33370,
+      "sheets": [
+        "Start Here",
+        "Holdings",
+        "Dashboard",
+        "Dividends",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Holdings",
+        "Dashboard",
+        "Dividends",
+        "Lists"
+      ],
+      "charts": 3,
+      "sha": "26cf514718046ca648dfa627c9b39b362cea04cadba9f9be936b0a7ed9c983ed",
+      "rank": 24
+    },
+    {
+      "slug": "investment-portfolio-tracker",
+      "filename": "investment-portfolio-tracker.xlsx",
+      "name": "Investment Portfolio Tracker",
+      "archetype": "investment",
+      "region": "ALL",
+      "bytes": 21616,
+      "sheets": [
+        "Start Here",
+        "Holdings",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Holdings",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "b068fbddc86a0dbbd585118b34612df2f883a8542fb03de829b5cb1a9973be65",
+      "rank": 25
+    },
+    {
+      "slug": "tfsa-contribution-room-tracker",
+      "filename": "tfsa-contribution-room-tracker.xlsx",
+      "name": "TFSA Contribution Room Tracker",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 16492,
+      "sheets": [
+        "Start Here",
+        "TFSA Room",
+        "RRSP & FHSA",
+        "Dashboard"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "TFSA Room",
+        "RRSP & FHSA",
+        "Dashboard"
+      ],
+      "charts": 1,
+      "sha": "1a5d9936ca7c820526488ab4b7728c07c4ee7bf36ac4f6f06cfd03224cfcd510",
+      "rank": 26
+    },
+    {
+      "slug": "rrsp-vs-tfsa-calculator",
+      "filename": "rrsp-vs-tfsa-calculator.xlsx",
+      "name": "RRSP vs TFSA Calculator",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 15730,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Projection"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Projection"
+      ],
+      "charts": 1,
+      "sha": "6c2614a2fd1e85964795d8be4120f3a87d1b9cff1b5121fa0c5cab83f9ab4a7e",
+      "rank": 27
+    },
+    {
+      "slug": "fhsa-home-savings-tracker",
+      "filename": "fhsa-home-savings-tracker.xlsx",
+      "name": "FHSA First Home Savings Tracker",
+      "archetype": "savings_goal",
+      "region": "CA",
+      "bytes": 15408,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "FHSA Room"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "FHSA Room"
+      ],
+      "charts": 1,
+      "sha": "04118d6e50b6d91841a4accb98c9455c63c53eb383d2818b83f827b51cef1e10",
+      "rank": 28
+    },
+    {
+      "slug": "canadian-household-budget",
+      "filename": "canadian-household-budget.xlsx",
+      "name": "Canadian Household Budget",
+      "archetype": "budget",
+      "region": "CA",
+      "bytes": 38180,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "a6b7706021141d97ca5f2ede5c87185bc147720844efa77f0e996da3e91f92d4",
+      "rank": 29
+    },
+    {
+      "slug": "etsy-seller-profit-tracker",
+      "filename": "etsy-seller-profit-tracker.xlsx",
+      "name": "Etsy Seller Profit Tracker",
+      "archetype": "business_side",
+      "region": "ALL",
+      "bytes": 69088,
+      "sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "ccb3f9442221f89241d9c2227016edabba9300269921aad8c9253e3572e76b83",
+      "rank": 30
+    },
+    {
+      "slug": "side-hustle-income-tracker",
+      "filename": "side-hustle-income-tracker.xlsx",
+      "name": "Side Hustle Income Tracker",
+      "archetype": "business_side",
+      "region": "ALL",
+      "bytes": 69039,
+      "sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "e00853bf46f952c68bb8c8cdb769942f5ef47c5d0086ee7c1356c0bbd10664d1",
+      "rank": 31
+    },
+    {
+      "slug": "freelancer-tax-set-aside-us",
+      "filename": "freelancer-tax-set-aside-us.xlsx",
+      "name": "Freelancer Tax Set-Aside (US)",
+      "archetype": "business_side",
+      "region": "US",
+      "bytes": 69425,
+      "sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "a82625898c83a6a6c009e25cb186eb0a4c11a60b0f02f0f17f81f252f6b029c9",
+      "rank": 32
+    },
+    {
+      "slug": "self-employed-tax-set-aside-canada",
+      "filename": "self-employed-tax-set-aside-canada.xlsx",
+      "name": "Self-Employed Tax & GST/HST Tracker (Canada)",
+      "archetype": "business_side",
+      "region": "CA",
+      "bytes": 69417,
+      "sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "79c261a42a86af5bbcfd6894bb04f67af5ed7bcfb0ec84e9973dd7beb99838ad",
+      "rank": 33
+    },
+    {
+      "slug": "income-tracker",
+      "filename": "income-tracker.xlsx",
+      "name": "Income Tracker",
+      "archetype": "tracker",
+      "region": "ALL",
+      "bytes": 25339,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "012b1f5576c5e5c74c97fad7a57574a2b95615094b4c2d741d9ba86e4c979e1b",
+      "rank": 34
+    },
+    {
+      "slug": "52-week-savings-challenge",
+      "filename": "52-week-savings-challenge.xlsx",
+      "name": "52-Week Savings Challenge",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 27204,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "charts": 2,
+      "sha": "874234afddf3a42d341376c6f464c96bbc19c0a957f84c65f5e22b5e12db88f5",
+      "rank": 35
+    },
+    {
+      "slug": "compound-interest-calculator",
+      "filename": "compound-interest-calculator.xlsx",
+      "name": "Compound Interest Calculator",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 16165,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Projection"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Projection"
+      ],
+      "charts": 1,
+      "sha": "2773e81b9c16488c7a2a98b3504d8e0996245e6e77f3df38a97ca91f11ea5786",
+      "rank": 36
+    },
+    {
+      "slug": "retirement-savings-projection-us",
+      "filename": "retirement-savings-projection-us.xlsx",
+      "name": "Retirement Savings Projector (401k / IRA)",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 22579,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Accounts",
+        "Projection"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Accounts",
+        "Projection"
+      ],
+      "charts": 1,
+      "sha": "8e6d807541f40d0abab2b38a1cae1a2d392396e993f48d99ab3962c3c68037d4",
+      "rank": 37
+    },
+    {
+      "slug": "retirement-savings-projection-canada",
+      "filename": "retirement-savings-projection-canada.xlsx",
+      "name": "Retirement Savings Projector (RRSP / TFSA / Pension)",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 22571,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Accounts",
+        "Projection"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Accounts",
+        "Projection"
+      ],
+      "charts": 1,
+      "sha": "aa3f5209089d2f916591f50b67cfd2dce842b06dc41ff0e98bc56741ef03da05",
+      "rank": 38
+    },
+    {
+      "slug": "financial-goals-dashboard",
+      "filename": "financial-goals-dashboard.xlsx",
+      "name": "Multi-Year Financial Plan",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 15639,
+      "sheets": [
+        "Start Here",
+        "Projection",
+        "Milestones"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Projection",
+        "Milestones"
+      ],
+      "charts": 1,
+      "sha": "e5da0f7e1cbb3eb2c563209010c57875563241b76482dffc09e250a23f0dafe5",
+      "rank": 39
+    },
+    {
+      "slug": "christmas-holiday-budget",
+      "filename": "christmas-holiday-budget.xlsx",
+      "name": "Christmas & Holiday Budget",
+      "archetype": "event_budget",
+      "region": "ALL",
+      "bytes": 20030,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "6ecfdb48ac0370117522757257dcdf0134b8db47eaed2a230ad81d43037d80cb",
+      "rank": 40
+    },
+    {
+      "slug": "vacation-budget-planner",
+      "filename": "vacation-budget-planner.xlsx",
+      "name": "Vacation Budget Planner",
+      "archetype": "event_budget",
+      "region": "ALL",
+      "bytes": 20053,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "3f20904657b97273166499bae1b96a5637e582084b826a5a8ca3d36030d441d8",
+      "rank": 41
+    },
+    {
+      "slug": "baby-budget-planner",
+      "filename": "baby-budget-planner.xlsx",
+      "name": "Baby Budget Planner",
+      "archetype": "event_budget",
+      "region": "ALL",
+      "bytes": 19978,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "9e8d805b5e3c5543d738179d0bf06e9331e5593a648a5796367c85da5c5f2fc8",
+      "rank": 42
+    },
+    {
+      "slug": "moving-budget-planner",
+      "filename": "moving-budget-planner.xlsx",
+      "name": "Moving Budget Planner",
+      "archetype": "event_budget",
+      "region": "ALL",
+      "bytes": 20068,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "3c888e0987987d12b2de5baa14c964da7e0ffc67771a27f5260d1342fbf0b2f3",
+      "rank": 43
+    },
+    {
+      "slug": "home-renovation-budget",
+      "filename": "home-renovation-budget.xlsx",
+      "name": "Home Renovation Budget",
+      "archetype": "event_budget",
+      "region": "ALL",
+      "bytes": 20054,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "86d6477ef1f33de7b93afbc34b47b7e84371bfcd02edb321b0bb56300f03aad6",
+      "rank": 44
+    },
+    {
+      "slug": "rent-vs-buy-calculator-canada",
+      "filename": "rent-vs-buy-calculator-canada.xlsx",
+      "name": "Rent vs Buy Calculator (Canada)",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 17007,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Comparison"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Comparison"
+      ],
+      "charts": 1,
+      "sha": "b57cf1f0ae4f69172fc75350841481aea15dca8a61749cfb0cbd3c85e7f14363",
+      "rank": 45
+    },
+    {
+      "slug": "rent-vs-buy-calculator-us",
+      "filename": "rent-vs-buy-calculator-us.xlsx",
+      "name": "Rent vs Buy Calculator (US)",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 17003,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Comparison"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Comparison"
+      ],
+      "charts": 1,
+      "sha": "7d6d0244c2b8955e4327782a8a5cbbf9ca43f683f3da474024806cd46646cc4a",
+      "rank": 46
+    },
+    {
+      "slug": "car-loan-calculator",
+      "filename": "car-loan-calculator.xlsx",
+      "name": "Car Loan Calculator & Offer Comparison",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 12170,
+      "sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "charts": 1,
+      "sha": "97d83535b41eacb99bdc81a9787600f1c920d96ddbe91e7640a12f2a261a0885",
+      "rank": 47
+    },
+    {
+      "slug": "us-retirement-contribution-limits-tracker",
+      "filename": "us-retirement-contribution-limits-tracker.xlsx",
+      "name": "401(k), IRA & HSA Contribution Tracker",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 18521,
+      "sheets": [
+        "Start Here",
+        "Limits",
+        "Contributions"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Limits",
+        "Contributions"
+      ],
+      "charts": 1,
+      "sha": "920f21c4c7911c5ce604abd96efdb7f2e189b3d124fe45ae5000818f6de232df",
+      "rank": 48
+    },
+    {
+      "slug": "hsa-receipts-tracker",
+      "filename": "hsa-receipts-tracker.xlsx",
+      "name": "HSA Receipts & Reimbursement Tracker",
+      "archetype": "tracker",
+      "region": "US",
+      "bytes": 28121,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "53cc56183dcc2d071cd0c03ed4ab9402e181ce243a4c2bf662bde5d369938099",
+      "rank": 49
+    },
+    {
+      "slug": "529-college-savings-planner",
+      "filename": "529-college-savings-planner.xlsx",
+      "name": "529 College Savings Planner",
+      "archetype": "savings_goal",
+      "region": "US",
+      "bytes": 25594,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "College Projection"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "College Projection"
+      ],
+      "charts": 2,
+      "sha": "167a9631a3b9ed0549fc8e667f8f06b5ba75973a9a612519950595f9de99ba47",
+      "rank": 50
+    },
+    {
+      "slug": "resp-cesg-planner",
+      "filename": "resp-cesg-planner.xlsx",
+      "name": "RESP & CESG Grant Planner",
+      "archetype": "savings_goal",
+      "region": "CA",
+      "bytes": 15154,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Plan"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Plan"
+      ],
+      "charts": 1,
+      "sha": "f117c4688765104e6418a82d51d76312787a1924a44e3a35714d1a04d9016928",
+      "rank": 51
+    },
+    {
+      "slug": "rrsp-contribution-deduction-tracker",
+      "filename": "rrsp-contribution-deduction-tracker.xlsx",
+      "name": "RRSP Deduction & Refund Estimator",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 17069,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Tax Tables"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Tax Tables"
+      ],
+      "charts": 0,
+      "sha": "e917710730add6eea1423cbd1df85aec6030749a83069898ad9b681061576def",
+      "rank": 52
+    },
+    {
+      "slug": "cpp-oas-retirement-income-planner",
+      "filename": "cpp-oas-retirement-income-planner.xlsx",
+      "name": "CPP & OAS Retirement Drawdown Planner",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 17054,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Drawdown"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Drawdown"
+      ],
+      "charts": 1,
+      "sha": "c4ac111e5c6f1506e49702f8b63253d1929c4984eb190c978225b7e57a9bfb09",
+      "rank": 53
+    },
+    {
+      "slug": "social-security-retirement-income-planner",
+      "filename": "social-security-retirement-income-planner.xlsx",
+      "name": "Social Security Retirement Drawdown Planner",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 17068,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Drawdown"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Drawdown"
+      ],
+      "charts": 1,
+      "sha": "320b4d2d82be6125a7ccac2fb3bc8218afd8c4dd1125533df3cea58cebafe96d",
+      "rank": 54
+    },
+    {
+      "slug": "savings-rate-calculator",
+      "filename": "savings-rate-calculator.xlsx",
+      "name": "Savings Rate Calculator",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 12794,
+      "sheets": [
+        "Start Here",
+        "Savings Rate"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Savings Rate"
+      ],
+      "charts": 1,
+      "sha": "74941cad59646cd68b58e4dd76d50439db6bcae784f86a60c7a013ddb731411d",
+      "rank": 55
+    },
+    {
+      "slug": "paycheck-calculator-us",
+      "filename": "paycheck-calculator-us.xlsx",
+      "name": "Paycheck Calculator (US, All States)",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 25119,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Tax Tables",
+        "By State"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Tax Tables",
+        "By State"
+      ],
+      "charts": 1,
+      "sha": "93a0d923a4650d6c64f4841b82011a7c24f479325c62682d88f7b555cad1dfb3",
+      "rank": 56
+    },
+    {
+      "slug": "paycheck-calculator-canada",
+      "filename": "paycheck-calculator-canada.xlsx",
+      "name": "Paycheque Calculator (Canada, All Provinces)",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 21740,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Tax Tables",
+        "By Province"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Tax Tables",
+        "By Province"
+      ],
+      "charts": 1,
+      "sha": "6f79b0c7764563cbffe1fcf34db3b56d9d76fbbd3bf66aac9e0de65ce919066b",
+      "rank": 57
+    },
+    {
+      "slug": "mortgage-prepayment-calculator-canada",
+      "filename": "mortgage-prepayment-calculator-canada.xlsx",
+      "name": "Mortgage Prepayment Calculator (Canada)",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 99345,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Schedule"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Schedule"
+      ],
+      "charts": 2,
+      "sha": "c2da34c4755593a9be504a89b78a6b6bc1208338608592088d5fcbe45d6db323",
+      "rank": 58
+    },
+    {
+      "slug": "mortgage-payoff-extra-payments-us",
+      "filename": "mortgage-payoff-extra-payments-us.xlsx",
+      "name": "Mortgage Payoff & Extra Principal Calculator (US)",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 49904,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Schedule"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Schedule"
+      ],
+      "charts": 1,
+      "sha": "5cde0d196d186a420caa716bd55b41deaea4a739c966427925af0998983c04af",
+      "rank": 59
+    },
+    {
+      "slug": "family-budget",
+      "filename": "family-budget.xlsx",
+      "name": "Family Budget Planner",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 38587,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "c32252df0db9e1f765b9ae2465d1ce5092825a7fe8f31c68bf51a3ac1dd20618",
+      "rank": 60
+    },
+    {
+      "slug": "single-income-family-budget",
+      "filename": "single-income-family-budget.xlsx",
+      "name": "Single-Income Family Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 46961,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Priorities",
+        "Safety Net"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Priorities",
+        "Safety Net"
+      ],
+      "charts": 4,
+      "sha": "84974edc217aed737972f177bc7aa628ba223024e9f59c2c8d04f0d83367e0ae",
+      "rank": 61
+    },
+    {
+      "slug": "college-student-budget",
+      "filename": "college-student-budget.xlsx",
+      "name": "College Student Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 39232,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "d42ac6bffa838aa691cf9090a4edcdb383711003d52271156c817e340c832557",
+      "rank": 62
+    },
+    {
+      "slug": "retirement-budget",
+      "filename": "retirement-budget.xlsx",
+      "name": "Retirement Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 37793,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "fdf4ad9f8366f0377a52c275d7d6ab150d22a0e7a0683d4d95bdb0e0a4985d79",
+      "rank": 63
+    },
+    {
+      "slug": "grocery-budget-tracker",
+      "filename": "grocery-budget-tracker.xlsx",
+      "name": "Grocery Budget Tracker",
+      "archetype": "tracker",
+      "region": "ALL",
+      "bytes": 25276,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "a3c9866faabc441aa690752e47beca4a28b49d7f94becef0bf873bf85d317687",
+      "rank": 64
+    },
+    {
+      "slug": "irregular-income-budget",
+      "filename": "irregular-income-budget.xlsx",
+      "name": "Irregular Income Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 43946,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Income Plan"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Income Plan"
+      ],
+      "charts": 4,
+      "sha": "04b434eb9054b6eb396d8ab563436ab1729bf5dfbc8ab33be56984191ad01453",
+      "rank": 65
+    },
+    {
+      "slug": "semi-monthly-paycheck-budget",
+      "filename": "semi-monthly-paycheck-budget.xlsx",
+      "name": "Semi-Monthly Paycheck Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 46854,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods",
+        "Bills",
+        "Paycheck Plan"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods",
+        "Bills",
+        "Paycheck Plan"
+      ],
+      "charts": 4,
+      "sha": "6d886db6b68a5b7757aea9c037a703b1c6dd17d8957f76c92ed318f8e34ac924",
+      "rank": 66
+    },
+    {
+      "slug": "annual-financial-plan",
+      "filename": "annual-financial-plan.xlsx",
+      "name": "Annual Financial Plan",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 19674,
+      "sheets": [
+        "Start Here",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "charts": 2,
+      "sha": "09ee068b4dfaf5a529f5ef859ef51f150073f7d0b519a91f4132f9e4b4c120ec",
+      "rank": 67
+    },
+    {
+      "slug": "savings-challenge-bundle",
+      "filename": "savings-challenge-bundle.xlsx",
+      "name": "Savings Challenge Pack",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 27485,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "charts": 2,
+      "sha": "00c74a3a1bdeebad9b8dad006b7352fd5be2a6b47b38669208857d12e1097458",
+      "rank": 68
+    },
+    {
+      "slug": "100-envelope-challenge",
+      "filename": "100-envelope-challenge.xlsx",
+      "name": "100 Envelope Challenge",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 25717,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "charts": 1,
+      "sha": "11a172ce84ec3d8b3cb86f1103ea6c930f3b04829255a7ac8c9aba5f84cc8961",
+      "rank": 69
+    },
+    {
+      "slug": "no-spend-challenge-tracker",
+      "filename": "no-spend-challenge-tracker.xlsx",
+      "name": "No-Spend Challenge Tracker",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 26229,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "charts": 2,
+      "sha": "1dba3509f418f2a8e4684728f1a9064928213899a06f4f32787e289201655cd5",
+      "rank": 70
+    },
+    {
+      "slug": "net-worth-tracker-canada",
+      "filename": "net-worth-tracker-canada.xlsx",
+      "name": "Net Worth Tracker (Canada)",
+      "archetype": "net_worth",
+      "region": "CA",
+      "bytes": 19657,
+      "sheets": [
+        "Start Here",
+        "Balances",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Balances",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "627833ff6198702c295333cc8866197ac64a8a258cb605fc36146ec1ceb0b197",
+      "rank": 71
+    },
+    {
+      "slug": "net-worth-tracker-us",
+      "filename": "net-worth-tracker-us.xlsx",
+      "name": "Net Worth Tracker (US)",
+      "archetype": "net_worth",
+      "region": "US",
+      "bytes": 19655,
+      "sheets": [
+        "Start Here",
+        "Balances",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Balances",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "02d7104cfc1ab45d052d9d76f39a05710d81ce863b35a1fd066a24c132eb6710",
+      "rank": 72
+    },
+    {
+      "slug": "portfolio-rebalancing-calculator",
+      "filename": "portfolio-rebalancing-calculator.xlsx",
+      "name": "Portfolio Rebalancing Calculator",
+      "archetype": "investment",
+      "region": "ALL",
+      "bytes": 14349,
+      "sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "charts": 1,
+      "sha": "ade1c87eec1697100ee6d40822b1dc766e165d39961ac85a6c3f75bd2980ced2",
+      "rank": 73
+    },
+    {
+      "slug": "rental-property-tracker",
+      "filename": "rental-property-tracker.xlsx",
+      "name": "Rental Property Income & Expense Tracker",
+      "archetype": "business_side",
+      "region": "ALL",
+      "bytes": 68132,
+      "sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "879d4a2034f54f5cc7d353158cc07d8c315a97fd41aeafaeb171b5d5dc74da97",
+      "rank": 74
+    },
+    {
+      "slug": "realtor-commission-income-planner",
+      "filename": "realtor-commission-income-planner.xlsx",
+      "name": "Realtor Commission Income Planner",
+      "archetype": "business_side",
+      "region": "ALL",
+      "bytes": 36252,
+      "sheets": [
+        "Start Here",
+        "Plan",
+        "Deals",
+        "Summary"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Plan",
+        "Deals",
+        "Summary"
+      ],
+      "charts": 1,
+      "sha": "194f9bc3b66e5eb61eee9dcc7bdf24f7c1a13f5cc38dbfbc800aadf374a027d5",
+      "rank": 75
+    },
+    {
+      "slug": "gig-driver-mileage-expense-tracker",
+      "filename": "gig-driver-mileage-expense-tracker.xlsx",
+      "name": "Gig Driver Mileage & Expense Tracker",
+      "archetype": "business_side",
+      "region": "ALL",
+      "bytes": 68990,
+      "sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "195b0547cd50cf460f55c5b2ddcbb22b857022837abb9dd5ba7c1ecd46a2bd3b",
+      "rank": 76
+    },
+    {
+      "slug": "small-business-bookkeeping",
+      "filename": "small-business-bookkeeping.xlsx",
+      "name": "Small Business Bookkeeping",
+      "archetype": "business_side",
+      "region": "ALL",
+      "bytes": 69073,
+      "sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Quarterly Tax",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "8ebf80e10b62d6fbc2cac20436d23c158e88855e64ccd8014bc7efb00a0ba3c8",
+      "rank": 77
+    },
+    {
+      "slug": "house-down-payment-savings-planner",
+      "filename": "house-down-payment-savings-planner.xlsx",
+      "name": "House Down Payment Savings Planner",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 23296,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Home Target"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Home Target"
+      ],
+      "charts": 1,
+      "sha": "5f8358ade3fbc0642fe9077b445f3900ba5a676bb5d5e78ed796d71a330ae81f",
+      "rank": 78
+    },
+    {
+      "slug": "home-closing-costs-budget",
+      "filename": "home-closing-costs-budget.xlsx",
+      "name": "Home Purchase Closing Costs Budget",
+      "archetype": "event_budget",
+      "region": "ALL",
+      "bytes": 20112,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "89f734753a430f1a191b1ffdd06c1ab2e0365a864c41361a902f7c65422bbe71",
+      "rank": 79
+    },
+    {
+      "slug": "car-lease-vs-buy-calculator",
+      "filename": "car-lease-vs-buy-calculator.xlsx",
+      "name": "Car Lease vs Buy Calculator",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 12942,
+      "sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "charts": 1,
+      "sha": "6a9a982088a3dcec29372f5184169c31368592219a9a9d78c7492ce8a6039717",
+      "rank": 80
+    },
+    {
+      "slug": "back-to-school-budget",
+      "filename": "back-to-school-budget.xlsx",
+      "name": "Back-to-School Budget",
+      "archetype": "event_budget",
+      "region": "ALL",
+      "bytes": 19990,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "5605d5a3baf2d89275d3273ead9b2572789acb660127f7ef74140863f9c7732d",
+      "rank": 81
+    },
+    {
+      "slug": "birthday-party-budget",
+      "filename": "birthday-party-budget.xlsx",
+      "name": "Birthday Party Budget",
+      "archetype": "event_budget",
+      "region": "ALL",
+      "bytes": 27142,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Guest List",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Guest List",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "e9fcbae1fe35b10bc44bb799abc2bdccac45da487f6f90385a51be0845b02530",
+      "rank": 82
+    },
+    {
+      "slug": "debt-consolidation-calculator",
+      "filename": "debt-consolidation-calculator.xlsx",
+      "name": "Debt Consolidation Calculator",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 11897,
+      "sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "charts": 0,
+      "sha": "bac1c874d666f3caec52a3ebd10565614919b1e0ab37d92ae72c2ab5adb7ac1f",
+      "rank": 83
+    },
+    {
+      "slug": "us-tax-deduction-organizer",
+      "filename": "us-tax-deduction-organizer.xlsx",
+      "name": "Tax Deduction Organizer (US)",
+      "archetype": "tracker",
+      "region": "US",
+      "bytes": 25867,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "dddec2a09a5ba5b2fd5c1ee7f6f0b056b902ff672f723f004278716601b76758",
+      "rank": 84
+    },
+    {
+      "slug": "canada-tax-receipts-organizer",
+      "filename": "canada-tax-receipts-organizer.xlsx",
+      "name": "Tax Receipts & Slips Organizer (Canada)",
+      "archetype": "tracker",
+      "region": "CA",
+      "bytes": 27706,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "5aa76de2487ac7850190d43aef99f015c3e588235a7b0ad62748abae2507395e",
+      "rank": 85
+    },
+    {
+      "slug": "family-financial-binder",
+      "filename": "family-financial-binder.xlsx",
+      "name": "Family Financial Binder",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 19696,
+      "sheets": [
+        "Start Here",
+        "Accounts",
+        "Insurance",
+        "Contacts",
+        "Documents",
+        "Summary"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Accounts",
+        "Insurance",
+        "Contacts",
+        "Documents",
+        "Summary"
+      ],
+      "charts": 1,
+      "sha": "1baf7a6258abaaf86965da2bc502c7638e7dde959982c49296198c0878537da2",
+      "rank": 86
+    },
+    {
+      "slug": "coast-fire-calculator",
+      "filename": "coast-fire-calculator.xlsx",
+      "name": "Coast FIRE Calculator",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 16357,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Coast Path"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Coast Path"
+      ],
+      "charts": 1,
+      "sha": "0453461835835c7e7d2c1371bcee55ec54cb0d57693b570e26693b1d2489a32c",
+      "rank": 87
+    },
+    {
+      "slug": "safe-withdrawal-rate-calculator",
+      "filename": "safe-withdrawal-rate-calculator.xlsx",
+      "name": "Retirement Withdrawal Planner",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 17049,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Drawdown"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Drawdown"
+      ],
+      "charts": 1,
+      "sha": "0bdd577feb6b7aab97fc67c6b75f7bf1404bf38399e3cf5b05d8fd2dfe0a8d94",
+      "rank": 88
+    },
+    {
+      "slug": "kids-savings-allowance-tracker",
+      "filename": "kids-savings-allowance-tracker.xlsx",
+      "name": "Kids Savings & Allowance Tracker",
+      "archetype": "savings_goal",
+      "region": "ALL",
+      "bytes": 39851,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Allowance",
+        "Jar Ledger"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Allowance",
+        "Jar Ledger"
+      ],
+      "charts": 1,
+      "sha": "2e3547e7fbb231e89cb3a41293da8f715b018cc8cb5d99d029d3d7af6f9e6360",
+      "rank": 89
+    },
+    {
+      "slug": "teen-first-budget",
+      "filename": "teen-first-budget.xlsx",
+      "name": "Teen First Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 37903,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "a6c00c159f12a252640624e83465428418bdf7943dcbf373479d64e57b857801",
+      "rank": 90
+    },
+    {
+      "slug": "medical-bills-tracker",
+      "filename": "medical-bills-tracker.xlsx",
+      "name": "Medical Bills Tracker",
+      "archetype": "tracker",
+      "region": "ALL",
+      "bytes": 27849,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "209853394052288a422d1272cc56890d48cea44ca20e1c7703407bdb3bbad480",
+      "rank": 91
+    },
+    {
+      "slug": "utility-bills-tracker",
+      "filename": "utility-bills-tracker.xlsx",
+      "name": "Utility Bills Tracker",
+      "archetype": "tracker",
+      "region": "ALL",
+      "bytes": 27090,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 2,
+      "sha": "c13bab58aabb99a26c28a0ebf1f2d9c22d03b20731bd375673c55d7968bdc6c0",
+      "rank": 92
+    },
+    {
+      "slug": "credit-card-rewards-tracker",
+      "filename": "credit-card-rewards-tracker.xlsx",
+      "name": "Credit Card Rewards Tracker",
+      "archetype": "tracker",
+      "region": "ALL",
+      "bytes": 26279,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "charts": 1,
+      "sha": "e04f5e86f65a88072e224ab41c7e0aaa1969bd96451f2bd0f96b278d54001e58",
+      "rank": 93
+    },
+    {
+      "slug": "money-date-weekly-check-in",
+      "filename": "money-date-weekly-check-in.xlsx",
+      "name": "Weekly Money Check-In",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 14750,
+      "sheets": [
+        "Start Here",
+        "Weekly Check-in"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Weekly Check-in"
+      ],
+      "charts": 1,
+      "sha": "1289511952cd865e28f3fa355b3d0b6ee5a1801d92c964f9bd54768257dc8b1d",
+      "rank": 94
+    },
+    {
+      "slug": "cross-border-cad-usd-budget",
+      "filename": "cross-border-cad-usd-budget.xlsx",
+      "name": "Cross-Border CAD/USD Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 54889,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Rates",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Rates",
+        "Dashboard",
+        "Year View"
+      ],
+      "charts": 3,
+      "sha": "db83cbfefcd4681f69be04016b28fc27787b6a3071c5f4987550712dc9616e5e",
+      "rank": 95
+    },
+    {
+      "slug": "parental-leave-budget-canada",
+      "filename": "parental-leave-budget-canada.xlsx",
+      "name": "Maternity & Parental Leave Budget (Canada)",
+      "archetype": "budget",
+      "region": "CA",
+      "bytes": 51360,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Priorities",
+        "Leave Plan"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Priorities",
+        "Leave Plan"
+      ],
+      "charts": 5,
+      "sha": "44233da428b7504913ee7fd5d737670e1c12bb08753212c187e990ef450947bf",
+      "rank": 96
+    },
+    {
+      "slug": "parental-leave-budget-us",
+      "filename": "parental-leave-budget-us.xlsx",
+      "name": "Parental Leave Budget (US)",
+      "archetype": "budget",
+      "region": "US",
+      "bytes": 50903,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Priorities",
+        "Leave Plan"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View",
+        "Priorities",
+        "Leave Plan"
+      ],
+      "charts": 5,
+      "sha": "a62de460b5c8479b2dcc065b67e720eefac3a05de1b59379b50f13dab264b88f",
+      "rank": 97
+    },
+    {
+      "slug": "roommate-expense-splitter",
+      "filename": "roommate-expense-splitter.xlsx",
+      "name": "Roommate Expense Splitter",
+      "archetype": "tracker",
+      "region": "ALL",
+      "bytes": 65149,
+      "sheets": [
+        "Start Here",
+        "People",
+        "Shared Costs"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "People",
+        "Shared Costs"
+      ],
+      "charts": 1,
+      "sha": "a45f3ea410e470faef958e53c086b3d1ab828597175393647fc0df7c33ace45c",
+      "rank": 98
+    },
+    {
+      "slug": "mortgage-affordability-calculator-canada",
+      "filename": "mortgage-affordability-calculator-canada.xlsx",
+      "name": "Mortgage Affordability & Stress Test Calculator (Canada)",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 71229,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Price Grid"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator",
+        "Price Grid"
+      ],
+      "charts": 0,
+      "sha": "287019625da706d0a80a60ee19be1ab2bee3802955ca3fa5a89120411f4c25cd",
+      "rank": 99
+    },
+    {
+      "slug": "home-affordability-calculator-us",
+      "filename": "home-affordability-calculator-us.xlsx",
+      "name": "Home Affordability Calculator (US)",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 11173,
+      "sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "charts": 0,
+      "sha": "6825de1ceb97d2aa6f1dfc9127e8ff7ec9526a6dbae6f4f48219d0b2a6cdd99c",
+      "rank": 100
+    }
+  ],
+  "failures": []
+}

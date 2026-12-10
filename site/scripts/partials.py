@@ -34,6 +34,10 @@ def block(kind, rel):
             section = "/collections.html"
         if section:
             b = b.replace(f'<a href="{section}">', f'<a href="{section}" aria-current="page">', 1)
+        # On the library and product pages the purchase destination is one click away.
+        if rel == "/templates.html" or rel.startswith("/templates/"):
+            b = re.sub(r'<a class="btn btn-sm header-cta" href="/templates.html">.*?</a>',
+                       '<a class="btn btn-sm header-cta" href="https://www.etsy.com/shop/oakandscrollstudio" rel="noopener">Etsy shop <span aria-hidden="true">↗</span></a>', b)
     return b
 
 

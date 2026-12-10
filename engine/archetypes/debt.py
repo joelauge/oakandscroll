@@ -17,6 +17,47 @@ SAMPLE = {
 }
 
 
+THEMED = {  # debt_type / variant keyword -> sample debts (name, balance, APR, minimum, note)
+    "medical": [("Hospital bill (payment plan)", 3400, 0.0, 120, "0% plan; ask for itemized bill"),
+                ("Lab & imaging", 860, 0.0, 50, "In collections? Ask for pay-for-delete"),
+                ("Dental surgery financing", 2900, 0.1799, 110, "Promo ends in 9 months"),
+                ("Credit card used for prescriptions", 1450, 0.2299, 45, "")],
+    "bnpl": [("Phone (4 instalments)", 480, 0.0, 120, "Next instalment on the 3rd"),
+             ("Couch (12 months)", 1650, 0.0, 138, "Due on the 15th"), ("Laptop (pay in 6)", 1200, 0.0, 200, ""),
+             ("Clothes (pay in 4)", 260, 0.0, 65, "Late fee if missed")],
+    "store": [("Department store card", 1840, 0.2999, 60, "Deferred interest ends in 5 months"),
+              ("Home improvement card", 3200, 0.2699, 95, "Promo 0% ends in 11 months"),
+              ("Electronics store card", 950, 0.2999, 35, ""), ("Furniture store card", 2400, 0.0, 100, "0% until month 8")],
+    "payday": [("Payday loan A", 700, 3.90, 700, "Rolls over every 2 weeks: pay first"),
+               ("Installment loan", 2400, 0.59, 210, ""), ("Overdraft", 450, 0.21, 50, ""),
+               ("Credit card", 1800, 0.2299, 55, "")],
+    "collection": [("Old phone bill (collections)", 640, 0.0, 50, "Settlement offer: 60%"),
+                   ("Credit card charge-off", 4100, 0.0, 120, "Get agreement in writing"),
+                   ("Medical collection", 900, 0.0, 40, "Ask for validation letter")],
+    "family": [("Loan from parents", 6000, 0.0, 200, "Agreed: 200 a month"), ("Loan from sibling", 1500, 0.0, 100, ""),
+               ("Credit card", 2300, 0.2099, 70, "")],
+    "promo": [("Sofa: 0% for 18 months", 2700, 0.0, 150, "Promo ends month 18"),
+              ("Fridge: 0% for 12 months", 1900, 0.0, 159, "Promo ends month 12"),
+              ("TV: 0% for 6 months", 1100, 0.0, 184, "Promo ends month 6")],
+    "utility": [("Electric (past due)", 640, 0.0, 120, "Arrangement: 6 months"), ("Gas (past due)", 380, 0.0, 65, ""),
+                ("Water (past due)", 210, 0.0, 35, "Shut-off notice date on the bill")],
+    "student": [("Subsidized loan", 12500, 0.0499, 135, ""), ("Unsubsidized loan", 18000, 0.0653, 205, ""),
+                ("Private student loan", 9000, 0.089, 115, "Check refinance offers")],
+    "business": [("Equipment financing", 18500, 0.089, 420, ""), ("Business credit card", 6200, 0.2199, 190, ""),
+                 ("Line of credit", 15000, 0.1049, 300, ""), ("Term loan", 32000, 0.0799, 650, "")],
+    "credit-cards": [("Visa", 5200, 0.2199, 156, ""), ("Mastercard", 3100, 0.1999, 93, ""),
+                     ("Store card", 1400, 0.2999, 45, ""), ("Travel card", 2600, 0.2099, 78, "")],
+}
+
+
+def themed(book):
+    key = " ".join(str(book.params.get(k) or "") for k in ("debt_type", "variant")) + " " + book.slug
+    for k, rows in THEMED.items():
+        if k in key:
+            return rows
+    return None
+
+
 def build(book: Book):
     method = pick(book.params.get("method"), ["snowball", "avalanche", "single"], "snowball")
     if method == "single":
@@ -26,9 +67,14 @@ def build(book: Book):
 
 def _multi(book, method):
     reg = book.region
-    debts = SAMPLE.get(reg["key"], SAMPLE["US"])
+    debts = themed(book) or [d + ("",) for d in SAMPLE.get(reg["key"], SAMPLE["US"])]
+    custom = "custom" in str(book.params.get("method", "")).lower()
+    if custom:
+        label = "Custom"
     DS, P, D = "Debts", "Payoff Plan", "Dashboard"
     label = "Snowball" if method == "snowball" else "Avalanche"
+    if custom:
+        label = "Custom"
 
     # ------------------------------------------------------------- Debts
     ws = book.sheet(DS, "Your Debts", f"Debt {label.lower()} plan",
@@ -37,8 +83,9 @@ def _multi(book, method):
     book.section(ws, 6, 2, "Your plan", 4)
     book.label(ws, 7, 2, "Strategy")
     book.inp(ws, 7, 3, label, align="center")
-    book.dv_list(ws, "C7", ["Snowball", "Avalanche"], strict=True)
-    book.note(ws, 7, 4, "Snowball = smallest balance first. Avalanche = highest rate first.")
+    book.dv_list(ws, "C7", ["Snowball", "Avalanche", "Custom"], strict=True)
+    book.note(ws, 7, 4, "Snowball = smallest balance first. Avalanche = highest rate first. Custom = your order "
+                        "(column 'Your order').")
     book.label(ws, 8, 2, "Extra payment each month")
     book.inp(ws, 8, 3, 250, book.cur)
     book.label(ws, 9, 2, "First payment month")
@@ -53,13 +100,16 @@ def _multi(book, method):
                             "Priority", "Paid off in (months)", "Payoff month", "Interest paid"])
     for i in range(SLOTS):
         r = r0 + i
-        d = debts[i] if i < len(debts) else (None, None, None, None)
+        d = debts[i] if i < len(debts) else (None, None, None, None, None)
         book.inp(ws, r, 2, d[0])
         book.inp(ws, r, 3, d[1], book.cur)
         book.inp(ws, r, 4, d[2], "0.00%")
         book.inp(ws, r, 5, d[3], book.cur)
         book.calc(ws, r, 6, f'=IF(B{r}="","",C{r}*D{r}/12)', book.cur)
-        ws.cell(r, 12, f'=IF(B{r}="","",IF(C{r}<=0,"",IF($C$7="Avalanche",-D{r},C{r})))')
+        ws.cell(r, 12, f'=IF(B{r}="","",IF(C{r}<=0,"",IF($C$7="Avalanche",-D{r},IF($C$7="Custom",'
+                       f'IF(ISNUMBER(N{r}),N{r},100)+C{r}/1E9,C{r}))))')
+        book.inp(ws, r, 13, d[4] if d[4] else None)
+        book.inp(ws, r, 14, (i + 1) if (custom and d[0]) else None, "0", align="center")
         book.calc(ws, r, 7, f'=IF(L{r}="","",COUNTIF($L${r0}:$L${rN},"<"&L{r})+COUNTIF($L${r0}:L{r},L{r}))',
                   align="center")
         book.calc(ws, r, 8, f'=IF(G{r}="","",INDEX({RNG(P, 5, 10, 4 + 2 * SLOTS, 10)},1,2*G{r}-1))',
@@ -69,6 +119,9 @@ def _multi(book, method):
         book.calc(ws, r, 10, f'=IF(G{r}="","",INDEX({RNG(P, 5, 11, 4 + 2 * SLOTS, 11)},1,2*G{r}-1))',
                   book.cur)
     ws.column_dimensions["L"].hidden = True
+    ws.column_dimensions["M"].width = 34
+    ws.column_dimensions["N"].width = 10
+    book.header(ws, 13, 13, ["Notes / due dates", "Your order"])
     book.label(ws, rN + 1, 2, "Total", bold=True)
     book.total(ws, rN + 1, 3, f"=SUM(C{r0}:C{rN})", book.cur)
     book.total(ws, rN + 1, 5, f"=SUM(E{r0}:E{rN})", book.cur)
@@ -149,7 +202,7 @@ def _multi(book, method):
     # ------------------------------------------------------------- Dashboard
     wd = book.sheet(D, "Debt-Free Dashboard", f"{label} method · your road to zero",
                     desc="Debt-free date, total interest, payoff order and a balance chart.",
-                    widths=[10, 24, 14, 10, 14, 14, 3, 14, 14, 14], ncols=11)
+                    widths=[10, 24, 14, 10, 14, 14, 6, 14, 14, 14], ncols=11)
     totbalR = RNG(P, tot_bal, first, tot_bal, last)
     book.kpi(wd, 6, 2, "Total debt today", f"={R(DS, 3, rN + 1)}", book.cur0)
     book.kpi(wd, 6, 4, "Monthly budget", f"={R(DS, 3, 10)}", book.cur0)

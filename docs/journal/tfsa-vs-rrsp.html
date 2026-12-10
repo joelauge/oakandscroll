@@ -16,9 +16,8 @@
 <meta property="og:url" content="https://oakandscroll.com/journal/tfsa-vs-rrsp.html">
 <meta property="og:image" content="https://oakandscroll.com/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">
 {
@@ -45,7 +44,6 @@
  "image": "https://oakandscroll.com/assets/img/og.png"
 }
 </script>
-<script src="/assets/js/art.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -104,14 +102,14 @@
         <p>Your RRSP deduction limit appears on your latest notice of assessment. It combines new room from last year's earned income with unused room from earlier years. Because withdrawals are taxed as income, the RRSP tends to suit money you intend to leave invested until retirement.</p>
         <p>Two programs allow tax-free RRSP withdrawals that must be repaid on a schedule: the Home Buyers' Plan for buying or building a qualifying home, and the Lifelong Learning Plan for full-time education. Check CRA guidance for current limits and repayment rules.</p>
 
-        <a class="inline-product" href="/templates/tfsa-contribution-room-tracker/"><div class="thumb" data-art="{&quot;slug&quot;:&quot;tfsa-contribution-room-tracker&quot;,&quot;name&quot;:&quot;TFSA Contribution Room Tracker&quot;,&quot;archetype&quot;:&quot;calculator&quot;,&quot;region&quot;:&quot;CA&quot;,&quot;sheets&quot;:[&quot;Start Here&quot;,&quot;Limits&quot;,&quot;Contributions&quot;,&quot;Room&quot;,&quot;Dashboard&quot;],&quot;v&quot;:&quot;tax_room&quot;}"></div><div><p class="ip-k">Keep the record</p><p class="ip-n">TFSA Contribution Room Tracker</p><p class="ip-p">5 worksheets · Excel and Google Sheets · $12</p></div></a>
+        <a class="inline-product" href="/templates/tfsa-contribution-room-tracker/"><div class="thumb"><img src="/previews/cards/tfsa-contribution-room-tracker.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></div><div><p class="ip-k">Keep the record</p><p class="ip-n">TFSA Contribution Room Tracker</p><p class="ip-p">4 worksheets · Eligible + Room on Jan 1 · $12</p></div></a>
         <h2>Questions people weigh</h2>
         <ul>
           <li><strong>Tax rate now versus later.</strong> An RRSP deduction is worth more when your tax rate today is higher than you expect it to be when you withdraw. If you expect a higher rate later, the TFSA's tax-free withdrawals look relatively better.</li>
           <li><strong>Access.</strong> TFSA withdrawals are tax-free at any time, and the room returns the next year. RRSP withdrawals outside the programs above are taxed.</li>
           <li><strong>Income-tested benefits.</strong> RRSP withdrawals count as income; TFSA withdrawals do not. That can matter for benefits and credits that depend on income.</li>
         </ul>
-        <p>Many households use both. Whatever the mix, the practical task is the same: know your room before you deposit. Our <a href="/templates/tfsa-contribution-room-tracker/">TFSA Contribution Room Tracker</a> keeps the TFSA record year by year, and the <a href="/templates/rrsp-vs-tfsa-calculator/">RRSP vs TFSA Calculator</a> sets the two side by side.</p>
+        <p>Many households use both. Whatever the mix, the practical task is the same: know your room before you deposit. Our <a href="/templates/tfsa-contribution-room-tracker/">TFSA Contribution Room Tracker</a> keeps the TFSA record year by year, with RRSP deduction room and FHSA room on a second sheet.</p>
 
         <h2>Sources</h2>
         <ul>
@@ -127,6 +125,20 @@
       </div>
     </div>
   </article>
+  <section class="section band-paper2 capture" aria-labelledby="jn-title">
+    <div class="wrap newsletter">
+      <div><p class="eyebrow">The Ledger, monthly</p><h2 id="jn-title" class="display-m">One worked example a month.</h2>
+      <p class="lede" style="margin-top:1rem">New templates and one worked example by email, monthly. We will also tell you when the TFSA Contribution Room Tracker is listed on Etsy.</p></div>
+      <form class="notify" data-newsletter data-consent="newsletter-monthly-v1" data-slug="tfsa-contribution-room-tracker" data-done="Thank you. You will get one email a month, and every email has an unsubscribe link." action="/api/subscribe" method="post" novalidate aria-labelledby="jn-h">
+        <p class="notify-h" id="jn-h">Get the monthly email</p>
+        <label class="sr-only" for="jn-email">Email address</label>
+        <div class="field-row"><input id="jn-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="jn-consent jn-note"><button class="btn btn-sm" type="submit">Subscribe</button></div>
+        <input type="hidden" name="slug" value="tfsa-contribution-room-tracker">
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span id="jn-consent">Yes, send me The Ledger, a monthly email from Oak &amp; Scroll, 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada (hello@oakandscroll.com). I can unsubscribe at any time with the link in every email. <a href="/privacy.html">Privacy policy</a>.</span></label>
+        <p class="form-note" id="jn-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <!-- @footer -->
@@ -149,6 +161,7 @@
           <ul>
             <li><a href="/about.html">About</a></li>
             <li><a href="/#standard">Our standard</a></li>
+            <li><a href="/testing.html">How we test</a></li>
             <li><a href="/journal/">Journal</a></li>
             <li><a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></li>
           </ul>
@@ -178,6 +191,7 @@
       <a class="brand" href="/" aria-label="Oak &amp; Scroll, home"><img src="/assets/logo-paper.svg" alt="" width="127" height="28"></a>
       <p class="footer-disclaimer">Spreadsheet templates for personal record-keeping. Not financial, tax or legal advice.</p>
       <p>&copy; <span data-year>2026</span> Oak &amp; Scroll · 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada</p>
+      <p class="footer-etsy">This site is operated by Oak &amp; Scroll and is not affiliated with or endorsed by Etsy, Inc. Etsy is a trademark of Etsy, Inc.</p>
     </div>
   </div>
 </footer>

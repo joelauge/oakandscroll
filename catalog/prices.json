@@ -1,0 +1,5007 @@
+{
+ "currency": "USD",
+ "phase": "launch",
+ "note": "Site and Etsy show launch_usd until ~25 reviews or 90 days, then regular_usd. Source: pricing/REPORT (analysis 2026-12-09).",
+ "prices": {
+  "biweekly-paycheck-budget": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "monthly-budget-spreadsheet": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "all-in-one-finance-planner": {
+   "tier": "H_all_in_one",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "debt-snowball-avalanche-planner": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "sinking-funds-tracker": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "zero-based-budget": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "annual-budget-dashboard": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "expense-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "net-worth-tracker": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "50-30-20-budget": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "savings-goals-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bill-calendar-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "weekly-budget-planner": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "emergency-fund-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "subscription-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "credit-card-payoff-calculator": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "fire-calculator": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "wedding-budget-planner": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "cash-envelope-budget": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "couples-budget": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "mortgage-amortization-calculator": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-starter-bundle": {
+   "tier": "H_starter_bundle",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "student-loan-payoff-planner": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "dividend-tracker": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "investment-portfolio-tracker": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tfsa-contribution-room-tracker": {
+   "tier": "E_canada_accounts",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "rrsp-vs-tfsa-calculator": {
+   "tier": "E_canada_accounts",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "fhsa-home-savings-tracker": {
+   "tier": "E_canada_accounts",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "canadian-household-budget": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "etsy-seller-profit-tracker": {
+   "tier": "G_business",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "side-hustle-income-tracker": {
+   "tier": "G_business",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "freelancer-tax-set-aside-us": {
+   "tier": "G_business",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "self-employed-tax-set-aside-canada": {
+   "tier": "G_business",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "income-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "52-week-savings-challenge": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "compound-interest-calculator": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "retirement-savings-projection-us": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "retirement-savings-projection-canada": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "financial-goals-dashboard": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "christmas-holiday-budget": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "vacation-budget-planner": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "baby-budget-planner": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "moving-budget-planner": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "home-renovation-budget": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rent-vs-buy-calculator-canada": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rent-vs-buy-calculator-us": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "car-loan-calculator": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "us-retirement-contribution-limits-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "hsa-receipts-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "529-college-savings-planner": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "resp-cesg-planner": {
+   "tier": "E_canada_accounts",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "rrsp-contribution-deduction-tracker": {
+   "tier": "E_canada_accounts",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "cpp-oas-retirement-income-planner": {
+   "tier": "F_retirement_planner",
+   "launch_usd": 9.99,
+   "regular_usd": 12.99
+  },
+  "social-security-retirement-income-planner": {
+   "tier": "F_retirement_planner",
+   "launch_usd": 9.99,
+   "regular_usd": 12.99
+  },
+  "savings-rate-calculator": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "paycheck-calculator-us": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheck-calculator-canada": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "mortgage-prepayment-calculator-canada": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "mortgage-payoff-extra-payments-us": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "family-budget": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "single-income-family-budget": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "college-student-budget": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "retirement-budget": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "grocery-budget-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "irregular-income-budget": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "semi-monthly-paycheck-budget": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "annual-financial-plan": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "savings-challenge-bundle": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "100-envelope-challenge": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "no-spend-challenge-tracker": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "net-worth-tracker-canada": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "net-worth-tracker-us": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "portfolio-rebalancing-calculator": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rental-property-tracker": {
+   "tier": "G_business_premium",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "realtor-commission-income-planner": {
+   "tier": "G_business",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "gig-driver-mileage-expense-tracker": {
+   "tier": "G_business",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "small-business-bookkeeping": {
+   "tier": "G_business_premium",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "house-down-payment-savings-planner": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "home-closing-costs-budget": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "car-lease-vs-buy-calculator": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "back-to-school-budget": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "birthday-party-budget": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "debt-consolidation-calculator": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "us-tax-deduction-organizer": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "canada-tax-receipts-organizer": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "family-financial-binder": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "coast-fire-calculator": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "safe-withdrawal-rate-calculator": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "kids-savings-allowance-tracker": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "teen-first-budget": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "medical-bills-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "utility-bills-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "credit-card-rewards-tracker": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "money-date-weekly-check-in": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "cross-border-cad-usd-budget": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
+  },
+  "parental-leave-budget-canada": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "parental-leave-budget-us": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "roommate-expense-splitter": {
+   "tier": "D_entry",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "mortgage-affordability-calculator-canada": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "home-affordability-calculator-us": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "weekly-zero-based-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "biweekly-zero-based-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "semi-monthly-zero-based-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "young-professional-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "young-professional-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "newlywed-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "nurse-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "nurse-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "teacher-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "canadian-household-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "us-household-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "debt-freedom-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "large-family-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "long-distance-couple-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "nurse-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "teacher-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "federal-student-loans-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "private-student-loans-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "biweekly-mortgage-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "mortgage-renewal-comparison-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-car": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "vacation-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "reverse-52-week": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "26-paycheck-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "micro-wedding-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "elopement-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tfsa-portfolio-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rrsp-portfolio-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "shopify-store-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "shopify-store-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "young-professional-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "newlywed-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheque-calculator-ontario": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheque-calculator-quebec": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "overtime-calculator-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "overtime-calculator-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "quarterly-money-review": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "monthly-money-reset": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "dining-out-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "gas-fuel-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "young-adult-net-worth": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "couples-net-worth": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-35k-salary-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-35k-salary-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-mensuel-quebec": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-par-paie-quebec": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "young-professional-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "nurse-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-california": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-ontario": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-ontario": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "presupuesto-mensual": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "mission-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "rent-arrears-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "cottage-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "return-to-work-childcare": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "newlywed-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "church-treasurer": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "subscription-audit-family": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "ontario-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "reverse-paycheck-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "passover-seder-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bill-negotiation-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "couples-savings-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "dividend-snowball-projection": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "credit-building-plan": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "hairstylist-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "weekly-paycheck-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "monthly-paycheck-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "weekly-50-30-20-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "newlywed-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "new-parent-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "new-parent-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "teacher-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "trucker-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "trucker-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "savings-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "fire-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "fire-bundle-canada": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "long-distance-couple-expense-split": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "unmarried-couple-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "trucker-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "trucker-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "canada-student-loans-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "auto-loan-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "mortgage-penalty-calculator-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "refinance-breakeven-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "wedding-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "baby-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "365-day-penny": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "12-month-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "destination-wedding-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "courthouse-wedding-reception-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "canadian-dividend-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "acb-tracker-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "amazon-fba-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "amazon-fba-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "new-parent-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "single-parent-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheque-calculator-british-columbia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheque-calculator-alberta": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bonus-calculator-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bonus-calculator-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "five-year-financial-plan": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "ten-year-wealth-plan": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "vehicle-cost-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "kids-expenses-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "retiree-net-worth": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "business-owner-net-worth": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-50k-salary-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-50k-salary-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "suivi-depenses-quebec": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "remboursement-dettes-quebec": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "newlywed-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "teacher-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-texas": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-toronto": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-quebec": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "presupuesto-quincenal": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "summer-camp-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "utility-arrears-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rv-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "pay-debt-vs-invest": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-parent-bundle-canada": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "podcast-income": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "coffee-spending-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "quebec-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "reverse-paycheck-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "kwanzaa-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "returns-refunds-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "save-one-percent-more": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "portfolio-performance-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "small-business-annual-plan": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "photographer-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "biweekly-50-30-20-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "semi-monthly-50-30-20-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "weekly-cash-envelope-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "single-parent-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "single-parent-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "stay-at-home-parent-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "freelancer-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "freelancer-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "realtor-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "fire-bundle-us": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "retirement-bundle-canada": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "retirement-bundle-us": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "unmarried-couple-expense-split": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "military-family-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "freelancer-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "freelancer-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "heloc-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "line-of-credit-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "arm-vs-fixed-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "variable-vs-fixed-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "christmas-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "pet-emergency-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "1000-in-30-days": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "10k-savings-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "multi-day-cultural-wedding-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "wedding-guest-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "couch-potato-portfolio": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "gic-ladder": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "airbnb-host-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "airbnb-host-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "stay-at-home-parent-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "empty-nester-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheque-calculator-manitoba": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheque-calculator-saskatchewan": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "raise-calculator-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "raise-calculator-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-year-money-plan": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "insurance-policy-review": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "child-support-expense-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "pet-expense-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "farm-net-worth": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "landlord-net-worth": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-65k-salary-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-65k-salary-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "valeur-nette-quebec": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "fonds-prevoyance-quebec": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "new-parent-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "trucker-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-florida": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-british-columbia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-british-columbia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "control-de-gastos": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "kids-hockey-season-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "mortgage-arrears-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "boat-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "mortgage-vs-invest": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-parent-bundle-us": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "coaching-business": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "clothing-budget-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "british-columbia-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "marginal-tax-rate-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "canada-day-july-4-bbq-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "cashback-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "reverse-penny-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "fund-fee-impact": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "snowbird-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "musician-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "biweekly-cash-envelope-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "semi-monthly-cash-envelope-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "monthly-cash-envelope-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "stay-at-home-parent-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "empty-nester-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "empty-nester-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "realtor-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "hairstylist-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "hairstylist-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "homebuyer-bundle-canada": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "homebuyer-bundle-us": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "wedding-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "rural-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "condo-owner-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "realtor-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "realtor-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "medical-debt-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "bnpl-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "heloc-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "personal-loan-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "home-maintenance-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "medical-deductible-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "5k-savings-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "round-up-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "vow-renewal-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "engagement-ring-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "us-dividend-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "three-fund-portfolio": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "reseller-flipper-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "reseller-flipper-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "pre-retiree-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "retiree-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheque-calculator-nova-scotia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheque-calculator-new-brunswick": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "hourly-to-salary-calculator-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "hourly-to-salary-calculator-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "estate-planning-organizer": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "beneficiary-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "charitable-giving-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "cash-spending-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "debt-to-wealth-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "fi-net-worth-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-80k-salary-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-80k-salary-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "droits-celi-quebec": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "paie-nette-quebec": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "single-parent-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "freelancer-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-new-york": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-quebec": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-alberta": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "pago-de-deudas": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "travel-sports-season-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tuition-payment-plan-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "pool-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "commuted-value-vs-pension": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "single-parent-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "farm-stand": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "beauty-personal-care": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "alberta-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "marginal-tax-rate-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "game-day-party-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "home-inventory-insurance": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "stock-watchlist": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "content-creator-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "weekly-pay-yourself-first-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "biweekly-pay-yourself-first-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "semi-monthly-pay-yourself-first-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "pre-retiree-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "pre-retiree-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "retiree-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "server-bartender-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "server-bartender-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tradesperson-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "new-baby-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "etsy-seller-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "freelancer-bundle-us": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "renter-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "remote-worker-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "hairstylist-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "hairstylist-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "personal-loan-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "family-loan-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "student-loan-repayment-plans-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "pslf-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tech-upgrade-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "furniture-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "200-envelope": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "50-envelope-kids": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "thanksgiving-dinner-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "hanukkah-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "cost-basis-tracker-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "cd-treasury-ladder": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "craft-fair-vendor-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "craft-fair-vendor-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "first-time-homebuyer-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "new-homeowner-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheque-calculator-newfoundland-and-labrador": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheque-calculator-prince-edward-island": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "password-free-account-directory": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calendar": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "home-maintenance-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "reimbursement-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "budget-for-100k-salary-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-100k-salary-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-mariage-quebec": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "travailleur-autonome-quebec": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "stay-at-home-parent-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "realtor-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-pennsylvania": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-manitoba": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-manitoba": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "fondos-de-ahorro": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "dance-competition-season-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "dental-medical-financing-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "ivf-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rrsp-meltdown": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "empty-nester-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "bed-and-breakfast": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "energy-usage-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "manitoba-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tax-refund-estimator-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "housewarming-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "babysitter-payment-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "rental-deal-analyzer": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tradesperson-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "monthly-pay-yourself-first-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "weekly-60-30-10-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "biweekly-60-30-10-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "retiree-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "first-time-homebuyer-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "first-time-homebuyer-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tradesperson-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "musician-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "musician-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "freelancer-bundle-canada": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "landlord-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "investor-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "shift-work-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "pet-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "server-bartender-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tradesperson-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "cra-tax-debt-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "irs-tax-debt-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "balance-transfer-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "minimum-payment-trap": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "property-tax-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "insurance-premium-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "vacation-savings-grid": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "christmas-countdown-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "diwali-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "eid-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "i-bond-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rsu-espp-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "youtube-channel": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "print-on-demand": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "blended-family-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "multigenerational-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheque-calculator-yukon": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheque-calculator-northwest-territories": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "kids-money-milestones": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "college-funding-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "loan-to-family-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "gift-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "budget-for-150k-salary-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-for-150k-salary-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "budget-famille-quebec": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "reee-quebec": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "empty-nester-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "hairstylist-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-illinois": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-nova-scotia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-saskatchewan": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "patrimonio-neto": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "prom-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "car-title-loan-exit-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "mission-trip-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "annuity-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "newcomer-bundle-canada": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "saas-side-project": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "tithe-income-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "saskatchewan-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tax-refund-estimator-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "gender-reveal-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "nanny-payroll-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "brrrr-analyzer": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "snowbird-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "semi-monthly-60-30-10-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "monthly-60-30-10-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "weekly-70-20-10-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "new-homeowner-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "new-homeowner-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "blended-family-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "photographer-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "photographer-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "clergy-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "dividend-investor-bundle-canada": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "college-student-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "couples-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "disability-household-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "disability-household-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tradesperson-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "musician-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "payday-loan-exit-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "store-cards-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "lump-sum-vs-dca": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tfsa-growth-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "kids-activities-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "orthodontics-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "weekly-20-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "no-spend-weekends": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "lunar-new-year-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "easter-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "crypto-portfolio-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "real-estate-portfolio": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "digital-products": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "cleaning-business-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "caregiver-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "separating-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheque-calculator-nunavut": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "retirement-readiness-checklist": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "debt-free-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "warranty-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "price-book": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "pre-retiree-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "server-bartender-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-ohio": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-new-brunswick": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-nova-scotia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "envio-de-remesas": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "baptism-christening-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "timeshare-exit-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "retirement-travel-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "life-insurance-needs": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "caregiver-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "photo-booth-rental": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "grocery-receipt-split": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "nova-scotia-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "job-offer-comparison": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "engagement-party-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "nanny-payroll-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "biweekly-70-20-10-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "semi-monthly-70-20-10-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "monthly-70-20-10-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "blended-family-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "multigenerational-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "multigenerational-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "clergy-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "medical-resident-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "medical-resident-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "holiday-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "travel-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "side-hustle-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "homeschool-family-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "frugal-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "musician-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "photographer-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "promo-financing-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "balance-transfer-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "resp-growth-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "roth-ira-growth-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "college-move-in-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "sabbatical-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "emergency-fund-challenge": {
+   "tier": "D",
+   "launch_usd": 3.99,
+   "regular_usd": 4.99
+  },
+  "self-employed-emergency-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "halloween-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "valentines-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "drip-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "dividend-calendar": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "cleaning-business-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "lawn-snow-business-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "grad-student-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "dink-savings-goals": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "financial-vision-board": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "annual-fee-renewal-calendar": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "meal-plan-cost": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "credit-score-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "retiree-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tradesperson-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-georgia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-prince-edward-island": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-new-brunswick": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "presupuesto-quinceanera": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "first-communion-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "overdraft-exit-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "car-replacement-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "college-roi": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "grad-student-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "musician-merch": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "vehicle-mileage-personal": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-brunswick-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "commission-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "rehearsal-dinner-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "savings-account-rate-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "weekly-80-20-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "biweekly-80-20-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "semi-monthly-80-20-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "caregiver-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "caregiver-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "separating-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tech-worker-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tech-worker-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "farmer-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "gig-driver-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "teacher-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "nurse-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "high-cost-city-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "faith-giving-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "photographer-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "clergy-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "collections-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rv-boat-loan-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "hsa-retirement-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "inflation-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "career-change-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "job-loss-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "single-income-emergency-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "starter-emergency-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "black-friday-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "holiday-hosting-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "asset-location-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "etf-overlap-checker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "lawn-snow-business-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "pet-sitting": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "marriage-money-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "year-end-tax-checklist-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "credit-utilization-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "daily-spending-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "first-time-homebuyer-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "musician-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-north-carolina": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-alberta": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-newfoundland-and-labrador": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "spring-break-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "hockey-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "second-car-cost": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "homeschool-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "sinking-fund-transaction-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "newfoundland-and-labrador-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "dti-calculator-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "kids-birthday-at-home-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "monthly-80-20-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "separating-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "grad-student-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "grad-student-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "farmer-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "first-responder-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "first-responder-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "trucker-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "realtor-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "retiree-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "medical-resident-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tech-worker-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "credit-cards-multi-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "business-debt-payoff-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "millionaire-date-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "lean-fire-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-roof-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "appliance-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "retiree-cash-bucket": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "mothers-fathers-day-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "stocking-stuffers-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "kids-investment-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "robo-advisor-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "baker-home-food": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "wedding-vendor": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "year-end-tax-checklist-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "open-enrollment-planner": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "impulse-purchase-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bank-account-reconciliation": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-homeowner-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "photographer-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-michigan": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-saskatchewan": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-prince-edward-island": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "music-festival-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "dream-home-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "capital-gains-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "french-bundle-quebec": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "kids-college-cost-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "prince-edward-island-household-budget": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "car-affordability": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "teacher-gifts-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "dink-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "dink-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "solo-living-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "service-member-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "virtual-assistant-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "virtual-assistant-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "estate-organizer-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "family-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "paycheck-budget-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "farmer-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "farmer-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "debt-snowflake": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "custom-order-debt": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "fat-fire-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "barista-fire-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "giving-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "gift-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "disney-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "road-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "precious-metals-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "options-income-log": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "bookkeeper-va": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "mileage-log": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "financial-independence-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "aging-parent-financial-plan": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "check-register": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "allowance-ledger": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "blended-family-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "clergy-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-new-jersey": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "closing-costs-newfoundland-and-labrador": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-yukon": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "hunting-fishing-season-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "capital-gains-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "spanish-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "childcare-cost-canada": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "retirement-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "solo-living-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "newcomer-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "newcomer-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "content-creator-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "content-creator-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "consultant-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "cash-stuffing-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "home-owner-bundle": {
+   "tier": "H",
+   "launch_usd": 24.99,
+   "regular_usd": 29.99
+  },
+  "tax-season-bundle-canada": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "first-responder-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "service-member-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "couples-debt-payoff": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "debt-and-savings-balance": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "fire-calculator-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "fire-calculator-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "travel-family-visits": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "hobby-fund": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "cruise-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "all-inclusive-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "fhsa-investment-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "resp-investment-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "long-term-rental-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "long-term-rental-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "tip-income-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "overtime-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "multigenerational-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "medical-resident-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-virginia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-northwest-territories": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "golf-season-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tfsa-withdrawal-planner": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "rent-increase-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "anniversary-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "surviving-spouse-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "surviving-spouse-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "college-parent-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "consultant-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tutor-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tutor-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tax-season-bundle-us": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "military-family-bundle": {
+   "tier": "S",
+   "launch_usd": 14.99,
+   "regular_usd": 19.99
+  },
+  "virtual-assistant-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "virtual-assistant-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "debt-free-countdown": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "pure-avalanche": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "fire-couples-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bucket-strategy-planner": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "europe-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "ski-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "hsa-investment-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "roth-ira-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "vending-machines": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "event-dj": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "receipt-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "property-tax-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "caregiver-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tech-worker-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-washington": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-nunavut": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "surgery-recovery-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "lira-lif-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "retirement-age-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "college-parent-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "sandwich-generation-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "sandwich-generation-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "personal-trainer-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "personal-trainer-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "home-daycare-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "content-creator-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "content-creator-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "pure-snowball": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "guardrails-withdrawal": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "rrif-withdrawal-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "camping-rv-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "honeymoon-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "401k-fund-tracker": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "handyman-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "handyman-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "insurance-claims-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "travel-rewards-tracker": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "separating-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "farmer-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-arizona": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-california": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "cottage-season-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "ira-vs-roth-calculator": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "aca-early-retirement": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "living-with-parents-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "living-with-parents-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "new-retiree-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "home-daycare-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "flight-attendant-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "flight-attendant-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "consultant-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "consultant-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "cpp-timing-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "oas-clawback-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "girls-trip-bachelorette-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "snowbird-winter-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tiktok-shop-affiliate": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "1099-expense-tracker": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "medical-expense-tracker-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "dependent-care-tracker-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "grad-student-money-roadmap": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "first-responder-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-tennessee": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-texas": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "hajj-umrah-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "emergency-fund-size": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "pension-bridge-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-retiree-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rotational-worker-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "rotational-worker-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "seasonal-worker-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tutor-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "tutor-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "pension-income-splitting": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "social-security-breakeven": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "family-reunion-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "japan-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "invoice-tracker": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "inventory-tracker": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "service-member-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-massachusetts": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-florida": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bachelor-party-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "seasonal-worker-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "retail-hourly-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "retail-hourly-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "personal-trainer-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "personal-trainer-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "rmd-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "roth-conversion-planner": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "backpacking-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "theme-park-trip-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "pricing-calculator": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "food-truck-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "virtual-assistant-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-indiana": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-new-york": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "garage-sale-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "delivery-courier-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "delivery-courier-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "apprentice-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "home-daycare-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "home-daycare-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "medicare-irmaa-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "rent-vs-buy-condo": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "nursery-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "newborn-first-year-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "food-truck-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "content-creator-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-missouri": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-pennsylvania": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "christmas-cookie-baking-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "apprentice-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "pilot-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "pilot-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "flight-attendant-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "rotational-worker-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "rent-and-invest-calculator": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "buy-vs-lease-home-office": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "fertility-ivf-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "adoption-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "consultant-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-maryland": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-illinois": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "physician-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "physician-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "social-worker-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "seasonal-worker-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "retail-hourly-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tfsa-vs-fhsa-vs-rrsp-home": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "rrsp-hbp-repayment": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "twins-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "baby-shower-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tutor-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-wisconsin": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-ohio": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "social-worker-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "ece-childcare-worker-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "ece-childcare-worker-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "delivery-courier-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "delivery-courier-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "spousal-rrsp-calculator": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "rdsp-grant-planner": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "cross-country-move-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "move-canada-to-us-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "personal-trainer-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-colorado": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-georgia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "sales-rep-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "sales-rep-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "insurance-agent-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "apprentice-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "pilot-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "ccb-estimator": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "hsa-fsa-limit-tracker": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "move-us-to-canada-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "military-pcs-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "home-daycare-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-minnesota": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-north-carolina": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "insurance-agent-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "writer-author-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "writer-author-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "physician-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "physician-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "backdoor-roth-tracker": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "529-to-roth-rollover": {
+   "tier": "E",
+   "launch_usd": 6.99,
+   "regular_usd": 8.99
+  },
+  "downsizing-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "first-apartment-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "flight-attendant-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-south-carolina": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-michigan": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "graphic-designer-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "graphic-designer-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "massage-therapist-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "social-worker-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "ece-childcare-worker-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "household-savings-rate": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "savings-rate-to-fi": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "dorm-move-in-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "kitchen-renovation-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "rotational-worker-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-alabama": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-new-jersey": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "massage-therapist-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "esthetician-nail-tech-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "esthetician-nail-tech-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "sales-rep-pay-log": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "insurance-agent-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "cost-of-living-comparison": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "w2-vs-1099": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bathroom-renovation-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "basement-finishing-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "seasonal-worker-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-louisiana": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "self-employed-tax-calculator-virginia": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "tattoo-artist-budget-canada": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "tattoo-artist-budget-us": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "insurance-agent-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "writer-author-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "employee-vs-contractor-canada": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "ei-benefits-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "deck-patio-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "roof-replacement-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "retail-hourly-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-kentucky": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "writer-author-income-and-tax-tracker-us": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "graphic-designer-income-and-tax-tracker-canada": {
+   "tier": "G",
+   "launch_usd": 11.99,
+   "regular_usd": 14.99
+  },
+  "unemployment-budget-us": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "quebec-paycheque-qpip": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "flooring-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "landscaping-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "delivery-courier-sinking-funds": {
+   "tier": "B",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "paycheck-calculator-oregon": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "car-total-cost-ownership": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "ev-vs-gas": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "secondary-suite-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "home-office-build-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheck-calculator-oklahoma": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "heat-pump-solar-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "whole-home-reno-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheck-calculator-connecticut": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "graduation-party-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "quinceanera-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "paycheck-calculator-utah": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bar-bat-mitzvah-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "sweet-16-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "milestone-birthday-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "anniversary-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "retirement-party-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "bridal-shower-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "funeral-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-puppy-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "new-car-purchase-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "starting-a-business-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "college-first-year-budget": {
+   "tier": "C",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  }
+ }
+}

@@ -55,7 +55,12 @@ def build(book: Book):
     start = book.anchor
 
     # groups
-    if method == "50_30_20":
+    if method == "50_30_20" and m_raw == "70_20_10":
+        groups = ["Spending", "Savings", "Debt & giving"]
+        gfun = lambda n: ("Debt & giving" if any(k in n.lower() for k in ("debt", "loan", "giving", "gift", "charit",
+                                                                            "tith", "donat")) else
+                          "Savings" if group_503020(n) == "Savings & Debt" else "Spending")
+    elif method == "50_30_20":
         groups = ["Needs", "Wants", "Savings & Debt"]
         gfun = group_503020
     elif method == "envelope":
@@ -80,6 +85,18 @@ def build(book: Book):
         incomes = [round(base * 0.84, 2), round(base - round(base * 0.84, 2), 2)]
     pay = "Paycheque" if reg["key"] == "CA" else "Paycheck"
     income_names = [f"{pay} (primary)", "Side income"]
+    lines = as_list(p.get("income_lines"))
+    if lines:
+        base_total = sum(incomes)
+        shares = [0.80] + [round(0.20 / len(lines), 4)] * len(lines)
+        income_names = [f"{pay} (primary)"] + lines[:5]
+        incomes = [round(base_total * sh, 2) for sh in shares[:len(income_names)]]
+    mode = str(p.get("method", "")).lower().replace(" ", "")
+    if mode in ("pay_yourself_first", "80_20"):
+        mode = "pay_yourself_first"
+    dual = [c for c in as_list(p.get("currencies")) if c][:2]
+    dual = dual if len(dual) == 2 else None
+    shared = mode == "shared"
 
     # ------------------------------------------------------------- Setup
     S = "Setup"
@@ -167,7 +184,7 @@ def build(book: Book):
         book.total(ws, 11, 8, "=SUM(H8:H10)", book.pct0)
         book.total(ws, 11, 9, "=SUM(I8:I10)", book.cur)
         book.total(ws, 11, 10, "=SUM(J8:J10)", book.cur)
-        book.note(ws, 12, 7, "Group names must stay Needs / Wants / Savings & Debt.")
+        book.note(ws, 12, 7, "Group names must stay " + " / ".join(groups) + ".")
         ws.column_dimensions["J"].width = 16
     elif method == "envelope":
         book.label(ws, 7, 7, "Cash to withdraw")
@@ -178,6 +195,26 @@ def build(book: Book):
         book.total(ws, 9, 8, f"=C19-D{cN + 1}", book.cur)
         book.cf_signed(ws, "H9")
         book.note(ws, 10, 7, "Fill each envelope on payday; when it's empty, it's empty.")
+    elif mode == "pay_yourself_first":
+        book.label(ws, 7, 7, "Save first (% of income)")
+        book.inp(ws, 7, 8, 0.2 if m_raw == "80_20" else 0.15, book.pct0)
+        book.label(ws, 8, 7, "Move to savings on payday", bold=True)
+        book.total(ws, 8, 8, "=ROUND(C19*H7,2)", book.cur)
+        book.label(ws, 9, 7, "Planned in Savings group")
+        book.calc(ws, 9, 8, f'=SUMIFS($D${c0}:$D${cN},$C${c0}:$C${cN},"Savings")', book.cur)
+        book.label(ws, 10, 7, "Left for everything else")
+        book.calc(ws, 10, 8, "=C19-H8", book.cur)
+        book.label(ws, 11, 7, "Planned spending (non-savings)")
+        book.calc(ws, 11, 8, f"=D{cN + 1}-H9", book.cur)
+        book.label(ws, 12, 7, "Spending room left", bold=True)
+        book.total(ws, 12, 8, "=H10-H11", book.cur)
+        book.calc(ws, 13, 7, '=IF(H9<H8,"Savings lines are below your save-first target",'
+                             'IF(H12<0,"Spending plan exceeds what is left","Savings first, then spend the rest"))',
+                  bold=True)
+        book.cf_signed(ws, "H12")
+        book.cf_expr(ws, "G13", "AND($H$9>=$H$8,$H$12>=0)", MOSS, None, True)
+        book.cf_expr(ws, "G13", "OR($H$9<$H$8,$H$12<0)", CLAY, None, True)
+        ws.column_dimensions["G"].width = 30
     else:
         book.label(ws, 7, 7, "Expected income")
         book.calc(ws, 7, 8, "=C19", book.cur)
@@ -207,6 +244,14 @@ def build(book: Book):
         book.inp(wt, r, 7, row[5], book.cur)
         book.inp(wt, r, 8)
     wt.freeze_panes = "A7"
+    ctx = dict(S=S, c0=c0, cN=cN, T=T, t0=t0, tN=tN, cats=cats, planned=planned, period=period, start=start,
+               groups=groups, accts=accts, tx=tx, wt=wt, ws=ws, incomes=incomes, income_names=income_names,
+               mode=mode, method=method)
+    from archetypes import budget_extras as BX
+    if dual:
+        BX.dual_currency_columns(book, ctx, dual)
+    if shared:
+        BX.shared_columns(book, ctx)
     cat_list = RNG(S, 2, c0, 2, cN)
     book.dv_list(wt, f"D{t0}:D{tN}", cat_list)
     book.dv_list(wt, f"E{t0}:E{tN}", RNG(S, 7, 33, 7, 42))
@@ -214,7 +259,8 @@ def build(book: Book):
     book.dv_number(wt, f"G{t0}:G{tN}")
     book.cf_expr(wt, f"G{t0}:G{tN}", f'$F{t0}="Income"', MOSS)
     tD, tC, tT, tA = (RNG(T, 2, t0, 2, tN), RNG(T, 4, t0, 4, tN), RNG(T, 6, t0, 6, tN),
-                      RNG(T, 7, t0, 7, tN))
+                      RNG(T, ctx.get("amount_col", 7), t0, ctx.get("amount_col", 7), tN))
+    ctx.update(tD=tD, tC=tC, tT=tT, tA=tA, tot_plan=tot_plan, tot_inc=tot_inc)
     sd, ed = R(S, 3, 7), R(S, 3, 9)
 
     # ------------------------------------------------------------- Dashboard
@@ -352,6 +398,8 @@ def build(book: Book):
                        [(wp, 6, 6, 6 + nper), (wp, 7, 6, 6 + nper)], "Spent vs planned, by period",
                        w=20, h=9, colors=[OAK, "C9BBA0"], numfmt=book.cur0)
 
+    extra_steps = BX.extras(book, ctx)
+
     unit = {"monthly": "month", "biweekly": "two weeks", "weekly": "week", "annual": "year",
             "semester": "semester (four months)", "semi_monthly": "half-month"}[period]
     method_step = {
@@ -362,14 +410,19 @@ def build(book: Book):
                     "to withdraw.",
         "standard": "Enter a planned amount for each category; aim for a positive planned surplus.",
     }[method]
-    book.build_start([
+    if mode == "pay_yourself_first":
+        method_step = "Set the save-first percentage; Setup moves that amount to savings before spending."
+    steps = [
         ("Set the period", f"On Setup, enter the start date. The budget covers one {unit}."),
         ("Add income & categories", "List expected income and your categories. " + method_step),
         ("Log transactions", "On Transactions, add each purchase (and income) with a category "
                              "from the dropdown."),
         ("Check the Dashboard", "Planned vs actual updates instantly. Moss = on track, "
                                 "Clay = over."),
-    ])
+    ]
+    if extra_steps:
+        steps = steps[:2] + extra_steps[:1] + steps[3:] if len(extra_steps) == 1 else steps[:2] + extra_steps[:2]
+    book.build_start(steps)
     return book
 
 

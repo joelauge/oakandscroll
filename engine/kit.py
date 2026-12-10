@@ -44,7 +44,7 @@ ALLOWED_FUNCTIONS = {
     "IF", "IFERROR", "AND", "OR", "NOT", "INDEX", "MATCH", "EOMONTH", "EDATE", "DATE", "YEAR",
     "MONTH", "DAY", "TODAY", "WEEKDAY", "PMT", "IPMT", "PPMT", "FV", "PV", "NPER", "RATE", "LN",
     "POWER", "INT", "MOD", "LEFT", "RIGHT", "LEN", "UPPER", "ISNUMBER", "ISBLANK", "CEILING", "FLOOR",
-    "LARGE", "SMALL", "ROW", "COLUMN", "RANK", "NA", "VLOOKUP", "MEDIAN", "SQRT", "EXP", "ROWS", "COLUMNS",
+    "LARGE", "SMALL", "ROW", "COLUMN", "RANK", "NA", "VLOOKUP", "MEDIAN", "SQRT", "EXP", "ROWS", "COLUMNS", "N",
 }
 
 
@@ -131,8 +131,10 @@ def pick(value, allowed, default):
 class Book:
     """One workbook under construction."""
 
-    def __init__(self, spec, anchor=None):
+    def __init__(self, spec, anchor=None, edition=None):
         spec = spec if isinstance(spec, dict) else {}
+        self.edition = str(edition or "site").lower()
+        self.site = "" if self.edition == "etsy" else SITE
         self.spec = spec
         self.name = str(spec.get("name") or spec.get("title") or "Oak & Scroll Template").strip()
         self.slug = str(spec.get("slug") or slugify(self.name))
@@ -194,8 +196,9 @@ class Book:
         wm = ws.cell(2, last, WORDMARK)
         wm.font = font(9, color=OAK, serif=True)
         wm.alignment = Alignment(horizontal="right", vertical="center")
-        ws.cell(3, last, SITE).font = font(8, color=MUTED)
-        ws.cell(3, last).alignment = Alignment(horizontal="right")
+        if self.site:
+            ws.cell(3, last, self.site).font = font(8, color=MUTED)
+            ws.cell(3, last).alignment = Alignment(horizontal="right")
         if legend:
             span_end, acc = 2, 0.0
             for cc_ in range(2, last):
@@ -222,7 +225,8 @@ class Book:
         ws.print_options.horizontalCentered = True
         ws.page_margins.left = ws.page_margins.right = 0.4
         ws.page_margins.top = ws.page_margins.bottom = 0.5
-        ws.oddFooter.center.text = "Oak & Scroll  ·  oakandscroll.com  ·  &P / &N"
+        ws.oddFooter.center.text = ("Oak & Scroll  ·  " + self.site + "  ·  &P / &N") if self.site \
+            else "Oak & Scroll  ·  &P / &N"
         ws.oddFooter.center.size = 8
         if desc:
             self.notes.append((ws.title, desc))
@@ -614,7 +618,7 @@ class Book:
         for c in range(2, 5):
             ws.cell(r, c).border = Border(top=S_OAK)
         self.label(ws, r + 1, 2, WORDMARK, size=9, serif=True, color=OAK)
-        self.label(ws, r + 1, 4, f"Version {VERSION}  ·  {EDITION}  ·  {SITE}", size=9,
+        self.label(ws, r + 1, 4, f"Version {VERSION}  ·  {EDITION}" + (f"  ·  {self.site}" if self.site else ""), size=9,
                    color=MUTED, align="right")
         self.label(ws, r + 2, 4, "For personal planning and education. Not financial, tax or "
                                  "legal advice.", size=8, italic=True, color=MUTED, align="right")
@@ -627,7 +631,37 @@ class Book:
         ws.page_setup.fitToHeight = 0
 
     # ------------------------------------------------------------ finish
+    def _fit_labels(self):
+        """Widen a column when a label would be cut off by a filled cell to its right."""
+        for ws in self.wb.worksheets:
+            if ws.title == "Start Here":
+                continue
+            merged = set()
+            for mr in ws.merged_cells.ranges:
+                for r in range(mr.min_row, mr.max_row + 1):
+                    for c in range(mr.min_col, mr.max_col + 1):
+                        merged.add((r, c))
+            need = {}
+            for row in ws.iter_rows(min_row=5):
+                for c in row:
+                    v = c.value
+                    if not isinstance(v, str) or v.startswith("=") or (c.row, c.column) in merged:
+                        continue
+                    if c.alignment is not None and c.alignment.wrap_text:
+                        continue
+                    right = ws.cell(c.row, c.column + 1).value
+                    if right is None or right == "":
+                        continue
+                    size = (c.font.sz or 10) if c.font else 10
+                    w = len(v) * size / 10.0 * (1.1 if c.font is not None and c.font.b else 1.0) + 1.5
+                    need[c.column] = max(need.get(c.column, 0), min(w, 58))
+            for col, w in need.items():
+                cd = ws.column_dimensions[CL(col)]
+                if (cd.width or 8.43) < w:
+                    cd.width = round(w, 1)
+
     def finalize(self):
+        self._fit_labels()
         if self.lists_ws is not None:
             self.wb.move_sheet(self.lists_ws, offset=len(self.wb.sheetnames) - 1 -
                                self.wb.sheetnames.index(self.lists_ws.title))
@@ -640,7 +674,7 @@ class Book:
         props.lastModifiedBy = "Oak & Scroll"
         props.title = self.name
         props.subject = self.summary[:250]
-        props.keywords = "oakandscroll.com"
+        props.keywords = self.site or "Oak & Scroll"
         props.created = dt.datetime(2026, 12, 1)
         props.modified = dt.datetime(2026, 12, 1)
 

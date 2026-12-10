@@ -157,6 +157,10 @@ def build(book: Book):
         ("Log deposits", "Add each deposit on Contributions and pick the goal from the dropdown."),
         ("Watch progress", "The Dashboard fills in as you save. Moss = on track, Clay = behind."),
     ]
+    from archetypes import savings_extras
+    extra = savings_extras.extras(book, g0)
+    if extra:
+        steps = [steps[0]] + extra[:1] + steps[2:]
     if challenge != "none":
         _challenge(book, challenge)
         steps[3] = ("Play the challenge", "Mark each completed step on the Challenge sheet with ✓ "

@@ -130,7 +130,8 @@ def img_feature(x, p, L, k):
     feats = p['features']
     if k < len(feats):
         f = feats[k]; sheet = f['sheet']
-        r1, r2, c1, c2 = max(1, f['r1'] - 1), f['r2'] + 1, max(1, f['c1'] - 1), f['c2'] + 1
+        r1, r2, c1, c2 = max(1, f['r1'] - 1), f['r2'], max(1, f['c1'] - 1), f['c2'] + 1
+        if f.get('full_width'): c1, c2 = 1, PLAN[slug]['dims'][sheet]['max_col']
         path, (iw, ih), (ox, oy) = crop(slug, sheet, r1, c1, r2, c2, f'feat{k}')
         g = GEO[slug][sheet]
         hr1, hc1, hr2, hc2 = f['hl']
@@ -152,8 +153,8 @@ def img_feature(x, p, L, k):
         line = next((d['text'] for d in p['start']['inside'] if d['sheet'] == sheet), '')
         strip = ''
     # fit image into box
-    bw, bh = 2400, 1180 if strip else 1330
-    sc = min(bw / iw, bh / ih, 2.2)
+    bw, bh = 2400, 1230 if strip else 1380
+    sc = min(bw / iw, bh / ih, 2.6)
     dw, dh = int(iw * sc), int(ih * sc)
     hl = ''
     if hx0 is not None:
@@ -163,7 +164,9 @@ def img_feature(x, p, L, k):
     <div style="position:absolute;left:150px;right:150px;top:200px">
       <h2 class="serif" style="font-size:104px">{E(title)}</h2>
       <div style="font:500 44px/1.3 'IT';margin-top:16px;color:#14130F;max-width:2300px">{E(line)}</div>
-      <div style="margin-top:44px;display:flex;justify-content:center">
+    </div>
+    <div style="position:absolute;left:150px;right:150px;top:500px;bottom:90px;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:flex;justify-content:center">
         <div class="card" style="width:{dw}px;height:{dh}px;border-radius:16px">
           <img src="file://{path}" style="width:{dw}px;height:{dh}px">{hl}
         </div></div>
@@ -177,6 +180,8 @@ def img_how(x, p, L):
     sh = [s for s in p['sheets'] if s not in ('Start Here', 'Lists', 'Contents')]
     pics = [sh[0], sh[1] if len(sh) > 1 else sh[0], p['main']]
     if len(set(pics)) < 3 and len(sh) >= 3: pics = [sh[0], sh[1], sh[2]]
+    if len(sh) == 1: pics = ['Start Here', sh[0], sh[0]]
+    if 'Contents' in p['sheets']: pics = ['Contents', sh[0], sh[1] if len(sh) > 1 else sh[0]]
     cols = []
     for i, grp in enumerate(groups):
         path, _ = full(slug, pics[i], f'how{i}', aspect=740 / 470)
@@ -225,9 +230,9 @@ def img_plain(x, p, L):
     <img src="file://{path}" style="position:absolute;left:{(W-dw)//2}px;top:{(H-dh)//2}px;width:{dw}px;height:{dh}px;box-shadow:0 10px 40px rgba(20,19,15,.10)">"""
     return page(body)
 
-BUILDERS = [('01-hero', img_hero), ('02-whats-inside', img_inside), ('03-feature', lambda x, p, L: img_feature(x, p, L, 0)),
-            ('04-feature', lambda x, p, L: img_feature(x, p, L, 1)), ('05-how-it-works', img_how),
-            ('06-compatibility-delivery', img_compat), ('07-sheet-preview', img_plain)]
+BUILDERS = [('01-hero', img_hero), ('02-unedited-sheet', img_plain), ('03-whats-inside', img_inside),
+            ('04-feature', lambda x, p, L: img_feature(x, p, L, 0)), ('05-feature', lambda x, p, L: img_feature(x, p, L, 1)),
+            ('06-how-it-works', img_how), ('07-compatibility-delivery', img_compat)]
 
 def shoot(pg, htmls, outdir):
     os.makedirs(outdir, exist_ok=True); res = []

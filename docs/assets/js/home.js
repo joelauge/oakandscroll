@@ -18,12 +18,23 @@
   document.addEventListener("DOMContentLoaded", function () {
     var OS = window.OS;
 
-    // Hero ledger fills in once (final state is already in the markup for reduced motion / no JS).
+    // Hero ledger fills in (about 1.2s) while "Left to assign" counts down from the income to $0.
     var ledger = document.querySelector("[data-ledger]");
+    var zero = ledger && ledger.querySelector("[data-zero]");
     if (ledger && !OS.reduceMotion) {
+      var steps = [5200, 3350, 2710, 2390, 2160, 1560, 660, 400, 0];
+      if (zero) zero.textContent = "$5,200";
       requestAnimationFrame(function () { ledger.classList.add("is-play"); });
+      steps.forEach(function (v, i) {
+        setTimeout(function () {
+          if (!zero) return;
+          zero.textContent = "$" + v.toLocaleString("en-US");
+          zero.classList.toggle("is-zero", v === 0);
+        }, 140 + i * 125);
+      });
     } else if (ledger) {
       ledger.querySelectorAll(".fill").forEach(function (el) { el.style.opacity = 1; });
+      if (zero) zero.classList.add("is-zero");
     }
 
     OS.collections().then(function (c) {
@@ -38,7 +49,7 @@
           return '<a class="collection-card reveal" href="/collections/' + encodeURIComponent(col.slug) + '/">' +
             '<span class="idx">' + String(i + 1).padStart(2, "0") + "</span>" +
             (GLYPHS[col.slug] ? '<svg class="glyph" viewBox="0 0 56 40" aria-hidden="true">' + GLYPHS[col.slug] + "</svg>" : "") +
-            "<h3>" + OS.esc(col.name) + "</h3>" +
+            "<h3>" + OS.esc(OS.nbh(col.name)) + "</h3>" +
             (col.question ? '<p class="q">' + OS.esc(col.question) + "</p>" : "") +
             "<p>" + OS.esc(col.summary) + "</p>" +
             '<span class="count"><span>' + OS.fmt(col.count) + (col.count === 1 ? " template" : " templates") + '</span><span class="arrow" aria-hidden="true">&rarr;</span></span></a>';
@@ -47,17 +58,19 @@
         OS.observe(grid);
       }
 
+      // One starting template per collection, so six cards show six different kinds of sheet.
       var feat = document.querySelector("[data-featured]");
       if (feat) {
-        var top = items.slice(0, 6);
+        var want = ["foundations", "debt-freedom", "savings-goals", "wealth-investing", "life-events", "bundles"];
+        var top = want.map(function (cs) { return items.filter(function (i) { return i.collection === cs; })[0]; }).filter(Boolean);
         feat.innerHTML = top.map(function (it) { return OS.card(it, c.bySlug); }).join("");
-        OS.hydrateCards(feat, top);
+        OS.hydrateCards(feat);
       }
 
       var close = document.querySelector("[data-closing-art]");
       if (close) {
-        var pick = items.filter(function (i) { return i.archetype === "debt"; })[0] || items[0];
-        OS.mountPreview(close, pick, { label: "Illustrated dashboard of the " + pick.name + " template, with example figures" });
+        var pick = items.filter(function (i) { return i.slug === "debt-snowball-avalanche-planner"; })[0] || items[0];
+        close.innerHTML = '<img src="/previews/' + encodeURIComponent(pick.slug) + '.webp" alt="The Dashboard sheet of the ' + OS.esc(pick.name) + ', rendered from the file with its example figures" loading="lazy" decoding="async">';
       }
     }).catch(function (e) { console.warn("catalog unavailable", e); });
   });

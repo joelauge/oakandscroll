@@ -73,7 +73,7 @@ def explain(f, header):
     if 'PMT' in fs: return "Calculates the payment from the amount, rate and term you enter."
     if 'RATE' in fs: return "Works out the effective rate once fees are included."
     if 'FV' in fs: return "Projects the balance forward from your contributions and expected return."
-    if 'SUMIFS' in fs or 'SUMIF' in fs: return f"Totals the matching entries{src} automatically as you fill it in."
+    if 'SUMIFS' in fs or 'SUMIF' in fs: return f"Totals the matching rows{src} for you, so nothing is added up by hand."
     if 'COUNTIFS' in fs or 'COUNTIF' in fs: return f"Counts the matching entries{src} for you."
     if 'INDEX' in fs and 'MATCH' in fs: return "Looks up the right row for you, so nothing is copied by hand."
     if 'EDATE' in fs or 'EOMONTH' in fs or 'DATE' in fs: return "Builds the dates from your start date; change one cell and the rest follow."
@@ -84,7 +84,7 @@ def explain(f, header):
 
 def nice(h):
     h = str(h).strip()
-    small = {'AND','OR','OF','TO','VS','IN','ON','A'}
+    small = {'AND','OR','OF','TO','VS','IN','ON'}
     out = []
     for w in re.split(r'(\s+)', h.lower()):
         if w.upper() in ('P&L','YTD','APR','FI','FIRE','TFSA','RRSP','FHSA','RESP','HSA','IRA','EI','CPP','GST/HST','VAT'): out.append(w.upper())
@@ -137,14 +137,14 @@ def blocks(ws):
         for it in items[1:]:
             (groups[-1].append(it) if it[0] - groups[-1][-1][0] <= 2 else groups.append([it]))
         for g in groups:
-            if len(g) < 2: continue
+            if len(g) < 3: continue
             top = max(g, key=lambda t: score_formula(t[3], t[2]))
             if score_formula(top[3], top[2]) <= 1: continue
             r, lc, lv, v = top
             for ur in range(r - 1, max(0, r - 12), -1):
                 if is_hdr(grid.get((ur, c))): lv = nice(grid[(ur, c)]) + ' · ' + lv.strip(); break
             res.append({'kind': 'kv', 'sheet': ws.title, 'r1': max(1, g[0][0] - 1), 'r2': g[-1][0], 'c1': min(t[1] for t in g), 'c2': c,
-                        'hl': [r, min(t[1] for t in g), r, c], 'header': lv.strip().rstrip(':'), 'cell': f"{L(c)}{r}", 'formula': v,
+                        'hl': [r, min(t[1] for t in g), r, c], 'full_width': True, 'header': lv.strip().rstrip(':'), 'cell': f"{L(c)}{r}", 'formula': v,
                         'score': score_formula(v, lv) + 0.5 + min(len(g), 8) * 0.3})
     return res
 
@@ -161,7 +161,8 @@ def analyze(x):
     f1 = next((b for b in cands if b['sheet'] == main and b['score'] >= 5), cands[0] if cands else None)
     f2 = next((b for b in cands if f1 and b['sheet'] != f1['sheet']), None)
     if not f2:
-        f2 = next((b for b in cands if f1 and b is not f1 and b['header'] != f1['header'] and b['cell'][0] != f1['cell'][0]), None)
+        base = lambda b: b['header'].split('·')[-1].strip()
+        f2 = next((b for b in cands if f1 and b is not f1 and base(b) != base(f1) and b['cell'][0] != f1['cell'][0]), None)
     dims = {}
     for ws in wb.worksheets:
         widths = []

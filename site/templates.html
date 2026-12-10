@@ -18,11 +18,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/art.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/library.js" defer></script>
 </head>
@@ -38,7 +36,7 @@
       <a href="/collections.html">Collections</a>
       <a href="/journal/">Journal</a>
       <a href="/about.html">About</a>
-      <a class="btn btn-sm header-cta" href="/templates.html">Browse the library <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-sm header-cta" href="https://www.etsy.com/shop/oakandscrollstudio" rel="noopener">Etsy shop <span aria-hidden="true">↗</span></a>
       <p class="nav-extra">Questions about a template? <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></p>
     </nav>
   </div>
@@ -49,7 +47,7 @@
   <header class="page-head wrap">
     <p class="eyebrow">The library</p>
     <h1>Every template, <em>in one ledger.</em></h1>
-    <p class="lede"><span class="num" data-total><!-- @total -->1,000<!-- /@total --></span> templates for Excel and Google Sheets. Search by name, or filter by collection, type, region and price.</p>
+    <p class="lede"><span class="num" data-total><!-- @total -->1,000<!-- /@total --></span> templates, each one .xlsx file that works in Excel and Google Sheets. Every card shows what the template works out. Search by name, or filter by collection, type, region and price.</p>
   </header>
 
   <div class="wrap library">
@@ -62,14 +60,19 @@
       <fieldset><legend>Collection</legend><div data-group="collection"></div></fieldset>
       <fieldset><legend>Type</legend><div data-group="archetype"></div></fieldset>
       <fieldset>
-        <legend>Maximum price</legend>
-        <div class="range-row">
-          <label class="sr-only" for="price">Maximum price in US dollars</label>
-          <input id="price" name="price" type="range" min="0" max="60" step="1" value="60">
-          <output for="price" data-price-out>Any</output>
-        </div>
+        <legend>Price</legend>
+        <label class="sr-only" for="price">Maximum price in US dollars</label>
+        <select id="price" name="price" class="field-box price-select">
+          <option value="">Any price</option>
+          <option value="4.99">Up to $4.99</option>
+          <option value="6.99">Up to $6.99</option>
+          <option value="9.99">Up to $9.99</option>
+          <option value="14.99">Up to $14.99</option>
+          <option value="29.99">Up to $29.99</option>
+        </select>
       </fieldset>
       <button class="btn-text" type="reset" style="justify-self:start">Clear all filters</button>
+      <div class="filters-foot"><button class="btn" type="button" data-filters-done>Show <span data-count-sheet>0</span> templates</button></div>
     </form>
 
     <section aria-labelledby="results-title">
@@ -88,7 +91,7 @@
           <button class="btn btn-ghost btn-sm filters-toggle" type="button" aria-expanded="false" aria-controls="filters" data-filters-toggle>Filters</button>
           <label class="sr-only" for="sort">Sort by</label>
           <select id="sort" data-sort>
-            <option value="rank">Most used</option>
+            <option value="rank">Recommended</option>
             <option value="price-asc">Price, low to high</option>
             <option value="price-desc">Price, high to low</option>
             <option value="name">Name, A to Z</option>
@@ -128,6 +131,7 @@
           <ul>
             <li><a href="/about.html">About</a></li>
             <li><a href="/#standard">Our standard</a></li>
+            <li><a href="/testing.html">How we test</a></li>
             <li><a href="/journal/">Journal</a></li>
             <li><a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></li>
           </ul>
@@ -157,6 +161,7 @@
       <a class="brand" href="/" aria-label="Oak &amp; Scroll, home"><img src="/assets/logo-paper.svg" alt="" width="127" height="28"></a>
       <p class="footer-disclaimer">Spreadsheet templates for personal record-keeping. Not financial, tax or legal advice.</p>
       <p>&copy; <span data-year>2026</span> Oak &amp; Scroll · 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada</p>
+      <p class="footer-etsy">This site is operated by Oak &amp; Scroll and is not affiliated with or endorsed by Etsy, Inc. Etsy is a trademark of Etsy, Inc.</p>
     </div>
   </div>
 </footer>

@@ -204,18 +204,24 @@ def _fire(book):
     ws = _calc_sheet(book, "FIRE Calculator", "Financial independence, retire early: your number "
                      "and your date", "Your FIRE number, years to financial independence, and "
                      "Lean / Coast / Fat variants.")
+    sl = book.slug
+    spend = 30000 if "lean" in sl else 120000 if "fat" in sl else 48000
+    part = 24000 if "barista" in sl else 0
     a, end = _inputs(book, ws, [
         ("age", "Current age", 32, book.num),
-        ("spend", "Annual spending in retirement", 48000, book.cur0),
+        ("spend", "Annual spending in retirement", spend, book.cur0),
         ("wr", "Safe withdrawal rate", 0.04, "0.0%"),
         ("inv", "Invested today", 85000, book.cur0),
         ("save", "Amount invested per year", 30000, book.cur0),
         ("ret", "Expected real return (after inflation)", 0.05, "0.0%"),
         ("trad", "Traditional retirement age (for Coast FIRE)", 65, book.num),
+        ("part", "Part-time income in early retirement (per year)", part, book.cur0),
     ])
+    book.note(ws, end, 2, "Part-time (barista) income lowers the portfolio you need: FIRE number = "
+                          "(spending - part-time income) / withdrawal rate.")
     P = "Projection"
     _results(book, ws, [
-        ("fire", "Your FIRE number", f"={a['spend']}/{a['wr']}", book.cur0),
+        ("fire", "Your FIRE number", f"=MAX(0,{a['spend']}-{a['part']})/{a['wr']}", book.cur0),
         ("yrs", "Years to financial independence",
          f"=IF({a['inv']}>=F7,0,IFERROR(NPER({a['ret']},-{a['save']},-{a['inv']},F7),\"—\"))", book.num1),
         ("fiage", "Age at FI", '=IFERROR(' + a['age'] + '+F8,"—")', book.num1),
@@ -493,7 +499,7 @@ def _tax_room_ca(book):
     RS = "RRSP & FHSA"
     w2 = book.sheet(RS, "RRSP & FHSA Room", "Deduction limit and first-home savings room",
                     desc="RRSP deduction limit and FHSA room, with what you've contributed.",
-                    widths=[40, 16, 4, 3, 9, 15, 15, 15, 15], ncols=10)
+                    widths=[40, 16, 3, 9, 15, 15, 15, 15], ncols=10)
     book.section(w2, 6, 2, "RRSP", 2)
     rr = book.input_block(w2, 7, 2, [
         ("Deduction limit on your Notice of Assessment", 18400, book.cur0),

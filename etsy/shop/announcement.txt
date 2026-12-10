@@ -1,0 +1,5 @@
+Oak & Scroll makes personal-finance spreadsheets for Excel and Google Sheets.
+
+Every template opens with sample data, uses standard formulas only (no macros), and comes with a one-page Start Here guide. Files download instantly from your Etsy Purchases page.
+
+Something not working? Message us here on Etsy. If a formula is wrong or the file won't open for you, we fix it and send you the corrected file.
