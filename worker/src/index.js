@@ -54,6 +54,11 @@ export default {
         return await subscribe(request, env);
       }
 
+      if (path === "/api/confirm") {
+        if (request.method !== "GET") return methodNotAllowed("GET");
+        return await confirm(url, env);
+      }
+
       return json({ error: "not_found" }, 404);
     } catch (err) {
       console.error("unhandled", err && err.stack ? err.stack : err);
@@ -206,13 +211,35 @@ async function adminSign(request, env) {
 /* Newsletter                                                          */
 /* ------------------------------------------------------------------ */
 
+/*
+ * Double opt-in with Resend (CASL):
+ *   1. POST /api/subscribe stores a pending record in KV and emails a signed confirmation link.
+ *   2. GET  /api/confirm verifies the link, saves the confirmed record (with consent wording and
+ *      timestamps) and adds the contact to Resend (segment RESEND_SEGMENT_ID), then redirects
+ *      to SITE_ORIGIN/subscribed.html. Unsubscribes are handled by Resend's broadcast links.
+ * Secrets: RESEND_API_KEY, CONFIRM_SIGNING_KEY. Vars: RESEND_FROM, RESEND_SEGMENT_ID, API_ORIGIN.
+ */
+const CONFIRM_HOURS = 72;
+
 async function subscribe(request, env) {
   const origin = request.headers.get("Origin");
   const allowed = env.SITE_ORIGIN || "https://oakandscroll.com";
   if (origin && origin !== allowed && origin !== allowed.replace("://", "://www.")) {
     return json({ error: "forbidden_origin" }, 403);
   }
-  if (!env.SUBSCRIBERS) return json({ error: "not_configured" }, 503, cors(env));
+  if (!env.SUBSCRIBERS || !env.RESEND_API_KEY || !env.CONFIRM_SIGNING_KEY) {
+    return json({ error: "not_configured" }, 503, cors(env, origin));
+  }
+  // Basic abuse limit: 10 sign-up requests per IP per hour.
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const rlKey = `rl:${ip}:${Math.floor(Date.now() / 3600000)}`;
+  const hits = parseInt((await env.SUBSCRIBERS.get(rlKey)) || "0", 10);
+  if (hits >= 10) return json({ error: "rate_limited" }, 429, cors(env, origin));
+  await env.SUBSCRIBERS.put(rlKey, String(hits + 1), { expirationTtl: 3700 });
+  return await subscribeInner(request, env, origin);
+}
+
+async function subscribeInner(request, env, origin) {
 
   let email = "", source = "", consent = "", slug = "";
   const type = request.headers.get("Content-Type") || "";
@@ -224,42 +251,127 @@ async function subscribe(request, env) {
     if (form) { email = form.get("email"); source = form.get("source"); consent = form.get("consent"); slug = form.get("slug"); }
   }
   email = String(email || "").trim().toLowerCase();
-  if (!EMAIL_RE.test(email)) return json({ error: "invalid_email" }, 400, cors(env));
+  if (!EMAIL_RE.test(email)) return json({ error: "invalid_email" }, 400, cors(env, origin));
   // CASL: keep a record of what the person agreed to (the consent wording version shown next to the form).
   consent = String(consent || "").slice(0, 60);
-  if (!/^[a-z0-9-]{3,60}$/.test(consent)) return json({ error: "consent_required" }, 400, cors(env));
+  if (!/^[a-z0-9-]{3,60}$/.test(consent)) return json({ error: "consent_required" }, 400, cors(env, origin));
   slug = SLUG_RE.test(String(slug || "")) && String(slug).length <= 120 ? String(slug) : "";
 
-  // TODO(newsletter): add rate limiting (e.g. Cloudflare Rate Limiting rule on /api/subscribe),
-  // double opt-in, and a sync job to the chosen email provider.
-  const key = `email:${email}`;
   const now = new Date().toISOString();
-  const existing = await env.SUBSCRIBERS.get(key, "json").catch(() => null);
-  const rec = existing || { email, source: String(source || "").slice(0, 200), subscribed_at: now,
-    country: request.cf && request.cf.country ? request.cf.country : null, consents: {}, notify: [] };
-  rec.consents = rec.consents || {};
-  if (!rec.consents[consent]) rec.consents[consent] = now;            // first time this wording was agreed
-  rec.notify = Array.isArray(rec.notify) ? rec.notify : [];
-  if (slug && !rec.notify.includes(slug) && rec.notify.length < 50) rec.notify.push(slug); // checkout-opens notices
-  await env.SUBSCRIBERS.put(key, JSON.stringify(rec));
+  const confirmed = await env.SUBSCRIBERS.get(`email:${email}`, "json").catch(() => null);
+  if (confirmed && confirmed.confirmed_at) {
+    // Already confirmed: just record the extra consent wording / notify-me slug, send nothing.
+    confirmed.consents = confirmed.consents || {};
+    if (!confirmed.consents[consent]) confirmed.consents[consent] = now;
+    confirmed.notify = Array.isArray(confirmed.notify) ? confirmed.notify : [];
+    if (slug && !confirmed.notify.includes(slug) && confirmed.notify.length < 50) confirmed.notify.push(slug);
+    await env.SUBSCRIBERS.put(`email:${email}`, JSON.stringify(confirmed));
+    return json({ ok: true }, 200, cors(env, origin));
+  }
+
+  const pendKey = `pending:${email}`;
+  const pending = (await env.SUBSCRIBERS.get(pendKey, "json").catch(() => null)) || {
+    email, source: String(source || "").slice(0, 200), requested_at: now,
+    country: request.cf && request.cf.country ? request.cf.country : null, consents: {}, notify: [], last_sent: null,
+  };
+  if (!pending.consents[consent]) pending.consents[consent] = now;
+  if (slug && !pending.notify.includes(slug) && pending.notify.length < 50) pending.notify.push(slug);
+
+  // Send at most one confirmation email per address every 10 minutes.
+  const canSend = !pending.last_sent || Date.now() - Date.parse(pending.last_sent) > 10 * 60 * 1000;
+  if (canSend) {
+    const expiry = Math.floor(Date.now() / 1000) + CONFIRM_HOURS * 3600;
+    const token = b64url(await crypto.subtle.sign("HMAC", await hmacKey(env.CONFIRM_SIGNING_KEY),
+      new TextEncoder().encode(`confirm.${email}.${expiry}`)));
+    const api = env.API_ORIGIN || "https://api.oakandscroll.com";
+    const link = `${api}/api/confirm?m=${encodeURIComponent(email)}&e=${expiry}&t=${token}`;
+    const sent = await sendConfirmEmail(env, email, link);
+    if (!sent) return json({ error: "send_failed" }, 502, cors(env, origin));
+    pending.last_sent = now;
+  }
+  await env.SUBSCRIBERS.put(pendKey, JSON.stringify(pending), { expirationTtl: CONFIRM_HOURS * 3600 + 600 });
   // Same response whether new or existing, so the endpoint does not reveal who is subscribed.
-  return json({ ok: true }, 200, cors(env));
+  return json({ ok: true, confirm: "sent" }, 200, cors(env, origin));
+}
+
+async function sendConfirmEmail(env, email, link) {
+  const from = env.RESEND_FROM || "Oak & Scroll <ledger@oakandscroll.com>";
+  const text = [
+    "Please confirm your subscription to The Ledger, the monthly email from Oak & Scroll.",
+    "", `Confirm: ${link}`, "",
+    "If you didn't ask for this, ignore this email and you won't hear from us.",
+    "", "Oak & Scroll, 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada · hello@oakandscroll.com",
+  ].join("\n");
+  const html = `<div style="font-family:Georgia,serif;color:#14130F;max-width:520px">
+<p style="font-size:18px">Please confirm your subscription to <em>The Ledger</em>, the monthly email from Oak &amp; Scroll.</p>
+<p><a href="${link}" style="display:inline-block;background:#14130F;color:#F6F2EA;padding:12px 20px;border-radius:999px;text-decoration:none;font-family:Arial,sans-serif">Confirm my subscription</a></p>
+<p style="font-family:Arial,sans-serif;font-size:13px;color:#5d574c">If you didn't ask for this, ignore this email and you won't hear from us.</p>
+<p style="font-family:Arial,sans-serif;font-size:12px;color:#8a8273">Oak &amp; Scroll · 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada · hello@oakandscroll.com</p></div>`;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from, to: [email], subject: "Confirm your Oak & Scroll subscription", html, text }),
+  });
+  if (!res.ok) console.error("resend send failed", res.status, await res.text());
+  return res.ok;
+}
+
+async function confirm(url, env) {
+  const site = env.SITE_ORIGIN || "https://oakandscroll.com";
+  const email = String(url.searchParams.get("m") || "").toLowerCase();
+  const e = parseInt(url.searchParams.get("e") || "0", 10);
+  const t = String(url.searchParams.get("t") || "");
+  const fail = Response.redirect(`${site}/subscribed.html?status=expired`, 302);
+  if (!EMAIL_RE.test(email) || !e || !t || e < Math.floor(Date.now() / 1000)) return fail;
+  const expect = b64url(await crypto.subtle.sign("HMAC", await hmacKey(env.CONFIRM_SIGNING_KEY),
+    new TextEncoder().encode(`confirm.${email}.${e}`)));
+  if (!timingSafeEqual(expect, t)) return fail;
+
+  const now = new Date().toISOString();
+  const pending = await env.SUBSCRIBERS.get(`pending:${email}`, "json").catch(() => null);
+  const existing = await env.SUBSCRIBERS.get(`email:${email}`, "json").catch(() => null);
+  const rec = existing || { email, consents: {}, notify: [] };
+  if (pending) {
+    rec.source = rec.source || pending.source; rec.country = rec.country || pending.country;
+    rec.requested_at = rec.requested_at || pending.requested_at;
+    for (const [k, v] of Object.entries(pending.consents || {})) if (!rec.consents[k]) rec.consents[k] = v;
+    for (const s of pending.notify || []) if (!rec.notify.includes(s)) rec.notify.push(s);
+  }
+  if (!rec.confirmed_at) {
+    const body = { email, unsubscribed: false };
+    if (env.RESEND_SEGMENT_ID) body.segments = [{ id: env.RESEND_SEGMENT_ID }];
+    const res = await fetch("https://api.resend.com/contacts", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok && res.status !== 409) {
+      console.error("resend contact failed", res.status, await res.text());
+      return Response.redirect(`${site}/subscribed.html?status=error`, 302);
+    }
+    rec.confirmed_at = now;
+  }
+  await env.SUBSCRIBERS.put(`email:${email}`, JSON.stringify(rec));
+  await env.SUBSCRIBERS.delete(`pending:${email}`);
+  return Response.redirect(`${site}/subscribed.html?status=ok`, 302);
 }
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-function cors(env) {
+function cors(env, origin) {
+  const site = env.SITE_ORIGIN || "https://oakandscroll.com";
+  const www = site.replace("://", "://www.");
   return {
-    "Access-Control-Allow-Origin": env.SITE_ORIGIN || "https://oakandscroll.com",
+    "Access-Control-Allow-Origin": origin === www ? www : site,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     Vary: "Origin",
   };
 }
 function preflight(request, env) {
-  return new Response(null, { status: 204, headers: { ...cors(env), "Access-Control-Max-Age": "86400" } });
+  return new Response(null, { status: 204, headers: { ...cors(env, request.headers.get("Origin")), "Access-Control-Max-Age": "86400" } });
 }
 function methodNotAllowed(allow) {
   return json({ error: "method_not_allowed" }, 405, { Allow: allow });

@@ -5,19 +5,23 @@ name = "oakandscroll-api"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
+# Served on its own subdomain so the GitHub Pages records can stay DNS-only.
 routes = [
-  { pattern = "oakandscroll.com/api/*", zone_name = "oakandscroll.com" },
-  { pattern = "www.oakandscroll.com/api/*", zone_name = "oakandscroll.com" }
+  { pattern = "api.oakandscroll.com", custom_domain = true }
 ]
 
 [vars]
 # Base URL of the KnowDrive REST API (no trailing slash).
 # TODO(knowdrive): set to the production KnowDrive endpoint.
-KNOWDRIVE_BASE = "https://REPLACE-ME.knowdrive.ai"
+KNOWDRIVE_BASE = "https://knowdrive.ai"
 # Folder that holds one <slug>.xlsx per template.
 KNOWDRIVE_PREFIX = "oakandscroll/templates"
 # Origin allowed to POST to /api/subscribe.
 SITE_ORIGIN = "https://oakandscroll.com"
+API_ORIGIN = "https://api.oakandscroll.com"
+RESEND_FROM = "Oak & Scroll <ledger@oakandscroll.com>"
+# Resend segment for The Ledger (set after creating it in Resend > Audience).
+RESEND_SEGMENT_ID = ""
 
 # Optional: comma-separated slugs that download without a signed link (price 0 templates only).
 FREE_SLUGS = ""
@@ -25,6 +29,8 @@ FREE_SLUGS = ""
 # Secrets, never committed:
 #   npx wrangler secret put KNOWDRIVE_TOKEN
 #   npx wrangler secret put DOWNLOAD_SIGNING_KEY   # e.g. output of: openssl rand -base64 48
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put CONFIRM_SIGNING_KEY    # openssl rand -base64 48
 #   npx wrangler secret put ADMIN_TOKEN            # long random string; used by /api/admin/sign
 
 # KV namespace for newsletter sign-ups.
