@@ -155,7 +155,7 @@
         if (s === "price-asc") return (a.price_usd || 0) - (b.price_usd || 0) || a.rank - b.rank;
         if (s === "price-desc") return (b.price_usd || 0) - (a.price_usd || 0) || a.rank - b.rank;
         if (s === "name") return a.name.localeCompare(b.name);
-        return a.rank - b.rank;
+        return OS.byRank(a, b);
       });
       countEl.textContent = OS.fmt(list.length);
       var cs2 = form.querySelector("[data-count-sheet]");

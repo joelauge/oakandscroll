@@ -1,6 +1,207 @@
 [
  {
   "rank": 1,
+  "hero": true,
+  "slug": "debt-payoff-tracker",
+  "name": "Debt Payoff Tracker — Plan + Payment Log",
+  "collection": "debt-freedom",
+  "archetype": "debt",
+  "params": {
+   "builder": "debt_tracker_v2",
+   "edition": "us",
+   "method": "snowball_avalanche_custom"
+  },
+  "summary": "Plans payoff for up to 30 debts (Snowball, Avalanche or your own order) and logs every real payment, so each debt shows its actual balance, plan vs actual each month and a debt-free date projected from what you really paid. Lump sums, 0% promo end dates, pause, statement checks and scenario comparison.",
+  "audience": "Anyone paying off several debts who wants to track real payments, not just a plan",
+  "region": "US",
+  "inputs": [
+   "Up to 30 debts: type, original and start balance, APR, minimum ($ or % of balance), due day",
+   "0% promo APR and end date; custom order; pause until; exclude from rollover",
+   "Strategy (Snowball / Avalanche / Custom), extra per month or per paycheck",
+   "Payment Log: date, debt, amount, type (regular, extra, lump sum, fee, interest adj., refund)",
+   "Paid? (Y) per debt per month; 'extra goes to' per month",
+   "Lump sums by date; statement balances; rate changes",
+   "Currency: USD"
+  ],
+  "outputs": [
+   "Debt-free date projected from actual payments vs planned date",
+   "Actual balance and % paid off per debt",
+   "Plan vs actual per month and per debt with running difference",
+   "Due status per debt from payment dates",
+   "Payment needed to clear a promo before it ends",
+   "Scenario comparison: months and interest",
+   "Monthly payment for a target debt-free date",
+   "Charts: plan vs real balance, paid vs owed"
+  ],
+  "key_formulas": [
+   "Owed =ROUND(PrevBalance*(1+MonthlyRate),2)",
+   "Pool =Budget+LumpSums-SUMIF(Excluded,0,BasePayments)",
+   "Extra =MAX(0,MIN(Room,Pool-SUMIF(Keys,\"<\"&Key,Rooms)))",
+   "ActualBalance =ROUND(Prev*(1+Rate),2)+Fees-SUMIF(LogKey,Debt*1000+Month,Payments)",
+   "TargetPayment =PMT(Rate,MonthsToTarget,-Balance)"
+  ],
+  "sheets": [
+   "Start Here",
+   "Dashboard",
+   "Debts",
+   "Payment Log",
+   "Payoff Plan",
+   "Plan vs Actual",
+   "Scenarios",
+   "Lump Sums",
+   "Statement Checks",
+   "Rate Changes",
+   "Lists"
+  ],
+  "etsy_title": "Debt Payoff Tracker Spreadsheet | Log Real Payments, Plan vs Actual | Debt Snowball & Avalanche, Google Sheets & Excel, 30 Debts",
+  "etsy_tags": [
+   "debt payoff tracker",
+   "debt snowball",
+   "debt avalanche",
+   "payment log",
+   "debt free",
+   "debt tracker",
+   "credit card payoff",
+   "payoff planner",
+   "debt payoff planner",
+   "google sheets",
+   "excel template",
+   "digital download",
+   "personal finance"
+  ],
+  "price_usd": 19
+ },
+ {
+  "rank": 2,
+  "hero": true,
+  "slug": "debt-payoff-tracker-canada",
+  "name": "Debt Payoff Tracker — Plan + Payment Log (Canada)",
+  "collection": "debt-freedom",
+  "archetype": "debt",
+  "params": {
+   "builder": "debt_tracker_v2",
+   "edition": "ca",
+   "method": "snowball_avalanche_custom"
+  },
+  "summary": "Canadian edition in CAD: plans payoff for up to 30 debts including lines of credit, HELOCs, CRA balances owing, student loans with an interest-free federal portion and a semi-annual mortgage, and logs every real payment for actual balances, plan vs actual and a real debt-free date. Rate-change log and extra by biweekly paycheque.",
+  "audience": "Canadian households paying off lines of credit, cards, loans and CRA balances",
+  "region": "CA",
+  "inputs": [
+   "Up to 30 debts: line of credit, HELOC, card, car loan, Canada and provincial student loans, CRA balance owing, family loan, mortgage (semi-annual)",
+   "Rate changes by date (prime, CRA prescribed rate)",
+   "Extra per month or per biweekly paycheque",
+   "Payment Log: date, debt, amount, type",
+   "Lump sums, statement balances, pause, exclude",
+   "Currency: CAD"
+  ],
+  "outputs": [
+   "Debt-free date projected from actual payments vs planned date",
+   "Actual balance and % paid off per debt",
+   "Plan vs actual per month and per debt with running difference",
+   "Due status per debt from payment dates",
+   "Payment needed to clear a promo before it ends",
+   "Scenario comparison: months and interest",
+   "Monthly payment for a target debt-free date",
+   "Charts: plan vs real balance, paid vs owed"
+  ],
+  "key_formulas": [
+   "Owed =ROUND(PrevBalance*(1+MonthlyRate),2)",
+   "Pool =Budget+LumpSums-SUMIF(Excluded,0,BasePayments)",
+   "Extra =MAX(0,MIN(Room,Pool-SUMIF(Keys,\"<\"&Key,Rooms)))",
+   "ActualBalance =ROUND(Prev*(1+Rate),2)+Fees-SUMIF(LogKey,Debt*1000+Month,Payments)",
+   "TargetPayment =PMT(Rate,MonthsToTarget,-Balance)",
+   "MortgageRate =(1+APR/2)^(1/6)-1"
+  ],
+  "sheets": [
+   "Start Here",
+   "Dashboard",
+   "Debts",
+   "Payment Log",
+   "Payoff Plan",
+   "Plan vs Actual",
+   "Scenarios",
+   "Lump Sums",
+   "Statement Checks",
+   "Rate Changes",
+   "Lists"
+  ],
+  "etsy_title": "Canadian Debt Payoff Tracker Spreadsheet | Line of Credit, HELOC, CRA | Log Real Payments, Snowball & Avalanche, CAD, Google Sheets & Excel",
+  "etsy_tags": [
+   "debt payoff canada",
+   "line of credit",
+   "heloc tracker",
+   "debt snowball",
+   "debt avalanche",
+   "payment log",
+   "debt free",
+   "canada budget",
+   "cra balance owing",
+   "google sheets",
+   "excel template",
+   "digital download",
+   "personal finance"
+  ],
+  "price_usd": 19
+ },
+ {
+  "rank": 3,
+  "hero": true,
+  "slug": "debt-free-kit",
+  "name": "Debt-Free Kit",
+  "collection": "bundles",
+  "archetype": "planner",
+  "params": {
+   "horizon": "annual",
+   "bundle_of": [
+    "debt-payoff-tracker",
+    "credit-card-payoff-calculator",
+    "sinking-funds-tracker",
+    "biweekly-paycheck-budget"
+   ]
+  },
+  "summary": "4 templates in one download (Debt Payoff Tracker — Plan + Payment Log, Credit Card Payoff Calculator, Sinking Funds Tracker and Biweekly Paycheck Budget), plus a planner workbook with a contents page, a 12-month cash-flow plan, yearly goals and a money calendar.",
+  "audience": "Households working through debt on a biweekly paycheck",
+  "region": "ALL",
+  "inputs": [
+   "Includes 4 linked templates: debt-payoff-tracker, credit-card-payoff-calculator, sinking-funds-tracker, biweekly-paycheck-budget",
+   "Currency: any currency (symbol selectable)"
+  ],
+  "outputs": [
+   "Debt payoff plan with payment log",
+   "Single-card payoff at minimum vs chosen payment",
+   "Sinking funds for irregular costs",
+   "Bills assigned to each paycheck"
+  ],
+  "key_formulas": [
+   "See each included template"
+  ],
+  "sheets": [
+   "Start Here",
+   "Contents",
+   "Cash Flow Plan",
+   "Goals",
+   "Money Calendar"
+  ],
+  "etsy_title": "Debt-Free Kit Spreadsheet Bundle | Debt Payoff Tracker, Credit Card Payoff, Sinking Funds, Biweekly Paycheck Budget | Google Sheets & Excel",
+  "etsy_tags": [
+   "debt free kit",
+   "debt payoff",
+   "budget bundle",
+   "debt snowball",
+   "sinking funds",
+   "paycheck budget",
+   "credit card payoff",
+   "finance bundle",
+   "google sheets",
+   "excel template",
+   "digital download",
+   "personal finance",
+   "spreadsheet"
+  ],
+  "price_usd": 34
+ },
+ {
+  "rank": 1,
   "slug": "biweekly-paycheck-budget",
   "name": "Biweekly Paycheck Budget",
   "collection": "foundations",

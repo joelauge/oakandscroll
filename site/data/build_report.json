@@ -1,6 +1,6 @@
 {
- "indexable_products": 213,
- "noindex_products": 787,
+ "indexable_products": 214,
+ "noindex_products": 789,
  "families": 36,
  "family_words": {
   "paycheck-budgets": 478,
@@ -42,20 +42,20 @@
  },
  "hub_guide_words": {
   "foundations": 388,
-  "debt-freedom": 418,
+  "debt-freedom": 437,
   "savings-goals": 417,
   "wealth-investing": 368,
   "life-events": 379,
   "side-income": 367,
   "households": 342,
   "retirement": 366,
-  "bundles": 317,
+  "bundles": 336,
   "pay-and-tax": 359,
-  "canada": 312,
-  "united-states": 345
+  "canada": 320,
+  "united-states": 344
  },
  "etsy_listings": 0,
- "sitemap_urls": 273,
+ "sitemap_urls": 275,
  "partial_translations": [
   "budget-famille-quebec",
   "budget-mariage-quebec",

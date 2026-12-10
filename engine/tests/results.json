@@ -1,10 +1,10 @@
 {
- "run_at": "2026-12-10T04:04:42+00:00",
+ "run_at": "2026-12-10T06:21:49+00:00",
  "engine": "LibreOffice headless recalculation",
  "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
- "templates": 93,
- "cases": 100,
- "checks": 450,
+ "templates": 95,
+ "cases": 112,
+ "checks": 530,
  "failed": 0,
  "results": [
   {
@@ -4401,6 +4401,742 @@
      "ref": "Summary!D10",
      "expected": 80.0,
      "actual": 80,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c101",
+   "slug": "debt-payoff-tracker",
+   "scenario": "Snowball, 200 extra. Start balances A 3,000 / B 2,000 / C 1,200, so the plan starts on C. A 2,500 lump sum on A in January makes A the smallest current balance: it must be first now.",
+   "checks": [
+    {
+     "label": "Plan month 1 focus (smallest start balance: Loan C)",
+     "ref": "Payoff Plan!G20",
+     "expected": "Loan C",
+     "actual": "Loan C",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Card A balance now (after the 2,500 lump sum)",
+     "ref": "Debts!P14",
+     "expected": 438.76,
+     "actual": 438.76,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Snowball order now: Card A first (smallest CURRENT balance)",
+     "ref": "Debts!W14",
+     "expected": 1,
+     "actual": 1,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Order now: Loan C second",
+     "ref": "Debts!W16",
+     "expected": 2,
+     "actual": 2,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Order now: Card B last",
+     "ref": "Debts!W15",
+     "expected": 3,
+     "actual": 3,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Card A paid off by (projected)",
+     "ref": "Debts!U14",
+     "expected": "2027-04-01 00:00:00",
+     "actual": "2027-04-01 00:00:00",
+     "kind": "date",
+     "pass": true
+    },
+    {
+     "label": "Debt-free month count from plan start (real track)",
+     "ref": "Scenarios!G14",
+     "expected": 13,
+     "actual": 13,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Interest still to come (real track)",
+     "ref": "Dashboard!G10",
+     "expected": 302.61,
+     "actual": 302.61,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c102",
+   "slug": "debt-payoff-tracker",
+   "scenario": "Avalanche, 300 extra: a 23.99% card at 0% until Jun 30, a 15% card, a 9% car loan. Avalanche ranks by this month's rate, so the 15% card is first until the promo ends.",
+   "checks": [
+    {
+     "label": "Month 1 focus (highest rate this month: promo card is at 0%)",
+     "ref": "Payoff Plan!G20",
+     "expected": "Card 15%",
+     "actual": "Card 15%",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Month 7 focus (promo has ended: 23.99% now highest)",
+     "ref": "Payoff Plan!G26",
+     "expected": "Promo card",
+     "actual": "Promo card",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Month 1 payment, Card 15%",
+     "ref": "Payoff Plan!J20",
+     "expected": 350.0,
+     "actual": 350,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Month 7 payment, Promo card",
+     "ref": "Payoff Plan!H26",
+     "expected": 360.0,
+     "actual": 360,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Plan: months to debt-free",
+     "ref": "Scenarios!G10",
+     "expected": 22,
+     "actual": 22,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Plan: total interest",
+     "ref": "Scenarios!H10",
+     "expected": 1074.81,
+     "actual": 1074.81,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c103",
+   "slug": "debt-payoff-tracker",
+   "scenario": "Two debts. January marked Y for both. February: Visa 250 logged plus a 35 fee; Loan marked Y. Loan's March payment made Feb 25 (due the 5th). Today Mar 3.",
+   "checks": [
+    {
+     "label": "Visa balance now",
+     "ref": "Debts!P14",
+     "expected": 3881.41,
+     "actual": 3881.41,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Loan balance now",
+     "ref": "Debts!P15",
+     "expected": 2509.12,
+     "actual": 2509.12,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Visa paid so far (Y in Jan + 250 logged)",
+     "ref": "Debts!Q14",
+     "expected": 350.0,
+     "actual": 350,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Loan status: Feb 25 payment counts for Mar 5 (paid early, not overdue)",
+     "ref": "Debts!T15",
+     "expected": "Paid for Mar 5",
+     "actual": "Paid for Mar 5",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Visa status",
+     "ref": "Debts!T14",
+     "expected": "Due Mar 15",
+     "actual": "Due Mar 15",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Feb planned total",
+     "ref": "Plan vs Actual!D21",
+     "expected": 320.0,
+     "actual": 320,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Feb paid total (by due date)",
+     "ref": "Plan vs Actual!E21",
+     "expected": 470.0,
+     "actual": 470,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Running difference after Feb",
+     "ref": "Plan vs Actual!G21",
+     "expected": 150.0,
+     "actual": 150,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Month view (Feb) Visa: planned",
+     "ref": "Plan vs Actual!M20",
+     "expected": 100.0,
+     "actual": 100,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Month view (Feb) Visa: paid",
+     "ref": "Plan vs Actual!N20",
+     "expected": 250,
+     "actual": 250,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Month view (Feb) Loan: paid (Y + early March payment belongs to March)",
+     "ref": "Plan vs Actual!N21",
+     "expected": 220.0,
+     "actual": 220,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c104",
+   "slug": "debt-payoff-tracker",
+   "scenario": "Three debts, 150 extra. Lump sums: 2,000 to Small in Feb (more than it owes), 1,000 to the plan order in Apr, 500 to Big in Jun.",
+   "checks": [
+    {
+     "label": "Feb: Small gets its lump (capped at what it owes)",
+     "ref": "Payoff Plan!H21",
+     "expected": 738.45,
+     "actual": 738.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Feb: the overflow goes to the next focus (Middle)",
+     "ref": "Payoff Plan!J21",
+     "expected": 1561.5499999999997,
+     "actual": 1561.55,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Apr: plan-order lump goes to the focus debt",
+     "ref": "Payoff Plan!J23",
+     "expected": 1300.0000000000002,
+     "actual": 1300,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Jun: lump to Big on top of its minimum",
+     "ref": "Payoff Plan!L25",
+     "expected": 760.0,
+     "actual": 760,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Jun planned total",
+     "ref": "Payoff Plan!F25",
+     "expected": 1060.0,
+     "actual": 1060,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Plan: months to debt-free",
+     "ref": "Scenarios!G10",
+     "expected": 21,
+     "actual": 21,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Plan: total interest",
+     "ref": "Scenarios!H10",
+     "expected": 907.2199999999984,
+     "actual": 907.220000000001,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Without lump sums (Scenario 2, N)",
+     "ref": "Scenarios!G11",
+     "expected": 29,
+     "actual": 29,
+     "kind": "number",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c105",
+   "slug": "debt-payoff-tracker",
+   "scenario": "One store card, 2,400 at 0% until Mar 31 then 29.99%, paying 150 a month.",
+   "checks": [
+    {
+     "label": "Interest in March (promo, 0%)",
+     "ref": "Payoff Plan!BR22",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Interest in April (29.99% from the month after the end date)",
+     "ref": "Payoff Plan!BR23",
+     "expected": 48.73,
+     "actual": 48.73,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "To clear before promo ends (2 months left)",
+     "ref": "Debts!V14",
+     "expected": 1200.0,
+     "actual": 1200,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paid off by",
+     "ref": "Debts!U14",
+     "expected": "2028-07-01 00:00:00",
+     "actual": "2028-07-01 00:00:00",
+     "kind": "date",
+     "pass": true
+    },
+    {
+     "label": "Plan: total interest",
+     "ref": "Scenarios!H10",
+     "expected": 437.5400000000001,
+     "actual": 437.54,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c106",
+   "slug": "debt-payoff-tracker",
+   "scenario": "Card 2,500 (focus), student loan paused until Apr 1, a 380 DMP excluded from rollover; 100 extra.",
+   "checks": [
+    {
+     "label": "Jan: paused student loan pays 0",
+     "ref": "Payoff Plan!J20",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Jan: its 120 goes to the focus (Card = 75 + 100 + 120)",
+     "ref": "Payoff Plan!H20",
+     "expected": 295.0,
+     "actual": 295,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Apr: student loan resumes",
+     "ref": "Payoff Plan!J23",
+     "expected": 120.0,
+     "actual": 120,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Apr: DMP final payment (excluded, minimum only)",
+     "ref": "Payoff Plan!L23",
+     "expected": 80.0,
+     "actual": 80,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "May: DMP paid off, its 100 does not roll (total = 75+120+100 only)",
+     "ref": "Payoff Plan!F24",
+     "expected": 295.0,
+     "actual": 295,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Card paid off by",
+     "ref": "Debts!U14",
+     "expected": "2028-02-01 00:00:00",
+     "actual": "2028-02-01 00:00:00",
+     "kind": "date",
+     "pass": true
+    },
+    {
+     "label": "Plan: months to debt-free",
+     "ref": "Scenarios!G10",
+     "expected": 40,
+     "actual": 40,
+     "kind": "number",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c107",
+   "slug": "debt-payoff-tracker",
+   "scenario": "Debt-free by Dec 2029 from Jan 2027 (36 payments): Visa 5,000 at 21.99%, family loan 2,000 at 0%, car 12,000 at 6.9%.",
+   "checks": [
+    {
+     "label": "Months to target (this month through Dec 2029)",
+     "ref": "Scenarios!D17",
+     "expected": 36,
+     "actual": 36,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Monthly payment needed (sum of PMT per debt)",
+     "ref": "Scenarios!C18",
+     "expected": 616.458706004543,
+     "actual": 616.458706004538,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Your plan now (minimums + extra)",
+     "ref": "Scenarios!F18",
+     "expected": 750,
+     "actual": 750,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Extra needed",
+     "ref": "Scenarios!H18",
+     "expected": 0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c108",
+   "slug": "debt-payoff-tracker",
+   "scenario": "One card: Y in Jan and Feb, 120 on Mar 5, statement 2,850.00 on Mar 20, 200 extra on Mar 25.",
+   "checks": [
+    {
+     "label": "Sheet expected on the statement date",
+     "ref": "Statement Checks!E8",
+     "expected": 2786.41,
+     "actual": 2786.41,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Difference (interest/fees the sheet did not have)",
+     "ref": "Statement Checks!F8",
+     "expected": 63.590000000000146,
+     "actual": 63.5900000000001,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Balance now = statement - payment made after it",
+     "ref": "Debts!P14",
+     "expected": 2650.0,
+     "actual": 2650,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paid off by (projected from the corrected balance)",
+     "ref": "Debts!U14",
+     "expected": "2029-07-01 00:00:00",
+     "actual": "2029-07-01 00:00:00",
+     "kind": "date",
+     "pass": true
+    },
+    {
+     "label": "Interest still to come",
+     "ref": "Dashboard!G10",
+     "expected": 729.2299999999999,
+     "actual": 729.23,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c109",
+   "slug": "debt-payoff-tracker",
+   "scenario": "Four debts, Snowball with 150 extra (Visa minimum 3% of balance, at least 35) against +100 a month, Avalanche, and minimums only.",
+   "checks": [
+    {
+     "label": "Your plan: months",
+     "ref": "Scenarios!G10",
+     "expected": 33,
+     "actual": 33,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Your plan: interest",
+     "ref": "Scenarios!H10",
+     "expected": 3593.329999999999,
+     "actual": 3593.33,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "+100 a month: months",
+     "ref": "Scenarios!G11",
+     "expected": 29,
+     "actual": 29,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "+100 a month: interest",
+     "ref": "Scenarios!H11",
+     "expected": 2983.2699999999995,
+     "actual": 2983.27,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Avalanche: months",
+     "ref": "Scenarios!G12",
+     "expected": 33,
+     "actual": 33,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Avalanche: interest",
+     "ref": "Scenarios!H12",
+     "expected": 3593.329999999999,
+     "actual": 3593.33,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Minimums only: months",
+     "ref": "Scenarios!G13",
+     "expected": 166,
+     "actual": 166,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Minimums only: interest",
+     "ref": "Scenarios!H13",
+     "expected": 9237.98,
+     "actual": 9237.97999999999,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Interest saved vs minimums (your plan)",
+     "ref": "Scenarios!I10",
+     "expected": 5644.650000000001,
+     "actual": 5644.64999999999,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c110",
+   "slug": "debt-payoff-tracker",
+   "scenario": "Snowball with 200 extra; in February, 500 extra goes to C (override). Jan and Feb marked Y for every debt.",
+   "checks": [
+    {
+     "label": "Feb: 'extra goes to' C, with a one-month extra of 500",
+     "ref": "Payoff Plan!L21",
+     "expected": 650.0,
+     "actual": 650,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Feb: A only gets its minimum",
+     "ref": "Payoff Plan!H21",
+     "expected": 45.0,
+     "actual": 45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Feb focus shown",
+     "ref": "Payoff Plan!G21",
+     "expected": "C",
+     "actual": "C",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "C balance now (Y = paid as planned, both months)",
+     "ref": "Debts!P16",
+     "expected": 4299.0,
+     "actual": 4299,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paid so far, all debts",
+     "ref": "Debts!Q44",
+     "expected": 1230.0,
+     "actual": 1230,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "A status (Feb 10 due date covered by the Y)",
+     "ref": "Debts!T14",
+     "expected": "Due Mar 10",
+     "actual": "Due Mar 10",
+     "kind": "text",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c111",
+   "slug": "debt-payoff-tracker-canada",
+   "scenario": "Canada: 300,000 mortgage at 5% compounded semi-annually over 25 years (excluded from rollover) and a 10,000 line of credit at 9% that drops to 8.5% on Apr 11.",
+   "checks": [
+    {
+     "label": "Mortgage payment (semi-annual compounding, 25 yrs)",
+     "ref": "Payoff Plan!H20",
+     "expected": 1744.81,
+     "actual": 1744.81,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Planned balance after month 1 (mortgage at (1.025)^(1/6)-1 a month + LOC)",
+     "ref": "Payoff Plan!BQ20",
+     "expected": 309367.36,
+     "actual": 309367.36,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Mortgage planned balance after 12 months",
+     "ref": "Plan vs Actual!P20",
+     "expected": 293768.29,
+     "actual": 293768.29,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "LOC interest in March (9%)",
+     "ref": "Payoff Plan!BR22",
+     "expected": 73.12,
+     "actual": 73.1200000000008,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "LOC interest in April (8.5% from the change)",
+     "ref": "Payoff Plan!BR23",
+     "expected": 68.16,
+     "actual": 68.1599999999999,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c112",
+   "slug": "debt-payoff-tracker-canada",
+   "scenario": "Canada: 100 extra per biweekly paycheque from Jan 8, 2027; CRA balance 3,000 at 8% and a 0% federal student loan.",
+   "checks": [
+    {
+     "label": "January: 2 paycheques (Jan 8, 22)",
+     "ref": "Payoff Plan!F20",
+     "expected": 460,
+     "actual": 460,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "April: 3 paycheques (Apr 2, 16, 30)",
+     "ref": "Payoff Plan!F23",
+     "expected": 560,
+     "actual": 560,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "March: extra overridden to 0",
+     "ref": "Payoff Plan!F22",
+     "expected": 260,
+     "actual": 260,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Federal student loan: no interest",
+     "ref": "Debts!X15",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Plan: months to debt-free",
+     "ref": "Scenarios!G10",
+     "expected": 26,
+     "actual": 26,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Plan: total interest (CRA only)",
+     "ref": "Scenarios!H10",
+     "expected": 104.6800000000001,
+     "actual": 104.68,
      "kind": "money",
      "pass": true
     }

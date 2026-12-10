@@ -134,6 +134,8 @@ def assign(items):
     """Returns ({family_slug: {"rule": rule, "members": [items]}}, {item_slug: family_slug})."""
     fams, of = {}, {}
     for it in items:
+        if it.get("hero"):  # hero products are their own pages, never a family member
+            continue
         for rule in RULES:
             if rule["match"](it):
                 fams.setdefault(rule["slug"], {"rule": rule, "members": []})["members"].append(it)

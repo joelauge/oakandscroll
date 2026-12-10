@@ -1,8 +1,8 @@
 {
   "generator": "oakandscroll-engine 1.0",
   "catalog": "catalog/top100.json",
-  "built_at": "2026-12-10T04:05:26+00:00",
-  "count": 100,
+  "built_at": "2026-12-10T05:52:40+00:00",
+  "count": 103,
   "templates": [
     {
       "slug": "biweekly-paycheck-budget",
@@ -32,6 +32,94 @@
       "charts": 4,
       "sha": "d233ce371118f0fa391842f2f461c68def6f7efb105f14286f848b669ecba129",
       "rank": 1
+    },
+    {
+      "slug": "debt-payoff-tracker",
+      "filename": "debt-payoff-tracker.xlsx",
+      "name": "Debt Payoff Tracker \u2014 Plan + Payment Log",
+      "archetype": "debt",
+      "region": "US",
+      "bytes": 5339940,
+      "sheets": [
+        "Start Here",
+        "Dashboard",
+        "Debts",
+        "Payment Log",
+        "Payoff Plan",
+        "Plan vs Actual",
+        "Scenarios",
+        "Lump Sums",
+        "Statement Checks",
+        "Rate Changes",
+        "cMon",
+        "cPlan",
+        "cProj",
+        "cS2",
+        "cS3",
+        "cMin",
+        "cAct",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Dashboard",
+        "Debts",
+        "Payment Log",
+        "Payoff Plan",
+        "Plan vs Actual",
+        "Scenarios",
+        "Lump Sums",
+        "Statement Checks",
+        "Rate Changes",
+        "Lists"
+      ],
+      "charts": 4,
+      "sha": "2d1e1281c8310c98f196143971ee925d5e4b1aae3c6fcaeef543f0ce14e0dfd8",
+      "rank": 1
+    },
+    {
+      "slug": "debt-payoff-tracker-canada",
+      "filename": "debt-payoff-tracker-canada.xlsx",
+      "name": "Debt Payoff Tracker \u2014 Plan + Payment Log (Canada)",
+      "archetype": "debt",
+      "region": "CA",
+      "bytes": 5340376,
+      "sheets": [
+        "Start Here",
+        "Dashboard",
+        "Debts",
+        "Payment Log",
+        "Payoff Plan",
+        "Plan vs Actual",
+        "Scenarios",
+        "Lump Sums",
+        "Statement Checks",
+        "Rate Changes",
+        "cMon",
+        "cPlan",
+        "cProj",
+        "cS2",
+        "cS3",
+        "cMin",
+        "cAct",
+        "Lists"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Dashboard",
+        "Debts",
+        "Payment Log",
+        "Payoff Plan",
+        "Plan vs Actual",
+        "Scenarios",
+        "Lump Sums",
+        "Statement Checks",
+        "Rate Changes",
+        "Lists"
+      ],
+      "charts": 4,
+      "sha": "d39f0729b94ceeabc859f6bf97e0b00ea534c54995b745f944a131462071e3b9",
+      "rank": 2
     },
     {
       "slug": "monthly-budget-spreadsheet",
@@ -81,6 +169,31 @@
       ],
       "charts": 2,
       "sha": "dfa2a206a7055d2b1769ec5db148d408cba3827ca974be8720fbf9e5aedb9c95",
+      "rank": 3
+    },
+    {
+      "slug": "debt-free-kit",
+      "filename": "debt-free-kit.xlsx",
+      "name": "Debt-Free Kit",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 21565,
+      "sheets": [
+        "Start Here",
+        "Contents",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Contents",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "charts": 2,
+      "sha": "0c88de4e1c6b200c70a715cca739d7b3397cb56347be6ef2a3580e79a29cb617",
       "rank": 3
     },
     {

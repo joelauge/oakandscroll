@@ -441,7 +441,8 @@ def all_cases():
         budget_case("couples-budget", "classic", "monthly"),
     ]
     from builder_cases import all_builder_cases, wave2_cases, r3_cases
-    cases += all_builder_cases() + wave2_cases() + r3_cases()
+    from hero_cases import hero_cases
+    cases += all_builder_cases() + wave2_cases() + r3_cases() + hero_cases()
     for i, c in enumerate(cases):
         c["id"] = f"c{i + 1:02d}"
     return cases

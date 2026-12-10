@@ -20,6 +20,8 @@
   };
   OS.fmt = function (n) { return Number(n).toLocaleString("en-US"); };
   OS.url = function (slug) { return "/templates/" + encodeURIComponent(slug) + "/"; };
+  // Hero products are pinned first; catalog ranks 1-3 are shared with the regular top ranks.
+  OS.byRank = function (a, b) { return (b.hero ? 1 : 0) - (a.hero ? 1 : 0) || (a.rank || 0) - (b.rank || 0); };
 
   /* ---------- human labels for catalog codes (never show raw enums) ---------- */
   OS.LABELS = {
@@ -57,7 +59,7 @@
         it.collection = OS.slugify(it.collection);
         it.sheets = Array.isArray(it.sheets) ? it.sheets : [];
       });
-      return items.sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); });
+      return items.sort(OS.byRank);
     });
   };
   OS.collections = function () {
@@ -83,9 +85,10 @@
   OS.card = function (it, bySlug) {
     var col = bySlug && bySlug[it.collection] ? bySlug[it.collection].name : OS.label("collection", it.collection);
     var region = it.region === "CA" || it.region === "US" ? '<span class="chip">' + OS.esc(OS.label("region", it.region)) + "</span>" : "";
-    return '<a class="card reveal" href="' + OS.url(it.slug) + '">' +
-      '<div class="thumb"><img src="/previews/cards/' + encodeURIComponent(it.slug) + '.webp" alt="" width="720" height="540" loading="lazy" decoding="async">' + region + "</div>" +
-      '<div class="meta"><span>' + OS.esc(col) + "</span><span>" + OS.esc(it.sheets.length) + " sheets</span></div>" +
+    var chip = it.hero ? '<span class="chip chip-new">New</span>' : region;
+    return '<a class="card reveal' + (it.hero ? " card-hero" : "") + '" href="' + OS.esc(it.url || OS.url(it.slug)) + '">' +
+      '<div class="thumb"><img src="/previews/cards/' + encodeURIComponent(it.slug) + '.webp" alt="" width="720" height="540" loading="lazy" decoding="async">' + chip + "</div>" +
+      '<div class="meta"><span>' + OS.esc(col) + "</span><span>" + OS.esc(it.nsheets || it.sheets.length) + " sheets</span></div>" +
       '<h3>' + OS.esc(OS.nbh(it.name)) + ' <span class="arrow" aria-hidden="true">&rarr;</span></h3>' +
       "<p>" + OS.esc(it.card || "") + "</p>" +
       '<div class="meta"><span class="price">' + OS.money(it.price_usd) + '</span><span class="out">' + OS.esc(it.out || "") + "</span></div></a>";
@@ -139,7 +142,7 @@
       if (!NEWSLETTER_OPEN) {
         f.setAttribute("action", "#");
         f.querySelectorAll("input, button").forEach(function (el) { el.disabled = true; });
-        if (note) note.textContent = "Email sign-up opens shortly. Meanwhile, every template is listed on our Etsy shop.";
+        if (note) note.textContent = f.getAttribute("data-closed-note") || "Email sign-up opens shortly. Meanwhile, every template is listed on our Etsy shop.";
         f.addEventListener("submit", function (e) { e.preventDefault(); });
         return;
       }

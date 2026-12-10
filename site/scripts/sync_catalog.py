@@ -48,6 +48,7 @@ import partials  # noqa: E402
 import describe as D  # noqa: E402
 import families as FAM  # noqa: E402
 import copy_text as COPY  # noqa: E402
+import hero_page as HERO  # noqa: E402
 
 ALIASES = {
     "slug": ["slug", "id", "handle"], "name": ["name", "title", "product_name"],
@@ -122,6 +123,11 @@ E = lambda s: html.escape(str(s), quote=True)
 EN = lambda s: html.escape(nbh(s), quote=True)
 
 
+def href(it):
+    """Where a card links: the hero tracker's landing page, else the template page."""
+    return it.get("url") or f'/templates/{it["slug"]}/'
+
+
 def money(n):
     if n is None:
         return ""
@@ -152,7 +158,15 @@ def slim(rec, i):
            "price_usd": price}
     if isinstance(params.get("bundle_of"), list):
         out["components"] = [slugify(s) for s in params["bundle_of"]]
+    if rec.get("hero"):
+        out["hero"] = True
+        out["catalog_summary"] = str(rec.get("summary") or "").strip()
     return out
+
+
+def order_key(it):
+    """Hero products first (their catalog ranks 1-3 repeat the regular top ranks), then rank."""
+    return (not it.get("hero"), it["rank"])
 
 
 def workbook_sheets(slug):
@@ -162,6 +176,13 @@ def workbook_sheets(slug):
     with zipfile.ZipFile(path) as z:
         xml = z.read("xl/workbook.xml").decode("utf-8")
     return [html.unescape(n) for n in re.findall(r'<sheet [^>]*name="([^"]+)"', xml)]
+
+
+def hidden_sheets(slug):
+    """Sheets the file opens with hidden (the hero tracker's calculation sheets)."""
+    with zipfile.ZipFile(os.path.join(TDIR, f"{slug}.xlsx")) as z:
+        xml = z.read("xl/workbook.xml").decode("utf-8")
+    return {html.unescape(n) for n, st in re.findall(r'<sheet [^>]*name="([^"]+)"[^>]*state="(hidden|veryHidden)"', xml)}
 
 
 def load_facts(items):
@@ -279,8 +300,8 @@ FONT_PRELOAD = ('<link rel="preload" href="/assets/fonts/instrument-serif-400.wo
                 '<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>')
 
 
-def head(title, desc, path, og_type="website", image=None, ld=None, extra="", robots=None, scripts=("site",)):
-    url = ORIGIN + path
+def head(title, desc, path, og_type="website", image=None, ld=None, extra="", robots=None, scripts=("site",), canonical=None):
+    url = ORIGIN + (canonical or path)
     img = image or ORIGIN + "/assets/img/og.png"
     parts = ['<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">',
              '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -323,9 +344,11 @@ def static_card(it, colname, imgs, lazy=True):
     region = f'<span class="chip">{E(REGION_LABEL[it["region"]])}</span>' if it["region"] in ("CA", "US") else ""
     img = (f'<img src="/previews/cards/{E(it["slug"])}.webp" alt="" width="720" height="540"'
            f'{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""} decoding="async">') if it["slug"] in imgs["cards"] else ""
-    return (f'<a class="card" href="/templates/{E(it["slug"])}/">'
+    if it.get("hero"):
+        region = '<span class="chip chip-new">New</span>'
+    return (f'<a class="card{" card-hero" if it.get("hero") else ""}" href="{E(href(it))}">'
             f'<div class="thumb">{img}{region}</div>'
-            f'<div class="meta"><span>{E(colname)}</span><span>{len(it["sheets"])} sheets</span></div>'
+            f'<div class="meta"><span>{E(colname)}</span><span>{it.get("nsheets") or len(it["sheets"])} sheets</span></div>'
             f'<h3>{EN(it["name"])} <span class="arrow" aria-hidden="true">&rarr;</span></h3>'
             f'<p>{E(it["card"])}</p>'
             f'<div class="meta"><span class="price">{money(it["price_usd"])}</span><span class="out">{E(it["out"])}</span></div></a>')
@@ -380,7 +403,7 @@ def capture_band(fid, slug, title, text):
 # ---------------------------------------------------------------- tests
 def fmt_val(v, kind):
     if isinstance(v, str):
-        return v
+        return v.split(" ")[0] if kind == "date" and re.match(r"\d{4}-\d\d-\d\d 00:00:00$", v) else v
     if v is None:
         return "—"
     if kind == "money":
@@ -392,9 +415,19 @@ def fmt_val(v, kind):
     return f"{int(v):,}"
 
 
+# Display wording for test labels written in engine/tests (the owner's copy rules ban "X, not Y" diads).
+LABEL_REWRITES = [(r"\(paid early, not overdue\)", "(paid early, so no overdue flag)")]
+
+
+def label_text(t):
+    for rx, rep in LABEL_REWRITES:
+        t = re.sub(rx, rep, t)
+    return t
+
+
 def test_table(case, caption=None, limit=None):
     rows = case["checks"][:limit] if limit else case["checks"]
-    body = "".join(f'<tr><td>{E(k["label"])}</td><td>{E(fmt_val(k["expected"], k["kind"]))}</td>'
+    body = "".join(f'<tr><td>{E(label_text(k["label"]))}</td><td>{E(fmt_val(k["expected"], k["kind"]))}</td>'
                    f'<td>{E(fmt_val(k["actual"], k["kind"]))}</td>'
                    f'<td class="{"ok" if k["pass"] else "bad"}">{"✓ match" if k["pass"] else "✗ differs"}</td></tr>' for k in rows)
     cap = f"<caption>{E(caption)}</caption>" if caption else ""
@@ -409,8 +442,15 @@ def clip(text, n=158):
     return text if len(text) <= n else text[:n - 3].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
-def product_faq(etsy):
+def product_faq(etsy, hero=None):
     """The visible product FAQ; the same pairs feed the page's FAQPage JSON-LD."""
+    if hero is not None:  # hero products: direct checkout on this site (OS_CHECKOUT in assets/js/checkout.js)
+        buy_q = ("How do I buy it?",
+                 ("Select Buy. You pay once by card at a secure checkout and download the file."
+                  if hero["enabled"] else
+                  "Checkout opens on this page this week. Until then, the button takes your email for one message when it opens.")
+                 + (" It is also listed in our Etsy shop." if etsy else ""))
+        return [product_faq(etsy)[0], product_faq(etsy)[1], buy_q, product_faq(etsy)[3]]
     return [
         ("Which versions of Excel does it work in?",
          "Excel 2016 or later, including Microsoft 365 on Windows and Mac. Every formula uses functions from a list that exists in "
@@ -437,7 +477,7 @@ def gallery_html(it, imgs):
     if not hero and not shots:
         return '<p class="fine">Preview coming soon.</p>', False
     if shots:
-        labels = it["sheets"]
+        labels = [s_ for s_ in it["sheets"] if s_ not in it.get("hidden", ())]  # renders exist for visible sheets only
         # open on the hero sheet (Dashboard, Calculator, Summary...), else the first working sheet
         order = ["Challenge", "Pack Total", "Dashboard", "Calculator", "Summary", "Savings Rate", "Limits", "Cash Flow Plan", "Calendar",
                  "Weekly Check-in", "Projection", "Holdings", "Challenge"]
@@ -475,6 +515,8 @@ def product_page(it, f, ctx):
     indexable = slug in ctx["indexed"]
     etsy = it.get("etsy_url")
     tested = ctx["tests"].get(slug, [])
+    hero = ctx["checkout"] if it.get("hero") else None
+    canonical = HERO.LANDING if slug in HERO.TRACKERS else None
 
     desc = it.get("meta") or clip(it["summary"])
     crumbs = [("Templates", "/templates.html"), (col["name"], f'/collections/{col["slug"]}/')]
@@ -483,24 +525,26 @@ def product_page(it, f, ctx):
     ld_graph = [{"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": c, "item": ORIGIN + u} for i, (c, u) in enumerate(crumbs)] +
         [{"@type": "ListItem", "position": len(crumbs) + 1, "name": name, "item": ORIGIN + path}]}]
-    if etsy:  # Product + Offer only once a real listing exists
+    if (etsy or hero) and not canonical:  # Product + Offer once it can be bought (Etsy listing, or a hero product's checkout)
         prod = {"@type": "Product", "name": name, "description": it["summary"], "sku": slug, "url": ORIGIN + path,
                 "category": col["name"], "brand": {"@type": "Brand", "name": "Oak & Scroll"},
-                "offers": {"@type": "Offer", "price": str(it["price_usd"] or 0), "priceCurrency": "USD", "url": etsy,
-                           "availability": "https://schema.org/InStock",
+                "offers": {"@type": "Offer", "price": f'{it["price_usd"] or 0:.2f}' if hero else str(it["price_usd"] or 0),
+                           "priceCurrency": "USD", "url": ORIGIN + path if hero else etsy,
+                           "availability": "https://schema.org/PreOrder" if hero and not hero["enabled"] else "https://schema.org/InStock",
                            "seller": {"@type": "Organization", "name": "Oak & Scroll", "url": ORIGIN + "/"}}}
         if slug in imgs["hero"]:
             prod["image"] = f"{ORIGIN}/previews/{slug}.webp"
         ld_graph.insert(0, prod)
     ld_graph.append({"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q_, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a_)}}
-        for q_, a_ in product_faq(etsy)]})
+        for q_, a_ in product_faq(etsy, hero)]})
     ld = {"@context": "https://schema.org", "@graph": ld_graph}
     og_image = f"{ORIGIN}/previews/og/{slug}.jpg" if slug in imgs["og"] else None
     extra_head = (f'<meta property="product:price:amount" content="{it["price_usd"] or 0}">\n'
-                  '<meta property="product:price:currency" content="USD">') if etsy else ""
-    h = head(title_for(name), desc, path, "product" if etsy else "website", og_image, ld, extra_head,
-             robots=None if indexable else "noindex,follow", scripts=("site", "product-page"))
+                  '<meta property="product:price:currency" content="USD">') if etsy or hero else ""
+    h = head(title_for(name), desc, path, "product" if etsy or hero else "website", og_image, ld, extra_head,
+             robots=None if indexable else "noindex,follow",
+             scripts=("site", "checkout", "product-page") if hero else ("site", "product-page"))  # trackers: noindex,follow (not in `indexed`)
 
     media, has_gallery = gallery_html(it, imgs)
 
@@ -521,11 +565,18 @@ def product_page(it, f, ctx):
     if fam and len(fam["members"]) > 1:
         notes.append(f'One of {len(fam["members"])} versions that share this layout. '
                      f'<a href="/templates/{E(fam_slug)}/">Compare the versions</a>.')
-    notes_html = "".join(f'<p class="pnote">{x}</p>' for x in notes)
+    if canonical:
+        notes.insert(0, f'The full page for this tracker, with both editions, the gallery and all {sum(len(c["checks"]) for c in tested) if tested else ""} '
+                        f'checks: <a href="{HERO.LANDING}{"?edition=canada" if slug == HERO.CA else ""}">Debt Payoff Tracker</a>.')
+    notes_html = "".join(f'<p class="pnote">{x}</p>' for x in notes) + HERO.successor_note(sys.modules[__name__], by_slug, slug)
 
     buy_note = ('Paid through Etsy checkout. Etsy handles payment, receipts and sales tax where required; '
                 'our <a href="/refunds.html">fix-it promise</a> covers the file.')
-    if etsy:
+    if hero:
+        buy = (f'<div class="buy" id="buy">' + HERO.buy_block(sys.modules[__name__], slug, price, "pb", etsy=etsy, live=hero["enabled"]) + '</div>'
+               f'<p class="fine buy-note">{HERO.PROMISE}</p>')
+        bar = f'<a class="btn btn-sm" href="#buy">{"Buy — " + price if hero["enabled"] else "Get notified"}</a>'
+    elif etsy:
         buy = (f'<div class="buy" id="buy"><a class="btn" href="{E(etsy)}" data-buy rel="noopener">Buy on Etsy — {price} '
                f'<span class="arrow" aria-hidden="true">&rarr;</span></a>'
                f'<a class="link-arrow" href="#inside">See every worksheet <span class="arrow" aria-hidden="true">&darr;</span></a></div>'
@@ -546,10 +597,12 @@ def product_page(it, f, ctx):
                    "Each file opens in Microsoft Excel 2016 or later and in Google Sheets (File, then Import)",
                    "Delivered as an Etsy digital download once listed; Etsy keeps it in your Purchases",
                    'Licence for personal and household use (<a href="/terms.html#licence">read it</a>)']
+        if hero:
+            receive[3] = "A download link right after checkout"
     else:
         receive = [f"One .xlsx file with {n} worksheet{'s' if n != 1 else ''}: {E(D.oxford(it['sheets']))}",
                    "Opens in Microsoft Excel 2016 or later and in Google Sheets (File, then Import)",
-                   "Delivered as an Etsy digital download once listed; Etsy keeps it in your Purchases",
+                   "A download link right after checkout" if hero else "Delivered as an Etsy digital download once listed; Etsy keeps it in your Purchases",
                    'Licence for personal and household use (<a href="/terms.html#licence">read it</a>)']
     if tested:
         nchk = sum(len(c["checks"]) for c in tested)
@@ -557,9 +610,13 @@ def product_page(it, f, ctx):
         receive.insert(1, f'Tested against {"a worked example" if len(tested) == 1 else str(len(tested)) + " worked examples"}: '
                           f'{nchk} checks, {"all matching" if ok else "see results"} (<a href="#tested">results</a>)')
 
+    hid = it.get("hidden", set())
+    vis_idx = {s: k for k, s in enumerate([x for x in it["sheets"] if x not in hid])}
     sheets = "".join(
-        f'<li data-sheet="{i}"><span class="s-name">{E(s)}</span><span class="s-note">{E(D.sheet_note(s, f))}</span>'
-        + (f'<button type="button" class="s-view" data-show="{i}">View<span class="sr-only"> the {E(s)} sheet</span></button>' if has_gallery else "")
+        f'<li data-sheet="{i}"><span class="s-name">{E(s)}</span><span class="s-note">'
+        + (E("Hidden calculation sheet: the engine behind the visible sheets. Nothing to type here.") if s in hid else E(D.sheet_note(s, f)))
+        + "</span>"
+        + (f'<button type="button" class="s-view" data-show="{vis_idx[s]}">View<span class="sr-only"> the {E(s)} sheet</span></button>' if has_gallery and s not in hid else "")
         + "</li>" for i, s in enumerate(it["sheets"]))
 
     ins, outs = D.io_lists(f)
@@ -614,7 +671,7 @@ def product_page(it, f, ctx):
                     + f'</ul><p><a class="link-arrow" href="/templates/{E(fam_slug)}/">All {len(fam["members"])} versions compared <span class="arrow" aria-hidden="true">&rarr;</span></a></p></section>')
 
     faq = ('<section class="pfaq" aria-labelledby="pfaq-title"><p class="eyebrow">Before you buy</p><h2 id="pfaq-title">Compatibility and questions</h2><div class="faq">'
-           + "".join(f'<details><summary>{E(q_)}</summary><div class="answer"><p>{a_}</p></div></details>' for q_, a_ in product_faq(etsy))
+           + "".join(f'<details><summary>{E(q_)}</summary><div class="answer"><p>{a_}</p></div></details>' for q_, a_ in product_faq(etsy, hero))
            + "</div></section>")
 
     rel = ctx["complements"](it)
@@ -641,7 +698,7 @@ def product_page(it, f, ctx):
       <h1 id="p-name">{EN(name)}</h1>
       <p class="summary">{E(it["summary"])}</p>
       {notes_html}
-      <div class="price-line"><span class="amount num">{price}</span><span class="cur">USD, one-time{", on Etsy" if etsy else ", when listed on Etsy"}</span></div>
+      <div class="price-line"><span class="amount num">{price}</span><span class="cur">USD, one-time{"" if hero else ", on Etsy" if etsy else ", when listed on Etsy"}</span></div>
       {buy}
       <h2 class="receive-title">What you receive</h2>
       <ul class="facts">{"".join(f"<li>{CHECK}<span>{x}</span></li>" for x in receive)}</ul>
@@ -651,7 +708,7 @@ def product_page(it, f, ctx):
     <div class="product-inside">
       <section class="inside" id="inside" aria-labelledby="inside-title">
         <p class="eyebrow">What's inside</p>
-        <h2 id="inside-title">{"The contents workbook: " if is_bundle else ""}{n} worksheet{"s" if n != 1 else ""}, in order</h2>
+        <h2 id="inside-title">{"The contents workbook: " if is_bundle else ""}{n} worksheet{"s" if n != 1 else ""}, in order{f" ({n - len(hid)} visible, {len(hid)} hidden)" if hid else ""}</h2>
         <ol class="sheet-list">{sheets}</ol>
       </section>
       {bundle_html}
@@ -814,10 +871,10 @@ def collection_page(slug, title, summary, question, items, ctx, kind="collection
     guide = COPY.COLLECTIONS.get(slug, {})
     fill = {"count": f"{n:,}", "min": money(min(prices)), "max": money(max(prices))}
     sections = "".join(f'<h3>{E(h3)}</h3><p>{E(p.format(**fill))}</p>' for h3, p in guide.get("guide", []))
-    starters = sorted([x for x in items if x["slug"] in ctx["indexed"]], key=lambda x: x["rank"])[:6]
+    starters = sorted([x for x in items if x["slug"] in ctx["indexed"] or x.get("hero")], key=order_key)[:6]
     if starters:
         sections += ("<h3>Which template answers which question</h3><ul>" + "".join(
-            f'<li><a href="/templates/{E(x["slug"])}/">{EN(x["name"])}</a> ({money(x["price_usd"])}): {E(x["card"])} '
+            f'<li><a href="{E(href(x))}">{EN(x["name"])}</a> ({money(x["price_usd"])}): {E(x["card"])} '
             f'Key output: {E(D.lc(x["out"]))}.</li>' for x in starters) + "</ul>")
     faqs = guide.get("faq", [])
     faq_html = "".join(f'<details><summary>{E(q)}</summary><div class="answer"><p>{E(a)}</p></div></details>' for q, a in faqs)
@@ -828,7 +885,7 @@ def collection_page(slug, title, summary, question, items, ctx, kind="collection
         groups.setdefault(it["archetype"], []).append(it)
     group_html = ""
     for arch, its in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
-        its = sorted(its, key=lambda x: (x["slug"] not in ctx["indexed"], x["rank"]))
+        its = sorted(its, key=lambda x: (not x.get("hero"), x["slug"] not in ctx["indexed"], x["rank"]))
         cards_, seen_f = [], set()
         for it in its:  # at most one card per family; it links to the family comparison
             fs = ctx["of"].get(it["slug"])
@@ -877,6 +934,7 @@ def collection_page(slug, title, summary, question, items, ctx, kind="collection
     <p><a class="link-arrow" href="{E(lib)}">Search and filter these in the library <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
   </header>
   <div class="wrap hub">
+    {ctx["hub_pin"] if any(i["slug"] in HERO.TRACKERS for i in items) else ""}
     <section class="guide" aria-labelledby="guide-title">
       <h2 id="guide-title" class="h3">Buyer's guide</h2>
       <div class="prose">{sections}</div>
@@ -990,7 +1048,7 @@ def refresh_static(items, cols, ctx):
     replace_marker("index.html", "collections-static", tiles)
     rows = ""
     for i, c in enumerate(cols):
-        lead = sorted([x for x in items if x["collection"] == c["slug"]], key=lambda x: x["rank"])[0]
+        lead = sorted([x for x in items if x["collection"] == c["slug"]], key=order_key)[0]
         thumb = (f'<a class="col-thumb" href="/collections/{E(c["slug"])}/" tabindex="-1" aria-hidden="true">'
                  f'<img src="/previews/cards/{E(lead["slug"])}.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></a>'
                  if lead["slug"] in ctx["imgs"]["cards"] else "")
@@ -1146,7 +1204,7 @@ def main():
         plan_sheets[s["slug"]] = rec.get("sheets") or []
         # search keywords only (never displayed as product claims)
         s["kw"] = " ".join(t for t in (rec.get("etsy_tags") or [])[:10] if isinstance(t, str))
-    items.sort(key=lambda r: r["rank"])
+    items.sort(key=order_key)
 
     # Prices: catalog/prices.json is the source of truth (owner-approved launch prices); the catalog's own
     # price field is ignored. Only launch_usd is shown; regular prices are not displayed anywhere.
@@ -1166,6 +1224,10 @@ def main():
         if real != facts[it["slug"]]["sheets"]:
             raise SystemExit(f"[sync] FAIL: facts for {it['slug']} are stale ({facts[it['slug']]['sheets']} vs {real}); run engine/facts.py")
         it["sheets"] = real
+        hs = hidden_sheets(it["slug"])
+        if hs:
+            it["hidden"] = hs
+            it["nsheets"] = len(real) - len(hs)
         plan_diff += plan_sheets.get(it["slug"]) != real
         f = facts[it["slug"]]
         if it["slug"] in etsy:
@@ -1175,6 +1237,11 @@ def main():
           f"({plan_diff} differ from the catalog plan, which the site no longer uses); {len(etsy)} Etsy listing URLs")
 
     by_slug = {it["slug"]: it for it in items}
+    missing_hero = [s_ for s_ in HERO.HERO_SLUGS if s_ not in by_slug or not by_slug[s_].get("hero")]
+    if missing_hero:
+        raise SystemExit(f"[sync] FAIL: hero products missing or not marked hero in the catalog: {missing_hero}")
+    by_slug[HERO.US]["url"] = HERO.LANDING
+    by_slug[HERO.CA]["url"] = HERO.LANDING + "?edition=canada"
     for it in items:
         f = facts[it["slug"]]
         if it["collection"] == "bundles" and it.get("components"):
@@ -1182,6 +1249,11 @@ def main():
             it["summary"] = (f"A .zip of {len(comps) + 1} separate .xlsx workbooks: {D.oxford(comps)}, plus a contents workbook "
                              "with a 12-month Cash Flow Plan, Goals and a Money Calendar. Each template works on its own.")
             it["card"] = f"{len(comps)} templates in one .zip, plus a contents workbook."
+        elif it.get("hero") and it.get("catalog_summary"):
+            # Hero trackers: the describe.py lead is written for the 8-debt planner layout, so the catalog summary
+            # (written from framework/HERO_SPEC.md and checked against the file) is used instead.
+            it["summary"] = it["catalog_summary"]
+            it["card"] = HERO.CARD_LINES.get(it["slug"]) or D.short_summary(it, f)
         else:
             it["summary"] = D.lead(it, f)
             it["card"] = D.short_summary(it, f)
@@ -1211,11 +1283,13 @@ def main():
     indexed = {it["slug"] for it in items if FAM.indexable(it, of)}
     # A page whose name repeats a higher-ranked indexed page is the same product under the same title: keep one indexed.
     seen_names, demoted = set(), []
-    for it in sorted(items, key=lambda x: x["rank"]):
+    for it in sorted(items, key=order_key):
         if it["slug"] in indexed:
             if it["name"] in seen_names:
                 indexed.discard(it["slug"]); demoted.append(it["slug"])
             seen_names.add(it["name"])
+    # The two tracker editions are canonicalised to the landing page, which is the indexed URL.
+    indexed -= set(HERO.TRACKERS)
     if demoted:
         print(f"[sync] {len(demoted)} pages repeat a higher-ranked page's name; set to noindex,follow: {demoted}")
     for it in items:
@@ -1249,7 +1323,7 @@ def main():
         raise SystemExit(f"[sync] FAIL: {len(dup)} indexed product pages share a meta description, e.g. {dup[0]!r}")
     print(f"[sync] meta descriptions: {sum(1 for x in cnt.values() if x > 1)} shared summaries made unique with the template name")
 
-    imgs = sync_images(items, indexed, skip=a.skip_images)
+    imgs = sync_images(items, indexed | set(HERO.TRACKERS), skip=a.skip_images)
     bundles = build_bundles(items, by_slug)
 
     tpath = os.path.join(ENGINE, "tests", "results.json")
@@ -1273,7 +1347,7 @@ def main():
     slim_out = []
     for it in items:
         rec = {k: it[k] for k in ("rank", "slug", "name", "collection", "archetype", "region", "price_usd", "sheets", "card", "out") if k in it}
-        for k in ("components", "etsy_url", "fam", "kw"):
+        for k in ("components", "etsy_url", "fam", "kw", "hero", "url", "nsheets"):
             if it.get(k):
                 rec[k] = it[k]
         if it["slug"] in tests:
@@ -1291,7 +1365,17 @@ def main():
         by_arch.setdefault(it["archetype"], []).append(it)
     ctx = {"colmap": colmap, "by_slug": by_slug, "imgs": imgs, "of": of, "fams": fams, "indexed": indexed,
            "tests": tests, "test_date": test_date, "bundles": bundles, "facts": facts,
-           "complements": make_complements(by_arch, indexed), "tests_report": tests_report, "verify_report": verify_report}
+           "complements": make_complements(by_arch, indexed), "tests_report": tests_report, "verify_report": verify_report,
+           "checkout": HERO.checkout_cfg(SITE)}
+    me = sys.modules[__name__]
+    imgs_hero = HERO.sync_hero_images(SITE, PREV_SRC)
+    ctx["hub_pin"] = HERO.hub_pin(me, ctx, imgs_hero)
+    ldir = os.path.join(SITE, HERO.LANDING.strip("/"))
+    os.makedirs(ldir, exist_ok=True)
+    with open(os.path.join(ldir, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(HERO.landing_page(me, ctx, imgs_hero, TDIR))
+    replace_marker("index.html", "hero-product", HERO.home_band(me, ctx, imgs_hero))
+    print(f"[sync] hero: {HERO.LANDING} written; checkout {'ON' if ctx['checkout']['enabled'] else 'off (notify state)'}")
 
     tdir = os.path.join(SITE, "templates")
     if os.path.isdir(tdir):
@@ -1343,7 +1427,7 @@ def main():
     if tests_report:
         open(os.path.join(SITE, "testing.html"), "w", encoding="utf-8").write(testing_page(tests_report, verify_report))
 
-    urls = STATIC_PAGES + hub_urls + [f"/templates/{fs}/" for fs in fams] + [f"/templates/{it['slug']}/" for it in items if it["slug"] in indexed]
+    urls = STATIC_PAGES[:1] + [HERO.LANDING] + STATIC_PAGES[1:] + hub_urls + [f"/templates/{fs}/" for fs in fams] + [f"/templates/{it['slug']}/" for it in items if it["slug"] in indexed]
     write_sitemap(urls)
     refresh_static(items, cols, ctx)
     print(f"[sync] wrote {len(items)} product pages ({len(indexed)} indexable, {len(items) - len(indexed)} noindex,follow), "

@@ -15,3 +15,4 @@ register("pay_log", "logs", "pay_log")
 register("expense_split", "logs", "expense_split")
 for _name in ("arrears", "overdraft_exit", "title_loan_exit", "timeshare_exit"):
     register(_name, "arrears", _name)
+register("debt_tracker_v2", "debt_tracker_v2", "build")

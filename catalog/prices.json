@@ -5002,6 +5002,21 @@
    "tier": "C",
    "launch_usd": 4.99,
    "regular_usd": 6.99
+  },
+  "debt-payoff-tracker": {
+   "tier": "hero",
+   "launch_usd": 19.0,
+   "regular_usd": 24.0
+  },
+  "debt-payoff-tracker-canada": {
+   "tier": "hero",
+   "launch_usd": 19.0,
+   "regular_usd": 24.0
+  },
+  "debt-free-kit": {
+   "tier": "hero",
+   "launch_usd": 34.0,
+   "regular_usd": 39.0
   }
  }
 }
