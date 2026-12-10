@@ -37,12 +37,13 @@ def _contents(book, slugs):
     for i, s in enumerate(slugs):
         r = 7 + i
         info = idx.get(s, {})
-        book.calc(ws, r, 2, i + 1, align="center")
-        book.calc(ws, r, 3, info.get("name") or s.replace("-", " ").title(), bold=True)
-        book.calc(ws, r, 4, f"{s}.xlsx", color="6E675C")
+        for cc in (book.calc(ws, r, 2, i + 1, align="center"),
+                   book.calc(ws, r, 3, info.get("name") or s.replace("-", " ").title(), bold=True),
+                   book.calc(ws, r, 4, f"{i + 1:02d}-{s}.xlsx", color="6E675C")):
+            cc.alignment = Alignment(horizontal=cc.alignment.horizontal, vertical="top", wrap_text=True)
         c = book.calc(ws, r, 5, info.get("summary") or "")
         c.alignment = Alignment(wrap_text=True, vertical="top")
-        ws.row_dimensions[r].height = 30
+        ws.row_dimensions[r].height = max(30, 15 * -(-len(info.get("summary") or "") // 62) + 6)
     book.note(ws, 8 + len(slugs), 2, "Each template ships as its own .xlsx in the same download. "
                                      "Open this planner first, then work through the list.")
 

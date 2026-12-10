@@ -1,7 +1,7 @@
 {
   "generator": "oakandscroll-engine 1.0",
   "catalog": "catalog/portfolio1000.json",
-  "built_at": "2026-12-10T14:50:06+00:00",
+  "built_at": "2026-12-10T21:00:13+00:00",
   "count": 107,
   "templates": [
     {
@@ -152,7 +152,7 @@
       "name": "All-in-One Household Finance Planner",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21952,
+      "bytes": 21980,
       "sheets": [
         "Start Here",
         "Contents",
@@ -168,8 +168,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "dfa2a206a7055d2b1769ec5db148d408cba3827ca974be8720fbf9e5aedb9c95",
-      "rank": 3
+      "sha": "c9cf3fdd79482165ac38cc147277e1edee3a608c1a603e088472f38d932c01e8",
+      "rank": 3,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "debt-free-kit",
@@ -177,7 +186,7 @@
       "name": "Debt-Free Kit",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21565,
+      "bytes": 21586,
       "sheets": [
         "Start Here",
         "Contents",
@@ -193,8 +202,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "0c88de4e1c6b200c70a715cca739d7b3397cb56347be6ef2a3580e79a29cb617",
-      "rank": 3
+      "sha": "1e3b2d82f1992afe2f1b328635d28dead9619870f06bc9c19510fbfd0cfd0881",
+      "rank": 3,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "debt-free-kit-canada",
@@ -202,7 +220,7 @@
       "name": "Debt-Free Kit (Canada)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21791,
+      "bytes": 21812,
       "sheets": [
         "Start Here",
         "Contents",
@@ -218,7 +236,7 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "b69c36c08ad1c1e183c5eb77878afb22581cd9874f66237860cee72b057d1944",
+      "sha": "138454409d45eef881869fbca94c948cc819a4b1a632e54fe752f15a05e2880c",
       "rank": 4,
       "verify": {
         "ok": true,
@@ -689,7 +707,7 @@
       "name": "Budget Starter Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21403,
+      "bytes": 21420,
       "sheets": [
         "Start Here",
         "Contents",
@@ -705,8 +723,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "16cd5136d718d7748ef2e5222882e9139b086963d85e79c2de0ac4d0f71d1104",
-      "rank": 22
+      "sha": "ebe0ceabd4bb556f64696b246f5b84441dcfea383e60c1a3bb03e271f02fe293",
+      "rank": 22,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "student-loan-payoff-planner",
@@ -2834,9 +2861,9 @@
   ],
   "failures": [],
   "verification": {
-    "verified": 25,
-    "clean": 25,
-    "formula_cells": 39148,
+    "verified": 28,
+    "clean": 28,
+    "formula_cells": 39514,
     "method": "openpyxl reload + function-whitelist lint + LibreOffice headless recalc; every formula cell scanned for #REF!/#NAME?/#DIV/0!/#VALUE!/#N/A/#NUM!/Err:"
   }
 }

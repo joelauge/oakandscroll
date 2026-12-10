@@ -1,7 +1,7 @@
 {
   "generator": "oakandscroll-engine 1.0",
   "catalog": "catalog/portfolio1000.json",
-  "built_at": "2026-12-10T14:50:06+00:00",
+  "built_at": "2026-12-10T21:00:12+00:00",
   "count": 1007,
   "templates": [
     {
@@ -152,7 +152,7 @@
       "name": "All-in-One Household Finance Planner",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 22057,
+      "bytes": 22089,
       "sheets": [
         "Start Here",
         "Contents",
@@ -168,8 +168,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "b16f8f18f85ff6a5ec13cf717f3e974292a819a8c85d880ae08e00463ba30da1",
-      "rank": 3
+      "sha": "ef194be877d38638e43a8f7f15e224da9bb4fbabae159adfab4c80d53a13d6d5",
+      "rank": 3,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "debt-free-kit",
@@ -177,7 +186,7 @@
       "name": "Debt-Free Kit",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21674,
+      "bytes": 21696,
       "sheets": [
         "Start Here",
         "Contents",
@@ -193,8 +202,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "f5ec04846fdbf995fe70b13d15235aaf7e19296d7083c58d6a1bb830382af31b",
-      "rank": 3
+      "sha": "3417bd1f91c0d4248665da4395bca0122bd1b4779df814c1af75659bb59d4e65",
+      "rank": 3,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "debt-free-kit-canada",
@@ -202,7 +220,7 @@
       "name": "Debt-Free Kit (Canada)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21896,
+      "bytes": 21920,
       "sheets": [
         "Start Here",
         "Contents",
@@ -218,7 +236,7 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "8e689ad6ccc0db9ca62ff78c1a0bfbe24cf8507f2f59297ac336fea70fcd27f1",
+      "sha": "869af19a8548054d31f748a6142a88b88a0799ea4d0fd30fda873d530ba0c59c",
       "rank": 4,
       "verify": {
         "ok": true,
@@ -671,7 +689,7 @@
       "name": "Budget Starter Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21510,
+      "bytes": 21528,
       "sheets": [
         "Start Here",
         "Contents",
@@ -687,8 +705,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "7cb5b3523df607abda93a1f73089e3880af3aef1f20883f8f31959028d995eb8",
-      "rank": 22
+      "sha": "5279a5632b0fe1fd46ed906773b1d9d4f737d7582b00c1d67d9a947d95d435ce",
+      "rank": 22,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "student-loan-payoff-planner",
@@ -2902,7 +2929,7 @@
       "name": "Canadian Household Finance Bundle",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 22019,
+      "bytes": 22043,
       "sheets": [
         "Start Here",
         "Contents",
@@ -2918,8 +2945,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "39d275b925ef89ea946387bca3792634446bc10faab8ea83ab324fcbf987aaae",
-      "rank": 110
+      "sha": "1d5fe307ecd2b6cb739483ea43ac16a51917bc153813a0560b0509b0ec5a2b77",
+      "rank": 110,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "us-household-bundle",
@@ -2927,7 +2963,7 @@
       "name": "US Household Finance Bundle",
       "archetype": "planner",
       "region": "US",
-      "bytes": 21880,
+      "bytes": 21900,
       "sheets": [
         "Start Here",
         "Contents",
@@ -2943,8 +2979,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "e1add0bb61d901cab66b4093ad82416a9565b30dfee4da3f09be05c0b065488b",
-      "rank": 111
+      "sha": "8450e507a51672f16abf6b691161bdf05c777172739f8975d47e8e56bfff1d1e",
+      "rank": 111,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "debt-freedom-bundle",
@@ -2952,7 +2997,7 @@
       "name": "Debt Freedom Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21620,
+      "bytes": 21642,
       "sheets": [
         "Start Here",
         "Contents",
@@ -2968,8 +3013,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "70f39b78e4701f9eb8334e143e52c53284fccb566d5bb5ec7e41009f2bad30a3",
-      "rank": 112
+      "sha": "033948fa4e5457ae55b5710405ece76391affaf902f25e497091e1fef31c80b1",
+      "rank": 112,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "large-family-budget",
@@ -4036,7 +4090,7 @@
       "name": "Newlywed Money Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21666,
+      "bytes": 21692,
       "sheets": [
         "Start Here",
         "Contents",
@@ -4052,8 +4106,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "0bef2d32cca0661092f759d2627520e7e2fb5eee79193601421ba44f85ebf36b",
-      "rank": 157
+      "sha": "290a6a1e50ca7635c9c1a451ea54aa3bbd1678eb247aa145d79c7c02a44cf858",
+      "rank": 157,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "church-treasurer",
@@ -4289,7 +4352,7 @@
       "name": "Hairstylist Business Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21485,
+      "bytes": 21504,
       "sheets": [
         "Start Here",
         "Contents",
@@ -4305,8 +4368,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "e8116c49d9802f69583034b991d5bd5c87057d98dce2110cf2ae98b80ed51c63",
-      "rank": 167
+      "sha": "b88e150d2a01f3d16706bcb131e58538744671e0c687285b9cbb4e61cef3c590",
+      "rank": 167,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "weekly-paycheck-budget",
@@ -4561,7 +4633,7 @@
       "name": "Sinking Funds & Savings Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21452,
+      "bytes": 21473,
       "sheets": [
         "Start Here",
         "Contents",
@@ -4577,8 +4649,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "924b21500b7e6dbcb2abf6002fa963bb0bb063daf2e25269996c21e61bad0ba5",
-      "rank": 177
+      "sha": "7e9e37390bbb37d9489371f644a45242a2157ccd5c3f595662691d9f18c0fe79",
+      "rank": 177,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "fire-bundle",
@@ -4586,7 +4667,7 @@
       "name": "FIRE Toolkit Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21572,
+      "bytes": 21594,
       "sheets": [
         "Start Here",
         "Contents",
@@ -4602,8 +4683,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "3576c7e18784b29ee5a1ce4d513caefcf1a11692b967dca260bb7168f50970d9",
-      "rank": 178
+      "sha": "7966b5e7e9349f3aaa60bd00ee416a9b43612c2a5586f34ad6cd32c90d515e98",
+      "rank": 178,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "fire-bundle-canada",
@@ -4611,7 +4701,7 @@
       "name": "FIRE Toolkit Bundle (Canada)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21785,
+      "bytes": 21805,
       "sheets": [
         "Start Here",
         "Contents",
@@ -4627,8 +4717,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "33f90226d7accba2b7a1bf340a70eabaacf7fe4b572d2c98029a0d10abdafbe4",
-      "rank": 179
+      "sha": "986fe57c9b289f53acdbbfec0f8790e1a3383dc1c7cdd92acc1d670bac2e463a",
+      "rank": 179,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "long-distance-couple-expense-split",
@@ -5698,7 +5797,7 @@
       "name": "New Parent Bundle (Canada)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21819,
+      "bytes": 21835,
       "sheets": [
         "Start Here",
         "Contents",
@@ -5714,8 +5813,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "394a19ad264558e13376c74676e190bb9af048552d3dc1eff65cc0d9309635e3",
-      "rank": 224
+      "sha": "02c27006c99c0432ee43b640508a9a8c74f331176c1f742bff891423d2307096",
+      "rank": 224,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "podcast-income",
@@ -5951,7 +6059,7 @@
       "name": "Photographer Business Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21493,
+      "bytes": 21512,
       "sheets": [
         "Start Here",
         "Contents",
@@ -5967,8 +6075,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "12dd761a2cc624a8ff6430bc53cf03e7eda4eb779582404e51d67b58554d54c4",
-      "rank": 234
+      "sha": "7a7b5fef5fe1b6c4571bf7e5713f66996fc0b2d322fe7e97357db3cddb74204f",
+      "rank": 234,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "biweekly-50-30-20-budget",
@@ -6215,7 +6332,7 @@
       "name": "FIRE Toolkit Bundle (US)",
       "archetype": "planner",
       "region": "US",
-      "bytes": 21729,
+      "bytes": 21755,
       "sheets": [
         "Start Here",
         "Contents",
@@ -6231,8 +6348,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "a6b01bde1122c35c4a99f898c3f074854ff5a1bd81809b51b6b0fa195f5600ad",
-      "rank": 244
+      "sha": "636ed5563fa8fada4b370a4af93498f2f01fc9214ed995b444d2b9631f765096",
+      "rank": 244,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "retirement-bundle-canada",
@@ -6240,7 +6366,7 @@
       "name": "Retirement Planning Bundle (Canada)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21734,
+      "bytes": 21762,
       "sheets": [
         "Start Here",
         "Contents",
@@ -6256,8 +6382,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "8355517f1e2cc05f193c2cb455ab514bb69662b57950ac249eeed8e88da932d9",
-      "rank": 245
+      "sha": "30a57a6e9ee4118deb97790dd13fdf73305a268280cc66920466244f4c722006",
+      "rank": 245,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "retirement-bundle-us",
@@ -6265,7 +6400,7 @@
       "name": "Retirement Planning Bundle (US)",
       "archetype": "planner",
       "region": "US",
-      "bytes": 21693,
+      "bytes": 21718,
       "sheets": [
         "Start Here",
         "Contents",
@@ -6281,8 +6416,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "77d0173a511fadf206f0186d1a8d80c8712c13f257cc83b5df53935d50c61ff7",
-      "rank": 246
+      "sha": "fa0e15232b38fff9fb93e575e22e98a09850a94a7a9abcc4982532d094a1c8c8",
+      "rank": 246,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "unmarried-couple-expense-split",
@@ -7356,7 +7500,7 @@
       "name": "New Parent Bundle (US)",
       "archetype": "planner",
       "region": "US",
-      "bytes": 21713,
+      "bytes": 21735,
       "sheets": [
         "Start Here",
         "Contents",
@@ -7372,8 +7516,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "305dae049a8658d16635c1fabf15c86041a47309b9e4c13f7a1466cc2146a16d",
-      "rank": 291
+      "sha": "084212ffe5bd7ef3ab2acb16649dedbd15ece75435570ff1ff06fe85c259f48a",
+      "rank": 291,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "coaching-business",
@@ -7605,7 +7758,7 @@
       "name": "Musician Money Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21465,
+      "bytes": 21489,
       "sheets": [
         "Start Here",
         "Contents",
@@ -7621,8 +7774,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "eff36dfe22bd98e1305c5f5456ff79e0e0e53ae9329ed230ddf8b3d19da6d719",
-      "rank": 301
+      "sha": "e2ff5c2fa81aed2c27e1eb0a92c4afee37c78424d326e252f958bbdae62281e8",
+      "rank": 301,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "biweekly-cash-envelope-budget",
@@ -7861,7 +8023,7 @@
       "name": "First Home Buyer Bundle (Canada)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21876,
+      "bytes": 21899,
       "sheets": [
         "Start Here",
         "Contents",
@@ -7877,8 +8039,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "d16e6c21e42bd1b0fd9b69f582910eced3c5dcc62d4b7082c54f5c13344077e8",
-      "rank": 311
+      "sha": "4e012e6b9333dc72fe12f0f231b21cce3ab913537f3185b48b1245eb7b4740bb",
+      "rank": 311,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "homebuyer-bundle-us",
@@ -7886,7 +8057,7 @@
       "name": "First Home Buyer Bundle (US)",
       "archetype": "planner",
       "region": "US",
-      "bytes": 21789,
+      "bytes": 21815,
       "sheets": [
         "Start Here",
         "Contents",
@@ -7902,8 +8073,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "ee7a3d7651dcde028360594e05f66a0c12e6a55bfdedbcea7f95417c4fc4c9b1",
-      "rank": 312
+      "sha": "a5c2420e8b8d3ea403dc708fecf17155f1911822acab798ad3d6d4f9120ab130",
+      "rank": 312,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "wedding-bundle",
@@ -7911,7 +8091,7 @@
       "name": "Wedding Planning Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21517,
+      "bytes": 21543,
       "sheets": [
         "Start Here",
         "Contents",
@@ -7927,8 +8107,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "1879cf28246cf032c4d9f69c04a9736a4e44160332ff7d6044fa7aa8a1d371dd",
-      "rank": 313
+      "sha": "85a8123108ca121ffa2f6fad26cc21561f849c56eedb89395994e11b8274ad8c",
+      "rank": 313,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "rural-household-budget",
@@ -9002,7 +9191,7 @@
       "name": "Single Parent Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21501,
+      "bytes": 21525,
       "sheets": [
         "Start Here",
         "Contents",
@@ -9018,8 +9207,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "da0f8956cacc76856c306e4a420b9ac43b399c40b12fd143a4c339080d167892",
-      "rank": 358
+      "sha": "621164ae2a0580f6f4d507096c02af5d4581461cfc7c27e2524717c98bd3890f",
+      "rank": 358,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "farm-stand",
@@ -9200,7 +9398,7 @@
       "name": "Content Creator Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21486,
+      "bytes": 21509,
       "sheets": [
         "Start Here",
         "Contents",
@@ -9216,8 +9414,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "376f0a46f2625d30adc7570b7dc5e9046348c81e8c45afa3594308524af647f7",
-      "rank": 366
+      "sha": "9e0b2b52d1d5cf4035f22ef8a5d0be95ef6da70c93ea5c029bac88b6ee287a7a",
+      "rank": 366,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "weekly-pay-yourself-first-budget",
@@ -9458,7 +9665,7 @@
       "name": "New Baby Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21533,
+      "bytes": 21557,
       "sheets": [
         "Start Here",
         "Contents",
@@ -9474,8 +9681,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "ac1ff137063bbc76ab77a81e8c4c86cd87ece9f681ce15b08ee445624b1475e0",
-      "rank": 376
+      "sha": "34a2fe70cc3bd27619b0ab416c220e956e997702e3325d9dd099dd3a84eec15f",
+      "rank": 376,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "etsy-seller-bundle",
@@ -9483,7 +9699,7 @@
       "name": "Etsy Seller Business Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21584,
+      "bytes": 21609,
       "sheets": [
         "Start Here",
         "Contents",
@@ -9499,8 +9715,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "7fa4eb5ec2ecaa70fbf14fa95e57b6bb85167bfc6956ac648863d678618e419d",
-      "rank": 377
+      "sha": "a1732966e44eadedd311867aa4d9c73505bc0e55ebdc8ce7339c9f418284aa77",
+      "rank": 377,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "freelancer-bundle-us",
@@ -9508,7 +9733,7 @@
       "name": "Freelancer Business Bundle (US)",
       "archetype": "planner",
       "region": "US",
-      "bytes": 21743,
+      "bytes": 21764,
       "sheets": [
         "Start Here",
         "Contents",
@@ -9524,8 +9749,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "02f067fddec6a6d7b285bca1eb412cef4b1290fae76c5aff71697a2bf0b202ea",
-      "rank": 378
+      "sha": "abe934af5587684e4247265b25b42c2839a9258344b5f20ba052d43aae379d22",
+      "rank": 378,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "renter-household-budget",
@@ -10515,7 +10749,7 @@
       "name": "Empty Nester Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21533,
+      "bytes": 21555,
       "sheets": [
         "Start Here",
         "Contents",
@@ -10531,8 +10765,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "8d30fab3914412552d718db5cd76004bf8e4cfd9f363b39432716bae56a206c4",
-      "rank": 419
+      "sha": "4bd889b2c27e6e99896f10d12b4d8988a2c926efd3bfd3c2352cc89d5ba1dce3",
+      "rank": 419,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "bed-and-breakfast",
@@ -10707,7 +10950,7 @@
       "name": "Tradesperson Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21477,
+      "bytes": 21495,
       "sheets": [
         "Start Here",
         "Contents",
@@ -10723,8 +10966,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "0f0aec384f2e529f750ec80c655883360ac7c07fb8622ebb76e1b2ef10453393",
-      "rank": 427
+      "sha": "2f69b42eda5f638de74856f5758ea2fd15ab004642c655587945c21072f8075d",
+      "rank": 427,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "monthly-pay-yourself-first-budget",
@@ -10965,7 +11217,7 @@
       "name": "Freelancer Business Bundle (Canada)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21819,
+      "bytes": 21842,
       "sheets": [
         "Start Here",
         "Contents",
@@ -10981,8 +11233,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "79bea310d68ce395c401306faaecad84bc0e8e6e6b301c7560d54557c98a3b5b",
-      "rank": 437
+      "sha": "25ba67e1e572e372bac2f61cb90963d11d2b4f7050ddb47fdf25ca48bd5faa10",
+      "rank": 437,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "landlord-bundle",
@@ -10990,7 +11251,7 @@
       "name": "Landlord Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21594,
+      "bytes": 21617,
       "sheets": [
         "Start Here",
         "Contents",
@@ -11006,8 +11267,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "bd22bd0f6009b0fa366891ad97339a0e7a8dec55d2d1c1a7e1b7bd0ca4e2f819",
-      "rank": 438
+      "sha": "b18931575666cc3883c5ff13d36c4c5a696e1e5016abf921156468cdf169a803",
+      "rank": 438,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "investor-bundle",
@@ -11015,7 +11285,7 @@
       "name": "Investor Dashboard Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21567,
+      "bytes": 21591,
       "sheets": [
         "Start Here",
         "Contents",
@@ -11031,8 +11301,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "8a5055994a6ed4a6a49cfcfad3b39e44b0702ba0cd31b4514b55ab17b8a9c9e4",
-      "rank": 439
+      "sha": "2d0f7d3afe24cf2622ef448a2973482f1b24e58507dbec452515386633476c18",
+      "rank": 439,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "shift-work-household-budget",
@@ -12025,7 +12304,7 @@
       "name": "Newcomer to Canada Bundle",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21681,
+      "bytes": 21700,
       "sheets": [
         "Start Here",
         "Contents",
@@ -12041,8 +12320,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "318ba63d1c957f585641053c4e08ebcb0de53adff4d4339b63c9b08e46d37ac7",
-      "rank": 480
+      "sha": "d1e7af5d2170edb6ff4de74e9d2ddcf9d637c014e3799aed4dbdc343a7ea03d3",
+      "rank": 480,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "saas-side-project",
@@ -12217,7 +12505,7 @@
       "name": "Snowbird Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21515,
+      "bytes": 21538,
       "sheets": [
         "Start Here",
         "Contents",
@@ -12233,8 +12521,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "2fe26fd21d7dbc80aa6114e469e292d6f5de76e88d3aaf4e8a01b935b5e39492",
-      "rank": 488
+      "sha": "28fc976294fb83f3449b8a9ac019888411dc47a3f4efd578327e63363fb008fb",
+      "rank": 488,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "semi-monthly-60-30-10-budget",
@@ -12477,7 +12774,7 @@
       "name": "Dividend Investor Bundle (Canada)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21569,
+      "bytes": 21589,
       "sheets": [
         "Start Here",
         "Contents",
@@ -12493,8 +12790,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "053f8ffe9bf55fef750189aa63e59d48a5c941c00e90c387612055db89d5b32b",
-      "rank": 498
+      "sha": "e12e039991635e0f3d9036443e189928c0078ca879a1caf76bfe0600196fdc35",
+      "rank": 498,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "college-student-bundle",
@@ -12502,7 +12808,7 @@
       "name": "College Student Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21523,
+      "bytes": 21547,
       "sheets": [
         "Start Here",
         "Contents",
@@ -12518,8 +12824,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "e5b3cfccecb52a8efb9cdfb0064b4adc7d743db03dbd2f22465cf8b42e427dde",
-      "rank": 499
+      "sha": "3137a54808256746bb71cf884479b883f774e0e06e929683e954ef7c8e11f404",
+      "rank": 499,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "couples-bundle",
@@ -12527,7 +12842,7 @@
       "name": "Couples Money Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21659,
+      "bytes": 21687,
       "sheets": [
         "Start Here",
         "Contents",
@@ -12543,8 +12858,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "3339db9fecc508908aba6fb8c8501f9b22ccebdb72e199cbacf07d18d8e4d531",
-      "rank": 500
+      "sha": "598e76f215b1a7012f33fc848635d231d59130ee7171c89ec965d2bf5a500bc3",
+      "rank": 500,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "disability-household-budget-canada",
@@ -13414,7 +13738,7 @@
       "name": "Family Caregiver Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21545,
+      "bytes": 21567,
       "sheets": [
         "Start Here",
         "Contents",
@@ -13430,8 +13754,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "ef12054eb042c18b80fa1ce2d0863403586ae99c7f571a10e028ef389ae8ff4f",
-      "rank": 536
+      "sha": "2add57bc13e541c7492398712b28c1ba80a15cdac4f52ea6df037b0d2cacc4a8",
+      "rank": 536,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "photo-booth-rental",
@@ -13828,7 +14161,7 @@
       "name": "Holiday Season Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21529,
+      "bytes": 21553,
       "sheets": [
         "Start Here",
         "Contents",
@@ -13844,8 +14177,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "f05f9ebaa11549db37bdd251e9741d4c6e537cc5f0097827f5f625591a4aafad",
-      "rank": 552
+      "sha": "8534e04cfaeff79b83fa35352ee31b810611a4f72d365d60f242db15d0f88e2b",
+      "rank": 552,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "travel-bundle",
@@ -13853,7 +14195,7 @@
       "name": "Travel Planning Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21438,
+      "bytes": 21459,
       "sheets": [
         "Start Here",
         "Contents",
@@ -13869,8 +14211,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "09c70e0ccc9e9ec0b996ba17b95614939dff13644891779a95df1563afeea002",
-      "rank": 553
+      "sha": "a77a5c168eed92ef1088a80ac37f742c1435750609c29463a30cdf0cb9a0371e",
+      "rank": 553,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "side-hustle-bundle",
@@ -13878,7 +14229,7 @@
       "name": "Side Hustle Starter Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21623,
+      "bytes": 21646,
       "sheets": [
         "Start Here",
         "Contents",
@@ -13894,8 +14245,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "da544b213ea08c791ed19fe7ce765980438e80879b206075f6869234696b1702",
-      "rank": 554
+      "sha": "74bb277174143d76cacbc2ad22303101c0152053fab169eb4c587639a8d31e1b",
+      "rank": 554,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "homeschool-family-budget",
@@ -14737,7 +15097,7 @@
       "name": "Graduate Student Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21569,
+      "bytes": 21594,
       "sheets": [
         "Start Here",
         "Contents",
@@ -14753,8 +15113,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "01871bb7d4a387646fdc5dc19ba769d35ae2da387d270c6cb012ae0f94a9b0fc",
-      "rank": 589
+      "sha": "834485393b3581ea41ba0beba9bc605e1df9e4166b5c8231aff7ba1771b7f8a9",
+      "rank": 589,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "musician-merch",
@@ -15143,7 +15512,7 @@
       "name": "Gig Driver Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21529,
+      "bytes": 21549,
       "sheets": [
         "Start Here",
         "Contents",
@@ -15159,8 +15528,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "d4e032898dc3b47cfc30888c70340b56881c3377a6e32a1f3f72bb65bacbb4e5",
-      "rank": 605
+      "sha": "67e72dd0f7dbce3a4ed350827de6332f840a327732d7717aafb9d381cbb18a9a",
+      "rank": 605,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "teacher-bundle",
@@ -15168,7 +15546,7 @@
       "name": "Teacher Money Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21402,
+      "bytes": 21427,
       "sheets": [
         "Start Here",
         "Contents",
@@ -15184,8 +15562,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "03e42a571648da38084443ba898788aaeb5269085d5363c0237d30ee0c3279c8",
-      "rank": 606
+      "sha": "c729a8c41184e435f6d948c55b3bee5e167decfa878a1c1960ae87d3e19c350c",
+      "rank": 606,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "nurse-bundle",
@@ -15193,7 +15580,7 @@
       "name": "Nurse Money Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21409,
+      "bytes": 21434,
       "sheets": [
         "Start Here",
         "Contents",
@@ -15209,8 +15596,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "a05383fe52366fb29da47ae574f5e9432c394a0bf81e8bf3d2fb885a59fe7f63",
-      "rank": 607
+      "sha": "38985da1209b91a66183ec14b9fa206833ff347b5483a3e6aca18232271e7229",
+      "rank": 607,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "high-cost-city-budget",
@@ -15924,7 +16320,7 @@
       "name": "Homeschool Family Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21447,
+      "bytes": 21467,
       "sheets": [
         "Start Here",
         "Contents",
@@ -15940,8 +16336,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "63a509007e1f972a63eee8b1ba7a43c4ee48da938613f2d27fd0bd547e5a9d28",
-      "rank": 638
+      "sha": "80a70c6cc6709031d7cbeb1c3396032fba5fa4b95c10f8d0fa14b3322a69a7e8",
+      "rank": 638,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "sinking-fund-transaction-log",
@@ -16230,7 +16635,7 @@
       "name": "Owner-Operator Trucker Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21445,
+      "bytes": 21464,
       "sheets": [
         "Start Here",
         "Contents",
@@ -16246,8 +16651,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "23dbeded4751164051c9d0c18c848a82fef95026d87067c3e5951f07d5c510a2",
-      "rank": 650
+      "sha": "ab92b09b6f95dd2d2d35bc2812351b3c104cbbbaa4c7ac4dc4069f40a72f8326",
+      "rank": 650,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "realtor-bundle",
@@ -16255,7 +16669,7 @@
       "name": "Realtor Business Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21582,
+      "bytes": 21604,
       "sheets": [
         "Start Here",
         "Contents",
@@ -16271,8 +16685,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "1d66034e18b086d47bac2023deb8b89e9985decd5c4ec0ba3d979e3e3fb99e01",
-      "rank": 651
+      "sha": "dc726054f0fb858cbf5dca9de4acdddd844f17b6fdc4eb3e72c5ac5377769436",
+      "rank": 651,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "retiree-bundle",
@@ -16280,7 +16703,7 @@
       "name": "Retiree Money Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21622,
+      "bytes": 21648,
       "sheets": [
         "Start Here",
         "Contents",
@@ -16296,8 +16719,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "3522c01029f58b01b1e0530915bfa702c56a5d371a4ecb3b466dd26320124c39",
-      "rank": 652
+      "sha": "a60de72348096f32df1a36a096e8c9a9e0e8c2857213aafcd330f7ebb7d8f5d9",
+      "rank": 652,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "medical-resident-pay-log",
@@ -16920,7 +17352,7 @@
       "name": "Ensemble finances personnelles (Qu\u00e9bec)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21699,
+      "bytes": 21716,
       "sheets": [
         "Start Here",
         "Contents",
@@ -16936,8 +17368,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "49ad08ae731fc6594e8c1edbd32b25116e54cb73f1036e5ee8e75b452a289604",
-      "rank": 680
+      "sha": "33e8fc4b57cd661f1b8f7d29b5efa6d3aef87fd49164c30c82b7eba3d556fccf",
+      "rank": 680,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "kids-college-cost-log",
@@ -17195,7 +17636,7 @@
       "name": "Family Records & Estate Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21525,
+      "bytes": 21548,
       "sheets": [
         "Start Here",
         "Contents",
@@ -17211,8 +17652,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "7f929bdcbd5a3a95ba5f93ecba7f05574fb4762bb2c5b42ad17f23bf9f033c5b",
-      "rank": 691
+      "sha": "3b2798b3e6375d2701fd90aa693c7895133eccde3e5580979a3109f19a6214ab",
+      "rank": 691,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "family-bundle",
@@ -17220,7 +17670,7 @@
       "name": "Family Finance Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21560,
+      "bytes": 21581,
       "sheets": [
         "Start Here",
         "Contents",
@@ -17236,8 +17686,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "8b758480f79f88ba133f752a77be0b61022cf734c5a172b3e3f21cd39c64f9d5",
-      "rank": 692
+      "sha": "01f471650d899e04ac0833a35512d5a26530d93080ed84d1293f23f41f8d902e",
+      "rank": 692,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "paycheck-budget-bundle",
@@ -17245,7 +17704,7 @@
       "name": "Paycheck Budget Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21372,
+      "bytes": 21390,
       "sheets": [
         "Start Here",
         "Contents",
@@ -17261,8 +17720,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "39d6efddb3ab630d837863765fcfe2fb8f8db307e019714cad62fcf70f67f59c",
-      "rank": 693
+      "sha": "17723d7d877b87ea09f1f1aba186f2824f41836882fe200f2e398406fa6f7278",
+      "rank": 693,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "farmer-income-and-tax-tracker-canada",
@@ -17869,7 +18337,7 @@
       "name": "Paquete de finanzas personales (Espa\u00f1ol)",
       "archetype": "planner",
       "region": "US",
-      "bytes": 21646,
+      "bytes": 21669,
       "sheets": [
         "Start Here",
         "Contents",
@@ -17885,8 +18353,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "3855f7223972aec793ff8c6ef273894d2ecfd2e467fc664ebd70b973a011ba46",
-      "rank": 719
+      "sha": "a54be67b3cb9b90daf1a30e1ecbd0f3428f866a92529394f0b7d0fae6809a5fe",
+      "rank": 719,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "childcare-cost-canada",
@@ -18100,7 +18577,7 @@
       "name": "Cash Stuffing Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21448,
+      "bytes": 21469,
       "sheets": [
         "Start Here",
         "Contents",
@@ -18116,8 +18593,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "a74029b4925b6533f5f55ab033ae66bf818f00f08455c568261e93052d8f0064",
-      "rank": 728
+      "sha": "2cf9546570863fb888c41ec24c4d8be5d2753073e5359456077e84cae049d056",
+      "rank": 728,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "home-owner-bundle",
@@ -18125,7 +18611,7 @@
       "name": "Homeowner Bundle",
       "archetype": "planner",
       "region": "ALL",
-      "bytes": 21569,
+      "bytes": 21590,
       "sheets": [
         "Start Here",
         "Contents",
@@ -18141,8 +18627,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "64df3551f4b0acbf40124d77c13eb5a8154768457a17a389ed5affbf01d7ecf5",
-      "rank": 729
+      "sha": "1687094b424e63b0aedabd45708e3ccf227b1073d9b67db52709f11e0dcb9dc8",
+      "rank": 729,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 122,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "tax-season-bundle-canada",
@@ -18150,7 +18645,7 @@
       "name": "Tax Season Bundle (Canada)",
       "archetype": "planner",
       "region": "CA",
-      "bytes": 21721,
+      "bytes": 21739,
       "sheets": [
         "Start Here",
         "Contents",
@@ -18166,8 +18661,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "eeb69b6134af85c60d8e05dce970fb25ee1c78a1789879b476811c1e46c15df8",
-      "rank": 730
+      "sha": "4018345a690ba60d3b666712aa9c85503410a35d75b0b2253c3b539a2123d7c0",
+      "rank": 730,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "first-responder-pay-log",
@@ -18891,7 +19395,7 @@
       "name": "Tax Season Bundle (US)",
       "archetype": "planner",
       "region": "US",
-      "bytes": 21664,
+      "bytes": 21680,
       "sheets": [
         "Start Here",
         "Contents",
@@ -18907,8 +19411,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "453c763c75606ae5310a77b84e141fa04ea6e40546e6587c0399d28766995aaf",
-      "rank": 761
+      "sha": "a312660ae1249e08eebac41c334e58115bace2a83813806fce424583240416b5",
+      "rank": 761,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "military-family-bundle",
@@ -18916,7 +19429,7 @@
       "name": "Military Family Bundle",
       "archetype": "planner",
       "region": "US",
-      "bytes": 21549,
+      "bytes": 21569,
       "sheets": [
         "Start Here",
         "Contents",
@@ -18932,8 +19445,17 @@
         "Money Calendar"
       ],
       "charts": 2,
-      "sha": "c9ab4f0817bdc17387a8412fe752362830ee965e458a426d53fa2be9a9880845",
-      "rank": 762
+      "sha": "d942af4b7767c6b3a7920796559209a0ed7dfb412207f0875142ac32dd5c8cee",
+      "rank": 762,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "virtual-assistant-income-and-tax-tracker-canada",
@@ -24829,9 +25351,9 @@
   ],
   "failures": [],
   "verification": {
-    "verified": 45,
-    "clean": 45,
-    "formula_cells": 36744,
+    "verified": 103,
+    "clean": 103,
+    "formula_cells": 43858,
     "method": "openpyxl reload + function-whitelist lint + LibreOffice headless recalc; every formula cell scanned for #REF!/#NAME?/#DIV/0!/#VALUE!/#N/A/#NUM!/Err:"
   }
 }
