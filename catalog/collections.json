@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Foundations",
+    "slug": "foundations",
+    "description": "Core monthly, weekly and paycheck budgets plus the trackers every household starts with."
+  },
+  {
+    "name": "Debt Freedom",
+    "slug": "debt-freedom",
+    "description": "Payoff planners and loan calculators that show a debt-free date and the interest each choice costs."
+  },
+  {
+    "name": "Savings & Sinking Funds",
+    "slug": "savings-goals",
+    "description": "Goal trackers, sinking funds, emergency funds and savings challenges with progress bars."
+  },
+  {
+    "name": "Wealth & Investing",
+    "slug": "wealth-investing",
+    "description": "Net worth, portfolio, dividend and FIRE tools for measuring and growing assets."
+  },
+  {
+    "name": "Canada",
+    "slug": "canada",
+    "description": "Templates built around TFSA, RRSP, FHSA, RESP, CPP/OAS, GST/HST and provincial tax, in CAD."
+  },
+  {
+    "name": "United States",
+    "slug": "usa",
+    "description": "Templates built around 401(k), IRA, HSA, 529, Social Security and state tax, in USD."
+  },
+  {
+    "name": "Life Events",
+    "slug": "life-events",
+    "description": "Budgets for weddings, babies, moves, renovations, holidays, trips and celebrations."
+  },
+  {
+    "name": "Side Income",
+    "slug": "side-income",
+    "description": "Profit, tax set-aside and mileage tools for freelancers, sellers, drivers, landlords and commission earners."
+  },
+  {
+    "name": "Households & Life Stages",
+    "slug": "households",
+    "description": "Budgets shaped to who lives in the home: students, couples, parents, caregivers, retirees and more."
+  },
+  {
+    "name": "Retirement",
+    "slug": "retirement",
+    "description": "Retirement income, drawdown, benefit-timing and retiree budgeting templates."
+  },
+  {
+    "name": "Bundles",
+    "slug": "bundles",
+    "description": "Linked sets of templates that share one setup tab, priced below the individual pieces."
+  }
+]

@@ -1,0 +1,28 @@
+# Oak & Scroll API Worker
+# Serves /api/* on oakandscroll.com. Everything else is the static site on GitHub Pages,
+# proxied by Cloudflare (orange-cloud DNS). See ../site/README.md for deploy steps.
+name = "oakandscroll-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "oakandscroll.com/api/*", zone_name = "oakandscroll.com" },
+  { pattern = "www.oakandscroll.com/api/*", zone_name = "oakandscroll.com" }
+]
+
+[vars]
+# Base URL of the KnowDrive REST API (no trailing slash).
+# TODO(knowdrive): set to the production KnowDrive endpoint.
+KNOWDRIVE_BASE = "https://REPLACE-ME.knowdrive.ai"
+# Folder that holds one <slug>.xlsx per template.
+KNOWDRIVE_PREFIX = "oakandscroll/templates"
+# Origin allowed to POST to /api/subscribe.
+SITE_ORIGIN = "https://oakandscroll.com"
+
+# Secret, never committed:  npx wrangler secret put KNOWDRIVE_TOKEN
+
+# KV namespace for newsletter sign-ups.
+# Create with:  npx wrangler kv namespace create SUBSCRIBERS   then paste the id below.
+[[kv_namespaces]]
+binding = "SUBSCRIBERS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
