@@ -14,6 +14,18 @@ window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:true, endpoint:'https://api
   var CFG = window.OS_CHECKOUT;
   var WAIT_LABEL = "Available this week — get notified";
 
+  // Ad attribution without trackers: keep the utm_* tags from the landing URL for this tab only,
+  // and send them with the checkout request so the order record shows which ad or post it came from.
+  var UTM = "";
+  try {
+    var q = new URLSearchParams(location.search), parts = [];
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+      var v = q.get(k); if (v) parts.push(k + "=" + encodeURIComponent(v.slice(0, 40)));
+    });
+    if (parts.length) sessionStorage.setItem("os_utm", parts.join("&"));
+    UTM = sessionStorage.getItem("os_utm") || "";
+  } catch (e) { UTM = ""; }
+
   function label(btn) { return CFG.enabled ? btn.getAttribute("data-label-live") : WAIT_LABEL; }
 
   function setup(box) {
@@ -46,7 +58,7 @@ window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:true, endpoint:'https://api
       fetch(CFG.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug: slug, source: location.pathname })
+        body: JSON.stringify({ slug: slug, source: location.pathname + (UTM ? "?" + UTM : "") })
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.json();
