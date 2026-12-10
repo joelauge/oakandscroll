@@ -130,9 +130,19 @@
   /* ---------- newsletter / notify-me forms ----------
      Posts {email, source, consent, slug?} to /api/subscribe (Cloudflare Worker).
      Consent wording shown next to each form is the record of what the person agreed to (CASL). */
+  // Sign-ups stay closed until the privacy policy names the email provider (Resend).
+  var NEWSLETTER_OPEN = false;
+  var SUBSCRIBE_URL = "https://api.oakandscroll.com/api/subscribe";
   function initForms() {
     document.querySelectorAll("form[data-newsletter]").forEach(function (f) {
       var note = f.querySelector(".form-note");
+      if (!NEWSLETTER_OPEN) {
+        f.setAttribute("action", "#");
+        f.querySelectorAll("input, button").forEach(function (el) { el.disabled = true; });
+        if (note) note.textContent = "Email sign-up opens shortly. Meanwhile, every template is listed on our Etsy shop.";
+        f.addEventListener("submit", function (e) { e.preventDefault(); });
+        return;
+      }
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         var email = f.email.value.trim();
@@ -152,13 +162,13 @@
         note.textContent = "Saving…";
         var body = { email: email, source: location.pathname, consent: f.dataset.consent || "newsletter-monthly-v1" };
         if (f.dataset.slug) body.slug = f.dataset.slug;
-        fetch("/api/subscribe", {
+        fetch(SUBSCRIBE_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body)
         }).then(function (r) {
           if (!r.ok) throw new Error(r.status);
-          note.textContent = f.dataset.done || "Thank you. You will get one email a month, and every email has an unsubscribe link.";
+          note.textContent = "Check your inbox: we sent a link to confirm your subscription.";
           f.reset();
         }).catch(function () {
           note.textContent = "We could not save that just now. Please try again later, or write to hello@oakandscroll.com.";

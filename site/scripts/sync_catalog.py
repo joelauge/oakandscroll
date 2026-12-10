@@ -439,7 +439,7 @@ def gallery_html(it, imgs):
     if shots:
         labels = it["sheets"]
         # open on the hero sheet (Dashboard, Calculator, Summary...), else the first working sheet
-        order = ["Dashboard", "Calculator", "Summary", "Savings Rate", "Limits", "Cash Flow Plan", "Calendar",
+        order = ["Challenge", "Pack Total", "Dashboard", "Calculator", "Summary", "Savings Rate", "Limits", "Cash Flow Plan", "Calendar",
                  "Weekly Check-in", "Projection", "Holdings", "Challenge"]
         first = next((labels.index(h) for h in order if h in labels and labels.index(h) < len(shots)),
                      next((i for i, (f, _) in enumerate(shots) if not f.endswith("start-here")), 0))

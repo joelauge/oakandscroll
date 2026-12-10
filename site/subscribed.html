@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription: Oak &amp; Scroll</title>
+<meta name="description" content="This page could not be found.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/product.js" defer></script>
+</head>
+<body>
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="brand brand-lockup" href="/" aria-label="Oak &amp; Scroll — Personal Finance Tools"><img src="/assets/logo.svg" alt="" width="154" height="34"><span class="brand-tag" aria-hidden="true">Personal Finance Tools</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="/templates.html">Templates</a>
+      <a href="/collections.html">Collections</a>
+      <a href="/journal/">Journal</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-sm header-cta" href="/templates.html">Browse the library <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <p class="nav-extra">Questions about a template? <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></p>
+    </nav>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main" class="wrap">
+  <section class="page-hero" style="padding:6rem 0 8rem;max-width:40rem">
+    <p class="eyebrow">The Ledger</p>
+    <h1 id="sub-title">You're subscribed.</h1>
+    <p id="sub-text" class="lede">Thank you for confirming. The Ledger arrives once a month, and every email has an unsubscribe link.</p>
+    <p><a class="btn" href="/templates.html">Browse the library</a></p>
+  </section>
+  <script>
+    (function () {
+      var s = new URLSearchParams(location.search).get("status");
+      if (s === "expired") {
+        document.getElementById("sub-title").textContent = "That link has expired.";
+        document.getElementById("sub-text").textContent = "Confirmation links last 72 hours. Sign up again from any page and we'll send a fresh one.";
+      } else if (s === "error") {
+        document.getElementById("sub-title").textContent = "We couldn't finish that.";
+        document.getElementById("sub-text").textContent = "Please try the link again in a few minutes, or write to hello@oakandscroll.com.";
+      }
+    })();
+  </script>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-statement">Keep the record. <em>Grow the plan.</em></p>
+      <div class="footer-cols">
+        <div>
+          <h2>Library</h2>
+          <ul>
+            <li><a href="/templates.html">All templates</a></li>
+            <li><a href="/collections.html">Collections</a></li>
+            <li><a href="/collections/canada/">Built for Canada</a></li>
+            <li><a href="/collections/united-states/">Built for the US</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/#standard">Our standard</a></li>
+            <li><a href="/testing.html">How we test</a></li>
+            <li><a href="/journal/">Journal</a></li>
+            <li><a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <ul>
+            <li><a href="/#how">How it works</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+            <li><a href="/refunds.html">Our fix-it promise</a></li>
+            <li><a href="/#newsletter">Newsletter</a></li>
+            <li><a href="https://www.etsy.com/shop/oakandscrollstudio" rel="noopener">Etsy shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/terms.html">Terms of sale</a></li>
+            <li><a href="/terms.html#licence">Licence</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/refunds.html">Refunds</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a class="brand" href="/" aria-label="Oak &amp; Scroll, home"><img src="/assets/logo-paper.svg" alt="" width="127" height="28"></a>
+      <p class="footer-disclaimer">Spreadsheet templates for personal record-keeping. Not financial, tax or legal advice.</p>
+      <p>&copy; <span data-year>2026</span> Oak &amp; Scroll · 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada</p>
+      <p class="footer-etsy">This site is operated by Oak &amp; Scroll and is not affiliated with or endorsed by Etsy, Inc. Etsy is a trademark of Etsy, Inc.</p>
+    </div>
+  </div>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

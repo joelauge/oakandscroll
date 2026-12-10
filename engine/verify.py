@@ -200,7 +200,7 @@ def render_sheet(xlsx, sheet, out_png, dpi=130, max_rows=None):
     return True
 
 
-HERO_ORDER = ["Dashboard", "Calculator", "Summary", "Savings Rate", "Limits", "Cash Flow Plan", "Calendar",
+HERO_ORDER = ["Challenge", "Pack Total", "Dashboard", "Calculator", "Summary", "Savings Rate", "Limits", "Cash Flow Plan", "Calendar",
               "Weekly Check-in", "Projection", "Budget", "Holdings", "Challenge"]
 
 

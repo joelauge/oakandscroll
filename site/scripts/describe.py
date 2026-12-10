@@ -260,6 +260,7 @@ def lead(it, f):
     # sheets that set this file apart (added by the engine for this template) are named in the summary too
     if it["archetype"] not in ("calculator", "planner"):
         for sh in f["sheets"]:
-            if sh not in STANDARD and sh not in t and (f.get("inside") or {}).get(sh):
+            ins = (f.get("inside") or {}).get(sh)
+            if sh not in STANDARD and sh not in t and ins and lc(ins)[:40].lower() not in t.lower():
                 t += f" {sh} sheet: {lc(f['inside'][sh]).rstrip('.')}."
     return _rw(t)

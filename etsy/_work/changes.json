@@ -1,0 +1,992 @@
+[
+ {
+  "rank": 1,
+  "slug": "biweekly-paycheck-budget",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Biweekly Paycheck Budget Spreadsheet, Excel & Google Sheets, 26 Pay Periods, Budget by Paycheck",
+  "new_title": "Biweekly Paycheck Budget Spreadsheet, Excel & Google Sheets, 26 Pay Periods, Bills by Paycheck",
+  "old_price": 19.0,
+  "new_price": 9.99
+ },
+ {
+  "rank": 2,
+  "slug": "monthly-budget-spreadsheet",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Monthly Budget Spreadsheet for Excel & Google Sheets, Planned vs Actual, Year View Dashboard",
+  "new_title": "Monthly Budget Spreadsheet for Excel & Google Sheets, Planned vs Actual, Year View Dashboard",
+  "old_price": 14.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 3,
+  "slug": "all-in-one-finance-planner",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "All-in-One Finance Planner Bundle, 10 Excel & Google Sheets Templates plus Cash Flow Planner",
+  "new_title": "All-in-One Finance Planner Bundle, 10 Excel & Google Sheets Templates plus Cash Flow Planner",
+  "old_price": 59.0,
+  "new_price": 24.99
+ },
+ {
+  "rank": 4,
+  "slug": "debt-snowball-avalanche-planner",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Debt Snowball & Avalanche Spreadsheet, Excel & Google Sheets, Debt-Free Date and Payoff Plan",
+  "new_title": "Debt Snowball & Avalanche Spreadsheet, Excel & Google Sheets, Debt-Free Date and Payoff Plan",
+  "old_price": 17.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 5,
+  "slug": "sinking-funds-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Sinking Funds Tracker Spreadsheet, Excel & Google Sheets, Monthly Amount per Fund, Progress Bars",
+  "new_title": "Sinking Funds Tracker Spreadsheet, Excel & Google Sheets, Monthly Amount per Fund, Progress Bars",
+  "old_price": 14.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 6,
+  "slug": "zero-based-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Zero-Based Budget Spreadsheet, Excel & Google Sheets, Give Every Dollar a Job, Monthly Dashboard",
+  "new_title": "Zero-Based Budget Spreadsheet, Excel & Google Sheets, Give Every Dollar a Job, Monthly Dashboard",
+  "old_price": 15.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 7,
+  "slug": "annual-budget-dashboard",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Annual Budget Spreadsheet, Excel & Google Sheets, Yearly Budget Dashboard and 12-Month View",
+  "new_title": "Annual Budget Spreadsheet, Excel & Google Sheets, Yearly Budget Dashboard and 12-Month View",
+  "old_price": 19.0,
+  "new_price": 9.99
+ },
+ {
+  "rank": 8,
+  "slug": "expense-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Expense Tracker Spreadsheet, Excel & Google Sheets, Spending Log with Monthly and Category Totals",
+  "new_title": "Expense Tracker Spreadsheet, Excel & Google Sheets, Spending Log with Monthly and Category Totals",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 9,
+  "slug": "net-worth-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Net Worth Tracker Spreadsheet, Excel & Google Sheets, Monthly Assets and Liabilities with Chart",
+  "new_title": "Net Worth Tracker Spreadsheet, Excel & Google Sheets, Monthly Assets and Liabilities with Chart",
+  "old_price": 15.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 10,
+  "slug": "50-30-20-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "50/30/20 Budget Spreadsheet, Excel & Google Sheets, Needs Wants Savings Buckets, Monthly Dashboard",
+  "new_title": "50/30/20 Budget Spreadsheet, Excel & Google Sheets, Needs Wants Savings Buckets, Monthly Dashboard",
+  "old_price": 14.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 11,
+  "slug": "savings-goals-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Savings Goal Tracker Spreadsheet, Excel & Google Sheets, Monthly Amount Needed and Progress",
+  "new_title": "Savings Goal Tracker Spreadsheet, Excel & Google Sheets, Monthly Amount Needed and Progress",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 12,
+  "slug": "bill-calendar-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Bill Tracker Spreadsheet, Excel & Google Sheets, Monthly Bill Calendar with Due Dates and Paid Ticks",
+  "new_title": "Bill Tracker Spreadsheet, Excel & Google Sheets, Monthly Bill Calendar with Due Dates and Paid Ticks",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 13,
+  "slug": "weekly-budget-planner",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Weekly Budget Spreadsheet, Excel & Google Sheets, 52 Weekly Budgets, Planned vs Actual",
+  "new_title": "Weekly Budget Spreadsheet, Excel & Google Sheets, 52 Weekly Budgets, Planned vs Actual",
+  "old_price": 14.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 14,
+  "slug": "emergency-fund-tracker",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Emergency Fund Tracker Spreadsheet, Excel & Google Sheets, Savings Goal with Monthly Target",
+  "new_title": "Emergency Fund Tracker Spreadsheet, Excel & Google Sheets, Target from Essential Costs, Monthly Amount",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 15,
+  "slug": "subscription-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Subscription Tracker Spreadsheet, Excel & Google Sheets, Renewal Dates, Monthly and Annual Cost",
+  "new_title": "Subscription Tracker Spreadsheet, Excel & Google Sheets, Renewal Dates, Monthly and Annual Cost",
+  "old_price": 10.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 16,
+  "slug": "credit-card-payoff-calculator",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Credit Card Payoff Calculator Spreadsheet, Excel & Google Sheets, Extra Payment Interest Saved",
+  "new_title": "Credit Card Payoff Calculator Spreadsheet, Excel & Google Sheets, Extra Payment Interest Saved",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 17,
+  "slug": "fire-calculator",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "FIRE Calculator Spreadsheet, Excel & Google Sheets, FI Number, Coast FIRE and Age at FI",
+  "new_title": "FIRE Calculator Spreadsheet, Excel & Google Sheets, FI Number, Coast FIRE and Age at FI",
+  "old_price": 17.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 18,
+  "slug": "wedding-budget-planner",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Wedding Budget Spreadsheet, Excel & Google Sheets, Vendor Payments, Balance Due, Guest List RSVPs",
+  "new_title": "Wedding Budget Spreadsheet, Excel & Google Sheets, Vendor Payments, Balance Due, Guest List RSVPs",
+  "old_price": 15.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 19,
+  "slug": "cash-envelope-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Cash Envelope Budget Spreadsheet, Excel & Google Sheets, Envelope System by Paycheck",
+  "new_title": "Cash Envelope Budget Spreadsheet, Excel & Google Sheets, Envelope System by Paycheck",
+  "old_price": 13.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 20,
+  "slug": "couples-budget",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Couples Budget Spreadsheet, Excel & Google Sheets, Split Shared Costs 50/50 or by Income, Who Owes Whom",
+  "old_price": null,
+  "new_price": 9.99
+ },
+ {
+  "rank": 21,
+  "slug": "mortgage-amortization-calculator",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Mortgage Amortization Calculator Spreadsheet, Excel & Google Sheets, Extra Payments, Payoff Date",
+  "new_title": "Mortgage Amortization Calculator Spreadsheet, Excel & Google Sheets, Extra Payments, Payoff Date",
+  "old_price": 14.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 22,
+  "slug": "budget-starter-bundle",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Budget Starter Bundle, 4 Excel & Google Sheets Templates: Budget, Debt, Sinking Funds, Subscriptions",
+  "new_title": "Budget Starter Bundle, 4 Excel & Google Sheets Templates: Budget, Debt, Sinking Funds, Subscriptions",
+  "old_price": 34.0,
+  "new_price": 14.99
+ },
+ {
+  "rank": 23,
+  "slug": "student-loan-payoff-planner",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Student Loan Repayment Calculator, Excel & Google Sheets, Standard vs Extended vs Income-Driven",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 24,
+  "slug": "dividend-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Dividend Tracker Spreadsheet, Excel & Google Sheets, Dividend Income by Month, Yield on Cost",
+  "new_title": "Dividend Tracker Spreadsheet, Excel & Google Sheets, Dividend Income by Month, Yield on Cost",
+  "old_price": 18.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 25,
+  "slug": "investment-portfolio-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Investment Portfolio Tracker Spreadsheet, Excel & Google Sheets, Rebalancing Buy/Sell, Allocation",
+  "new_title": "Investment Portfolio Tracker Spreadsheet, Excel & Google Sheets, Rebalancing Buy/Sell, Allocation",
+  "old_price": 18.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 26,
+  "slug": "tfsa-contribution-room-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "TFSA, RRSP & FHSA Contribution Room Tracker Canada, Excel & Google Sheets, Room Left by Account",
+  "new_title": "TFSA, RRSP & FHSA Contribution Room Tracker Canada, Excel & Google Sheets, Room Left by Account",
+  "old_price": 12.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 27,
+  "slug": "rrsp-vs-tfsa-calculator",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "RRSP vs TFSA Calculator Canada, Excel & Google Sheets, After-Tax Comparison, Refund, Breakeven Rate",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 28,
+  "slug": "fhsa-home-savings-tracker",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "FHSA Tracker Canada, Excel & Google Sheets, First Home Savings Room, Carry-Forward, Tax Saved",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 29,
+  "slug": "canadian-household-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Canadian Household Budget Spreadsheet, Excel & Google Sheets, CAD, TFSA RRSP FHSA RESP Lines",
+  "new_title": "Canadian Household Budget Spreadsheet, Excel & Google Sheets, CAD, TFSA RRSP FHSA RESP Lines",
+  "old_price": 16.0,
+  "new_price": 9.99
+ },
+ {
+  "rank": 30,
+  "slug": "etsy-seller-profit-tracker",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Etsy Seller Profit Tracker Spreadsheet, Excel & Google Sheets, Income, Fees, Expenses, Monthly P&L",
+  "new_title": "Etsy Seller Profit Tracker Spreadsheet, Excel & Google Sheets, Fees, Expenses, Monthly P&L, Quarterly Tax",
+  "old_price": 19.0,
+  "new_price": 11.99
+ },
+ {
+  "rank": 31,
+  "slug": "side-hustle-income-tracker",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Side Hustle Income & Expense Tracker, Excel & Google Sheets, Mileage Log, Monthly P&L, Tax Set-Aside",
+  "new_title": "Side Hustle Income & Expense Tracker, Excel & Google Sheets, Mileage Log, Monthly P&L, Quarterly Tax",
+  "old_price": 14.0,
+  "new_price": 11.99
+ },
+ {
+  "rank": 32,
+  "slug": "freelancer-tax-set-aside-us",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Freelancer Income & Tax Set-Aside Spreadsheet US, Excel & Google Sheets, 1099 Income, Expenses, Mileage",
+  "new_title": "Freelancer Tax Set-Aside Spreadsheet US, Excel & Google Sheets, Quarterly Estimated Tax, 1099, Mileage",
+  "old_price": 19.0,
+  "new_price": 11.99
+ },
+ {
+  "rank": 33,
+  "slug": "self-employed-tax-set-aside-canada",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Self-Employed Income & GST/HST Tracker Canada, Excel & Google Sheets, T2125 Expenses, Mileage",
+  "new_title": "Self-Employed Income & GST/HST Tracker Canada, Excel & Google Sheets, T2125, Quarterly Tax and CPP",
+  "old_price": 19.0,
+  "new_price": 11.99
+ },
+ {
+  "rank": 34,
+  "slug": "income-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Income Tracker Spreadsheet, Excel & Google Sheets, Gross vs Net by Source, Monthly Totals",
+  "new_title": "Income Tracker Spreadsheet, Excel & Google Sheets, Gross vs Net by Source, Monthly Totals",
+  "old_price": 10.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 35,
+  "slug": "52-week-savings-challenge",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "52 Week Savings Challenge Spreadsheet, Excel & Google Sheets, Weekly Tick-Off with Running Total",
+  "new_title": "52 Week Savings Challenge Spreadsheet, Excel & Google Sheets, Weekly Tick-Off with Running Total",
+  "old_price": 8.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 36,
+  "slug": "compound-interest-calculator",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Compound Interest Calculator Spreadsheet, Excel & Google Sheets, Monthly Contributions, Inflation View",
+  "new_title": "Compound Interest Calculator Spreadsheet, Excel & Google Sheets, Monthly Contributions, Inflation View",
+  "old_price": 10.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 37,
+  "slug": "retirement-savings-projection-us",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Retirement Savings Calculator, Excel & Google Sheets, 401k IRA HSA Projection with Employer Match",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 38,
+  "slug": "retirement-savings-projection-canada",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Retirement Savings Calculator Canada, Excel & Google Sheets, RRSP TFSA Pension Projection, Income Gap",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 39,
+  "slug": "financial-goals-dashboard",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Financial Goals Projection Spreadsheet, Excel & Google Sheets, Year-by-Year Net Worth and Milestones",
+  "new_title": "Multi-Year Financial Plan Spreadsheet, Excel & Google Sheets, Net Worth Projection with Milestones",
+  "old_price": 14.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 40,
+  "slug": "christmas-holiday-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Christmas Budget Spreadsheet, Excel & Google Sheets, Holiday Gift and Spending Tracker",
+  "new_title": "Christmas Budget Spreadsheet, Excel & Google Sheets, Holiday Gift and Spending Tracker",
+  "old_price": 10.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 41,
+  "slug": "vacation-budget-planner",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Vacation Budget Spreadsheet, Excel & Google Sheets, Trip Cost Planner with Paid and Due Tracking",
+  "new_title": "Vacation Budget Spreadsheet, Excel & Google Sheets, Trip Cost Planner with Paid and Due Tracking",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 42,
+  "slug": "baby-budget-planner",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Baby Budget Spreadsheet, Excel & Google Sheets, Nursery, Gear and Leave Income Gap Planner",
+  "new_title": "Baby Budget Spreadsheet, Excel & Google Sheets, Nursery, Gear and Leave Income Gap Planner",
+  "old_price": 14.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 43,
+  "slug": "moving-budget-planner",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Moving Budget Spreadsheet, Excel & Google Sheets, Movers, Deposits and Moving-Day Costs",
+  "new_title": "Moving Budget Spreadsheet, Excel & Google Sheets, Movers, Deposits and Moving-Day Costs",
+  "old_price": 10.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 44,
+  "slug": "home-renovation-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Home Renovation Budget Spreadsheet, Excel & Google Sheets, Contractor Payments and Contingency",
+  "new_title": "Home Renovation Budget Spreadsheet, Excel & Google Sheets, Contractor Payments and Contingency",
+  "old_price": 15.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 45,
+  "slug": "rent-vs-buy-calculator-canada",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Rent vs Buy Calculator Canada, Excel & Google Sheets, Renting vs Owning Net Worth by Year",
+  "new_title": "Rent vs Buy Calculator Canada, Excel & Google Sheets, Renting vs Owning Net Worth by Year",
+  "old_price": 17.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 47,
+  "slug": "car-loan-calculator",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Car Loan Calculator Spreadsheet, Excel & Google Sheets, Compare 4 Auto Loan Offers by True Cost",
+  "new_title": "Car Loan Calculator Spreadsheet, Excel & Google Sheets, Compare 4 Auto Loan Offers by True Cost",
+  "old_price": 10.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 48,
+  "slug": "us-retirement-contribution-limits-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "401k, IRA & HSA Contribution Tracker Spreadsheet, Excel & Google Sheets, Limits, Catch-Up, Per Paycheck",
+  "new_title": "401k, IRA & HSA Contribution Tracker Spreadsheet, Excel & Google Sheets, Limits, Catch-Up, Per Paycheck",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 49,
+  "slug": "hsa-receipts-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "HSA Receipts & Reimbursement Tracker Spreadsheet, Excel & Google Sheets, Medical Expense Log",
+  "new_title": "HSA Receipts & Reimbursement Tracker Spreadsheet, Excel & Google Sheets, Medical Expense Log",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 50,
+  "slug": "529-college-savings-planner",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "529 College Savings Tracker Spreadsheet, Excel & Google Sheets, Savings Goal and Monthly Amount",
+  "new_title": "529 College Savings Planner, Excel & Google Sheets, College Cost Projection per Child, Monthly Deposit",
+  "old_price": 14.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 51,
+  "slug": "resp-cesg-planner",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "RESP & CESG Grant Planner Canada, Excel & Google Sheets, Grant Room Carry-Forward to Age 18",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 52,
+  "slug": "rrsp-contribution-deduction-tracker",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "RRSP Deduction & Tax Refund Estimator Canada, Excel & Google Sheets, Provincial Tax Brackets",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 53,
+  "slug": "cpp-oas-retirement-income-planner",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Retirement Income Planner Canada, Excel & Google Sheets, CPP & OAS Drawdown to Age 100",
+  "new_title": "CPP & OAS Retirement Drawdown Planner, Excel & Google Sheets, How Long Your Money Lasts to Age 100",
+  "old_price": 19.0,
+  "new_price": 9.99
+ },
+ {
+  "rank": 54,
+  "slug": "social-security-retirement-income-planner",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Retirement Income Planner, Excel & Google Sheets, Social Security and Portfolio Drawdown to Age 100",
+  "new_title": "Social Security Retirement Drawdown Planner, Excel & Google Sheets, How Long Your Money Lasts",
+  "old_price": 19.0,
+  "new_price": 9.99
+ },
+ {
+  "rank": 55,
+  "slug": "savings-rate-calculator",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Savings Rate Tracker Spreadsheet, Excel & Google Sheets, Monthly and Year-to-Date Savings Rate",
+  "new_title": "Savings Rate Tracker Spreadsheet, Excel & Google Sheets, Monthly and Year-to-Date Savings Rate",
+  "old_price": 9.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 56,
+  "slug": "paycheck-calculator-us",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Paycheck Calculator Spreadsheet US, Excel & Google Sheets, Take-Home Pay with FICA and State Rate",
+  "new_title": "Paycheck Calculator Spreadsheet US, Excel & Google Sheets, Take-Home Pay with State Tax Brackets",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 57,
+  "slug": "paycheck-calculator-canada",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Paycheque Calculator Canada, Excel & Google Sheets, Take-Home Pay with CPP, EI and Income Tax",
+  "new_title": "Paycheque Calculator Canada, Excel & Google Sheets, Take-Home Pay, Provincial Tax, CPP and EI",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 58,
+  "slug": "mortgage-prepayment-calculator-canada",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Canadian Mortgage Calculator, Excel & Google Sheets, Semi-Annual Compounding, Extra Payments",
+  "new_title": "Canadian Mortgage Calculator, Excel & Google Sheets, Semi-Annual Compounding, Extra Payments",
+  "old_price": 15.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 59,
+  "slug": "mortgage-payoff-extra-payments-us",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Mortgage Payoff Calculator US, Excel & Google Sheets, Extra Principal, Lump Sum, PMI Removal",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 60,
+  "slug": "family-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Family Budget Spreadsheet, Excel & Google Sheets, Kids Activities and School Categories, Monthly Dashboard",
+  "new_title": "Family Budget Spreadsheet, Excel & Google Sheets, Kids Activities and School Categories, Monthly Dashboard",
+  "old_price": 15.0,
+  "new_price": 9.99
+ },
+ {
+  "rank": 61,
+  "slug": "single-income-family-budget",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Single Income Family Budget Spreadsheet, Excel & Google Sheets, Priority Funding and Safety Net",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 62,
+  "slug": "college-student-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "College Student Budget Spreadsheet, Excel & Google Sheets, Semester Budget for Tuition, Rent, Books",
+  "new_title": "College Student Budget Spreadsheet, Excel & Google Sheets, Semester Budget for Tuition, Rent, Books",
+  "old_price": 9.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 63,
+  "slug": "retirement-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Retirement Budget Spreadsheet, Excel & Google Sheets, Monthly Budget with Travel, Hobbies, Taxes",
+  "new_title": "Retirement Budget Spreadsheet, Excel & Google Sheets, Monthly Budget with Travel, Hobbies, Taxes",
+  "old_price": 14.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 64,
+  "slug": "grocery-budget-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Grocery Budget Tracker Spreadsheet, Excel & Google Sheets, Spending by Store and Food Category",
+  "new_title": "Grocery Budget Tracker Spreadsheet, Excel & Google Sheets, Spending by Store and Food Category",
+  "old_price": 9.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 65,
+  "slug": "irregular-income-budget",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Irregular Income Budget Spreadsheet, Excel & Google Sheets, Baseline Month, Buffer, Pay Yourself",
+  "old_price": null,
+  "new_price": 9.99
+ },
+ {
+  "rank": 66,
+  "slug": "semi-monthly-paycheck-budget",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Semi-Monthly Paycheck Budget Spreadsheet, Excel & Google Sheets, 24 Pay Periods, 15th and End of Month",
+  "new_title": "Semi-Monthly Paycheck Budget Spreadsheet, Excel & Google Sheets, 24 Pay Periods, Bills by Paycheck",
+  "old_price": 17.0,
+  "new_price": 9.99
+ },
+ {
+  "rank": 67,
+  "slug": "annual-financial-plan",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Annual Financial Plan Spreadsheet, Excel & Google Sheets, 12-Month Cash Flow, Goals, Money Calendar",
+  "new_title": "Annual Financial Plan Spreadsheet, Excel & Google Sheets, 12-Month Cash Flow, Goals, Money Calendar",
+  "old_price": 15.0,
+  "new_price": 9.99
+ },
+ {
+  "rank": 68,
+  "slug": "savings-challenge-bundle",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Savings Challenge Pack Spreadsheet, Excel & Google Sheets, 52 Week, 26 Paycheck, 100 Envelope",
+  "new_title": "Savings Challenge Pack Spreadsheet, Excel & Google Sheets, 52 Week, 26 Paycheck, 100 Envelope",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 69,
+  "slug": "100-envelope-challenge",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "100 Envelope Challenge Spreadsheet, Excel & Google Sheets, Tick Off Envelopes 1 to 100",
+  "new_title": "100 Envelope Challenge Spreadsheet, Excel & Google Sheets, Tick Off Envelopes 1 to 100",
+  "old_price": 7.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 70,
+  "slug": "no-spend-challenge-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "No-Spend Challenge Tracker Spreadsheet, Excel & Google Sheets, Monthly Calendar and Money Kept",
+  "new_title": "No-Spend Challenge Tracker Spreadsheet, Excel & Google Sheets, Monthly Calendar and Money Kept",
+  "old_price": 7.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 71,
+  "slug": "net-worth-tracker-canada",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Net Worth Tracker Canada, Excel & Google Sheets, TFSA RRSP FHSA RESP Accounts, Monthly Chart",
+  "new_title": "Net Worth Tracker Canada, Excel & Google Sheets, TFSA RRSP FHSA RESP Accounts, Monthly Chart",
+  "old_price": 15.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 72,
+  "slug": "net-worth-tracker-us",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Net Worth Tracker Spreadsheet, Excel & Google Sheets, 401k IRA Roth HSA 529 Accounts, Monthly Chart",
+  "new_title": "Net Worth Tracker Spreadsheet, Excel & Google Sheets, 401k IRA Roth HSA 529 Accounts, Monthly Chart",
+  "old_price": 15.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 73,
+  "slug": "portfolio-rebalancing-calculator",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Portfolio Rebalancing Calculator, Excel & Google Sheets, Buy and Sell Amounts to Target Weights",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 74,
+  "slug": "rental-property-tracker",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Rental Property Income & Expense Tracker, Excel & Google Sheets, Landlord P&L and Mileage Log",
+  "new_title": "Rental Property Income & Expense Tracker, Excel & Google Sheets, Landlord P&L and Quarterly Tax",
+  "old_price": 19.0,
+  "new_price": 14.99
+ },
+ {
+  "rank": 75,
+  "slug": "realtor-commission-income-planner",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Realtor Commission Tracker, Excel & Google Sheets, Brokerage Split, Annual Cap, Net Income",
+  "old_price": null,
+  "new_price": 11.99
+ },
+ {
+  "rank": 76,
+  "slug": "gig-driver-mileage-expense-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Gig Driver Mileage & Expense Tracker, Excel & Google Sheets, Rideshare and Delivery Income Log",
+  "new_title": "Gig Driver Mileage & Expense Tracker, Excel & Google Sheets, Rideshare and Delivery Income Log",
+  "old_price": 14.0,
+  "new_price": 11.99
+ },
+ {
+  "rank": 77,
+  "slug": "small-business-bookkeeping",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Small Business Bookkeeping Spreadsheet, Excel & Google Sheets, Income, Expenses, Monthly P&L",
+  "new_title": "Small Business Bookkeeping Spreadsheet, Excel & Google Sheets, Income, Expenses, Monthly P&L",
+  "old_price": 22.0,
+  "new_price": 14.99
+ },
+ {
+  "rank": 78,
+  "slug": "house-down-payment-savings-planner",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "House Down Payment Savings Tracker, Excel & Google Sheets, Monthly Amount Needed, Progress",
+  "new_title": "House Down Payment Savings Planner, Excel & Google Sheets, Target from Home Price and Closing Costs",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 79,
+  "slug": "home-closing-costs-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Home Closing Costs Budget Spreadsheet, Excel & Google Sheets, Deposit, Legal, Inspection, Taxes",
+  "new_title": "Home Closing Costs Budget Spreadsheet, Excel & Google Sheets, Deposit, Legal, Inspection, Taxes",
+  "old_price": 10.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 80,
+  "slug": "car-lease-vs-buy-calculator",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Car Lease vs Buy Calculator, Excel & Google Sheets, Lease, Buyout or Finance Net Cost",
+  "old_price": null,
+  "new_price": 4.99
+ },
+ {
+  "rank": 81,
+  "slug": "back-to-school-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Back to School Budget Spreadsheet, Excel & Google Sheets, Supplies, Clothes, Tech and Fees",
+  "new_title": "Back to School Budget Spreadsheet, Excel & Google Sheets, Supplies, Clothes, Tech and Fees",
+  "old_price": 8.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 82,
+  "slug": "birthday-party-budget",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Birthday Party Budget Spreadsheet, Excel & Google Sheets, Party Planner with Guest List and RSVPs",
+  "new_title": "Birthday Party Budget Spreadsheet, Excel & Google Sheets, Party Planner with Guest List and RSVPs",
+  "old_price": 8.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 83,
+  "slug": "debt-consolidation-calculator",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Debt Consolidation Calculator, Excel & Google Sheets, Current Debts vs Consolidation Loan",
+  "old_price": null,
+  "new_price": 4.99
+ },
+ {
+  "rank": 84,
+  "slug": "us-tax-deduction-organizer",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Tax Deduction Organizer Spreadsheet US, Excel & Google Sheets, Deductible Expense Log with Receipts",
+  "new_title": "Tax Deduction Organizer Spreadsheet US, Excel & Google Sheets, Deductible Expense Log with Receipts",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 85,
+  "slug": "canada-tax-receipts-organizer",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Tax Receipts Organizer Canada, Excel & Google Sheets, Slips, Medical, Donations, RRSP Receipts",
+  "new_title": "Tax Receipts Organizer Canada, Excel & Google Sheets, Slips, Medical, Donations, RRSP Receipts",
+  "old_price": 12.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 86,
+  "slug": "family-financial-binder",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Family Financial Binder Spreadsheet, Excel & Google Sheets, Accounts, Insurance, Contacts, Documents",
+  "new_title": "Family Financial Binder Spreadsheet, Excel & Google Sheets, Accounts, Insurance, Contacts, Documents",
+  "old_price": 16.0,
+  "new_price": 9.99
+ },
+ {
+  "rank": 87,
+  "slug": "coast-fire-calculator",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Coast FIRE Calculator Spreadsheet, Excel & Google Sheets, Coast Number and Coast Age",
+  "old_price": null,
+  "new_price": 4.99
+ },
+ {
+  "rank": 88,
+  "slug": "safe-withdrawal-rate-calculator",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Retirement Withdrawal Calculator Spreadsheet, Excel & Google Sheets, How Long Your Money Lasts",
+  "new_title": "Retirement Withdrawal Planner Spreadsheet, Excel & Google Sheets, Drawdown to Age 100, Withdrawal Rate",
+  "old_price": 15.0,
+  "new_price": 6.99
+ },
+ {
+  "rank": 89,
+  "slug": "kids-savings-allowance-tracker",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Kids Savings Tracker Spreadsheet, Excel & Google Sheets, Spend Save Give Goals with Progress",
+  "new_title": "Kids Allowance & Savings Tracker, Excel & Google Sheets, Spend Save Give Jars per Child",
+  "old_price": 8.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 90,
+  "slug": "teen-first-budget",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Teen Budget Spreadsheet, Excel & Google Sheets, First Budget for Part-Time Pay, Clothes, Food, Gas",
+  "new_title": "Teen Budget Spreadsheet, Excel & Google Sheets, First Budget, Save First from Part-Time Pay",
+  "old_price": 7.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 91,
+  "slug": "medical-bills-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Medical Bills Tracker Spreadsheet, Excel & Google Sheets, Billed, Insurance Paid, Patient Owes",
+  "new_title": "Medical Bills Tracker Spreadsheet, Excel & Google Sheets, Billed, Insurance Paid, Patient Owes",
+  "old_price": 10.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 92,
+  "slug": "utility-bills-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Utility Bills Tracker Spreadsheet, Excel & Google Sheets, Electricity, Water, Phone Usage and Cost",
+  "new_title": "Utility Bills Tracker Spreadsheet, Excel & Google Sheets, Electricity, Water, Phone Usage and Cost",
+  "old_price": 9.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 93,
+  "slug": "credit-card-rewards-tracker",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Credit Card Rewards Tracker Spreadsheet, Excel & Google Sheets, Points, Earn Rate, Annual Fee",
+  "new_title": "Credit Card Rewards Tracker Spreadsheet, Excel & Google Sheets, Points, Earn Rate, Annual Fee",
+  "old_price": 10.0,
+  "new_price": 4.99
+ },
+ {
+  "rank": 94,
+  "slug": "money-date-weekly-check-in",
+  "status": "rebuilt",
+  "title_changed": false,
+  "old_title": "Weekly Money Check-In Spreadsheet, Excel & Google Sheets, Spending vs Plan and Savings Streak",
+  "new_title": "Weekly Money Check-In Spreadsheet, Excel & Google Sheets, Spending vs Plan and Savings Streak",
+  "old_price": 8.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 95,
+  "slug": "cross-border-cad-usd-budget",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Cross-Border CAD USD Budget Spreadsheet, Excel & Google Sheets, Dated Exchange Rates, One Currency",
+  "old_price": null,
+  "new_price": 9.99
+ },
+ {
+  "rank": 96,
+  "slug": "parental-leave-budget-canada",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Maternity & Parental Leave Budget Canada, Excel & Google Sheets, EI Benefit Estimate, Shortfall",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 97,
+  "slug": "parental-leave-budget-us",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Parental Leave Budget US, Excel & Google Sheets, Paid and Unpaid Leave Weeks, Savings Needed",
+  "old_price": null,
+  "new_price": 6.99
+ },
+ {
+  "rank": 98,
+  "slug": "roommate-expense-splitter",
+  "status": "rebuilt",
+  "title_changed": true,
+  "old_title": "Roommate Expense Log Spreadsheet, Excel & Google Sheets, Shared Bills with Paid By and Split Rule",
+  "new_title": "Roommate Expense Splitter, Excel & Google Sheets, Split Bills Equally or by Room Size, Settle Up",
+  "old_price": 8.0,
+  "new_price": 3.99
+ },
+ {
+  "rank": 99,
+  "slug": "mortgage-affordability-calculator-canada",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Mortgage Affordability Calculator Canada, Excel & Google Sheets, Stress Test, GDS TDS, CMHC",
+  "old_price": null,
+  "new_price": 4.99
+ },
+ {
+  "rank": 100,
+  "slug": "home-affordability-calculator-us",
+  "status": "new (skipped in pack 1)",
+  "title_changed": false,
+  "old_title": null,
+  "new_title": "Home Affordability Calculator US, Excel & Google Sheets, How Much House Can I Afford, DTI",
+  "old_price": null,
+  "new_price": 4.99
+ }
+]

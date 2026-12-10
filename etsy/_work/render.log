@@ -1,0 +1,161 @@
+biweekly-paycheck-budget {'Start Here': (137, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (92, -7.9, 9, 507, 10, 507), 'Dashboard': (88, -7.5, 14, 62, 15, 62), 'Periods': (27, -7.5, 11, 33, 12, 33), 'Bills': (37, -7.5, 10, 50, 11, 50), 'Paycheck Plan': (42, -7.5, 10, 36, 11, 36)}
+monthly-budget-spreadsheet {'Start Here': (139, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (95, -8.0, 9, 507, 10, 507), 'Dashboard': (89, -7.5, 14, 62, 15, 62), 'Year View': (44, -7.5, 16, 40, 17, 40)}
+all-in-one-finance-planner {'Start Here': (145, -15.0, 5, 60, 6, 60), 'Contents': (128, -7.7, 8, 19, 9, 19), 'Cash Flow Plan': (77, -7.5, 16, 35, 17, 35), 'Goals': (44, -7.5, 10, 18, 11, 18), 'Money Calendar': (36, -7.5, 8, 49, 9, 49)}
+debt-snowball-avalanche-planner {'Start Here': (148, -15.0, 5, 60, 6, 60), 'Debts': (92, -7.5, 13, 24, 15, 24), 'Payoff Plan': (195, -7.5, 23, 374, 32, 374), 'Dashboard': (68, -7.5, 12, 39, 13, 39)}
+sinking-funds-tracker {'Start Here': (133, -15.0, 5, 60, 6, 60), 'Goals': (83, -7.5, 14, 24, 15, 24), 'Contributions': (22, -7.6, 8, 307, 9, 307), 'Dashboard': (50, -7.5, 11, 43, 12, 43)}
+zero-based-budget {'Start Here': (141, -15.0, 5, 60, 6, 60), 'Setup': (76, -7.5, 11, 54, 12, 54), 'Transactions': (89, -8.1, 9, 507, 10, 507), 'Dashboard': (85, -7.5, 14, 62, 15, 62), 'Year View': (44, -7.5, 16, 40, 17, 40)}
+annual-budget-dashboard {'Start Here': (145, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (343, -7.5, 9, 507, 10, 507), 'Dashboard': (85, -7.5, 14, 62, 15, 62), 'Year View': (118, -7.5, 16, 40, 17, 40)}
+expense-tracker {'Start Here': (134, -15.0, 5, 60, 6, 60), 'Log': (79, -8.1, 8, 407, 9, 407), 'Summary': (64, -7.5, 12, 43, 13, 43), 'Lists': (63, -7.5, 13, 49, 14, 49)}
+net-worth-tracker {'Start Here': (153, -15.0, 5, 60, 6, 60), 'Balances': (189, -7.5, 16, 43, 17, 43), 'Dashboard': (66, -7.5, 11, 43, 12, 43), 'Lists': (30, -7.5, 13, 44, 14, 44)}
+50-30-20-budget {'Start Here': (147, -15.0, 5, 60, 6, 60), 'Setup': (78, -7.5, 11, 54, 12, 54), 'Transactions': (88, -8.1, 9, 507, 10, 507), 'Dashboard': (89, -7.5, 14, 62, 15, 62), 'Year View': (44, -7.5, 16, 40, 17, 40)}
+savings-goals-tracker {'Start Here': (126, -15.0, 5, 60, 6, 60), 'Goals': (94, -7.5, 14, 24, 15, 24), 'Contributions': (24, -7.7, 8, 307, 9, 307), 'Dashboard': (47, -7.5, 11, 43, 12, 43)}
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+bill-calendar-tracker {'Start Here': (118, -15.0, 5, 60, 6, 60), 'Bills': (43, -7.5, 19, 49, 20, 49), 'Calendar': (37, -7.5, 11, 31, 12, 31)}
+weekly-budget-planner {'Start Here': (140, -15.0, 5, 60, 6, 60), 'Setup': (69, -7.5, 11, 54, 12, 54), 'Transactions': (89, -8.2, 9, 507, 10, 507), 'Dashboard': (85, -7.5, 14, 62, 15, 62), 'Periods': (29, -7.5, 11, 59, 12, 59)}
+emergency-fund-tracker {'Start Here': (134, -15.0, 5, 60, 6, 60), 'Goals': (42, -7.5, 14, 24, 15, 24), 'Contributions': (17, -7.8, 8, 307, 9, 307), 'Dashboard': (32, -7.5, 11, 43, 12, 43), 'Fund Size': (52, -7.5, 8, 24, 9, 24)}
+subscription-tracker {'Start Here': (133, -15.0, 5, 60, 6, 60), 'Log': (29, -7.5, 11, 407, 12, 407), 'Summary': (23, -7.5, 12, 40, 13, 40), 'Lists': (51, -7.5, 13, 49, 14, 49)}
+credit-card-payoff-calculator {'Start Here': (125, -15.0, 5, 60, 6, 60), 'Loan': (36, -7.5, 9, 13, 10, 13), 'Schedule': (233, -7.5, 11, 368, 12, 368), 'Dashboard': (39, -7.5, 10, 14, 11, 14)}
+fire-calculator {'Start Here': (125, -15.0, 5, 60, 6, 60), 'Calculator': (73, -7.5, 13, 19, 14, 19), 'Projection': (77, -7.5, 8, 48, 9, 48)}
+wedding-budget-planner {'Start Here': (147, -15.0, 5, 60, 6, 60), 'Budget': (67, -7.5, 12, 72, 13, 72), 'Dashboard': (52, -7.5, 12, 43, 13, 43), 'Guest List': (40, -7.6, 12, 207, 13, 207), 'Lists': (43, -7.5, 13, 49, 14, 49)}
+cash-envelope-budget {'Start Here': (143, -15.0, 5, 60, 6, 60), 'Setup': (65, -7.5, 11, 54, 12, 54), 'Transactions': (66, -8.1, 9, 507, 10, 507), 'Dashboard': (74, -7.5, 14, 62, 15, 62), 'Periods': (31, -7.5, 11, 33, 12, 33)}
+couples-budget {'Start Here': (142, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (116, -7.5, 13, 507, 14, 507), 'Dashboard': (87, -7.5, 14, 62, 15, 62), 'Year View': (44, -7.5, 16, 40, 17, 40), 'Split': (57, -7.5, 11, 33, 12, 33)}
+mortgage-amortization-calculator {'Start Here': (126, -15.0, 5, 60, 6, 60), 'Calculator': (151, -7.5, 13, 80, 14, 80), 'Schedule': (1314, -3.7, 0, 1022, 12, 1047)}
+budget-starter-bundle {'Start Here': (144, -15.0, 5, 60, 6, 60), 'Contents': (72, -7.5, 8, 13, 9, 13), 'Cash Flow Plan': (77, -7.5, 16, 35, 17, 35), 'Goals': (44, -7.5, 10, 18, 11, 18), 'Money Calendar': (36, -7.5, 8, 49, 9, 49)}
+student-loan-payoff-planner {'Start Here': (145, -15.0, 5, 60, 6, 60), 'Calculator': (107, -7.5, 11, 32, 12, 32), 'Income-Driven': (218, -7.5, 10, 307, 11, 307)}
+dividend-tracker {'Start Here': (150, -15.0, 5, 60, 6, 60), 'Holdings': (168, -7.5, 21, 51, 22, 51), 'Dashboard': (63, -7.5, 11, 41, 12, 41), 'Dividends': (22, -7.5, 10, 407, 11, 407), 'Lists': (40, -7.5, 13, 49, 14, 49)}
+investment-portfolio-tracker {'Start Here': (149, -15.0, 5, 60, 6, 60), 'Holdings': (115, -7.5, 17, 51, 18, 51), 'Dashboard': (47, -7.5, 11, 41, 12, 41), 'Lists': (38, -7.5, 13, 49, 14, 49)}
+tfsa-contribution-room-tracker {'Start Here': (120, -15.0, 5, 60, 6, 60), 'TFSA Room': (103, -7.5, 12, 31, 13, 31), 'RRSP & FHSA': (66, -7.5, 11, 21, 12, 21), 'Dashboard': (25, -7.5, 9, 11, 10, 11)}
+rrsp-vs-tfsa-calculator {'Start Here': (129, -15.0, 5, 60, 6, 60), 'Calculator': (96, -7.5, 13, 26, 14, 26), 'Projection': (116, -7.5, 9, 47, 10, 47)}
+fhsa-home-savings-tracker {'Start Here': (127, -15.0, 5, 60, 6, 60), 'Calculator': (93, -7.5, 13, 20, 14, 20), 'FHSA Room': (64, -7.5, 13, 24, 14, 24)}
+canadian-household-budget {'Start Here': (143, -15.0, 5, 60, 6, 60), 'Setup': (71, -7.5, 11, 54, 12, 54), 'Transactions': (77, -8.0, 9, 507, 10, 507), 'Dashboard': (83, -7.5, 14, 62, 15, 62), 'Year View': (42, -7.5, 16, 40, 17, 40)}
+etsy-seller-profit-tracker {'Start Here': (155, -15.0, 5, 60, 6, 60), 'Income': (134, -7.5, 11, 407, 12, 407), 'Expenses': (31, -7.5, 10, 407, 11, 407), 'Mileage': (50, -7.5, 9, 409, 10, 409), 'P&L': (108, -7.5, 16, 39, 17, 39), 'Quarterly Tax': (52, -7.5, 13, 17, 14, 17), 'Dashboard': (78, -7.5, 12, 53, 13, 53), 'Lists': (60, -7.5, 13, 49, 14, 49)}
+side-hustle-income-tracker {'Start Here': (157, -15.0, 5, 60, 6, 60), 'Income': (99, -7.5, 11, 407, 12, 407), 'Expenses': (32, -7.5, 10, 407, 11, 407), 'Mileage': (52, -7.5, 9, 409, 10, 409), 'P&L': (121, -7.5, 16, 39, 17, 39), 'Quarterly Tax': (52, -7.5, 13, 17, 14, 17), 'Dashboard': (84, -7.5, 12, 53, 13, 53), 'Lists': (60, -7.5, 13, 49, 14, 49)}
+freelancer-tax-set-aside-us {'Start Here': (153, -15.0, 5, 60, 6, 60), 'Income': (113, -7.5, 11, 407, 12, 407), 'Expenses': (34, -7.5, 10, 407, 11, 407), 'Mileage': (48, -7.5, 9, 409, 10, 409), 'P&L': (124, -7.5, 16, 39, 17, 39), 'Quarterly Tax': (70, -7.5, 13, 17, 14, 17), 'Dashboard': (84, -7.5, 12, 53, 13, 53), 'Lists': (60, -7.5, 13, 49, 14, 49)}
+self-employed-tax-set-aside-canada {'Start Here': (157, -15.0, 5, 60, 6, 60), 'Income': (123, -7.5, 11, 407, 12, 407), 'Expenses': (32, -7.5, 10, 407, 11, 407), 'Mileage': (51, -7.5, 9, 409, 10, 409), 'P&L': (120, -7.5, 16, 37, 17, 37), 'Quarterly Tax': (72, -7.5, 13, 17, 14, 17), 'Dashboard': (86, -7.5, 12, 51, 13, 51), 'Lists': (62, -7.5, 13, 49, 14, 49)}
+income-tracker {'Start Here': (133, -15.0, 5, 60, 6, 60), 'Log': (75, -8.1, 8, 407, 9, 407), 'Summary': (36, -7.5, 12, 40, 13, 40), 'Lists': (52, -7.5, 13, 49, 14, 49)}
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+52-week-savings-challenge {'Start Here': (146, -15.0, 5, 60, 6, 60), 'Goals': (42, -7.5, 14, 24, 15, 24), 'Contributions': (16, -7.9, 8, 307, 9, 307), 'Dashboard': (31, -7.5, 11, 43, 12, 43), 'Challenge': (75, -7.5, 10, 59, 11, 59)}
+compound-interest-calculator {'Start Here': (131, -15.0, 5, 60, 6, 60), 'Calculator': (66, -7.5, 13, 17, 14, 17), 'Projection': (168, -7.5, 9, 58, 10, 58)}
+retirement-savings-projection-us {'Start Here': (130, -15.0, 5, 60, 6, 60), 'Calculator': (82, -7.5, 9, 22, 10, 22), 'Accounts': (46, -7.5, 10, 16, 11, 16), 'Projection': (330, -7.5, 14, 58, 15, 58)}
+retirement-savings-projection-canada {'Start Here': (132, -15.0, 5, 60, 6, 60), 'Calculator': (82, -7.5, 9, 22, 10, 22), 'Accounts': (45, -7.5, 10, 16, 11, 16), 'Projection': (302, -7.5, 14, 58, 15, 58)}
+financial-goals-dashboard {'Start Here': (120, -15.0, 5, 60, 6, 60), 'Projection': (223, -7.5, 13, 37, 14, 37), 'Milestones': (30, -7.5, 8, 37, 9, 37)}
+christmas-holiday-budget {'Start Here': (141, -15.0, 5, 60, 6, 60), 'Budget': (54, -7.5, 12, 72, 13, 72), 'Dashboard': (39, -7.5, 12, 43, 13, 43), 'Lists': (37, -7.5, 13, 49, 14, 49)}
+vacation-budget-planner {'Start Here': (139, -15.0, 5, 60, 6, 60), 'Budget': (59, -7.5, 12, 72, 13, 72), 'Dashboard': (44, -7.5, 12, 43, 13, 43), 'Lists': (39, -7.5, 13, 49, 14, 49)}
+baby-budget-planner {'Start Here': (139, -15.0, 5, 60, 6, 60), 'Budget': (55, -7.5, 12, 72, 13, 72), 'Dashboard': (43, -7.5, 12, 43, 13, 43), 'Lists': (36, -7.5, 13, 49, 14, 49)}
+moving-budget-planner {'Start Here': (142, -15.0, 5, 60, 6, 60), 'Budget': (60, -7.5, 12, 72, 13, 72), 'Dashboard': (47, -7.5, 12, 43, 13, 43), 'Lists': (38, -7.5, 13, 49, 14, 49)}
+home-renovation-budget {'Start Here': (138, -15.0, 5, 60, 6, 60), 'Budget': (44, -7.5, 12, 72, 13, 72), 'Dashboard': (42, -7.5, 12, 43, 13, 43), 'Lists': (39, -7.5, 13, 49, 14, 49)}
+rent-vs-buy-calculator-canada {'Start Here': (136, -15.0, 5, 60, 6, 60), 'Calculator': (66, -7.5, 13, 23, 14, 23), 'Comparison': (176, -7.5, 12, 37, 13, 37)}
+car-loan-calculator {'Start Here': (121, -15.0, 5, 60, 6, 60), 'Calculator': (68, -7.5, 11, 21, 12, 21)}
+us-retirement-contribution-limits-tracker {'Start Here': (126, -15.0, 5, 60, 6, 60), 'Limits': (69, -7.5, 11, 22, 12, 22), 'Contributions': (18, -7.7, 8, 307, 9, 307)}
+hsa-receipts-tracker {'Start Here': (133, -15.0, 5, 60, 6, 60), 'Log': (58, -7.8, 10, 407, 11, 407), 'Summary': (41, -7.5, 12, 40, 13, 40), 'Lists': (51, -7.5, 13, 49, 14, 49)}
+529-college-savings-planner {'Start Here': (136, -15.0, 5, 60, 6, 60), 'Goals': (41, -7.5, 14, 24, 15, 24), 'Contributions': (18, -7.9, 8, 307, 9, 307), 'Dashboard': (31, -7.5, 11, 43, 12, 43), 'College Projection': (47, -7.5, 15, 14, 16, 14)}
+resp-cesg-planner {'Start Here': (132, -15.0, 5, 60, 6, 60), 'Calculator': (90, -7.5, 13, 19, 14, 19), 'Plan': (79, -7.5, 11, 27, 12, 27)}
+rrsp-contribution-deduction-tracker {'Start Here': (133, -15.0, 5, 60, 6, 60), 'Calculator': (99, -7.5, 13, 37, 14, 37), 'Tax Tables': (239, -7.5, 15, 54, 16, 54)}
+cpp-oas-retirement-income-planner {'Start Here': (119, -15.0, 5, 60, 6, 60), 'Calculator': (64, -7.5, 13, 19, 14, 19), 'Drawdown': (217, -7.5, 10, 53, 11, 53)}
+social-security-retirement-income-planner {'Start Here': (120, -15.0, 5, 60, 6, 60), 'Calculator': (66, -7.5, 13, 19, 14, 19), 'Drawdown': (232, -7.5, 10, 53, 11, 53)}
+savings-rate-calculator {'Start Here': (122, -15.0, 5, 60, 6, 60), 'Savings Rate': (77, -7.5, 11, 30, 12, 30)}
+paycheck-calculator-us {'Start Here': (133, -15.0, 5, 60, 6, 60), 'Calculator': (60, -7.5, 13, 31, 14, 31), 'Tax Tables': (220, -7.5, 33, 54, 34, 54), 'By State': (130, -7.5, 10, 38, 11, 38)}
+paycheck-calculator-canada {'Start Here': (127, -15.0, 5, 60, 6, 60), 'Calculator': (58, -7.5, 13, 31, 14, 31), 'Tax Tables': (239, -7.5, 15, 54, 16, 54), 'By Province': (80, -7.5, 10, 20, 11, 20)}
+mortgage-prepayment-calculator-canada {'Start Here': (131, -15.0, 5, 60, 6, 60), 'Calculator': (142, -7.5, 13, 80, 14, 80), 'Schedule': (1162, -3.7, 0, 1022, 12, 1047)}
+mortgage-payoff-extra-payments-us {'Start Here': (125, -15.0, 5, 60, 6, 60), 'Calculator': (133, -7.5, 13, 58, 14, 58), 'Schedule': (1379, -7.5, 14, 367, 15, 367)}
+family-budget {'Start Here': (143, -15.0, 5, 60, 6, 60), 'Setup': (77, -7.5, 11, 54, 12, 54), 'Transactions': (99, -8.1, 9, 507, 10, 507), 'Dashboard': (99, -7.5, 14, 62, 15, 62), 'Year View': (49, -7.5, 16, 40, 17, 40)}
+single-income-family-budget {'Start Here': (151, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (98, -8.1, 9, 507, 10, 507), 'Dashboard': (89, -7.5, 14, 62, 15, 62), 'Year View': (44, -7.5, 16, 40, 17, 40), 'Priorities': (62, -7.5, 11, 41, 12, 41), 'Safety Net': (83, -7.5, 8, 23, 9, 23)}
+college-student-budget {'Start Here': (147, -15.0, 5, 60, 6, 60), 'Setup': (56, -7.5, 11, 54, 12, 54), 'Transactions': (80, -8.5, 9, 507, 10, 507), 'Dashboard': (58, -7.5, 14, 62, 15, 62), 'Year View': (66, -7.5, 16, 40, 17, 40)}
+retirement-budget {'Start Here': (141, -15.0, 5, 60, 6, 60), 'Setup': (57, -7.5, 11, 54, 12, 54), 'Transactions': (64, -7.9, 9, 507, 10, 507), 'Dashboard': (65, -7.5, 14, 62, 15, 62), 'Year View': (37, -7.5, 16, 40, 17, 40)}
+grocery-budget-tracker {'Start Here': (133, -15.0, 5, 60, 6, 60), 'Log': (53, -7.9, 8, 407, 9, 407), 'Summary': (43, -7.5, 12, 40, 13, 40), 'Lists': (51, -7.5, 13, 49, 14, 49)}
+irregular-income-budget {'Start Here': (150, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (101, -8.1, 9, 507, 10, 507), 'Dashboard': (89, -7.5, 14, 62, 15, 62), 'Year View': (44, -7.5, 16, 40, 17, 40), 'Income Plan': (91, -7.5, 11, 31, 12, 31)}
+semi-monthly-paycheck-budget {'Start Here': (140, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (86, -8.0, 9, 507, 10, 507), 'Dashboard': (89, -7.5, 14, 62, 15, 62), 'Periods': (28, -7.5, 11, 31, 12, 31), 'Bills': (37, -7.5, 10, 50, 11, 50), 'Paycheck Plan': (38, -7.5, 10, 34, 11, 34)}
+annual-financial-plan {'Start Here': (129, -15.0, 5, 60, 6, 60), 'Cash Flow Plan': (77, -7.5, 16, 35, 17, 35), 'Goals': (44, -7.5, 10, 18, 11, 18), 'Money Calendar': (36, -7.5, 8, 49, 9, 49)}
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+savings-challenge-bundle {'Start Here': (148, -15.0, 5, 60, 6, 60), 'Goals': (76, -7.5, 14, 24, 15, 24), 'Contributions': (20, -7.7, 8, 307, 9, 307), 'Dashboard': (43, -7.5, 11, 43, 12, 43), 'Challenge': (75, -7.5, 10, 59, 11, 59)}
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+100-envelope-challenge {'Start Here': (141, -15.0, 5, 60, 6, 60), 'Goals': (41, -7.5, 14, 24, 15, 24), 'Contributions': (18, -7.9, 8, 307, 9, 307), 'Dashboard': (31, -7.5, 11, 43, 12, 43), 'Challenge': (25, -7.5, 23, 28, 24, 28)}
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_ballotx" in parseCharName
+Syntax Warning: Could not parse ligature component "ballotx" of "dngb_ballotx" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_ballotx" in parseCharName
+Syntax Warning: Could not parse ligature component "ballotx" of "dngb_ballotx" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_ballotx" in parseCharName
+Syntax Warning: Could not parse ligature component "ballotx" of "dngb_ballotx" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_ballotx" in parseCharName
+Syntax Warning: Could not parse ligature component "ballotx" of "dngb_ballotx" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "check" of "dngb_check" in parseCharName
+Syntax Warning: Could not parse ligature component "dngb" of "dngb_ballotx" in parseCharName
+Syntax Warning: Could not parse ligature component "ballotx" of "dngb_ballotx" in parseCharName
+no-spend-challenge-tracker {'Start Here': (145, -15.0, 5, 60, 6, 60), 'Goals': (42, -7.5, 14, 24, 15, 24), 'Contributions': (17, -7.8, 8, 307, 9, 307), 'Dashboard': (31, -7.5, 11, 43, 12, 43), 'Challenge': (31, -7.5, 11, 37, 12, 37)}
+net-worth-tracker-canada {'Start Here': (155, -15.0, 5, 60, 6, 60), 'Balances': (222, -7.5, 16, 43, 17, 43), 'Dashboard': (67, -7.5, 11, 43, 12, 43), 'Lists': (29, -7.5, 13, 44, 14, 44)}
+net-worth-tracker-us {'Start Here': (156, -15.0, 5, 60, 6, 60), 'Balances': (240, -7.5, 16, 43, 17, 43), 'Dashboard': (70, -7.5, 11, 43, 12, 43), 'Lists': (29, -7.5, 13, 44, 14, 44)}
+portfolio-rebalancing-calculator {'Start Here': (126, -15.0, 5, 60, 6, 60), 'Calculator': (93, -7.5, 16, 29, 17, 29)}
+rental-property-tracker {'Start Here': (159, -15.0, 5, 60, 6, 60), 'Income': (22, -7.5, 11, 407, 12, 407), 'Expenses': (24, -7.5, 10, 407, 11, 407), 'Mileage': (52, -7.5, 9, 409, 10, 409), 'P&L': (114, -7.5, 16, 33, 17, 33), 'Quarterly Tax': (52, -7.5, 13, 17, 14, 17), 'Dashboard': (62, -7.5, 12, 47, 13, 47), 'Lists': (45, -7.5, 13, 49, 14, 49)}
+realtor-commission-income-planner {'Start Here': (128, -15.0, 5, 60, 6, 60), 'Plan': (47, -7.5, 8, 16, 9, 16), 'Deals': (83, -7.5, 20, 159, 21, 159), 'Summary': (81, -7.5, 11, 24, 12, 24)}
+gig-driver-mileage-expense-tracker {'Start Here': (156, -15.0, 5, 60, 6, 60), 'Income': (98, -7.5, 11, 407, 12, 407), 'Expenses': (26, -7.5, 10, 407, 11, 407), 'Mileage': (51, -7.5, 9, 409, 10, 409), 'P&L': (117, -7.5, 16, 39, 17, 39), 'Quarterly Tax': (52, -7.5, 13, 17, 14, 17), 'Dashboard': (83, -7.5, 12, 53, 13, 53), 'Lists': (60, -7.5, 13, 49, 14, 49)}
+small-business-bookkeeping {'Start Here': (157, -15.0, 5, 60, 6, 60), 'Income': (93, -7.5, 11, 407, 12, 407), 'Expenses': (32, -7.5, 10, 407, 11, 407), 'Mileage': (53, -7.5, 9, 409, 10, 409), 'P&L': (122, -7.5, 16, 39, 17, 39), 'Quarterly Tax': (52, -7.5, 13, 17, 14, 17), 'Dashboard': (86, -7.5, 12, 53, 13, 53), 'Lists': (60, -7.5, 13, 49, 14, 49)}
+house-down-payment-savings-planner {'Start Here': (141, -15.0, 5, 60, 6, 60), 'Goals': (75, -7.5, 14, 24, 15, 24), 'Contributions': (17, -7.7, 8, 307, 9, 307), 'Dashboard': (43, -7.5, 11, 43, 12, 43), 'Home Target': (30, -7.5, 8, 19, 9, 19)}
+home-closing-costs-budget {'Start Here': (136, -15.0, 5, 60, 6, 60), 'Budget': (56, -7.5, 12, 72, 13, 72), 'Dashboard': (47, -7.5, 12, 43, 13, 43), 'Lists': (39, -7.5, 13, 49, 14, 49)}
+car-lease-vs-buy-calculator {'Start Here': (127, -15.0, 5, 60, 6, 60), 'Calculator': (111, -7.5, 10, 29, 11, 29)}
+back-to-school-budget {'Start Here': (138, -15.0, 5, 60, 6, 60), 'Budget': (47, -7.5, 12, 72, 13, 72), 'Dashboard': (44, -7.5, 12, 43, 13, 43), 'Lists': (38, -7.5, 13, 49, 14, 49)}
+birthday-party-budget {'Start Here': (147, -15.0, 5, 60, 6, 60), 'Budget': (52, -7.5, 12, 72, 13, 72), 'Dashboard': (36, -7.5, 12, 43, 13, 43), 'Guest List': (37, -7.6, 12, 207, 13, 207), 'Lists': (38, -7.5, 13, 49, 14, 49)}
+debt-consolidation-calculator {'Start Here': (127, -15.0, 5, 60, 6, 60), 'Calculator': (99, -7.5, 12, 31, 13, 31)}
+us-tax-deduction-organizer {'Start Here': (136, -15.0, 5, 60, 6, 60), 'Log': (62, -7.8, 8, 407, 9, 407), 'Summary': (46, -7.5, 12, 40, 13, 40), 'Lists': (53, -7.5, 13, 49, 14, 49)}
+canada-tax-receipts-organizer {'Start Here': (135, -15.0, 5, 60, 6, 60), 'Log': (98, -8.0, 9, 407, 10, 407), 'Summary': (42, -7.5, 12, 40, 13, 40), 'Lists': (54, -7.5, 13, 49, 14, 49)}
+family-financial-binder {'Start Here': (138, -15.0, 5, 60, 6, 60), 'Accounts': (32, -7.5, 8, 47, 9, 47), 'Insurance': (33, -7.5, 8, 47, 9, 47), 'Contacts': (27, -7.5, 8, 47, 9, 47), 'Documents': (35, -7.5, 8, 47, 9, 47), 'Summary': (50, -7.5, 8, 18, 9, 18)}
+coast-fire-calculator {'Start Here': (122, -15.0, 5, 60, 6, 60), 'Calculator': (58, -7.5, 13, 19, 14, 19), 'Coast Path': (131, -7.5, 9, 58, 10, 58)}
+safe-withdrawal-rate-calculator {'Start Here': (123, -15.0, 5, 60, 6, 60), 'Calculator': (64, -7.5, 13, 19, 14, 19), 'Drawdown': (232, -7.5, 10, 53, 11, 53)}
+kids-savings-allowance-tracker {'Start Here': (143, -15.0, 5, 60, 6, 60), 'Goals': (62, -7.5, 14, 24, 15, 24), 'Contributions': (17, -7.7, 8, 307, 9, 307), 'Dashboard': (38, -7.5, 11, 43, 12, 43), 'Allowance': (41, -7.6, 14, 14, 15, 14), 'Jar Ledger': (27, -7.5, 10, 407, 11, 407)}
+teen-first-budget {'Start Here': (139, -15.0, 5, 60, 6, 60), 'Setup': (73, -7.5, 11, 54, 12, 54), 'Transactions': (54, -8.0, 9, 507, 10, 507), 'Dashboard': (59, -7.5, 14, 62, 15, 62), 'Year View': (35, -7.5, 16, 40, 17, 40)}
+medical-bills-tracker {'Start Here': (134, -15.0, 5, 60, 6, 60), 'Log': (66, -8.0, 10, 407, 11, 407), 'Summary': (33, -7.5, 12, 40, 13, 40), 'Lists': (50, -7.5, 13, 49, 14, 49)}
+utility-bills-tracker {'Start Here': (133, -15.0, 5, 60, 6, 60), 'Log': (49, -7.8, 9, 407, 10, 407), 'Summary': (36, -7.5, 12, 40, 13, 40), 'Lists': (50, -7.5, 13, 49, 14, 49)}
+credit-card-rewards-tracker {'Start Here': (133, -15.0, 5, 60, 6, 60), 'Log': (166, -8.1, 9, 407, 10, 407), 'Summary': (34, -7.5, 12, 40, 13, 40), 'Lists': (49, -7.5, 13, 49, 14, 49)}
+money-date-weekly-check-in {'Start Here': (130, -15.0, 5, 60, 6, 60), 'Weekly Check-in': (67, -7.5, 13, 59, 14, 59)}
+cross-border-cad-usd-budget {'Start Here': (142, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (69, -7.5, 11, 507, 12, 507), 'Rates': (38, -7.5, 9, 73, 10, 73), 'Dashboard': (90, -7.5, 14, 62, 15, 62), 'Year View': (44, -7.5, 16, 40, 17, 40)}
+parental-leave-budget-canada {'Start Here': (151, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (97, -8.0, 9, 507, 10, 507), 'Dashboard': (89, -7.5, 14, 62, 15, 62), 'Year View': (44, -7.5, 16, 40, 17, 40), 'Priorities': (62, -7.5, 11, 41, 12, 41), 'Leave Plan': (117, -7.5, 15, 40, 16, 40)}
+parental-leave-budget-us {'Start Here': (154, -15.0, 5, 60, 6, 60), 'Setup': (72, -7.5, 11, 54, 12, 54), 'Transactions': (90, -8.0, 9, 507, 10, 507), 'Dashboard': (89, -7.5, 14, 62, 15, 62), 'Year View': (44, -7.5, 16, 40, 17, 40), 'Priorities': (62, -7.5, 11, 41, 12, 41), 'Leave Plan': (107, -7.5, 15, 41, 16, 41)}
+roommate-expense-splitter {'Start Here': (134, -15.0, 5, 60, 6, 60), 'People': (54, -7.5, 10, 30, 11, 30), 'Shared Costs': (28, -7.5, 16, 409, 17, 409)}
+mortgage-affordability-calculator-canada {'Start Here': (128, -15.0, 5, 60, 6, 60), 'Calculator': (105, -7.5, 9, 35, 10, 35), 'Price Grid': (1154, -7.5, 10, 607, 11, 607)}
+home-affordability-calculator-us {'Start Here': (114, -15.0, 5, 60, 6, 60), 'Calculator': (117, -7.5, 9, 40, 10, 40)}

@@ -1,0 +1,81 @@
+{
+ "rank": 36,
+ "slug": "compound-interest-calculator",
+ "shop": "oakandscrollstudio",
+ "title": "Compound Interest Calculator Spreadsheet, Excel & Google Sheets, Monthly Contributions, Inflation View",
+ "title_chars": 102,
+ "description": "Enter a starting amount, monthly contribution, yearly increase, return and years to see the ending balance.\nThe Projection sheet splits each year into contributions and growth, with a today's-dollars column.\n\nWHAT'S INCLUDED\n- 1 Excel workbook (.xlsx, 16 KB) with 3 sheets:\n  - Start Here: setup steps, colour key and Google Sheets notes\n  - Calculator: Starting amount, monthly contribution and return, compounded monthly.\n  - Projection: Year-by-year balance, split into what you put in and what it earned.\n- Start-Here.pdf: one page on opening the file in Excel or Google Sheets\n\nWORKS IN\n- Microsoft Excel 2016 or later: Microsoft 365, Excel 2019 and 2021, on Windows and Mac, plus Excel for the web\n- Google Sheets, with a free Google account\n- No macros, add-ins or scripts. Formulas are limited to functions available in both Excel and Google Sheets, and every file is recalculated and scanned for errors before release.\n\nHOW DELIVERY WORKS\nThis is a digital download; nothing is shipped. Once payment clears, Etsy shows a Download files button under You > Purchases and reviews, and emails you a link. Download on a computer for the easiest setup.\n\nHOW TO OPEN IN GOOGLE SHEETS\n1. Download the .xlsx file on your computer.\n2. In Google Drive, choose New > File upload and pick the .xlsx file.\n3. Open it and choose File > Save as Google Sheets. Work in that copy.\n\nWHAT YOU NEED\n- A computer with Excel 2016 or later, or a free Google account\n- Your own numbers to replace the sample data\n\nGOOD TO KNOW\n- The file opens with sample data so you can see it working. Clear the shaded cells to start.\n- Amounts are in your currency (any country). Change the format via Format > Number if you need to.\n- Projections use the fixed return and inflation rates you enter. Real returns change from year to year.\n- Built for a computer screen. Phone apps can open it, but the dashboards are hard to read on a phone.\n- Apple Numbers is not supported. Charts can look slightly different in Google Sheets than in Excel.\n- For your personal use. Please do not resell or share the file.\n\nNOT FINANCIAL ADVICE\nThis template is for personal planning and education. It is not financial, tax, legal or investment advice. Check important decisions with a qualified professional.\n\nOUR FIX-IT PROMISE\nIf a formula gives a wrong result or the file will not open for you, send us a message through Etsy. We will help you get it working, or fix the file and send you the corrected version.\n\nHow this was made: Oak & Scroll designs each template: what it tracks, the sheet layout, the formulas and the sample data. We build the workbooks with software, including AI tools, and then check them: each workbook is recalculated and scanned for formula errors before release. The spreadsheet screenshots in the listing photos are real renders of the file you download, not mockups.",
+ "tags": [
+  "compound interest",
+  "growth calculator",
+  "savings calculator",
+  "investment growth",
+  "interest calculator",
+  "compound growth",
+  "retirement savings",
+  "google sheets",
+  "excel template",
+  "future value",
+  "money growth",
+  "investing",
+  "savings projection"
+ ],
+ "price_usd": 4.99,
+ "section": "Investing & Retirement",
+ "category_path": "Paper & Party Supplies > Paper > Stationery > Design & Templates > Templates > Personal Finance Templates",
+ "core_details": {
+  "who_made_it": "I did",
+  "what_is_it": "A finished product",
+  "when_made": "2020 - 2026",
+  "type": "Digital"
+ },
+ "attributes_suggested": {
+  "software": [
+   "Microsoft Excel",
+   "Google Sheets"
+  ],
+  "file_format": "XLSX",
+  "orientation": "Landscape",
+  "number_of_sheets": 3,
+  "region": "Any"
+ },
+ "materials": [
+  "Microsoft Excel workbook (.xlsx)",
+  "Google Sheets compatible",
+  "PDF quick-start guide"
+ ],
+ "ai_disclosure": "How this was made: Oak & Scroll designs each template: what it tracks, the sheet layout, the formulas and the sample data. We build the workbooks with software, including AI tools, and then check them: each workbook is recalculated and scanned for formula errors before release. The spreadsheet screenshots in the listing photos are real renders of the file you download, not mockups.",
+ "production_partner": null,
+ "digital_files_to_upload": [
+  "compound-interest-calculator.xlsx",
+  "Start-Here.pdf"
+ ],
+ "fallback_upload_if_xlsx_refused": "files/fallback/compound-interest-calculator.zip",
+ "images": [
+  "01-hero.jpg",
+  "02-unedited-sheet.jpg",
+  "03-whats-inside.jpg",
+  "04-feature.jpg",
+  "05-feature.jpg",
+  "06-how-it-works.jpg",
+  "07-compatibility-delivery.jpg"
+ ],
+ "unedited_image": "02-unedited-sheet.jpg (plain render of the workbook, no overlays or retouching)",
+ "image_alt_text": [
+  "Compound Growth Calculator spreadsheet: Calculator sheet with sample data",
+  "Unedited render of the Calculator sheet as it opens",
+  "What's inside: Start Here, Calculator, Projection",
+  "Close-up of the Calculator sheet",
+  "Second feature close-up",
+  "How it works",
+  "Works in Excel and Google Sheets; files you download"
+ ],
+ "source_workbook": "templates/compound-interest-calculator.xlsx",
+ "owner_review": [
+  "Confirm the AI disclosure wording matches how the files were made.",
+  "Read the Start Here sheet and Start-Here.pdf so the instructions are your own work (Etsy bans AI-generated instructions).",
+  "Publish by hand after review; Etsy removes bot-generated listings with no human involvement."
+ ],
+ "regular_price_usd": 6.99,
+ "price_tier": "C_simple"
+}
