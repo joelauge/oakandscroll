@@ -24,7 +24,7 @@ TARGETS = {"emergency": 15000, "vacation": 4500, "travel": 4500, "car": 12000, "
            "computer": 2200, "renovation": 15000, "furniture": 3000, "sinking": 2400, "pet": 2000,
            "fhsa": 40000, "retire": 50000, "maintenance": 3000, "repair": 2000, "annual fee": 600,
            "medical": 1500, "school": 800, "insurance": 1800, "property tax": 4000, "dental": 1200,
-           "cottage": 25000, "rv": 30000, "boat": 20000, "kids": 2000, "back to school": 800}
+           "tire": 1200, "cottage": 25000, "rv": 30000, "boat": 20000, "kids": 2000, "back to school": 800}
 
 
 def target_for(name):

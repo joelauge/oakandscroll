@@ -26,6 +26,10 @@ RESEND_SEGMENT_ID = "19bb4a69-32a2-4ca7-92d6-441dd9ccc49f"
 # Optional: comma-separated slugs that download without a signed link (price 0 templates only).
 FREE_SLUGS = ""
 
+# Stripe: "test" or "live". STRIPE_SECRET_KEY must match (sk_/rk_test_ vs sk_/rk_live_) or checkout refuses.
+STRIPE_MODE = "test"
+ORDERS_FROM = "Oak & Scroll <orders@oakandscroll.com>"
+
 # Secrets, never committed:
 #   npx wrangler secret put KNOWDRIVE_TOKEN
 #   npx wrangler secret put DOWNLOAD_SIGNING_KEY   # e.g. output of: openssl rand -base64 48
@@ -38,3 +42,21 @@ FREE_SLUGS = ""
 [[kv_namespaces]]
 binding = "SUBSCRIBERS"
 id = "bdd6c2b103584b2ca13c75cff4dc22b9"
+
+# ---- Direct sales (Stripe Checkout, Managed Payments) -- see README.md ----
+# Secrets (never committed):
+#   npx wrangler secret put STRIPE_SECRET_KEY       # restricted key rk_test_… while STRIPE_MODE="test"
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET   # whsec_… of endpoint we_1Ul8YfPbqEaBV1PIotha6v0T
+# DOWNLOAD_SIGNING_KEY and RESEND_API_KEY (above) are reused.
+
+# Orders, processed Stripe events, download counts.
+# Create with:  npx wrangler kv namespace create ORDERS   then paste the id below.
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "2da1e77950014fbd9b9971646f56d537"
+
+# Paid files (key = file name, e.g. debt-payoff-tracker.xlsx). Fill with scripts/upload_files.sh.
+# Create with:  npx wrangler kv namespace create FILES   then paste the id below.
+[[kv_namespaces]]
+binding = "FILES"
+id = "2e02b079582b4aa6891c2d4c6b229d18"

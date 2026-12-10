@@ -201,6 +201,63 @@
   "price_usd": 34
  },
  {
+  "rank": 4,
+  "hero": true,
+  "slug": "debt-free-kit-canada",
+  "name": "Debt-Free Kit (Canada)",
+  "collection": "bundles",
+  "archetype": "planner",
+  "params": {
+   "horizon": "annual",
+   "bundle_of": [
+    "debt-payoff-tracker-canada",
+    "credit-card-payoff-calculator-canada",
+    "sinking-funds-tracker-canada",
+    "biweekly-paycheque-budget-canada"
+   ]
+  },
+  "summary": "Canadian edition in CAD: 4 templates in one download (Debt Payoff Tracker — Plan + Payment Log (Canada), Credit Card Payoff Calculator (Canada), Sinking Funds Tracker (Canada) and Biweekly Paycheque Budget (Canada)), plus a planner workbook with a contents page, a 12-month cash-flow plan, yearly goals and a money calendar.",
+  "audience": "Canadian households working through debt on a biweekly paycheque",
+  "region": "CA",
+  "inputs": [
+   "Includes 4 linked templates: debt-payoff-tracker-canada, credit-card-payoff-calculator-canada, sinking-funds-tracker-canada, biweekly-paycheque-budget-canada",
+   "Currency: CAD"
+  ],
+  "outputs": [
+   "Debt payoff plan with payment log, lines of credit, HELOCs and CRA balances",
+   "Single-card payoff at your payment vs with an extra payment",
+   "Sinking funds for irregular costs such as winter tires and property tax",
+   "Bills assigned to each paycheque"
+  ],
+  "key_formulas": [
+   "See each included template"
+  ],
+  "sheets": [
+   "Start Here",
+   "Contents",
+   "Cash Flow Plan",
+   "Goals",
+   "Money Calendar"
+  ],
+  "etsy_title": "Debt-Free Kit Canada Spreadsheet Bundle | CAD Debt Payoff Tracker, Credit Card Payoff, Sinking Funds, Paycheque Budget | Sheets & Excel",
+  "etsy_tags": [
+   "debt free kit",
+   "debt payoff canada",
+   "canada budget",
+   "paycheque budget",
+   "debt snowball",
+   "sinking funds",
+   "credit card payoff",
+   "cad budget",
+   "finance bundle",
+   "google sheets",
+   "excel template",
+   "digital download",
+   "canadian finance"
+  ],
+  "price_usd": 34
+ },
+ {
   "rank": 1,
   "slug": "biweekly-paycheck-budget",
   "name": "Biweekly Paycheck Budget",

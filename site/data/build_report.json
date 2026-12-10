@@ -1,10 +1,10 @@
 {
- "indexable_products": 214,
- "noindex_products": 789,
+ "indexable_products": 217,
+ "noindex_products": 790,
  "families": 36,
  "family_words": {
   "paycheck-budgets": 478,
-  "debt-payoff-by-debt-type": 1353,
+  "debt-payoff-by-debt-type": 1384,
   "zero-based-budgets": 435,
   "spending-trackers": 1389,
   "net-worth-trackers": 582,
@@ -49,13 +49,13 @@
   "side-income": 367,
   "households": 342,
   "retirement": 366,
-  "bundles": 336,
+  "bundles": 356,
   "pay-and-tax": 359,
-  "canada": 320,
+  "canada": 311,
   "united-states": 344
  },
  "etsy_listings": 0,
- "sitemap_urls": 275,
+ "sitemap_urls": 278,
  "partial_translations": [
   "budget-famille-quebec",
   "budget-mariage-quebec",

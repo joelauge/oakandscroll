@@ -201,6 +201,63 @@
   "price_usd": 34
  },
  {
+  "rank": 4,
+  "hero": true,
+  "slug": "debt-free-kit-canada",
+  "name": "Debt-Free Kit (Canada)",
+  "collection": "bundles",
+  "archetype": "planner",
+  "params": {
+   "horizon": "annual",
+   "bundle_of": [
+    "debt-payoff-tracker-canada",
+    "credit-card-payoff-calculator-canada",
+    "sinking-funds-tracker-canada",
+    "biweekly-paycheque-budget-canada"
+   ]
+  },
+  "summary": "Canadian edition in CAD: 4 templates in one download (Debt Payoff Tracker — Plan + Payment Log (Canada), Credit Card Payoff Calculator (Canada), Sinking Funds Tracker (Canada) and Biweekly Paycheque Budget (Canada)), plus a planner workbook with a contents page, a 12-month cash-flow plan, yearly goals and a money calendar.",
+  "audience": "Canadian households working through debt on a biweekly paycheque",
+  "region": "CA",
+  "inputs": [
+   "Includes 4 linked templates: debt-payoff-tracker-canada, credit-card-payoff-calculator-canada, sinking-funds-tracker-canada, biweekly-paycheque-budget-canada",
+   "Currency: CAD"
+  ],
+  "outputs": [
+   "Debt payoff plan with payment log, lines of credit, HELOCs and CRA balances",
+   "Single-card payoff at your payment vs with an extra payment",
+   "Sinking funds for irregular costs such as winter tires and property tax",
+   "Bills assigned to each paycheque"
+  ],
+  "key_formulas": [
+   "See each included template"
+  ],
+  "sheets": [
+   "Start Here",
+   "Contents",
+   "Cash Flow Plan",
+   "Goals",
+   "Money Calendar"
+  ],
+  "etsy_title": "Debt-Free Kit Canada Spreadsheet Bundle | CAD Debt Payoff Tracker, Credit Card Payoff, Sinking Funds, Paycheque Budget | Sheets & Excel",
+  "etsy_tags": [
+   "debt free kit",
+   "debt payoff canada",
+   "canada budget",
+   "paycheque budget",
+   "debt snowball",
+   "sinking funds",
+   "credit card payoff",
+   "cad budget",
+   "finance bundle",
+   "google sheets",
+   "excel template",
+   "digital download",
+   "canadian finance"
+  ],
+  "price_usd": 34
+ },
+ {
   "rank": 1,
   "slug": "biweekly-paycheck-budget",
   "name": "Biweekly Paycheck Budget",
@@ -64314,5 +64371,201 @@
    "finance planner"
   ],
   "price_usd": 9
+ },
+ {
+  "rank": 1001,
+  "slug": "credit-card-payoff-calculator-canada",
+  "name": "Credit Card Payoff Calculator (Canada)",
+  "collection": "debt-freedom",
+  "archetype": "debt",
+  "params": {
+   "method": "single",
+   "debt_type": "credit_card"
+  },
+  "summary": "Canadian edition in CAD: shows the payoff date and interest cost of a credit card balance at your regular payment and with an extra payment, side by side.",
+  "audience": "Canadian cardholders carrying a balance",
+  "region": "CA",
+  "inputs": [
+   "Card balance, interest rate, regular monthly payment",
+   "Extra payment per month",
+   "First payment month",
+   "Currency: CAD"
+  ],
+  "outputs": [
+   "Payoff month with and without the extra payment",
+   "Interest saved and months saved",
+   "Month-by-month schedule, regular vs with extra",
+   "Balance chart"
+  ],
+  "key_formulas": [
+   "Interest =ROUND(PrevBalance*APR/12,2)",
+   "Payment =MIN(PrevBalance+Interest,Payment+Extra)",
+   "InterestSaved =SUM(RegularInterest)-SUM(ExtraInterest)"
+  ],
+  "sheets": [
+   "Start Here",
+   "Loan",
+   "Schedule",
+   "Dashboard"
+  ],
+  "etsy_title": "Credit Card Payoff Calculator Canada | CAD Spreadsheet, Interest Saved, Payoff Date, Payment Schedule | Excel & Google Sheets",
+  "etsy_tags": [
+   "credit card payoff",
+   "credit card debt",
+   "debt payoff canada",
+   "payoff calculator",
+   "canada budget",
+   "cad budget",
+   "canadian finance",
+   "interest saved",
+   "debt free",
+   "google sheets",
+   "excel template",
+   "digital download",
+   "personal finance"
+  ],
+  "price_usd": 12
+ },
+ {
+  "rank": 1002,
+  "slug": "sinking-funds-tracker-canada",
+  "name": "Sinking Funds Tracker (Canada)",
+  "collection": "savings-goals",
+  "archetype": "savings_goal",
+  "params": {
+   "goals": [
+    "Car Repairs",
+    "Winter Tires",
+    "Christmas",
+    "Vacation",
+    "Home Maintenance",
+    "Property Tax",
+    "Dental & Vision",
+    "Back to School"
+   ],
+   "challenge_type": "none"
+  },
+  "summary": "Canadian edition in CAD: sets a monthly amount for each irregular expense (winter tires, property tax, dental and vision, Christmas) and tracks each fund's balance against its due date.",
+  "audience": "Canadian households planning for irregular expenses",
+  "region": "CA",
+  "inputs": [
+   "Goals with target amount and target date (Car Repairs, Winter Tires, Property Tax, Dental & Vision...)",
+   "Contributions log: date, goal, amount",
+   "Starting balance per goal",
+   "Currency: CAD"
+  ],
+  "outputs": [
+   "Progress percent per goal",
+   "Required monthly contribution to hit each date",
+   "On-track / behind status",
+   "Total saved across goals"
+  ],
+  "key_formulas": [
+   "Saved =StartingBalance+SUMIFS(Contributions[Amount],Contributions[Goal],[@Goal])",
+   "NeededPerMonth =([@Target]-[@Saved])/MonthsLeft",
+   "Status =IF([@Saved]>=[@Target],\"Funded\",IF([@Planned]>=[@Needed],\"On track\",\"Behind\"))"
+  ],
+  "sheets": [
+   "Start Here",
+   "Goals",
+   "Contributions",
+   "Dashboard"
+  ],
+  "etsy_title": "Sinking Funds Tracker Canada | CAD Savings Goals Spreadsheet, Winter Tires, Property Tax, Christmas | Excel & Google Sheets",
+  "etsy_tags": [
+   "sinking funds",
+   "savings tracker",
+   "canada budget",
+   "cad budget",
+   "canadian finance",
+   "savings goals",
+   "irregular expenses",
+   "cash stuffing",
+   "savings planner",
+   "google sheets",
+   "excel template",
+   "digital download",
+   "personal finance"
+  ],
+  "price_usd": 14
+ },
+ {
+  "rank": 1003,
+  "slug": "biweekly-paycheque-budget-canada",
+  "name": "Biweekly Paycheque Budget (Canada)",
+  "collection": "foundations",
+  "archetype": "budget",
+  "params": {
+   "period": "biweekly",
+   "method": "paycheck",
+   "preset_net_pay": true,
+   "income_band": 65000,
+   "categories": [
+    "Housing",
+    "Utilities",
+    "Groceries",
+    "Transportation",
+    "Insurance",
+    "Debt Payments",
+    "Childcare",
+    "Health & Dental",
+    "Personal Care",
+    "Dining Out",
+    "Entertainment",
+    "Subscriptions",
+    "Gifts & Giving",
+    "TFSA / RRSP",
+    "Sinking Funds"
+   ]
+  },
+  "summary": "Canadian edition in CAD: assigns each bill to the paycheque that lands before its due date across all 26 pay periods of the year, with a take-home estimate after income tax, CPP and EI.",
+  "audience": "Canadian households paid every two weeks",
+  "region": "CA",
+  "inputs": [
+   "Gross salary and an estimated rate for income tax, CPP & EI (or type your net pay)",
+   "Net pay per paycheque and pay dates",
+   "Planned amount per category (15 editable categories, incl. TFSA / RRSP)",
+   "Transactions: date, description, category, account, amount",
+   "Bill list with amounts and due days",
+   "Currency: CAD"
+  ],
+  "outputs": [
+   "Bills assigned to the paycheque that covers each due date",
+   "Planned vs actual by category per biweekly period",
+   "Left in plan",
+   "Spending by category chart",
+   "26 pay periods"
+  ],
+  "key_formulas": [
+   "TakeHome =ROUND(Gross*(1-TaxCPPEI)/12*12/26,2)",
+   "Actual =SUMIFS(Transactions[Amount],Transactions[Category],[@Category],Transactions[Date],\">=\"&Start)",
+   "Remaining =[@Planned]-[@Actual]"
+  ],
+  "sheets": [
+   "Start Here",
+   "Setup",
+   "Transactions",
+   "Dashboard",
+   "Periods",
+   "Bills",
+   "Paycheque Plan"
+  ],
+  "etsy_title": "Biweekly Paycheque Budget Canada | CAD Budget by Paycheque, Bill Planner, 26 Pay Periods, CPP EI Take-Home | Google Sheets & Excel",
+  "etsy_tags": [
+   "paycheque budget",
+   "biweekly budget",
+   "canada budget",
+   "cad budget",
+   "canadian finance",
+   "budget by paycheque",
+   "bill planner",
+   "budget spreadsheet",
+   "budget template",
+   "pay period budget",
+   "google sheets",
+   "excel template",
+   "digital download"
+  ],
+  "price_usd": 19
  }
 ]

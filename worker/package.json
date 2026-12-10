@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "tail": "wrangler tail"
+    "tail": "wrangler tail",
+    "test": "node --test test/checkout.test.mjs",
+    "upload-files": "bash scripts/upload_files.sh"
   },
   "devDependencies": {
     "wrangler": "^4"

@@ -58,7 +58,7 @@ def _net_pay_estimate(book, ctx):
     book.section(ws, 15, 7, "Take-home estimate", 3)
     book.label(ws, 16, 7, "Gross salary (per year)")
     book.inp(ws, 16, 8, int(band), book.cur0)
-    book.label(ws, 17, 7, "Tax & payroll deductions (est. %)")
+    book.label(ws, 17, 7, "Income tax, CPP & EI (est. %)" if ca else "Tax & payroll deductions (est. %)")
     book.inp(ws, 17, 8, rate, book.pct0)
     book.label(ws, 18, 7, "Estimated take-home per period", bold=True)
     book.total(ws, 18, 8, f"=ROUND(H16*(1-H17)/12*{scale},2)", book.cur)

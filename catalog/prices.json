@@ -5017,6 +5017,26 @@
    "tier": "hero",
    "launch_usd": 34.0,
    "regular_usd": 39.0
+  },
+  "debt-free-kit-canada": {
+   "tier": "hero",
+   "launch_usd": 34.0,
+   "regular_usd": 39.0
+  },
+  "credit-card-payoff-calculator-canada": {
+   "tier": "C_simple",
+   "launch_usd": 4.99,
+   "regular_usd": 6.99
+  },
+  "sinking-funds-tracker-canada": {
+   "tier": "B_core",
+   "launch_usd": 6.99,
+   "regular_usd": 9.99
+  },
+  "biweekly-paycheque-budget-canada": {
+   "tier": "A_flagship",
+   "launch_usd": 9.99,
+   "regular_usd": 14.99
   }
  }
 }

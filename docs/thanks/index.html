@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your order: Oak &amp; Scroll</title>
+<meta name="description" content="Your Oak &amp; Scroll order and downloads.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="brand brand-lockup" href="/" aria-label="Oak &amp; Scroll — Personal Finance Tools"><img src="/assets/logo.svg" alt="" width="154" height="34"><span class="brand-tag" aria-hidden="true">Personal Finance Tools</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="/templates.html">Templates</a>
+      <a href="/collections.html">Collections</a>
+      <a href="/journal/">Journal</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-sm header-cta" href="/templates.html">Browse the library <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <p class="nav-extra">Questions about a template? <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></p>
+    </nav>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main" class="wrap">
+  <section class="page-hero thanks" style="padding:6rem 0 8rem;max-width:40rem" aria-live="polite">
+    <p class="eyebrow">Your order</p>
+    <h1 id="t-title">Confirming your payment…</h1>
+    <p id="t-text" class="lede">This usually takes a few seconds. Please keep this page open.</p>
+    <div id="t-links" hidden></div>
+    <p id="t-note" class="fine" hidden></p>
+    <div id="t-start" hidden>
+      <h2 style="font-size:1.25rem;margin:2.5rem 0 .6rem">Start here</h2>
+      <p id="t-start-text"></p>
+    </div>
+    <p id="t-receipt" class="fine" hidden>Your receipt comes separately from Stripe/Link, the seller of record for this purchase.</p>
+    <p id="t-help" class="fine">Questions? Write to <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a>.</p>
+  </section>
+  <script>
+    (function () {
+      "use strict";
+      var API = "https://api.oakandscroll.com";
+      var q = new URLSearchParams(location.search);
+      var order = q.get("o") || "", session = q.get("session_id") || "";
+      var $ = function (id) { return document.getElementById(id); };
+      function show(title, text) { $("t-title").textContent = title; $("t-text").textContent = text; }
+
+      if (!/^[A-Za-z0-9_-]{32}$/.test(order) || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(session)) {
+        show("We couldn't find that order.", "Use the link in your order email, or write to hello@oakandscroll.com with the email address you paid with.");
+        return;
+      }
+      var started = Date.now(), delay = 1000, LIMIT = 60000, misses = 0;
+
+      function render(d) {
+        var name = d.product && d.product.name ? d.product.name : "your template";
+        if (d.status === "paid") {
+          show("Thank you. Your download is ready.", name + ".");
+          var box = $("t-links");
+          box.innerHTML = "";
+          (d.links || []).forEach(function (l) {
+            var p = document.createElement("p");
+            var a = document.createElement("a");
+            a.className = "btn"; a.href = l.url; a.setAttribute("download", "");
+            a.textContent = "Download " + l.name;
+            p.appendChild(a); box.appendChild(p);
+          });
+          box.hidden = false;
+          var until = d.expires_at ? new Date(d.expires_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
+          $("t-note").textContent = (d.email_sent ? "We also emailed you the links. " : "We are emailing you the links now. ") +
+            "Each link works for 30 days" + (until ? " (until " + until + ")" : "") + " and up to " + (d.max_downloads || 10) + " downloads.";
+          $("t-note").hidden = false;
+          if (d.start_here) { $("t-start-text").textContent = d.start_here; $("t-start").hidden = false; }
+          $("t-receipt").hidden = false;
+          return true;
+        }
+        if (d.status === "processing") {
+          show("Your payment is processing.", "Your bank is still confirming the payment for " + name + ". This can take a few days for bank payments. We will email your download link as soon as it clears; you can close this page.");
+          $("t-receipt").hidden = false;
+          return true;
+        }
+        if (d.status === "failed") { show("The payment didn't go through.", "Your bank declined or reversed the payment for " + name + ", so nothing was charged. You can try again from the product page."); return true; }
+        if (d.status === "expired") { show("This checkout expired.", "The checkout for " + name + " closed before payment. Nothing was charged. You can start again from the product page."); return true; }
+        if (d.status === "refunded") { show("This order was refunded.", "The download links for " + name + " no longer work. Write to hello@oakandscroll.com if that's a mistake."); return true; }
+        if (d.status === "review") { show("We're checking your order.", "Your payment arrived but something didn't match on our side. We will email you within one business day, or write to hello@oakandscroll.com."); return true; }
+        return false; // pending: keep waiting
+      }
+
+      function giveUp() {
+        show("Still confirming your payment.", "Your payment may take a little longer to reach us. Your download link will arrive by email, usually within a few minutes. If it hasn't arrived in an hour, write to hello@oakandscroll.com.");
+        $("t-receipt").hidden = false;
+      }
+
+      function poll() {
+        fetch(API + "/api/order/" + encodeURIComponent(order) + "?session_id=" + encodeURIComponent(session), { cache: "no-store" })
+          .then(function (r) {
+            if (r.status === 404) { misses++; return null; }
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+          })
+          .then(function (d) {
+            if (d && render(d)) return;
+            if (!d && misses >= 4) {
+              show("We couldn't find that order.", "Use the link in your order email, or write to hello@oakandscroll.com with the email address you paid with.");
+              return;
+            }
+            next();
+          })
+          .catch(next);
+      }
+      function next() {
+        if (Date.now() - started + delay > LIMIT) return giveUp();
+        setTimeout(poll, delay);
+        delay = Math.min(Math.round(delay * 1.5), 8000);
+      }
+      poll();
+    })();
+  </script>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-statement">Keep the record. <em>Grow the plan.</em></p>
+      <div class="footer-cols">
+        <div>
+          <h2>Library</h2>
+          <ul>
+            <li><a href="/templates.html">All templates</a></li>
+            <li><a href="/collections.html">Collections</a></li>
+            <li><a href="/collections/canada/">Built for Canada</a></li>
+            <li><a href="/collections/united-states/">Built for the US</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/#standard">Our standard</a></li>
+            <li><a href="/testing.html">How we test</a></li>
+            <li><a href="/journal/">Journal</a></li>
+            <li><a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <ul>
+            <li><a href="/#how">How it works</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+            <li><a href="/refunds.html">Our fix-it promise</a></li>
+            <li><a href="/#newsletter">Newsletter</a></li>
+            <li><a href="https://www.etsy.com/shop/oakandscrollstudio" rel="noopener">Etsy shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/terms.html">Terms of sale</a></li>
+            <li><a href="/terms.html#licence">Licence</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/refunds.html">Refunds</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a class="brand" href="/" aria-label="Oak &amp; Scroll, home"><img src="/assets/logo-paper.svg" alt="" width="127" height="28"></a>
+      <p class="footer-disclaimer">Spreadsheet templates for personal record-keeping. Not financial, tax or legal advice.</p>
+      <p>&copy; <span data-year>2026</span> Oak &amp; Scroll · 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada</p>
+      <p class="footer-etsy">This site is operated by Oak &amp; Scroll and is not affiliated with or endorsed by Etsy, Inc. Etsy is a trademark of Etsy, Inc.</p>
+    </div>
+  </div>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

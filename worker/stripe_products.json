@@ -1,0 +1,6 @@
+{"mode":"test","account":"acct_1UkWojPbqEaBV1PI","tax_code":"txcd_10503000","products":{
+ "debt-payoff-tracker":{"product":"prod_Vmhy77QDbp3VlT","price":"price_1Ul8YVPbqEaBV1PIwzU3G2am","file":"debt-payoff-tracker.xlsx","amount":1900},
+ "debt-payoff-tracker-canada":{"product":"prod_VmhyJSnHmOXpLA","price":"price_1Ul8YWPbqEaBV1PID7JfWmID","file":"debt-payoff-tracker-canada.xlsx","amount":1900},
+ "debt-free-kit":{"product":"prod_VmhyeJXCu4ukkw","price":"price_1Ul8YWPbqEaBV1PIDzOpsx9u","file":"debt-free-kit.zip","amount":3400},
+ "debt-free-kit-canada":{"product":"prod_VmhysHN4CGOu0g","price":"price_1Ul8YXPbqEaBV1PIgnmvlxUw","file":"debt-free-kit-canada.zip","amount":3400}},
+ "webhook_endpoint":"we_1Ul8YfPbqEaBV1PIotha6v0T"}

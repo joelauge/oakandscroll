@@ -1,4 +1,6 @@
 """debt archetype: snowball / avalanche multi-debt payoff simulator, or single-loan payoff."""
+import re
+
 from openpyxl.chart import Reference, Series
 from openpyxl.chart.series import SeriesLabel, StrRef
 
@@ -315,12 +317,13 @@ def _single(book):
     hit = next((v for k, v in SINGLE.items() if k in dt_ or k in book.slug), None)
     if hit:
         sample = hit
-    elif "car" in nm or "auto" in nm:
+    elif re.search(r"\b(car|auto)\b", nm):  # word match: "credit card" is not a car loan
         sample = ("Car loan", 24500, 0.0699, 485, 100)
     elif "student" in nm:
         sample = ("Student loan", 32000, 0.055, 350, 150)
     elif "credit" in nm or "card" in nm:
-        sample = ("Credit card", 7800, 0.2199, 240, 160)
+        sample = (("Visa card", 6400, 0.2099, 200, 100) if reg["key"] == "CA"
+                  else ("Credit card", 7800, 0.2199, 240, 160))
     elif "mortgage" in nm:
         sample = ("Mortgage", 385000, 0.0489, 2190, 300)
     else:
@@ -336,6 +339,9 @@ def _single(book):
     book.cf_expr(ws, "C10", "C10<=C8*C9/12", CLAY, CLAY_TINT, True)
     book.note(ws, 10, 4, "Must be more than the monthly interest, or the balance grows.")
     book.calc(ws, 9, 4, '="Monthly interest today: "&ROUND(C8*C9/12,2)', color="6E675C", size=8)
+    if reg["key"] == "CA" and ("credit" in nm or "card" in nm):
+        book.note(ws, 14, 2, "Canada: each monthly statement shows your minimum payment and an estimate of how long "
+                             "paying only the minimum would take. Compare it with the Regular column on the Dashboard.")
 
     wsch = book.sheet(S, "Payoff Schedule", "Regular payments vs with your extra payment",
                       desc="Side-by-side schedule: regular payment vs regular + extra.",

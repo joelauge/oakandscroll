@@ -635,7 +635,7 @@ def qpip_case():
 
 
 # ================================================================ budget methods
-def paycheck_plan():
+def paycheck_plan(slug="biweekly-paycheck-budget", plan="Paycheck Plan", pay_word="Paycheck"):
     def setup(wb):
         s = wb["Setup"]
         s["C7"] = D(2027, 1, 1)
@@ -645,15 +645,15 @@ def paycheck_plan():
         clear(b, range(7, 47), "BCDEF")
         for i, (n, a, d) in enumerate([("Rent", 1500, 1), ("Phone", 80, 15), ("Insurance", 120, 30)]):
             put_all(b, {f"B{7 + i}": n, f"C{7 + i}": a, f"D{7 + i}": d})
-    return {"slug": "biweekly-paycheck-budget", "setup": setup,
+    return {"slug": slug, "setup": setup,
             "scenario": "Paid 2,500 every two weeks from 1 Jan 2027. Rent 1,500 due 1st, phone 80 due 15th, insurance 120 "
                         "due 30th (28 Feb in February).",
-            "checks": [chk("Paycheck 1 (Jan 1): rent", "Paycheck Plan!F7", 1500.0),
-                       chk("Paycheck 2 (Jan 15): phone", "Paycheck Plan!F8", 80.0),
-                       chk("Paycheck 3 (Jan 29): insurance Jan 30 + rent Feb 1", "Paycheck Plan!F9", 1620.0),
-                       chk("Paycheck 5 (Feb 26): insurance Feb 28 + rent Mar 1", "Paycheck Plan!F11", 1620.0),
-                       chk("Left after bills, paycheck 3", "Paycheck Plan!G9", 880.0),
-                       chk("Insurance is paid from the Jan 29 paycheck", "Bills!H9", D(2027, 1, 29), kind="date")]}
+            "checks": [chk(f"{pay_word} 1 (Jan 1): rent", f"{plan}!F7", 1500.0),
+                       chk(f"{pay_word} 2 (Jan 15): phone", f"{plan}!F8", 80.0),
+                       chk(f"{pay_word} 3 (Jan 29): insurance Jan 30 + rent Feb 1", f"{plan}!F9", 1620.0),
+                       chk(f"{pay_word} 5 (Feb 26): insurance Feb 28 + rent Mar 1", f"{plan}!F11", 1620.0),
+                       chk(f"Left after bills, {pay_word.lower()} 3", f"{plan}!G9", 880.0),
+                       chk(f"Insurance is paid from the Jan 29 {pay_word.lower()}", "Bills!H9", D(2027, 1, 29), kind="date")]}
 
 
 def couples():

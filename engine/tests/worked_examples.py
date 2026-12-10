@@ -326,7 +326,7 @@ def bill_calendar_case():
                        chk("Left after bills", "Calendar!I13", 3300.0)]}
 
 
-def loan_case():
+def loan_case(slug="credit-card-payoff-calculator"):
     reg_m, reg_i = loan_schedule(1000, 0.12, 100)
     ext_m, ext_i = loan_schedule(1000, 0.12, 150)
 
@@ -334,7 +334,7 @@ def loan_case():
         s = wb["Loan"]
         put(s, "C8", 1000); put(s, "C9", 0.12); put(s, "C10", 100); put(s, "C11", 50); put(s, "C12", D(2027, 1, 1))
 
-    return {"slug": "credit-card-payoff-calculator", "setup": setup,
+    return {"slug": slug, "setup": setup,
             "scenario": f"Balance 1,000 at 12% APR, 100 a month, plus 50 extra. Closed form: NPER = {nper(0.01, 100, 1000):.2f} "
                         f"and {nper(0.01, 150, 1000):.2f} payments.",
             "checks": [chk("Months to pay off, regular", "Dashboard!C7", math.ceil(nper(0.01, 100, 1000)), kind="number"),
@@ -416,6 +416,32 @@ def planner_case():
                        chk("Goal progress (4,500 of 9,000)", "Goals!F7", 0.5, tol=0.0001, kind="pct")]}
 
 
+def ca_take_home_case():
+    """Debt-Free Kit (Canada): the paycheque budget's take-home estimate after income tax, CPP and EI."""
+    gross, rate = 72000, 0.26
+
+    def setup(wb):
+        s = wb["Setup"]
+        put(s, "H16", gross); put(s, "H17", rate)
+
+    per_cheque = cents(gross * (1 - rate) / 26)
+    return {"slug": "biweekly-paycheque-budget-canada", "setup": setup,
+            "scenario": "Canada edition: gross salary 72,000 a year, 26% estimated for income tax, CPP and EI, paid every "
+                        "two weeks (26 paycheques). The primary paycheque line reads the estimate.",
+            "checks": [chk("Estimated take-home per paycheque (72,000 x 74% / 26)", "Setup!H18", per_cheque),
+                       chk("Paycheque (primary) uses the estimate", "Setup!C13", per_cheque)]}
+
+
+def ca_kit_cases():
+    """Canadian components of the Debt-Free Kit (Canada) built from the region param (the tracker is in hero_cases)."""
+    from builder_cases import paycheck_plan
+    return [budget_case("biweekly-paycheque-budget-canada", "classic", "biweekly"),
+            paycheck_plan("biweekly-paycheque-budget-canada", "Paycheque Plan", "Paycheque"),
+            ca_take_home_case(),
+            savings_case("sinking-funds-tracker-canada"),
+            loan_case("credit-card-payoff-calculator-canada")]
+
+
 def all_cases():
     cases = [
         budget_case("biweekly-paycheck-budget", "classic", "biweekly"),
@@ -442,7 +468,7 @@ def all_cases():
     ]
     from builder_cases import all_builder_cases, wave2_cases, r3_cases
     from hero_cases import hero_cases
-    cases += all_builder_cases() + wave2_cases() + r3_cases() + hero_cases()
+    cases += all_builder_cases() + wave2_cases() + r3_cases() + hero_cases() + ca_kit_cases()
     for i, c in enumerate(cases):
         c["id"] = f"c{i + 1:02d}"
     return cases

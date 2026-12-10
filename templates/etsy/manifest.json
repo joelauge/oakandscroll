@@ -1,8 +1,8 @@
 {
   "generator": "oakandscroll-engine 1.0",
-  "catalog": "catalog/top100.json",
-  "built_at": "2026-12-10T05:52:40+00:00",
-  "count": 103,
+  "catalog": "catalog/portfolio1000.json",
+  "built_at": "2026-12-10T14:50:06+00:00",
+  "count": 107,
   "templates": [
     {
       "slug": "biweekly-paycheck-budget",
@@ -195,6 +195,40 @@
       "charts": 2,
       "sha": "0c88de4e1c6b200c70a715cca739d7b3397cb56347be6ef2a3580e79a29cb617",
       "rank": 3
+    },
+    {
+      "slug": "debt-free-kit-canada",
+      "filename": "debt-free-kit-canada.xlsx",
+      "name": "Debt-Free Kit (Canada)",
+      "archetype": "planner",
+      "region": "CA",
+      "bytes": 21791,
+      "sheets": [
+        "Start Here",
+        "Contents",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Contents",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "charts": 2,
+      "sha": "b69c36c08ad1c1e183c5eb77878afb22581cd9874f66237860cee72b057d1944",
+      "rank": 4,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 124,
+        "errors": [],
+        "lint": [],
+        "validations": 1,
+        "cond_formats": 3
+      }
     },
     {
       "slug": "debt-snowball-avalanche-planner",
@@ -504,7 +538,7 @@
       "name": "Credit Card Payoff Calculator",
       "archetype": "debt",
       "region": "ALL",
-      "bytes": 40434,
+      "bytes": 40435,
       "sheets": [
         "Start Here",
         "Loan",
@@ -518,7 +552,7 @@
         "Dashboard"
       ],
       "charts": 1,
-      "sha": "9b144112b15c3400a4c75c20b4b9b0b03f501ff9b35af7120c35a5afef301106",
+      "sha": "a34173955407c0a53a37e05f0cd468a737bdbe869182832b71dbb19ece695bb9",
       "rank": 16
     },
     {
@@ -2694,13 +2728,115 @@
       "charts": 0,
       "sha": "6825de1ceb97d2aa6f1dfc9127e8ff7ec9526a6dbae6f4f48219d0b2a6cdd99c",
       "rank": 100
+    },
+    {
+      "slug": "credit-card-payoff-calculator-canada",
+      "filename": "credit-card-payoff-calculator-canada.xlsx",
+      "name": "Credit Card Payoff Calculator (Canada)",
+      "archetype": "debt",
+      "region": "CA",
+      "bytes": 40575,
+      "sheets": [
+        "Start Here",
+        "Loan",
+        "Schedule",
+        "Dashboard"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Loan",
+        "Schedule",
+        "Dashboard"
+      ],
+      "charts": 1,
+      "sha": "6d25a1add7087b77880b1cf195263685fbe015fc20319562e93de46247a9cb75",
+      "rank": 1001,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 2531,
+        "errors": [],
+        "lint": [],
+        "validations": 0,
+        "cond_formats": 2
+      }
+    },
+    {
+      "slug": "sinking-funds-tracker-canada",
+      "filename": "sinking-funds-tracker-canada.xlsx",
+      "name": "Sinking Funds Tracker (Canada)",
+      "archetype": "savings_goal",
+      "region": "CA",
+      "bytes": 22114,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard"
+      ],
+      "charts": 1,
+      "sha": "c4d46a2a056c0861171cd3dc03474bf6aada7fc01bbf73d1967d03e1f6f5b959",
+      "rank": 1002,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 157,
+        "errors": [],
+        "lint": [],
+        "validations": 2,
+        "cond_formats": 2
+      }
+    },
+    {
+      "slug": "biweekly-paycheque-budget-canada",
+      "filename": "biweekly-paycheque-budget-canada.xlsx",
+      "name": "Biweekly Paycheque Budget (Canada)",
+      "archetype": "budget",
+      "region": "CA",
+      "bytes": 47089,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods",
+        "Bills",
+        "Paycheque Plan"
+      ],
+      "requested_sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods",
+        "Bills",
+        "Paycheque Plan"
+      ],
+      "charts": 4,
+      "sha": "3cb84964d9b5ec0969abcff05ae5a706f424c99bfb4e3aeb9a88ca49549e1cef",
+      "rank": 1003,
+      "verify": {
+        "ok": true,
+        "recalc": "libreoffice",
+        "formula_cells": 662,
+        "errors": [],
+        "lint": [],
+        "validations": 8,
+        "cond_formats": 11
+      }
     }
   ],
   "failures": [],
   "verification": {
-    "verified": 21,
-    "clean": 21,
-    "formula_cells": 35674,
+    "verified": 25,
+    "clean": 25,
+    "formula_cells": 39148,
     "method": "openpyxl reload + function-whitelist lint + LibreOffice headless recalc; every formula cell scanned for #REF!/#NAME?/#DIV/0!/#VALUE!/#N/A/#NUM!/Err:"
   }
 }

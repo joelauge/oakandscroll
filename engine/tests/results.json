@@ -1,10 +1,10 @@
 {
- "run_at": "2026-12-10T06:21:49+00:00",
+ "run_at": "2026-12-10T13:29:20+00:00",
  "engine": "LibreOffice headless recalculation",
  "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
- "templates": 95,
- "cases": 112,
- "checks": 530,
+ "templates": 98,
+ "cases": 117,
+ "checks": 563,
  "failed": 0,
  "results": [
   {
@@ -4565,7 +4565,7 @@
      "pass": true
     },
     {
-     "label": "Loan status: Feb 25 payment counts for Mar 5 (paid early, not overdue)",
+     "label": "Loan status: Feb 25 payment counts for Mar 5 (paid early, so no overdue flag)",
      "ref": "Debts!T15",
      "expected": "Paid for Mar 5",
      "actual": "Paid for Mar 5",
@@ -5137,6 +5137,310 @@
      "ref": "Scenarios!H10",
      "expected": 104.6800000000001,
      "actual": 104.68,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c113",
+   "slug": "biweekly-paycheque-budget-canada",
+   "scenario": "Biweekly classic budget starting 1 Jan 2027: income 4,000 + 1,000; plan rent 2,000, groceries 800, dining 400, savings 1,800; seven transactions in January and February.",
+   "checks": [
+    {
+     "label": "Total planned",
+     "ref": "Dashboard!D7",
+     "expected": 5000.0,
+     "actual": 5000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Income received in the period",
+     "ref": "Dashboard!B7",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Spent in the period",
+     "ref": "Dashboard!F7",
+     "expected": 2123.45,
+     "actual": 2123.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left in plan",
+     "ref": "Dashboard!I7",
+     "expected": 2876.55,
+     "actual": 2876.55,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Groceries, actual in the period",
+     "ref": "Dashboard!E32",
+     "expected": 123.45,
+     "actual": 123.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Planned surplus (5,000 income minus 5,000 planned)",
+     "ref": "Setup!H9",
+     "expected": 0.0,
+     "actual": 0,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 1 income",
+     "ref": "Periods!E7",
+     "expected": 4000.0,
+     "actual": 4000,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 1 spent",
+     "ref": "Periods!F7",
+     "expected": 2123.45,
+     "actual": 2123.45,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Period 2 spent",
+     "ref": "Periods!F8",
+     "expected": 136.55,
+     "actual": 136.55,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c114",
+   "slug": "biweekly-paycheque-budget-canada",
+   "scenario": "Paid 2,500 every two weeks from 1 Jan 2027. Rent 1,500 due 1st, phone 80 due 15th, insurance 120 due 30th (28 Feb in February).",
+   "checks": [
+    {
+     "label": "Paycheque 1 (Jan 1): rent",
+     "ref": "Paycheque Plan!F7",
+     "expected": 1500.0,
+     "actual": 1500,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paycheque 2 (Jan 15): phone",
+     "ref": "Paycheque Plan!F8",
+     "expected": 80.0,
+     "actual": 80,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paycheque 3 (Jan 29): insurance Jan 30 + rent Feb 1",
+     "ref": "Paycheque Plan!F9",
+     "expected": 1620.0,
+     "actual": 1620,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paycheque 5 (Feb 26): insurance Feb 28 + rent Mar 1",
+     "ref": "Paycheque Plan!F11",
+     "expected": 1620.0,
+     "actual": 1620,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Left after bills, paycheque 3",
+     "ref": "Paycheque Plan!G9",
+     "expected": 880.0,
+     "actual": 880,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Insurance is paid from the Jan 29 paycheque",
+     "ref": "Bills!H9",
+     "expected": "2027-01-29 00:00:00",
+     "actual": "2027-01-29 00:00:00",
+     "kind": "date",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c115",
+   "slug": "biweekly-paycheque-budget-canada",
+   "scenario": "Canada edition: gross salary 72,000 a year, 26% estimated for income tax, CPP and EI, paid every two weeks (26 paycheques). The primary paycheque line reads the estimate.",
+   "checks": [
+    {
+     "label": "Estimated take-home per paycheque (72,000 x 74% / 26)",
+     "ref": "Setup!H18",
+     "expected": 2049.23,
+     "actual": 2049.23,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Paycheque (primary) uses the estimate",
+     "ref": "Setup!C13",
+     "expected": 2049.23,
+     "actual": 2049.23,
+     "kind": "money",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c116",
+   "slug": "sinking-funds-tracker-canada",
+   "scenario": "Car repairs: target 2,000, 500 already saved, due Dec 2027, 150 a month planned, deposits of 100 and 150. Annual fees: 600 of 600 saved. Today pinned to 15 Jan 2027.",
+   "checks": [
+    {
+     "label": "Car repairs, deposits logged",
+     "ref": "Goals!G9",
+     "expected": 250.0,
+     "actual": 250,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, saved",
+     "ref": "Goals!H9",
+     "expected": 750.0,
+     "actual": 750,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, progress",
+     "ref": "Goals!I9",
+     "expected": 0.375,
+     "actual": 0.375,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, months left",
+     "ref": "Goals!J9",
+     "expected": 11,
+     "actual": 11,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, needed per month",
+     "ref": "Goals!K9",
+     "expected": 113.63636363636364,
+     "actual": 113.636363636364,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Car repairs, status",
+     "ref": "Goals!M9",
+     "expected": "On track",
+     "actual": "On track",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Annual fees, status",
+     "ref": "Goals!M10",
+     "expected": "Funded",
+     "actual": "Funded",
+     "kind": "text",
+     "pass": true
+    },
+    {
+     "label": "Saved so far, all goals",
+     "ref": "Dashboard!B7",
+     "expected": 1350.0,
+     "actual": 1350,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Overall progress",
+     "ref": "Dashboard!F7",
+     "expected": 0.5192307692307693,
+     "actual": 0.519230769230769,
+     "kind": "pct",
+     "pass": true
+    },
+    {
+     "label": "Goals funded",
+     "ref": "Dashboard!H7",
+     "expected": "1 of 2",
+     "actual": "1 of 2",
+     "kind": "text",
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "c117",
+   "slug": "credit-card-payoff-calculator-canada",
+   "scenario": "Balance 1,000 at 12% APR, 100 a month, plus 50 extra. Closed form: NPER = 10.59 and 6.93 payments.",
+   "checks": [
+    {
+     "label": "Months to pay off, regular",
+     "ref": "Dashboard!C7",
+     "expected": 11,
+     "actual": 11,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Months to pay off, with extra",
+     "ref": "Dashboard!D7",
+     "expected": 7,
+     "actual": 7,
+     "kind": "number",
+     "pass": true
+    },
+    {
+     "label": "Total interest, regular",
+     "ref": "Dashboard!C9",
+     "expected": 58.98,
+     "actual": 58.98,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Total interest, with extra",
+     "ref": "Dashboard!D9",
+     "expected": 40.12,
+     "actual": 40.12,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "Interest saved",
+     "ref": "Dashboard!B13",
+     "expected": 18.86,
+     "actual": 18.86,
+     "kind": "money",
+     "pass": true
+    },
+    {
+     "label": "First month's interest (1% of 1,000)",
+     "ref": "Schedule!E8",
+     "expected": 10.0,
+     "actual": 10,
      "kind": "money",
      "pass": true
     }

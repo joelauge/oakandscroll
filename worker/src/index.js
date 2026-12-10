@@ -11,6 +11,8 @@
  *                              endpoint is kept for direct sales or customer-service re-sends later.
  *   POST /api/subscribe        Store a newsletter / notify-me email in KV (binding SUBSCRIBERS).
  *   GET  /api/health           Liveness check.
+ *   POST /api/checkout, POST /api/stripe/webhook, GET /api/order/:id, GET /api/dl/:order/:token
+ *                              Direct sales through Stripe Checkout (Managed Payments). See src/shop.js.
  *
  * Bindings (wrangler.toml / secrets):
  *   KNOWDRIVE_BASE    var     e.g. https://api.knowdrive.ai   (no trailing slash)
@@ -22,6 +24,8 @@
  *   ADMIN_TOKEN       secret  bearer token for /api/admin/sign
  *   FREE_SLUGS        var     optional comma-separated slugs that download without a token (price 0)
  */
+
+import { checkout, stripeWebhook, orderStatus, fileDownload, cors as shopCors } from "./shop.js";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
@@ -52,6 +56,30 @@ export default {
         if (request.method === "OPTIONS") return preflight(request, env);
         if (request.method !== "POST") return methodNotAllowed("POST, OPTIONS");
         return await subscribe(request, env);
+      }
+
+      // Direct sales (src/shop.js)
+      if (path === "/api/checkout") {
+        if (request.method === "OPTIONS") return preflight(request, env);
+        if (request.method !== "POST") return methodNotAllowed("POST, OPTIONS");
+        return await checkout(request, env);
+      }
+      if (path === "/api/stripe/webhook") {
+        if (request.method !== "POST") return methodNotAllowed("POST");
+        return await stripeWebhook(request, env);
+      }
+      const ord = path.match(/^\/api\/order\/([^/]+)$/);
+      if (ord) {
+        if (request.method === "OPTIONS") {
+          return new Response(null, { status: 204, headers: { ...shopCors(env, request.headers.get("Origin"), "GET, OPTIONS"), "Access-Control-Max-Age": "86400" } });
+        }
+        if (request.method !== "GET") return methodNotAllowed("GET, OPTIONS");
+        return await orderStatus(ord[1], url, request, env);
+      }
+      const fdl = path.match(/^\/api\/dl\/([^/]+)\/([^/]+)$/);
+      if (fdl) {
+        if (request.method !== "GET" && request.method !== "HEAD") return methodNotAllowed("GET, HEAD");
+        return await fileDownload(fdl[1], fdl[2], request, env);
       }
 
       if (path === "/api/confirm") {

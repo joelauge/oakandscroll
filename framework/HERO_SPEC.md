@@ -9,8 +9,11 @@ Built 10 Dec 2026 from the launch spec in `framework/BUYERS.md` (section 4). Eve
 | `debt-payoff-tracker` | General (US labels, USD) | `templates/debt-payoff-tracker.xlsx` / `templates/etsy/debt-payoff-tracker.xlsx` | $19.00 / $24.00 |
 | `debt-payoff-tracker-canada` | Canada (CAD) | `templates/debt-payoff-tracker-canada.xlsx` / `templates/etsy/debt-payoff-tracker-canada.xlsx` | $19.00 / $24.00 |
 | `debt-free-kit` | Bundle: tracker + Credit Card Payoff Calculator + Sinking Funds Tracker + Biweekly Paycheck Budget | `templates/debt-free-kit.xlsx` (contents workbook) | $34.00 / $39.00 |
+| `debt-free-kit-canada` | Bundle (CAD): Canada tracker + `credit-card-payoff-calculator-canada` + `sinking-funds-tracker-canada` + `biweekly-paycheque-budget-canada` | `templates/debt-free-kit-canada.xlsx` (contents workbook) / `templates/etsy/debt-free-kit-canada.xlsx`; zip `templates/bundles/debt-free-kit-canada.zip` | $34.00 / $39.00 |
 
-All three are tier `hero` in `catalog/prices.json`. Catalog entries are at the top of `catalog/portfolio1000.json` and `catalog/top100.json` with `"hero": true` and ranks 1, 2 and 3. Those ranks repeat existing ranks 1 to 3; nothing was renumbered. Both trackers are in the existing `debt-freedom` collection; there is no collection called `debt`.
+All four are tier `hero` in `catalog/prices.json`. Catalog entries are at the top of `catalog/portfolio1000.json` and `catalog/top100.json` with `"hero": true` and ranks 1 to 4. Those ranks repeat existing ranks 1 to 4; nothing was renumbered. Both trackers are in the existing `debt-freedom` collection; there is no collection called `debt`.
+
+The Canada kit (rank 4, `"hero": true`, collection `bundles` like the US kit) has no CA catalog entries to reuse for its other three parts, so they are new CA-region entries at the end of `portfolio1000.json` (ranks 1001 to 1003) built by the same archetypes via `region: CA`: CAD, "paycheque", "Chequing", a Visa sample and a statement note on the card calculator, Canadian sinking funds (winter tires, property tax, dental & vision), and a take-home estimate after income tax, CPP and EI on the budget (`params.preset_net_pay`). Worked-example cases: `ca_kit_cases()` in `engine/tests/worked_examples.py`.
 
 Builder: `engine/archetypes/debt_tracker_v2.py` (`params.builder = "debt_tracker_v2"`, `params.edition = "us" | "ca"`). Both editions come from the same code; the Canada edition changes debt types, sample data, semi-annual mortgage compounding, CAD labels and "paycheque".
 
@@ -19,6 +22,8 @@ Build:
 ```
 python engine/build.py --catalog catalog/top100.json --slug debt-payoff-tracker --slug debt-payoff-tracker-canada --slug debt-free-kit
 python engine/build.py --catalog catalog/top100.json --edition etsy --slug debt-payoff-tracker --slug debt-payoff-tracker-canada --slug debt-free-kit
+python engine/build.py --catalog catalog/portfolio1000.json --slug debt-free-kit-canada --slug credit-card-payoff-calculator-canada --slug sinking-funds-tracker-canada --slug biweekly-paycheque-budget-canada
+python engine/build.py --catalog catalog/portfolio1000.json --edition etsy --slug debt-free-kit-canada --slug credit-card-payoff-calculator-canada --slug sinking-funds-tracker-canada --slug biweekly-paycheque-budget-canada
 ```
 
 Previews: `templates/previews/{catalog,cards}/<slug>.png` and `templates/previews/sheets/<slug>/NN-<sheet>.png`. The Etsy editions have the same set under `templates/etsy/previews/`, with no site address in the header.
