@@ -138,6 +138,7 @@ def build(book: Book):
         book.label(wl, 4, ecol - 1, f"Rate per {book.region['distance']}", size=8, color=OAK,
                    align="right")
         book.inp(wl, 4, ecol, book.region["mileage_rate"], book.cur)
+        book.label(wl, 4, ecol + 1, "example rate: update yearly", size=8, italic=True, color=CLAY)
         N_ = CL(2 + num_i)
         for i in range(ROWS):
             r = r0 + i

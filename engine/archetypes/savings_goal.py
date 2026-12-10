@@ -39,10 +39,17 @@ def build(book: Book):
     goals = as_list(p.get("goals"), default_goals(book.region))[:GOAL_ROWS]
     challenge = pick(p.get("challenge_type") or p.get("challenge"),
                      ["none", "52_week", "100_envelope", "no_spend"], "none")
-    if str(p.get("challenge_type", "")).lower().startswith("52"):
+    raw = str(p.get("challenge_type") or "").lower()
+    direction, weeks_label = "Ascending", "52-Week"
+    if raw.startswith("52") or raw in ("multi", "round_up"):
         challenge = "52_week"
-    elif str(p.get("challenge_type", "")).lower().startswith("100"):
+    elif raw.startswith("100") or raw in ("dice_or_grid", "365_day_penny"):
         challenge = "100_envelope"
+    elif raw.startswith("reverse"):
+        challenge, direction = "52_week", "Descending"
+    elif raw in ("fixed_amount", "26_biweekly"):
+        challenge, direction = "52_week", "Fixed"
+    book._challenge_direction = direction
     rng = book.rng
     G, C, D = "Goals", "Contributions", "Dashboard"
 
@@ -163,17 +170,18 @@ def _challenge(book, kind):
         ws = book.sheet(CH, "52-Week Savings Challenge", "Save a little more each week",
                         desc="Week-by-week challenge. Mark ✓ when you make each deposit.",
                         widths=[8, 14, 12, 10, 14, 3, 26, 14], ncols=9)
-        book.input_block(ws, 6, 7, [("Starting amount (week 1)", 5, book.cur),
-                                    ("Direction", "Ascending", None),
+        book.input_block(ws, 6, 7, [("Starting amount (week 1)", 50 if getattr(book, "_challenge_direction", "") == "Fixed" else 5,
+                                     book.cur),
+                                    ("Direction", getattr(book, "_challenge_direction", "Ascending"), None),
                                     ("Challenge start", book.anchor, book.date)])
         ws.column_dimensions["G"].width = 26
-        book.dv_list(ws, "H7", ["Ascending", "Descending"], strict=True)
+        book.dv_list(ws, "H7", ["Ascending", "Descending", "Fixed"], strict=True)
         book.header(ws, 6, 2, ["Week", "Week of", "Deposit", "Done", "Saved to date"])
         for i in range(52):
             r = 7 + i
             book.calc(ws, r, 2, i + 1, align="center")
             book.calc(ws, r, 3, f"=$H$8+7*(B{r}-1)", book.date)
-            book.calc(ws, r, 4, f'=$H$6*IF($H$7="Descending",53-B{r},B{r})', book.cur)
+            book.calc(ws, r, 4, f'=$H$6*IF($H$7="Descending",53-B{r},IF($H$7="Fixed",1,B{r}))', book.cur)
             book.inp(ws, r, 5, "✓" if i < 9 else None, align="center")
             book.calc(ws, r, 6, f'=SUMIF($E$7:E{r},"✓",$D$7:D{r})', book.cur)
         book.dv_list(ws, "E7:E58", ["✓"])
@@ -237,7 +245,10 @@ def _challenge(book, kind):
                 cell.font = font(9, color=OAK)
                 cell.alignment = Alignment(horizontal="left", vertical="top", indent=1)
                 mark = None
-                if w * 7 + d < 20:
+                a0 = book.anchor.replace(day=1)
+                first_sun = a0 - dt.timedelta(days=(a0.weekday() + 1) % 7)
+                day = first_sun + dt.timedelta(days=off)
+                if day.month == a0.month and day.day <= 20:
                     mark = "✓" if rng.random() < 0.7 else "✗"
                 book.inp(ws, r + 1, c, mark, align="center")
                 ws.cell(r + 1, c).font = font(16, serif=True)

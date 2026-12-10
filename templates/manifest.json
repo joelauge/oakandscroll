@@ -1,0 +1,987 @@
+{
+  "generator": "oakandscroll-engine 1.0",
+  "catalog": "engine/sample_catalog.json",
+  "built_at": "2026-12-10T01:04:18+00:00",
+  "count": 39,
+  "templates": [
+    {
+      "slug": "monthly-zero-based-budget",
+      "filename": "monthly-zero-based-budget.xlsx",
+      "name": "Monthly Zero-Based Budget",
+      "archetype": "budget",
+      "region": "CA",
+      "bytes": 38522,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": null,
+      "charts": 3,
+      "sha": "bbd2fbf534a2d41526709d3fa0fc04b2415fddc23db3c358adb50c3c7c56811c",
+      "rank": 1,
+      "verify": {
+        "ok": true,
+        "formula_cells": 710,
+        "errors": [],
+        "uncomputed": 315,
+        "lint": []
+      }
+    },
+    {
+      "slug": "biweekly-50-30-20-budget",
+      "filename": "biweekly-50-30-20-budget.xlsx",
+      "name": "Bi-weekly 50/30/20 Budget",
+      "archetype": "budget",
+      "region": "US",
+      "bytes": 36650,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods"
+      ],
+      "requested_sheets": null,
+      "charts": 3,
+      "sha": "273be742f4e8a73ce87f74a888e9d0a8c6a4ed3c076c57341978028fa2b222ca",
+      "rank": 2,
+      "verify": {
+        "ok": true,
+        "formula_cells": 426,
+        "errors": [],
+        "uncomputed": 130,
+        "lint": []
+      }
+    },
+    {
+      "slug": "weekly-envelope-budget",
+      "filename": "weekly-envelope-budget.xlsx",
+      "name": "Weekly Cash Envelope Budget",
+      "archetype": "budget",
+      "region": "US",
+      "bytes": 37901,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods"
+      ],
+      "requested_sheets": null,
+      "charts": 3,
+      "sha": "61d01883d3980cbd171ca4004026f058ab0507d706a74582cbc8184e04db3b42",
+      "rank": 3,
+      "verify": {
+        "ok": true,
+        "formula_cells": 602,
+        "errors": [],
+        "uncomputed": 156,
+        "lint": []
+      }
+    },
+    {
+      "slug": "annual-household-budget",
+      "filename": "annual-household-budget.xlsx",
+      "name": "Annual Household Budget",
+      "archetype": "budget",
+      "region": "ALL",
+      "bytes": 41376,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Year View"
+      ],
+      "requested_sheets": null,
+      "charts": 3,
+      "sha": "7d1ab8844c006c5b827f28fb0de29677b829060e90cd9e0addf5ef229d5ada44",
+      "rank": 4,
+      "verify": {
+        "ok": true,
+        "formula_cells": 709,
+        "errors": [],
+        "uncomputed": 504,
+        "lint": []
+      }
+    },
+    {
+      "slug": "subscription-tracker",
+      "filename": "subscription-tracker.xlsx",
+      "name": "Subscription Tracker",
+      "archetype": "tracker",
+      "region": "US",
+      "bytes": 39497,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "b9bf95e4c1a9d8c795fab230343055e21e15b08a72e078d08885bb118cfa2bb8",
+      "rank": 5,
+      "verify": {
+        "ok": true,
+        "formula_cells": 902,
+        "errors": [],
+        "uncomputed": 800,
+        "lint": []
+      }
+    },
+    {
+      "slug": "expense-tracker",
+      "filename": "expense-tracker.xlsx",
+      "name": "Expense Tracker",
+      "archetype": "tracker",
+      "region": "CA",
+      "bytes": 26034,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "76be6b71319984caa99d2246d41be6a6a3577eb86695ae68d7681a345abef023",
+      "rank": 6,
+      "verify": {
+        "ok": true,
+        "formula_cells": 102,
+        "errors": [],
+        "uncomputed": 12,
+        "lint": []
+      }
+    },
+    {
+      "slug": "debt-snowball-planner",
+      "filename": "debt-snowball-planner.xlsx",
+      "name": "Debt Snowball Planner",
+      "archetype": "debt",
+      "region": "US",
+      "bytes": 157812,
+      "sheets": [
+        "Start Here",
+        "Debts",
+        "Payoff Plan",
+        "Dashboard"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "4422847e88e693f98a353fda11bc30cd07efb402b8778b8eea77d1b6de795266",
+      "rank": 7,
+      "verify": {
+        "ok": true,
+        "formula_cells": 10226,
+        "errors": [],
+        "uncomputed": 42,
+        "lint": []
+      }
+    },
+    {
+      "slug": "debt-avalanche-planner-canada",
+      "filename": "debt-avalanche-planner-canada.xlsx",
+      "name": "Debt Avalanche Planner (Canada)",
+      "archetype": "debt",
+      "region": "CA",
+      "bytes": 157823,
+      "sheets": [
+        "Start Here",
+        "Debts",
+        "Payoff Plan",
+        "Dashboard"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "21856dbe8abbd4f43c7526f7e2e4148e4c0c26bf493de0fc136b176a223ae553",
+      "rank": 8,
+      "verify": {
+        "ok": true,
+        "formula_cells": 10226,
+        "errors": [],
+        "uncomputed": 42,
+        "lint": []
+      }
+    },
+    {
+      "slug": "car-loan-payoff",
+      "filename": "car-loan-payoff.xlsx",
+      "name": "Car Loan Payoff Planner",
+      "archetype": "debt",
+      "region": "US",
+      "bytes": 40445,
+      "sheets": [
+        "Start Here",
+        "Loan",
+        "Schedule",
+        "Dashboard"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "35ca16e28e8954eaeb9a65905dad23e1cc238e27a0abb9b144fe2a912516da98",
+      "rank": 9,
+      "verify": {
+        "ok": true,
+        "formula_cells": 2531,
+        "errors": [],
+        "uncomputed": 0,
+        "lint": []
+      }
+    },
+    {
+      "slug": "savings-goals-52-week",
+      "filename": "savings-goals-52-week.xlsx",
+      "name": "Savings Goals + 52-Week Challenge",
+      "archetype": "savings_goal",
+      "region": "US",
+      "bytes": 27303,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "bb34c0fa15b0ab0d1c7d2791b027ed48cb393da23c4c189cf6aeedc8c3105943",
+      "rank": 10,
+      "verify": {
+        "ok": true,
+        "formula_cells": 316,
+        "errors": [],
+        "uncomputed": 108,
+        "lint": []
+      }
+    },
+    {
+      "slug": "100-envelope-challenge",
+      "filename": "100-envelope-challenge.xlsx",
+      "name": "100 Envelope Challenge",
+      "archetype": "savings_goal",
+      "region": "CA",
+      "bytes": 26030,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "2aca92a8a107d31a4b21abd5490a0d8fdff6ebe5f6bbe41655e8f14ee74d94c5",
+      "rank": 11,
+      "verify": {
+        "ok": true,
+        "formula_cells": 261,
+        "errors": [],
+        "uncomputed": 72,
+        "lint": []
+      }
+    },
+    {
+      "slug": "no-spend-challenge",
+      "filename": "no-spend-challenge.xlsx",
+      "name": "No-Spend Month Challenge",
+      "archetype": "savings_goal",
+      "region": "US",
+      "bytes": 26233,
+      "sheets": [
+        "Start Here",
+        "Goals",
+        "Contributions",
+        "Dashboard",
+        "Challenge"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "a56b458137933e13ecb9f244f611424f9ffa52bfd4fe9b5b01eab128ad292923",
+      "rank": 12,
+      "verify": {
+        "ok": true,
+        "formula_cells": 229,
+        "errors": [],
+        "uncomputed": 142,
+        "lint": []
+      }
+    },
+    {
+      "slug": "net-worth-tracker-canada",
+      "filename": "net-worth-tracker-canada.xlsx",
+      "name": "Net Worth Tracker (Canada)",
+      "archetype": "net_worth",
+      "region": "CA",
+      "bytes": 19374,
+      "sheets": [
+        "Start Here",
+        "Balances",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "ccdeae7a4853876fea77aaf058bd96b06845fd7cebbe18cb53a9a94052334215",
+      "rank": 13,
+      "verify": {
+        "ok": true,
+        "formula_cells": 169,
+        "errors": [],
+        "uncomputed": 11,
+        "lint": []
+      }
+    },
+    {
+      "slug": "net-worth-tracker-us",
+      "filename": "net-worth-tracker-us.xlsx",
+      "name": "Net Worth Tracker",
+      "archetype": "net_worth",
+      "region": "US",
+      "bytes": 19090,
+      "sheets": [
+        "Start Here",
+        "Balances",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "3e7cd38cbb59cef0c8f5e3cb37eab65c137b8a3fbc6373ce7d20377218dc472a",
+      "rank": 14,
+      "verify": {
+        "ok": true,
+        "formula_cells": 145,
+        "errors": [],
+        "uncomputed": 15,
+        "lint": []
+      }
+    },
+    {
+      "slug": "mortgage-amortization-calculator-canada",
+      "filename": "mortgage-amortization-calculator-canada.xlsx",
+      "name": "Mortgage Amortization Calculator (Canada)",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 99249,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Schedule"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "a7241302ac6d14ceda501910c0a2d8e1f55c529c6da132117863d604b52937d7",
+      "rank": 15,
+      "verify": {
+        "ok": true,
+        "formula_cells": 8450,
+        "errors": [],
+        "uncomputed": 758,
+        "lint": []
+      }
+    },
+    {
+      "slug": "compound-growth-calculator",
+      "filename": "compound-growth-calculator.xlsx",
+      "name": "Compound Interest Calculator",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 16107,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Projection"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "c23d4cf0500cc28770793da359e9e5aa7dd7fcee8716d0a2fd3940c19bb52476",
+      "rank": 16,
+      "verify": {
+        "ok": true,
+        "formula_cells": 260,
+        "errors": [],
+        "uncomputed": 100,
+        "lint": []
+      }
+    },
+    {
+      "slug": "fire-calculator",
+      "filename": "fire-calculator.xlsx",
+      "name": "FIRE Calculator",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 14995,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Projection"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "ad17d717177924fe14b0638cd259da4964685029df45e589e803b2bee827af65",
+      "rank": 17,
+      "verify": {
+        "ok": true,
+        "formula_cells": 174,
+        "errors": [],
+        "uncomputed": 0,
+        "lint": []
+      }
+    },
+    {
+      "slug": "retirement-drawdown-canada",
+      "filename": "retirement-drawdown-canada.xlsx",
+      "name": "Retirement Drawdown Planner (Canada)",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 16990,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Drawdown"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "e45402094c8a6bfba938e8658043669710091ef07d7e20e61126efc9338b4467",
+      "rank": 18,
+      "verify": {
+        "ok": true,
+        "formula_cells": 373,
+        "errors": [],
+        "uncomputed": 11,
+        "lint": []
+      }
+    },
+    {
+      "slug": "rent-vs-buy-calculator",
+      "filename": "rent-vs-buy-calculator.xlsx",
+      "name": "Rent vs Buy Calculator",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 16927,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Comparison"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "143c27f0d958db8ddf5de9d86f34aaffefb0d138e33215d8d910ea22c9fc2b5c",
+      "rank": 19,
+      "verify": {
+        "ok": true,
+        "formula_cells": 277,
+        "errors": [],
+        "uncomputed": 0,
+        "lint": []
+      }
+    },
+    {
+      "slug": "loan-comparison-calculator",
+      "filename": "loan-comparison-calculator.xlsx",
+      "name": "Loan Comparison Calculator",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 12088,
+      "sheets": [
+        "Start Here",
+        "Calculator"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "570a0f3418e46315da95b856aff6c03e9df66e2484cf6e3de961419516c7ff09",
+      "rank": 20,
+      "verify": {
+        "ok": true,
+        "formula_cells": 25,
+        "errors": [],
+        "uncomputed": 0,
+        "lint": []
+      }
+    },
+    {
+      "slug": "tfsa-rrsp-fhsa-room-tracker",
+      "filename": "tfsa-rrsp-fhsa-room-tracker.xlsx",
+      "name": "TFSA, RRSP & FHSA Room Tracker",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 16501,
+      "sheets": [
+        "Start Here",
+        "TFSA Room",
+        "RRSP & FHSA",
+        "Dashboard"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "bc2f718a3545f961fb1a49bbfe5a397ee6a32216dd03929a2d545b9d43ffae89",
+      "rank": 21,
+      "verify": {
+        "ok": true,
+        "formula_cells": 85,
+        "errors": [],
+        "uncomputed": 0,
+        "lint": []
+      }
+    },
+    {
+      "slug": "401k-ira-hsa-limits-tracker",
+      "filename": "401k-ira-hsa-limits-tracker.xlsx",
+      "name": "401(k), IRA & HSA Limits Tracker",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 18518,
+      "sheets": [
+        "Start Here",
+        "Limits",
+        "Contributions"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "96d6e8268a56b608f03a2d76e47425aee89c6c6afd3c2b164dd8ea0f6b02c1e7",
+      "rank": 22,
+      "verify": {
+        "ok": true,
+        "formula_cells": 40,
+        "errors": [],
+        "uncomputed": 15,
+        "lint": []
+      }
+    },
+    {
+      "slug": "paycheque-calculator-canada",
+      "filename": "paycheque-calculator-canada.xlsx",
+      "name": "Paycheque Calculator (Canada)",
+      "archetype": "calculator",
+      "region": "CA",
+      "bytes": 14111,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Tax Tables"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "de728b4ab3577a82add20fde0d16e8048d02726757cd2c222b01fd557dd8eeb6",
+      "rank": 23,
+      "verify": {
+        "ok": true,
+        "formula_cells": 31,
+        "errors": [],
+        "uncomputed": 0,
+        "lint": []
+      }
+    },
+    {
+      "slug": "paycheck-calculator-us",
+      "filename": "paycheck-calculator-us.xlsx",
+      "name": "Paycheck Calculator",
+      "archetype": "calculator",
+      "region": "US",
+      "bytes": 14120,
+      "sheets": [
+        "Start Here",
+        "Calculator",
+        "Tax Tables"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "c5703b94401f3f9bc380cfa827d036fac221378f21a35cd7b8aaec3919f5373f",
+      "rank": 24,
+      "verify": {
+        "ok": true,
+        "formula_cells": 33,
+        "errors": [],
+        "uncomputed": 0,
+        "lint": []
+      }
+    },
+    {
+      "slug": "savings-rate-tracker",
+      "filename": "savings-rate-tracker.xlsx",
+      "name": "Savings Rate Tracker",
+      "archetype": "calculator",
+      "region": "ALL",
+      "bytes": 12757,
+      "sheets": [
+        "Start Here",
+        "Savings Rate"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "3bb2a223f63ae5ccb9d497558f0f0d48f05cac17268cf9c647989b7ca32cfa91",
+      "rank": 25,
+      "verify": {
+        "ok": true,
+        "formula_cells": 51,
+        "errors": [],
+        "uncomputed": 6,
+        "lint": []
+      }
+    },
+    {
+      "slug": "wedding-budget",
+      "filename": "wedding-budget.xlsx",
+      "name": "Wedding Budget Planner",
+      "archetype": "event_budget",
+      "region": "CA",
+      "bytes": 27578,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Guest List",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "d92acc71d8c343f22346a914e9bb58ba9cf5bf4d0e1c4609455e23ac5caf1b6f",
+      "rank": 26,
+      "verify": {
+        "ok": true,
+        "formula_cells": 133,
+        "errors": [],
+        "uncomputed": 44,
+        "lint": []
+      }
+    },
+    {
+      "slug": "vacation-budget",
+      "filename": "vacation-budget.xlsx",
+      "name": "Vacation Budget",
+      "archetype": "event_budget",
+      "region": "US",
+      "bytes": 19764,
+      "sheets": [
+        "Start Here",
+        "Budget",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "a07d2da7a1168232693d3105a06c00ce9bd26d6338113746954e773a788feec4",
+      "rank": 27,
+      "verify": {
+        "ok": true,
+        "formula_cells": 121,
+        "errors": [],
+        "uncomputed": 91,
+        "lint": []
+      }
+    },
+    {
+      "slug": "dividend-portfolio-tracker",
+      "filename": "dividend-portfolio-tracker.xlsx",
+      "name": "Dividend Portfolio Tracker",
+      "archetype": "investment",
+      "region": "CA",
+      "bytes": 33359,
+      "sheets": [
+        "Start Here",
+        "Holdings",
+        "Dashboard",
+        "Dividends",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 3,
+      "sha": "4f741d99e39412972f6f75b3232ddb7f2ab7cc062288b11dfe66ef074c601ccc",
+      "rank": 28,
+      "verify": {
+        "ok": true,
+        "formula_cells": 495,
+        "errors": [],
+        "uncomputed": 330,
+        "lint": []
+      }
+    },
+    {
+      "slug": "etf-portfolio-rebalancer",
+      "filename": "etf-portfolio-rebalancer.xlsx",
+      "name": "ETF Portfolio Rebalancer",
+      "archetype": "investment",
+      "region": "US",
+      "bytes": 21541,
+      "sheets": [
+        "Start Here",
+        "Holdings",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "428b444957ad51034f4aba04bf67f18368fb477f5b60133128cd94a48e8932d8",
+      "rank": 29,
+      "verify": {
+        "ok": true,
+        "formula_cells": 345,
+        "errors": [],
+        "uncomputed": 255,
+        "lint": []
+      }
+    },
+    {
+      "slug": "crypto-portfolio-tracker",
+      "filename": "crypto-portfolio-tracker.xlsx",
+      "name": "Crypto Portfolio Tracker",
+      "archetype": "investment",
+      "region": "ALL",
+      "bytes": 21370,
+      "sheets": [
+        "Start Here",
+        "Holdings",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "66e77f48bfc954772d5061f1078d0369581389a25393b4ea5997018697ed48cc",
+      "rank": 30,
+      "verify": {
+        "ok": true,
+        "formula_cells": 339,
+        "errors": [],
+        "uncomputed": 267,
+        "lint": []
+      }
+    },
+    {
+      "slug": "freelancer-income-expense-tracker-canada",
+      "filename": "freelancer-income-expense-tracker-canada.xlsx",
+      "name": "Freelancer Income & Expense Tracker (Canada)",
+      "archetype": "business_side",
+      "region": "CA",
+      "bytes": 66713,
+      "sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "818a8dd2f18071dda4ef141ff379ff40437cf1604d9eab421868d9e97cf9659c",
+      "rank": 31,
+      "verify": {
+        "ok": true,
+        "formula_cells": 1627,
+        "errors": [],
+        "uncomputed": 1130,
+        "lint": []
+      }
+    },
+    {
+      "slug": "rental-property-tracker",
+      "filename": "rental-property-tracker.xlsx",
+      "name": "Rental Property Income & Expense Tracker",
+      "archetype": "business_side",
+      "region": "US",
+      "bytes": 65784,
+      "sheets": [
+        "Start Here",
+        "Income",
+        "Expenses",
+        "Mileage",
+        "P&L",
+        "Dashboard",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "c6c78479522af21aa3a88546132ae0f86f952a9f15aebd20f8030911d51f84f4",
+      "rank": 32,
+      "verify": {
+        "ok": true,
+        "formula_cells": 1564,
+        "errors": [],
+        "uncomputed": 1117,
+        "lint": []
+      }
+    },
+    {
+      "slug": "annual-financial-plan",
+      "filename": "annual-financial-plan.xlsx",
+      "name": "Annual Financial Plan",
+      "archetype": "planner",
+      "region": "CA",
+      "bytes": 19248,
+      "sheets": [
+        "Start Here",
+        "Cash Flow Plan",
+        "Goals",
+        "Money Calendar"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "b56d3ee8668e14e0083449ecbca4f548a2b5537c210815ee6a1f0cc6bc2ee833",
+      "rank": 33,
+      "verify": {
+        "ok": true,
+        "formula_cells": 114,
+        "errors": [],
+        "uncomputed": 10,
+        "lint": []
+      }
+    },
+    {
+      "slug": "bill-calendar",
+      "filename": "bill-calendar.xlsx",
+      "name": "Bill Calendar & Tracker",
+      "archetype": "planner",
+      "region": "US",
+      "bytes": 16774,
+      "sheets": [
+        "Start Here",
+        "Bills",
+        "Calendar"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "7267a30d0f4f6b6ee532027a2267887472e7703fcdff1e30f23efb7b580e8447",
+      "rank": 34,
+      "verify": {
+        "ok": true,
+        "formula_cells": 106,
+        "errors": [],
+        "uncomputed": 22,
+        "lint": []
+      }
+    },
+    {
+      "slug": "five-year-plan",
+      "filename": "five-year-plan.xlsx",
+      "name": "Five-Year Financial Plan",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 15629,
+      "sheets": [
+        "Start Here",
+        "Projection",
+        "Milestones"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "ae6c47054e7ea340ef06713134b4659a867777ab35a6a632db75ac3e96999a74",
+      "rank": 35,
+      "verify": {
+        "ok": true,
+        "formula_cells": 240,
+        "errors": [],
+        "uncomputed": 0,
+        "lint": []
+      }
+    },
+    {
+      "slug": "weekly-money-check-in",
+      "filename": "weekly-money-check-in.xlsx",
+      "name": "Weekly Money Check-in",
+      "archetype": "planner",
+      "region": "ALL",
+      "bytes": 14708,
+      "sheets": [
+        "Start Here",
+        "Weekly Check-in"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "ed2e0b138aeb3b20f50501f134550e1b05da09cc64a8a1391e45a4591e5b92a6",
+      "rank": 36,
+      "verify": {
+        "ok": true,
+        "formula_cells": 210,
+        "errors": [],
+        "uncomputed": 88,
+        "lint": []
+      }
+    },
+    {
+      "slug": "family-financial-binder",
+      "filename": "family-financial-binder.xlsx",
+      "name": "Family Financial Binder",
+      "archetype": "planner",
+      "region": "CA",
+      "bytes": 21011,
+      "sheets": [
+        "Start Here",
+        "Contents",
+        "Accounts",
+        "Insurance",
+        "Contacts",
+        "Documents",
+        "Summary"
+      ],
+      "requested_sheets": null,
+      "charts": 1,
+      "sha": "d50845cdffb2f4daef46d615d39f34e9afdba6aa3284d8fc82c200b806229ab3",
+      "rank": 37,
+      "verify": {
+        "ok": true,
+        "formula_cells": 7,
+        "errors": [],
+        "uncomputed": 0,
+        "lint": []
+      }
+    },
+    {
+      "slug": "budget-mensuel-quebec",
+      "filename": "budget-mensuel-quebec.xlsx",
+      "name": "Budget mensuel (Qu\u00e9bec)",
+      "archetype": "budget",
+      "region": "CA",
+      "bytes": 36910,
+      "sheets": [
+        "Start Here",
+        "Setup",
+        "Transactions",
+        "Dashboard",
+        "Periods"
+      ],
+      "requested_sheets": null,
+      "charts": 3,
+      "sha": "6307d254728aa2383f5d96f3c4be69debffbb6a0d0f45f2ec91509d320829b74",
+      "rank": 38,
+      "verify": {
+        "ok": true,
+        "formula_cells": 412,
+        "errors": [],
+        "uncomputed": 128,
+        "lint": []
+      }
+    },
+    {
+      "slug": "odd-spec",
+      "filename": "odd-spec.xlsx",
+      "name": "Odd Spec Robustness",
+      "archetype": "tracker",
+      "region": "ALL",
+      "bytes": 26034,
+      "sheets": [
+        "Start Here",
+        "Log",
+        "Summary",
+        "Lists"
+      ],
+      "requested_sheets": null,
+      "charts": 2,
+      "sha": "bd4dca4cda8dd948bd0c4a04b42ba1cc28152b3b284ee002f7ac41ce70d7ecee",
+      "rank": 39,
+      "verify": {
+        "ok": true,
+        "formula_cells": 102,
+        "errors": [],
+        "uncomputed": 12,
+        "lint": []
+      }
+    }
+  ],
+  "failures": []
+}

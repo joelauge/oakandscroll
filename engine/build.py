@@ -83,6 +83,15 @@ def main(argv=None):
 
     anchor = dt.date.fromisoformat(args.anchor)
     entries = load_catalog(args.catalog)
+    index = {str(e.get("slug")): {"name": e.get("name"), "summary": e.get("summary")} for e in entries}
+    for extra in ("portfolio1000.json", "top100.json"):
+        pth = os.path.join(os.path.dirname(os.path.abspath(args.catalog)), extra)
+        if os.path.exists(pth):
+            try:
+                for e in load_catalog(pth):
+                    index.setdefault(str(e.get("slug")), {"name": e.get("name"), "summary": e.get("summary")})
+            except Exception:
+                pass
     if args.slug:
         want = set(args.slug)
         entries = [e for e in entries if str(e.get("slug")) in want]
@@ -103,7 +112,7 @@ def main(argv=None):
     t0 = time.time()
     for spec in entries:
         try:
-            info = build_one(spec, args.out, anchor)
+            info = build_one(dict(spec, _catalog_index=index), args.out, anchor)
             existing[info["slug"]] = info
             built.append(info)
             print(f"  ok  {info['slug']:<55} {info['archetype']:<13} {info['bytes']:>8,d} B  "

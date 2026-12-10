@@ -8,7 +8,7 @@ from kit import CL, CLAY, CLAY_TINT, MOSS, MOSS_TINT, OAK, Book, R, RNG, as_list
 ROWS = 60
 
 EVENTS = {
-    "wedding": (32000, 120, [("Venue", "Venue & rentals", 9500), ("Catering", "Food & drink", 8400),
+    "wedding": (42000, 120, [("Venue", "Venue & rentals", 9500), ("Catering", "Food & drink", 8400),
                              ("Bar service", "Food & drink", 2600), ("Photographer", "Photo & video", 3200),
                              ("Videographer", "Photo & video", 2400), ("Wedding dress", "Attire", 1800),
                              ("Suit / tux", "Attire", 650), ("Flowers", "Decor & flowers", 1700),

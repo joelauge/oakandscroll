@@ -59,7 +59,22 @@ REGIONS = {
     },
 }
 
+REGIONS["ALL"] = {
+    "code": "your currency", "symbol": "$", "country": "any country", "spelling": "us",
+    "chequing": "Checking", "agency": "tax authority", "sales_tax": "Sales tax / VAT",
+    "biz_form": "tax-form", "gov_benefit": "Government pension", "distance": "mi/km",
+    "mileage_rate": 0.60,
+    "accounts": ["Retirement account", "Tax-free savings", "Brokerage", "Education savings",
+                 "Checking", "Savings"],
+    "retirement_accounts": ["Workplace retirement plan", "Personal retirement account"],
+    "asset_classes": ["Cash", "Retirement accounts", "Tax-free savings", "Brokerage", "Home",
+                      "Vehicle", "Other assets"],
+    "liability_classes": ["Mortgage", "Credit cards", "Car loan", "Student loans", "Other debt"],
+    "invest_accounts": ["Retirement account", "Tax-free account", "Brokerage"],
+}
+
 ALIASES = {
+    "ALL": "ALL", "GLOBAL": "ALL", "INTL": "ALL", "WORLD": "ALL", "ANY": "ALL",
     "CA": "CA", "CAN": "CA", "CANADA": "CA", "CAD": "CA",
     "US": "US", "USA": "US", "UNITED STATES": "US", "USD": "US",
     "UK": "UK", "GB": "UK", "GBR": "UK", "UNITED KINGDOM": "UK", "GBP": "UK",
@@ -68,8 +83,8 @@ ALIASES = {
 
 
 def region_info(value):
-    """Return (key, profile). Unknown / global / missing -> US."""
-    key = ALIASES.get(str(value or "").strip().upper(), "US")
+    """Return profile. Unknown / global / missing -> ALL (neutral $, generic account names)."""
+    key = ALIASES.get(str(value or "").strip().upper(), "ALL")
     prof = dict(REGIONS[key])
     prof["key"] = key
     return prof

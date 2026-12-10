@@ -174,21 +174,22 @@ def _multi(book, method):
                          "is gone, then rolls down the list.")
 
     # stacked balance chart (first 120 months)
-    span = 120
+    span = 72
     from openpyxl.chart import AreaChart
     ch = AreaChart()
     ch.grouping = "stacked"
-    for k in range(SLOTS):
+    for k in range(max(1, len(debts))):
         bc = 6 + 2 * k
         s = Series(Reference(wp, min_col=bc, min_row=first, max_row=first + span - 1))
         s.tx = SeriesLabel(strRef=StrRef(f"{RNG(P, 5 + 2 * k, 6, 5 + 2 * k, 6)}"))
         ch.series.append(s)
     ch.set_categories(Reference(wp, min_col=3, min_row=first, max_row=first + span - 1))
-    book._style_chart(ch, "Balance by debt over time (first 10 years)", 26, 9)
+    book._style_chart(ch, "Balance by debt over time (first 6 years)", 26, 9)
     book._color_series(ch)
     ch.y_axis.numFmt = book.cur0
     ch.x_axis.number_format = "mmm yy"
     ch.x_axis.tickLblSkip = 6
+    ch.x_axis.tickMarkSkip = 6
     wd.add_chart(ch, "B10")
     wd.freeze_panes = "A6"
 

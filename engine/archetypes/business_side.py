@@ -152,7 +152,8 @@ def build(book: Book):
                     widths=[13, 30, 18, 18, 12, 13], ncols=8)
     book.label(wm, 6, 2, f"Rate per {reg['distance']}", size=9, color=OAK)
     book.inp(wm, 6, 3, reg["mileage_rate"], book.cur)
-    book.note(wm, 6, 4, f"Verify the current {reg['agency']} rate each year.")
+    book.label(wm, 6, 4, "Example rate: update for the current year (not official).", size=8, bold=True,
+               color=CLAY)
     book.header(wm, 8, 2, ["Date", "Purpose", "From", "To", f"Distance ({reg['distance']})", "Deduction"])
     m0, mN = 9, 9 + ROWS - 1
     trips = []

@@ -120,6 +120,10 @@ def days_in(start, period):
         return 14
     if period == "annual":
         return 365
+    if period == "semester":
+        return 120
+    if period == "semi_monthly":
+        return 15
     nxt = dt.date(start.year + (start.month // 12), start.month % 12 + 1, 1)
     return (nxt - start).days
 

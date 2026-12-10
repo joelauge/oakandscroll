@@ -1,0 +1,33 @@
+import asyncio
+from playwright.async_api import async_playwright
+B="http://127.0.0.1:8811"
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch()
+    ctx=await b.new_context(viewport={"width":1440,"height":900})
+    pg=await ctx.new_page()
+    await pg.goto(B+"/templates.html?region=UK",wait_until="networkidle"); await pg.wait_for_timeout(800)
+    print("UK count:", await pg.evaluate("document.querySelector('[data-count],.result-count')?.textContent || document.body.innerText.match(/[\\d,]+ templates/)?.[0]"))
+    await pg.screenshot(path="uk.png")
+    await pg.goto(B+"/",wait_until="networkidle"); await pg.wait_for_timeout(300)
+    await pg.screenshot(path="index-t300.png")
+    await pg.evaluate("window.scrollTo(0,1150)"); await pg.wait_for_timeout(900)
+    cards=await pg.query_selector_all(".collection-card")
+    await cards[1].hover(); await pg.wait_for_timeout(500)
+    await pg.screenshot(path="hover-collection.png")
+    await pg.evaluate("document.querySelector('[data-featured]').scrollIntoView()"); await pg.wait_for_timeout(700)
+    c=await pg.query_selector("[data-featured] a, [data-featured] .card")
+    await c.hover(); await pg.wait_for_timeout(500)
+    await pg.screenshot(path="hover-card.png")
+    await pg.goto(B+"/template.html?slug=biweekly-paycheck-budget",wait_until="networkidle"); await pg.wait_for_timeout(500)
+    print(await pg.evaluate("[...document.querySelectorAll('main a.btn, main button.btn, main a[class*=btn]')].map(a=>a.textContent.trim()+' -> '+(a.getAttribute('href')||a.tagName))"))
+    print("title:", await pg.title())
+    await pg.goto(B+"/template.html?slug=does-not-exist",wait_until="networkidle"); await pg.wait_for_timeout(500)
+    await pg.screenshot(path="detail-bad.png")
+    m=await b.new_context(viewport={"width":390,"height":844})
+    q=await m.new_page(); await q.goto(B+"/",wait_until="networkidle"); await q.click("[data-menu]"); await q.wait_for_timeout(600)
+    await q.screenshot(path="menu-open.png")
+    await q.goto(B+"/templates.html",wait_until="networkidle"); await q.click("text=Filters"); await q.wait_for_timeout(600)
+    await q.screenshot(path="filters-open-m.png")
+    await b.close()
+asyncio.run(main())

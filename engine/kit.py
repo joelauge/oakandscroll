@@ -43,8 +43,22 @@ ALLOWED_FUNCTIONS = {
     "AVERAGE", "AVERAGEIF", "AVERAGEIFS", "MIN", "MAX", "ROUND", "ROUNDUP", "ROUNDDOWN", "ABS",
     "IF", "IFERROR", "AND", "OR", "NOT", "INDEX", "MATCH", "EOMONTH", "EDATE", "DATE", "YEAR",
     "MONTH", "DAY", "TODAY", "WEEKDAY", "PMT", "IPMT", "PPMT", "FV", "PV", "NPER", "RATE", "LN",
-    "POWER", "INT", "MOD", "LEFT", "LEN", "UPPER", "ISNUMBER", "ISBLANK", "CEILING", "FLOOR",
+    "POWER", "INT", "MOD", "LEFT", "RIGHT", "LEN", "UPPER", "ISNUMBER", "ISBLANK", "CEILING", "FLOOR",
     "LARGE", "SMALL", "ROW", "COLUMN", "RANK", "NA", "VLOOKUP", "MEDIAN", "SQRT", "EXP", "ROWS", "COLUMNS",
+}
+
+
+I18N = {
+    "fr": {"shaded = you type here": "ombré = vous saisissez ici",
+           "  unshaded = calculated, leave as is": "  non ombré = calculé, ne pas modifier",
+           "How to use this template": "Mode d'emploi", "Colour key": "Légende des couleurs",
+           "What's inside": "Contenu", "Good to know": "Bon à savoir", "unshaded = calculated": "non ombré = calculé",
+           "On track": "Dans le budget", "Over": "Dépassé", "Version": "Version"},
+    "es": {"shaded = you type here": "sombreado = escriba aquí",
+           "  unshaded = calculated, leave as is": "  sin sombra = calculado, no modificar",
+           "How to use this template": "Cómo usar esta plantilla", "Colour key": "Clave de colores",
+           "What's inside": "Contenido", "Good to know": "Bueno saber", "unshaded = calculated": "sin sombra = calculado",
+           "On track": "En camino", "Over": "Excedido", "Version": "Versión"},
 }
 
 
@@ -146,7 +160,11 @@ class Book:
         self.notes = []          # (sheet title, description) for Start Here
         self.lists_ws = None
         self._lists_next_col = 2
+        self.lang = str(self.params.get("language") or spec.get("language") or "en").lower()[:2]
         self.charts = 0
+
+    def t(self, text):
+        return I18N.get(self.lang, {}).get(text, text)
 
     # ------------------------------------------------------------ sheets
     def sheet(self, title, heading=None, subtitle="", desc="", widths=None, ncols=10, tab=OAK,
@@ -179,12 +197,20 @@ class Book:
         ws.cell(3, last, SITE).font = font(8, color=MUTED)
         ws.cell(3, last).alignment = Alignment(horizontal="right")
         if legend:
-            sw = ws.cell(4, 2, "shaded = you type here")
+            span_end, acc = 2, 0.0
+            for cc_ in range(2, last):
+                acc += ws.column_dimensions[CL(cc_)].width or 8.43
+                span_end = cc_
+                if acc >= 22:
+                    break
+            if span_end > 2:
+                ws.merge_cells(start_row=4, start_column=2, end_row=4, end_column=span_end)
+            sw = ws.cell(4, 2, self.t("shaded = you type here"))
             sw.fill = solid(INPUT)
             sw.font = font(8, italic=True, color=OAK)
             sw.alignment = Alignment(vertical="center", indent=1)
             sw.border = Border(left=S_OAK_THIN, top=S_LINE, bottom=S_OAK, right=S_LINE)
-            cc = ws.cell(4, 3, "  unshaded = calculated, leave as is")
+            cc = ws.cell(4, span_end + 1, self.t("  unshaded = calculated, leave as is"))
             cc.font = font(8, italic=True, color=MUTED)
             cc.alignment = Alignment(vertical="center")
         # print setup: landscape, fit to width
@@ -509,7 +535,7 @@ class Book:
         ws.row_dimensions[6].height = max(20, 16 * (1 + len(sub) // 95))
 
         r = 8
-        self.label(ws, r, 2, "How to use this template", size=13, serif=True)
+        self.label(ws, r, 2, self.t("How to use this template"), size=13, serif=True)
         for c in range(2, 5):
             ws.cell(r, c).border = Border(bottom=S_LINE)
         r += 1
@@ -525,19 +551,19 @@ class Book:
             r += 1
 
         r += 1
-        self.label(ws, r, 2, "Colour key" if self.region["spelling"] != "us" else "Color key",
+        self.label(ws, r, 2, self.t("Colour key") if self.region["spelling"] != "us" else "Color key",
                    size=13, serif=True)
         for c in range(2, 5):
             ws.cell(r, c).border = Border(bottom=S_LINE)
         r += 1
-        key = ws.cell(r, 3, "shaded = you type here")
+        key = ws.cell(r, 3, self.t("shaded = you type here"))
         key.fill = solid(INPUT)
         key.font = font(10, color=OAK)
         key.border = Border(left=S_OAK_THIN, top=S_LINE, bottom=S_LINE, right=S_LINE)
         self.label(ws, r, 4, "Shaded cells are yours: type over the sample data or clear it "
                              "(select, then Delete).", wrap=True)
         r += 1
-        self.label(ws, r, 3, "unshaded = calculated")
+        self.label(ws, r, 3, self.t("unshaded = calculated"))
         self.label(ws, r, 4, "Formulas live here. Leave them be and they will do the maths for you."
                    if self.region["spelling"] != "us" else
                    "Formulas live here. Leave them be and they will do the math for you.", wrap=True)
@@ -549,7 +575,7 @@ class Book:
         self.label(ws, r, 4, "Clay means over budget, behind, or worth a second look.")
         r += 2
 
-        self.label(ws, r, 2, "What's inside", size=13, serif=True)
+        self.label(ws, r, 2, self.t("What's inside"), size=13, serif=True)
         for c in range(2, 5):
             ws.cell(r, c).border = Border(bottom=S_LINE)
         r += 1
@@ -562,7 +588,7 @@ class Book:
             r += 1
         r += 1
 
-        self.label(ws, r, 2, "Good to know", size=13, serif=True)
+        self.label(ws, r, 2, self.t("Good to know"), size=13, serif=True)
         for c in range(2, 5):
             ws.cell(r, c).border = Border(bottom=S_LINE)
         r += 1

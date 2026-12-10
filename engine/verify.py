@@ -161,8 +161,23 @@ def render_sheet(xlsx, sheet, out_png, dpi=130, max_rows=None):
     wb.active = wb.sheetnames.index(sheet)
     for ws in wb.worksheets:
         ws.sheet_view.tabSelected = ws.title == sheet
+    from openpyxl.utils import get_column_letter
     if max_rows:
         last_col = target.max_column
+        for ch in getattr(target, "_charts", []):
+            try:
+                col = ch.anchor._from.col + 1
+                row = ch.anchor._from.row + 1
+            except AttributeError:
+                continue
+            if row > max_rows:
+                continue
+            remaining = (ch.width or 15) / 0.19  # cm -> approx character widths
+            c = col
+            while remaining > 0 and c < 60:
+                remaining -= target.column_dimensions[get_column_letter(c)].width or 8.43
+                c += 1
+            last_col = max(last_col, c)
         from openpyxl.utils import get_column_letter
         target.print_area = f"A1:{get_column_letter(last_col)}{max_rows}"
     target.page_setup.fitToHeight = 1 if max_rows else 0

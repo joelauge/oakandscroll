@@ -23,8 +23,10 @@ DEFAULT_CATS = {
                  "Insurance", "Phone & Internet", "Savings"],
 }
 
-PERIOD_LABEL = {"monthly": "Monthly", "biweekly": "Bi-weekly", "weekly": "Weekly", "annual": "Annual"}
-PERIOD_SCALE = {"monthly": 1.0, "biweekly": 12 / 26, "weekly": 12 / 52, "annual": 12.0}
+PERIOD_LABEL = {"monthly": "Monthly", "biweekly": "Bi-weekly", "weekly": "Weekly", "annual": "Annual",
+                "semester": "Semester", "semi_monthly": "Semi-monthly"}
+PERIOD_SCALE = {"monthly": 1.0, "biweekly": 12 / 26, "weekly": 12 / 52, "annual": 12.0, "semester": 4.0,
+                "semi_monthly": 0.5}
 METHOD_LABEL = {"standard": "Classic", "zero_based": "Zero-Based", "50_30_20": "50/30/20",
                 "envelope": "Envelope"}
 
@@ -34,10 +36,17 @@ TX_ROWS = 500
 
 def build(book: Book):
     p = book.params
-    period = pick(p.get("period"), ["monthly", "biweekly", "weekly", "annual"], "monthly")
+    period = pick(p.get("period"), ["monthly", "biweekly", "weekly", "annual", "semester", "semi_monthly"],
+                  "monthly")
     method = pick(p.get("method"), ["zero_based", "50_30_20", "envelope", "standard"], "standard")
-    if str(p.get("method", "")).replace(" ", "") in ("50/30/20", "503020"):
+    m_raw = str(p.get("method", "")).lower().replace(" ", "")
+    if m_raw in ("50/30/20", "503020", "60_30_10", "70_20_10", "80_20"):
         method = "50_30_20"
+    elif m_raw in ("pay_yourself_first",):
+        method = "standard"
+    splits = {"60_30_10": [0.6, 0.3, 0.1], "70_20_10": [0.7, 0.2, 0.1], "80_20": [0.8, 0.0, 0.2]}.get(
+        m_raw, [0.5, 0.3, 0.2])
+    rule_label = {"60_30_10": "60/30/10", "70_20_10": "70/20/10", "80_20": "80/20"}.get(m_raw)
     cats = as_list(p.get("categories"), DEFAULT_CATS[method])[:CAT_ROWS]
     if len(cats) < 4:
         cats = cats + [c for c in DEFAULT_CATS[method] if c not in cats][: 8 - len(cats)]
@@ -74,7 +83,8 @@ def build(book: Book):
 
     # ------------------------------------------------------------- Setup
     S = "Setup"
-    ws = book.sheet(S, "Budget Setup", f"{PERIOD_LABEL[period]} · {METHOD_LABEL[method]} method",
+    mlabel = rule_label or METHOD_LABEL[method]
+    ws = book.sheet(S, "Budget Setup", f"{PERIOD_LABEL[period]} · {mlabel} method",
                     desc="Set your period start date, income and the planned amount for each "
                          "category.", widths=[28, 16, 16, 30, 3, 28, 16, 16, 16], ncols=10)
     book.section(ws, 6, 2, "Budget period", 4)
@@ -84,7 +94,8 @@ def build(book: Book):
     book.calc(ws, 8, 3, PERIOD_LABEL[period], align="right")
     book.label(ws, 9, 2, "Period ends")
     end_f = {"monthly": "=EOMONTH(C7,0)", "biweekly": "=C7+13", "weekly": "=C7+6",
-             "annual": "=EDATE(C7,12)-1"}[period]
+             "annual": "=EDATE(C7,12)-1", "semester": "=EDATE(C7,4)-1",
+             "semi_monthly": "=IF(DAY(C7)<16,DATE(YEAR(C7),MONTH(C7),15),EOMONTH(C7,0))"}[period]
     book.calc(ws, 9, 3, end_f, book.date)
     book.note(ws, 7, 4, "Change this each period (or keep a copy per period).")
 
@@ -127,7 +138,7 @@ def build(book: Book):
         book.inp(ws, 33 + i, 7, accts[i] if i < len(accts) else None)
 
     # method block
-    book.section(ws, 6, 7, f"{METHOD_LABEL[method]} check", 3)
+    book.section(ws, 6, 7, f"{mlabel} check", 3)
     if method == "zero_based":
         book.label(ws, 7, 7, "Expected income")
         book.calc(ws, 7, 8, "=C19", book.cur)
@@ -144,7 +155,7 @@ def build(book: Book):
         book.note(ws, 11, 7, "Goal: Left to assign = 0. Give every dollar a job.")
     elif method == "50_30_20":
         book.header(ws, 7, 7, ["Bucket", "Target %", "Target", "Planned"])
-        for i, (g, t) in enumerate(zip(groups, [0.5, 0.3, 0.2])):
+        for i, (g, t) in enumerate(zip(groups, splits)):
             r = 8 + i
             book.calc(ws, r, 7, g)
             book.inp(ws, r, 8, t, book.pct0)
@@ -267,7 +278,7 @@ def build(book: Book):
                    "Spending by group", w=11.5, h=9.5, n=len(groups))
 
     # ------------------------------------------------------------- Year / Periods view
-    if period in ("monthly", "annual"):
+    if period in ("monthly", "annual", "semester"):
         Y = "Year View"
         wy = book.sheet(Y, "Year at a Glance", "Actual spending by category, month by month",
                         desc="Twelve months of actual spending by category (calendar year of the "
@@ -314,7 +325,7 @@ def build(book: Book):
     else:
         P = "Periods"
         plen = 7 if period == "weekly" else 14
-        nper = 52 if period == "weekly" else 26
+        nper = {"weekly": 52, "biweekly": 26, "semi_monthly": 24}[period]
         wp = book.sheet(P, "Pay Periods", f"Every {PERIOD_LABEL[period].lower()} period of the year",
                         desc=f"All {nper} periods at a glance: income, spending and what's left.",
                         widths=[8, 14, 14, 14, 14, 14, 14, 12], ncols=10)
@@ -322,8 +333,13 @@ def build(book: Book):
         for i in range(nper):
             r = 7 + i
             book.calc(wp, r, 2, i + 1, align="center")
-            book.calc(wp, r, 3, f"={sd}+{plen}*(B{r}-1)", book.date)
-            book.calc(wp, r, 4, f"=C{r}+{plen - 1}", book.date)
+            if period == "semi_monthly":
+                book.calc(wp, r, 3, f"=IF(MOD(B{r},2)=1,EDATE({sd},(B{r}-1)/2),EDATE({sd},(B{r}-2)/2)+15)",
+                          book.date)
+                book.calc(wp, r, 4, f"=IF(MOD(B{r},2)=1,C{r}+14,EOMONTH(C{r},0))", book.date)
+            else:
+                book.calc(wp, r, 3, f"={sd}+{plen}*(B{r}-1)", book.date)
+                book.calc(wp, r, 4, f"=C{r}+{plen - 1}", book.date)
             book.calc(wp, r, 5, f'=SUMIFS({tA},{tT},"Income",{tD},">="&C{r},{tD},"<="&D{r})', book.cur0)
             book.calc(wp, r, 6, f'=SUMIFS({tA},{tT},"Expense",{tD},">="&C{r},{tD},"<="&D{r})', book.cur0)
             book.calc(wp, r, 7, f"={tot_plan}", book.cur0)
@@ -336,7 +352,8 @@ def build(book: Book):
                        [(wp, 6, 6, 6 + nper), (wp, 7, 6, 6 + nper)], "Spent vs planned, by period",
                        w=20, h=9, colors=[OAK, "C9BBA0"], numfmt=book.cur0)
 
-    unit = {"monthly": "month", "biweekly": "two weeks", "weekly": "week", "annual": "year"}[period]
+    unit = {"monthly": "month", "biweekly": "two weeks", "weekly": "week", "annual": "year",
+            "semester": "semester (four months)", "semi_monthly": "half-month"}[period]
     method_step = {
         "zero_based": "Assign income to categories until 'Left to assign' on Setup reads zero.",
         "50_30_20": "Tag each category Needs, Wants or Savings & Debt; Setup shows how close you "
@@ -359,8 +376,8 @@ def build(book: Book):
 def _sample_transactions(book, cats, planned, incomes, income_names, period, start, accts):
     rng = book.rng
     out = []
-    months = 12 if period == "annual" else 1
-    span = days_in(start, "monthly" if period == "annual" else period)
+    months = {"annual": 12, "semester": 4}.get(period, 1)
+    span = days_in(start, "monthly" if months > 1 else period)
     over = set(rng.sample(range(len(cats)), k=min(2, len(cats))))
     for m in range(months):
         mstart = month_starts(start.year, 12, start.month)[m] if months > 1 else start

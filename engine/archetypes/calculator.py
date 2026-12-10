@@ -27,7 +27,7 @@ def build(book: Book):
 
 def _calc_sheet(book, heading, subtitle, desc, ncols=12):
     return book.sheet("Calculator", heading, subtitle, desc=desc,
-                      widths=[34, 16, 3, 30, 16, 16, 14, 14, 14, 14], ncols=ncols)
+                      widths=[34, 22, 3, 30, 16, 16, 14, 14, 14, 14], ncols=ncols)
 
 
 def _inputs(book, ws, rows, r=7, title="Your numbers"):
@@ -91,8 +91,8 @@ def _amortization(book):
         ("saved", "Interest saved by paying extra", "=MAX(0,F13-F11)", book.cur0),
     ])
     book.cf_cell(ws, "F14", "greaterThan", [0], MOSS, MOSS_TINT, True)
-    book.kpi(ws, 17, 5, "Your payment", "=F8+" + a["extra"], book.cur, span=2)
-    book.kpi(ws, 17, 7, "Debt-free", "=F10", book.month, span=2)
+    book.kpi(ws, 17, 5, "Your payment", "=F8+" + a["extra"], book.cur, span=1)
+    book.kpi(ws, 17, 6, "Debt-free", "=F10", book.month, span=2)
 
     sc = book.sheet(S, "Amortization Schedule", "Every payment, split into principal and interest",
                     desc="Every payment: principal, interest, extra and balance.",
@@ -118,20 +118,20 @@ def _amortization(book):
     sc.freeze_panes = "A7"
 
     # yearly summary on calculator
-    y0 = 22
-    book.header(ws, y0, 2, ["Year", "Principal paid", "", "", "Interest paid", "End balance"])
+    y0 = 39
+    book.header(ws, y0, 2, ["Year", "Principal paid", "", "Interest paid", "End balance"])
     yN = y0 + yrs
     for y in range(1, 41):
         r = y0 + y
         book.calc(ws, r, 2, y, align="center")
         book.calc(ws, r, 3, f"=SUMIFS({RNG(S, 5, 7, 5, 1046)},{RNG(S, 10, 7, 10, 1046)},B{r})+0", book.cur0)
-        book.calc(ws, r, 6, f"=SUMIFS({RNG(S, 6, 7, 6, 1046)},{RNG(S, 10, 7, 10, 1046)},B{r})", book.cur0)
-        book.calc(ws, r, 7, f"=IFERROR(INDEX({RNG(S, 8, 7, 8, 1046)},B{r}*{a['ppy']}),0)", book.cur0)
-    book.bar_chart(ws, "J6", Reference(ws, min_col=2, min_row=y0 + 1, max_row=yN),
-                   [(ws, 3, y0, yN), (ws, 6, y0, yN)], "Principal vs interest by year", w=17, h=9,
+        book.calc(ws, r, 5, f"=SUMIFS({RNG(S, 6, 7, 6, 1046)},{RNG(S, 10, 7, 10, 1046)},B{r})", book.cur0)
+        book.calc(ws, r, 6, f"=IFERROR(INDEX({RNG(S, 8, 7, 8, 1046)},B{r}*{a['ppy']}),0)", book.cur0)
+    book.bar_chart(ws, "B20", Reference(ws, min_col=2, min_row=y0 + 1, max_row=yN),
+                   [(ws, 3, y0, yN), (ws, 5, y0, yN)], "Principal vs interest by year", w=10, h=8,
                    stacked=True, colors=[MOSS, "D19A7C"], numfmt=book.cur0)
-    book.line_chart(ws, "J25", Reference(ws, min_col=2, min_row=y0 + 1, max_row=yN),
-                    [(ws, 7, y0, yN)], "Balance at year end", w=17, h=7.5, colors=[OAK],
+    book.line_chart(ws, "E20", Reference(ws, min_col=2, min_row=y0 + 1, max_row=yN),
+                    [(ws, 6, y0, yN)], "Balance at year end", w=13, h=8, colors=[OAK],
                     numfmt=book.cur0)
     ws.freeze_panes = "A6"
     book.build_start([
@@ -445,6 +445,8 @@ def _loan_compare(book):
 def _tax_room(book):
     if book.region["key"] == "CA":
         return _tax_room_ca(book)
+    if book.region["key"] != "US":
+        return _tax_room_us(book, generic=True)
     return _tax_room_us(book)
 
 
@@ -479,7 +481,8 @@ def _tax_room_ca(book):
         book.calc(ws, r, 8, f"=G{r}-E{r}", book.cur0, bold=True)
     last = 10 + len(limits) - 1
     book.cf_cell(ws, f"H10:H{last}", "lessThan", [0], CLAY, CLAY_TINT, True)
-    book.note(ws, last + 1, 2, "Limits are CRA figures to 2026; 2027 is an estimate. Withdrawals are "
+    book.label(ws, last + 1, 2, "EXAMPLE VALUES: update for the current year. Not official figures.", size=9, bold=True, color=CLAY)
+    book.note(ws, last + 2, 2, "Annual limits are pre-filled as examples; confirm each year with the CRA. Withdrawals are "
                                "added back the following January. Over-contributions are taxed 1% "
                                "a month. Your CRA My Account has the official number.")
     ws.freeze_panes = "A10"
@@ -546,19 +549,23 @@ def _tax_room_ca(book):
     ])
 
 
-def _tax_room_us(book):
+def _tax_room_us(book, generic=False):
     L = "Limits"
     ws = book.sheet(L, "Contribution Limits Tracker", "How close you are to maxing each account",
                     desc="Annual limits, catch-up contributions and what's left to contribute.",
                     widths=[24, 13, 13, 11, 13, 14, 14, 14, 13], ncols=10)
     g = book.input_block(ws, 6, 2, [("Your age at year end", 52, book.num),
                                     ("Paychecks left this year", 18, book.num),
-                                    ("Tax year", 2026, "0")])
+                                    ("Tax year", book.anchor.year, "0")])
     book.header(ws, 10, 2, ["Account", "Annual limit", "Catch-up", "Catch-up age", "Your limit",
                             "Contributed", "Remaining", "Per paycheck", "Status"])
     accts = [("401(k) / 403(b)", 24500, 8000, 50), ("IRA (Roth + Traditional)", 7500, 1100, 50),
              ("HSA (self-only)", 4400, 1000, 55), ("HSA (family)", 8750, 1000, 55),
              ("529 Plan (gift-tax exclusion)", 19000, 0, 0)]
+    if generic:
+        accts = [("Workplace retirement plan", 20000, 5000, 50), ("Personal retirement account", 7000, 1000, 50),
+                 ("Tax-free savings account", 6000, 0, 0), ("Health savings account", 4000, 1000, 55),
+                 ("Education savings", 5000, 0, 0)]
     LOG = "Contributions"
     for i in range(8):
         r = 11 + i
@@ -575,7 +582,8 @@ def _tax_room_us(book):
         book.calc(ws, r, 10, f'=IF(B{r}="","",IF(H{r}<0,"Over",IF(H{r}=0,"Maxed","On track")))',
                   align="center")
     book.cf_status(ws, "J11:J18", "$J11", good=("Maxed", "On track"), bad=("Over",))
-    book.note(ws, 20, 2, "2026 IRS limits (verify at irs.gov each year). 401(k) ages 60–63 may have a "
+    book.label(ws, 21, 2, "EXAMPLE VALUES: update for the current year. Not official figures.", size=9, bold=True, color=CLAY)
+    book.note(ws, 20, 2, "Limits are example placeholders; confirm with your tax authority each year. Some plans have a "
                          "higher catch-up; HSA limits depend on coverage. Edit any shaded figure.")
     lw = book.sheet(LOG, "Contributions", "Log each contribution by account",
                     desc="Log contributions; totals flow to Limits.", widths=[14, 28, 14, 30], ncols=6)
@@ -583,11 +591,11 @@ def _tax_room_us(book):
     rng = book.rng
     rows = []
     for m in range(6):
-        d = dt.date(2026, m + 1, 15)
+        d = dt.date(book.anchor.year, m + 1, 15)
         rows.append((d, accts[0][0], 1000.0))
         if m % 2 == 0:
             rows.append((d, accts[2][0], 350.0))
-    rows.append((dt.date(2026, 4, 1), accts[1][0], 3500.0))
+    rows.append((dt.date(book.anchor.year, 4, 1), accts[1][0], 3500.0))
     rows.sort()
     for i in range(300):
         r = 7 + i
@@ -619,10 +627,10 @@ def _paycheck(book):
     a, end = _inputs(book, ws, [
         ("sal", "Annual gross salary", 85000, book.cur0),
         ("freq", "Pay frequency", "Bi-weekly", None, ["Weekly", "Bi-weekly", "Semi-monthly", "Monthly"]),
-        ("ret", ("RRSP / pension" if ca else "401(k)") + " contribution (% of pay)", 0.05, "0.0%"),
+        ("ret", ("RRSP / pension" if ca else "401(k)" if book.region["key"] == "US" else "Retirement") + " contribution (% of pay)", 0.05, "0.0%"),
         ("pre", "Other pre-tax deductions per pay", 45 if not ca else 0, book.cur),
         ("post", "After-tax deductions per pay", 25, book.cur),
-        ("sub", ("Provincial" if ca else "State") + " tax (effective rate, est.)", 0.055 if ca else 0.045,
+        ("sub", ("Provincial" if ca else "State" if book.region["key"] == "US" else "Regional") + " tax (effective rate, est.)", 0.055 if ca else 0.045,
          "0.0%"),
     ])
     B = "Tax Tables"
@@ -636,7 +644,7 @@ def _paycheck(book):
                    ("CPP max pensionable earnings (YMPE)", 74600, book.cur0),
                    ("CPP2 rate", 0.04, "0.00%"), ("CPP2 upper limit (YAMPE)", 85000, book.cur0),
                    ("EI rate", 0.0163, "0.00%"), ("EI max insurable earnings", 68900, book.cur0)]
-        src = "2026 federal figures (verify at canada.ca)."
+        src = "Example federal figures; confirm at canada.ca."
     else:
         brackets = [(0, 0.10), (12400, 0.12), (50400, 0.22), (105700, 0.24), (201775, 0.32),
                     (256225, 0.35), (640600, 0.37)]
@@ -644,7 +652,15 @@ def _paycheck(book):
                    ("Social Security rate", 0.062, "0.00%"), ("Social Security wage base", 184500, book.cur0),
                    ("Medicare rate", 0.0145, "0.00%"),
                    ("Additional Medicare rate", 0.009, "0.00%"), ("Additional Medicare threshold", 200000, book.cur0)]
-        src = "2026 single-filer figures (verify at irs.gov; edit for your filing status)."
+        src = "Example single-filer figures; confirm with your tax authority and edit for your filing status."
+        if book.region["key"] != "US":
+            brackets = [(0, 0.10), (15000, 0.20), (50000, 0.30), (120000, 0.40)]
+            payroll = [("Standard deduction", 12000, book.cur0),
+                       ("Social Security rate", 0.06, "0.00%"), ("Social Security wage base", 150000, book.cur0),
+                       ("Medicare rate", 0.015, "0.00%"),
+                       ("Additional Medicare rate", 0.0, "0.00%"), ("Additional Medicare threshold", 1000000, book.cur0)]
+            src = "Generic example brackets; replace with your country's figures."
+    book.label(tb, 4, 6, "EXAMPLE VALUES: update for the current year. Not official figures.", size=9, bold=True, color=CLAY)
     book.header(tb, 6, 2, ["Taxable income over", "Rate", "Rate step"])
     for i, (lo, rt) in enumerate(brackets):
         r = 7 + i
@@ -657,7 +673,11 @@ def _paycheck(book):
     pv = {}
     for i, (lab, v, fmt) in enumerate(payroll):
         r = 7 + i
-        book.label(tb, r, 7, lab)
+        disp = lab
+        if not ca and book.region["key"] != "US":
+            disp = (lab.replace("Social Security", "Social insurance").replace("Additional Medicare", "Extra levy")
+                    .replace("Medicare", "Health levy").replace("Standard deduction", "Personal allowance"))
+        book.label(tb, r, 7, disp)
         book.inp(tb, r, 8, v, fmt)
         pv[lab] = R(B, 8, r)
     tb.column_dimensions["G"].width = 38
@@ -688,6 +708,8 @@ def _paycheck(book):
                      f"+(G9-G11)*{pv['Medicare rate']}+MAX(0,G9-{pv['Additional Medicare threshold']})*"
                      f"{pv['Additional Medicare rate']}")
         plabel, slabel = "Social Security & Medicare", "State tax (est.)"
+        if book.region["key"] != "US":
+            plabel, slabel = "Social insurance & levies", "Regional tax (est.)"
     rows += [("Federal income tax", "=G12/$G$8", fed, book.cur),
              (slabel, "=G13/$G$8", f"=MAX(0,G9-G10-G11)*{a['sub']}", book.cur),
              (plabel, "=G14/$G$8", payroll_f, book.cur),
