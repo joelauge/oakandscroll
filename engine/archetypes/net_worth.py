@@ -6,36 +6,69 @@ from kit import CL, CLAY, MOSS, OAK, Book, R, RNG, as_list
 ACCT_ROWS = 30
 
 
+ASSET_VALUES = [(("home", "house", "real estate", "property", "maison", "casa", "propiedad"), 520000),
+                (("vehicle", "car", "auto", "véhicule", "vehículo"), 18000),
+                (("livestock", "equipment", "quota", "land", "farm"), 180000),
+                (("business", "equity", "retained", "partner"), 90000),
+                (("rrsp", "401", "ira", "pension", "rrif", "retire", "tax-deferred", "workplace", "reer"), 72000),
+                (("tfsa", "roth", "isa", "tax-free", "celi"), 36000),
+                (("resp", "529", "education", "reee"), 21000),
+                (("fhsa", "hsa", "celiapp"), 8500),
+                (("cash", "chequing", "checking", "savings", "bank", "bucket", "reserve", "épargne", "ahorro"), 14000),
+                (("annuit", "invest", "brokerage", "non-registered", "taxable", "placement", "inversion"), 42000)]
+LIAB_VALUES = [(("mortgage", "hypoth", "hipoteca"), 380000), (("heloc", "line of credit", "marge"), 14000),
+               (("card", "carte", "tarjeta"), 3200), (("car", "auto", "vehicle"), 14500),
+               (("student", "étudiant", "estudiant"), 18000),
+               (("business", "farm", "operating", "equipment"), 85000)]
+
+
+def _value(name, table, default):
+    n = name.lower()
+    for keys, v in table:
+        if any(k in n for k in keys):
+            return v
+    return default
+
+
 def sample_accounts(region, assets, liabs):
-    ca = region["key"] == "CA"
-    a = [("Everyday " + region["chequing"].lower(), "Cash", 4200),
-         ("High-interest savings", "Cash", 12500)]
-    if ca:
-        a += [("TFSA", "TFSA", 38000), ("RRSP", "RRSP", 61000), ("FHSA", "FHSA", 9000),
-              ("RESP (kids)", "RESP", 21000)]
-    elif region["key"] == "US":
-        a += [("401(k)", "401(k) / 403(b)", 84000), ("Roth IRA", "IRA / Roth IRA", 31000),
-              ("HSA", "HSA", 7400), ("529 Plan", "529 Plan", 18500)]
-    else:
-        a += [("Pension", assets[2] if len(assets) > 2 else "Investments", 70000),
-              ("ISA / investments", assets[1] if len(assets) > 1 else "Investments", 30000)]
-    a += [("Home (estimated value)", "Home", 640000 if ca else 455000),
-          ("Car", "Vehicle", 18000)]
-    l = [("Mortgage", "Mortgage", 412000 if ca else 298000), ("Credit card", "Credit cards", 2300),
-         ("Car loan" if ca else "Auto loan", liabs[3] if len(liabs) > 3 else "Car loan", 11800)]
-    # map sample classes onto the actual class lists (fallback: first class)
+    """One sample account per class, so samples always line up with the catalog's class list."""
     out = []
-    for name, cls, bal in a:
-        out.append((name, "Asset", cls if cls in assets else _closest(cls, assets), bal))
-    for name, cls, bal in l:
-        out.append((name, "Liability", cls if cls in liabs else _closest(cls, liabs), bal))
+    for cls in assets[:12]:
+        out.append((cls, "Asset", cls, _value(cls, ASSET_VALUES, 15000)))
+    for cls in liabs[:8]:
+        if "other" in cls.lower() and len(liabs) > 2:
+            continue
+        out.append((cls, "Liability", cls, _value(cls, LIAB_VALUES, 8000)))
     return out
+
+
+SYN = {
+    "home": ("real estate", "property", "house", "home"), "vehicle": ("vehicle", "car", "auto"),
+    "cash": ("cash", "bank", "chequing", "checking", "savings"),
+    "tfsa": ("tfsa", "tax-free", "registered", "investment"), "rrsp": ("rrsp", "retire", "registered", "pension"),
+    "fhsa": ("fhsa", "registered", "investment"), "resp": ("resp", "education", "registered", "investment"),
+    "401": ("401", "retire", "pension"), "ira": ("ira", "retire"), "hsa": ("hsa", "health", "investment"),
+    "529": ("529", "education", "college", "investment"), "brokerage": ("brokerage", "taxable", "investment"),
+    "non-registered": ("non-registered", "taxable", "investment"), "pension": ("pension", "retire"),
+    "mortgage": ("mortgage", "home loan"), "credit card": ("credit card", "card"),
+    "car loan": ("car", "auto", "vehicle"), "auto loan": ("auto", "car", "vehicle"),
+    "student": ("student",), "line of credit": ("line of credit", "heloc", "loc"),
+}
 
 
 def _closest(cls, options):
     c = cls.lower()
+    for key, words in SYN.items():
+        if key in c:
+            for w in words:
+                for o in options:
+                    if w in o.lower():
+                        return o
     for o in options:
         if any(w in o.lower() for w in c.replace("/", " ").split() if len(w) > 2):
+            return o
+    for o in options:
+        if "other" in o.lower():
             return o
     return options[-1] if options else cls
 
@@ -118,11 +151,11 @@ def build(book: Book):
     # ------------------------------------------------------------- Dashboard
     wd = book.sheet(D, "Net Worth Dashboard", "Where you stand, and how it's trending",
                     desc="Latest net worth, change since the start of the year, breakdown by class "
-                         "and a monthly trend chart.", widths=[26, 14, 10, 3, 24, 14, 10, 3, 14], ncols=10)
+                         "and a monthly trend chart.", widths=[26, 14, 12, 3, 24, 18, 10, 3, 14], ncols=10)
     latest = f'MAX(1,COUNTIF({RNG(B, 5, tot_a, 16, tot_a)},">0"))'
     book.label(wd, 9, 2, "Latest month with data", size=9, color=OAK)
     book.calc(wd, 9, 3, f"={latest}", book.num, align="center")
-    book.calc(wd, 9, 5, f"=INDEX({RNG(B, 5, 8, 16, 8)},1,C9)", book.month, color=OAK)
+    book.calc(wd, 9, 4, f"=INDEX({RNG(B, 5, 8, 16, 8)},1,C9)", book.month, color=OAK)
     idx = lambda row: f"INDEX({RNG(B, 5, row, 16, row)},1,$C$9)"
     book.kpi(wd, 6, 2, "Net worth", f"={idx(nw)}", book.cur0)
     book.kpi(wd, 6, 5, "Assets", f"={idx(tot_a)}", book.cur0)
@@ -131,7 +164,7 @@ def build(book: Book):
     book.cf_cell(wd, "I7", "lessThan", [0], CLAY)
     book.cf_cell(wd, "I7", "greaterThan", [0], MOSS)
     wd.column_dimensions["I"].width = 18
-    wd.column_dimensions["G"].width = 14
+    wd.column_dimensions["G"].width = 18
 
     # breakdowns
     k0 = 30
@@ -142,7 +175,7 @@ def build(book: Book):
         book.calc(wd, r, 2, f"={R('Lists', 2, 9 + i)}")
         book.calc(wd, r, 3, f'=SUMIFS({col},{RNG(B, 3, a0, 3, aN)},"Asset",{RNG(B, 4, a0, 4, aN)},B{r})',
                   book.cur0)
-        book.calc(wd, r, 4, f"=IF($F$7=0,0,C{r}/$F$7)", book.pct0)
+        book.calc(wd, r, 4, f"=IF($E$7=0,0,C{r}/$E$7)", book.pct0)
     book.header(wd, k0, 6, ["Liability class", "Balance", "Share"])
     for i in range(len(liabs)):
         r = k0 + 1 + i

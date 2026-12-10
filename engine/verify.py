@@ -46,22 +46,23 @@ def soffice():
     return shutil.which("soffice") or shutil.which("libreoffice")
 
 
-def _profile():
-    user = os.path.join(PROFILE, "user")
+def _profile(profile=None):
+    profile = profile or PROFILE
+    user = os.path.join(profile, "user")
     os.makedirs(user, exist_ok=True)
     with open(os.path.join(user, "registrymodifications.xcu"), "w") as fh:
         fh.write(XCU)
-    return f"-env:UserInstallation=file://{PROFILE}"
+    return f"-env:UserInstallation=file://{profile}"
 
 
-def lo_convert(paths, outdir, fmt="xlsx", timeout=900):
+def lo_convert(paths, outdir, fmt="xlsx", timeout=900, profile=None):
     exe = soffice()
     if not exe:
         return False
     os.makedirs(outdir, exist_ok=True)
     for i in range(0, len(paths), 25):
         chunk = paths[i:i + 25]
-        subprocess.run([exe, _profile(), "--headless", "--norestore", "--convert-to", fmt,
+        subprocess.run([exe, _profile(profile), "--headless", "--norestore", "--convert-to", fmt,
                         "--outdir", outdir, *chunk], stdout=subprocess.DEVNULL,
                        stderr=subprocess.DEVNULL, timeout=timeout, check=False)
     return True
@@ -183,7 +184,7 @@ def render_sheet(xlsx, sheet, out_png, dpi=130, max_rows=None):
     target.page_setup.fitToHeight = 1 if max_rows else 0
     src = os.path.join(tmp, "preview.xlsx")
     wb.save(src)
-    lo_convert([src], tmp, fmt="pdf")
+    lo_convert([src], tmp, fmt="pdf", profile=PROFILE + "_preview")
     pdf = os.path.join(tmp, "preview.pdf")
     if not os.path.exists(pdf):
         return False
@@ -199,12 +200,42 @@ def render_sheet(xlsx, sheet, out_png, dpi=130, max_rows=None):
     return True
 
 
-PREVIEW_PLAN = [  # (slug-substring preference list, sheet, rows to show, output name)
-    (["monthly-zero-based", "budget"], "Dashboard", 48, "budget-dashboard.png"),
-    (["debt-snowball", "debt"], "Dashboard", 45, "debt-payoff-dashboard.png"),
-    (["net-worth"], "Dashboard", 45, "net-worth-dashboard.png"),
-    (["dividend", "investment", "portfolio"], "Holdings", 30, "investment-holdings.png"),
-    (["mortgage", "amortization"], "Calculator", 40, "amortization-calculator.png"),
+HERO_ORDER = ["Dashboard", "Calculator", "Summary", "Savings Rate", "Limits", "Cash Flow Plan", "Calendar",
+              "Weekly Check-in", "Projection", "Budget", "Holdings", "Challenge"]
+
+
+def hero_sheet(path):
+    names = openpyxl.load_workbook(path, read_only=True).sheetnames
+    for h in HERO_ORDER:
+        if h in names:
+            return h
+    return next((n for n in names if n not in ("Start Here", "Lists", "Contents")), names[0])
+
+
+def catalog_previews(tdir, slugs, out_dir=None, rows=42):
+    """One hero-sheet PNG per slug (website / Etsy thumbnails)."""
+    out_dir = out_dir or os.path.join(tdir, "previews", "catalog")
+    made = []
+    for slug in slugs:
+        f = os.path.join(tdir, f"{slug}.xlsx")
+        if not os.path.exists(f):
+            continue
+        sheet = hero_sheet(f)
+        png = os.path.join(out_dir, f"{slug}.png")
+        if render_sheet(f, sheet, png, max_rows=rows):
+            made.append(png)
+    return made
+
+
+PREVIEW_PLAN = [  # (slug preference list, sheet, rows to show, output name)
+    (["zero-based-budget", "monthly-budget-spreadsheet", "monthly-zero-based-budget"], "Dashboard", 48,
+     "budget-dashboard.png"),
+    (["debt-snowball-avalanche-planner", "debt-snowball-planner"], "Dashboard", 45, "debt-payoff-dashboard.png"),
+    (["net-worth-tracker", "net-worth-tracker-canada"], "Dashboard", 45, "net-worth-dashboard.png"),
+    (["dividend-tracker", "dividend-portfolio-tracker"], "Holdings", 24, "investment-holdings.png"),
+    (["mortgage-amortization-calculator", "mortgage-amortization-calculator-canada"], "Calculator", 38,
+     "amortization-calculator.png"),
+    (["wedding-budget-planner", "wedding-budget"], "Dashboard", 45, "wedding-budget-dashboard.png"),
 ]
 
 
@@ -216,7 +247,7 @@ def default_previews(tdir=os.path.join(ROOT, "templates"), plan=None):
         chosen = None
         for pref in prefs:
             for f in files:
-                if pref in os.path.basename(f):
+                if os.path.basename(f) == pref + ".xlsx":
                     try:
                         if sheet in openpyxl.load_workbook(f, read_only=True).sheetnames:
                             chosen = f

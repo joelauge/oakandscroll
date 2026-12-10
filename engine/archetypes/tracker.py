@@ -29,30 +29,97 @@ SUB_AMTS = {"Streaming": 17.99, "Music": 11.99, "Software": 14.99, "News & Magaz
             "Fitness": 39.0, "Cloud Storage": 3.99, "Gaming": 19.99, "Memberships": 120.0}
 
 
-def col_type(name):
+PEOPLE_KEYS = ("patient", "paid by", "owner", "person", "who", "member", "roommate", "payer", "family member",
+               "child", "kid", "borrower", "sitter", "student", "recipient", "employee", "nanny")
+PAY_WORDS = ("wage", "salary", "base", "overtime", "ot pay", "commission", "bonus", "tip", "allowance",
+             "premium", "per diem", "honorar", "clawback", "withheld", "withholding", "cpp", "ei",
+             "social secur", "medicare", "tax", "debit", "credit", "deposit", "withdrawal", "limit", "saved",
+             "given", "expected", "received", "assessment", "value", "benefit", "pension", "instal",
+             "interest", "top-up", "grant", "override", "bah", "bas", "special pay", "lent", "repaid",
+             "sale price", "differential", "earned", "spent", "budget", "refund", "deduction", "gross",
+             "net", "owed", "owes", "billed", "loan payment", "holdback", "honorarium", "loa", "moonlight",
+             "housing allow", "tithe due", "insurance paid", "replacement", "purchase price", "dues")
+
+
+def _has(n, words):
+    toks = set(n.replace("/", " ").replace("(", " ").replace(")", " ").replace("-", " ").split())
+    return any((w in toks) if len(w) <= 3 else (w in n) for w in words)
+
+
+def col_type(name, pay_context=False):
     n = name.lower().strip()
-    if n.endswith("?") or any(k in n for k in ("autopay", "cancel", "done", "keep", "reimbursed",
-                                                  "tax deductible", "receipt")):
-        return "yesno"
-    if any(k in n for k in ("frequency", "billing cycle", "cycle", "how often")):
-        return "frequency"
-    if "status" in n:
-        return "status"
-    if any(k in n for k in ("payment method", "paid with", "account", "card")):
-        return "method"
-    if any(k in n for k in ("category", "type", "group", "tag")):
-        return "category"
-    if any(k in n for k in ("date", "renewal", "due", "day", "when", "purchased", "start")):
-        return "date"
-    if any(k in n for k in ("rate", "apr", "%", "percent")):
-        return "percent"
-    if any(k in n for k in ("distance", "miles", "km", "kilomet", "qty", "quantity", "hours",
-                            "units", "count", "odometer", "litres", "liters", "gallons")):
+    w = set(n.replace("/", " ").replace("(", " ").replace(")", " ").split())
+    if _has(n, ("link", "url", "file", "form", "line #", "reference", "ref #", "rule", "location", "ein",
+                "notes", "note", "remarques", "notas", "description", "descripción")):
+        return "text"
+    if _has(n, ("hours", "days on", "weeks", "score", "servings", "units", "odometer", "kwh", "usage",
+                "reading", "points", "meals", "nights", "visits", "people", "qty", "quantity", "litres",
+                "liters", "gallons", "distance", "miles", "km", "kilomet", "count", "check #")) \
+            and not _has(n, ("value per", "per point", "cost per")):
         return "number"
-    if any(k in n for k in ("amount", "cost", "price", "value", "balance", "payment", "total",
-                            "fee", "spent", "income", "paid", "budget", "earned", "refund", "$")):
+    if n in ("shares",) or "shares" in w:
+        return "number"
+    if _has(n, ("payment method", "paid with", "paid from", "méthode", "método", "mode de paiement")):
+        return "method"
+    if _has(n, ("utilization", "%", "percent", "apr", "yield")):
+        return "percent"
+    if "rate" in w or n.endswith(" rate") or n == "rate":
+        return "currency" if pay_context else "percent"
+    if _has(n, ("amount", "cost", "price", "balance", "payment", "total", "fee", "spend", "income", "paid",
+                "montant", "monto", "coût", "costo", "importe", "prix", "precio", "$", "redemption")) \
+            and not _has(n, ("paid by", "paid from", "paid with", "paid?", "insurance paid?")) \
+            and n not in ("paid", "paid?"):
         return "currency"
+    if _has(n, PAY_WORDS) and not _has(n, ("date", "type", "category")):
+        return "currency"
+    if _has(n, PEOPLE_KEYS):
+        return "text"
+    if _has(n, ("ends", "expires", "expiry", "renews", "return by", "next due", "date added")):
+        return "date"
+    if "paid from" in n:
+        return "method"
+    if n in ("paid", "paid?", "done", "cleared", "reconciled") or n.endswith("?") or _has(n, (
+            "autopay", "cancel", "keep", "reimbursed", "reimbursable", "receipt", "slip", "bought",
+            "shipped", "submitted", "upgrade", "eligible", "claimed", "shared", "still want", "given?")):
+        return "yesno"
+    if _has(n, ("frequency", "billing cycle", "cycle", "how often", "fréquence", "frecuencia")):
+        return "frequency"
+    if _has(n, ("status", "statut", "estado")):
+        return "status"
+    if _has(n, ("payment method", "paid with", "account", "card", "méthode", "método", "mode de paiement")):
+        return "method"
+    if _has(n, ("category", "type", "group", "tag", "catégorie", "categoría", "tipo", "need/want")):
+        return "category"
+    if _has(n, ("date", "renewal", "due", "day", "when", "purchased", "start", "fecha", "échéance")) or \
+            n in ("month", "week", "period", "mois", "mes", "semaine", "semana"):
+        return "date"
+    if n in ("year", "année", "año"):
+        return "year"
     return "text"
+
+
+TEXT_POOLS = {
+    ("shift",): ["Day", "Night", "Evening", "Weekend"],
+    ("trip", "rotation", "season"): ["Rotation A", "Rotation B", "Summer", "Winter"],
+    ("program",): ["Airline miles", "Hotel points", "Card points"],
+    ("bank", "institution"): ["Maple Bank", "Credit Union", "Online Bank"],
+    ("bureau",): ["Bureau A", "Bureau B"],
+    ("room",): ["Kitchen", "Living room", "Bedroom", "Garage", "Office"],
+    ("charity",): ["Food Bank", "Children's Hospital", "Animal Shelter", "Local church"],
+    ("pet",): ["Biscuit", "Luna", "Milo"],
+    ("vehicle", "car"): ["Car 1", "Car 2"],
+    ("restaurant",): ["Little Fern Café", "Noodle House", "Pizza Night", "Taco Stand"],
+    ("place", "café", "cafe", "coffee"): ["Oak Street Coffee", "Bean & Leaf", "Station kiosk"],
+    ("claim",): ["CL-1042", "CL-1077", "CL-1103"],
+    ("system", "task"): ["Furnace filter", "Gutters", "Water heater flush", "Roof inspection"],
+    ("contractor",): ["Handy Repairs", "Northside Plumbing", "Bright Electric"],
+    ("occasion",): ["Birthday", "Holiday", "Wedding", "Graduation"],
+    ("gift", "item", "purchase", "product", "service/product", "article", "artículo"): [
+        "Wireless earbuds", "Winter boots", "Desk lamp", "Board game", "Kitchen scale", "Backpack"],
+    ("fund", "envelope"): ["Car repairs", "Holidays", "Annual fees", "Home"],
+    ("store", "station", "vendor", "payee", "merchant", "provider", "marchand", "comercio", "retailer"): None,
+    ("source", "client", "employer"): ["Employer payroll", "Client: Northwind Studio", "Marketplace sale", "Interest"],
+}
 
 
 def build(book: Book):
@@ -62,12 +129,17 @@ def build(book: Book):
     preset_cols, preset_cats = PRESETS[key]
     cols = as_list(p.get("columns"), preset_cols)[:12]
     cats = as_list(p.get("categories"), preset_cats)[:40]
-    types = [col_type(c) for c in cols]
+    pay_ctx = any(k in (book.name + " " + book.slug).lower() for k in
+                  ("pay", "wage", "hour", "babysit", "overtime", "payroll", "tip", "shift", "nanny"))
+    types = [col_type(c, pay_ctx) for c in cols]
+    lang = book.lang
+    cat_word = {"fr": "Catégorie", "es": "Categoría"}.get(lang, "Category")
+    amt_word = {"fr": "Montant", "es": "Monto"}.get(lang, "Amount")
     if "category" not in types:
-        cols.insert(min(2, len(cols)), "Category")
+        cols.insert(min(2, len(cols)), cat_word)
         types.insert(min(2, len(types)), "category")
     if "currency" not in types and key != "mileage":
-        cols.insert(min(3, len(cols)), "Amount")
+        cols.insert(min(3, len(cols)), amt_word)
         types.insert(min(3, len(types)), "currency")
     if "distance" in " ".join(cols).lower() and key == "mileage":
         idx = next(i for i, c in enumerate(cols) if "distance" in c.lower())
@@ -109,7 +181,13 @@ def build(book: Book):
         r = r0 + i
         row = samples[i] if i < len(samples) else [None] * len(cols)
         for j, t in enumerate(types):
-            book.inp(wl, r, 2 + j, row[j], fmts.get(t), align="center" if t == "yesno" else None)
+            fm = fmts.get(t)
+            if t == "number" and not any(k in cols[j].lower() for k in ("distance", "hour", "litre", "liter",
+                                                                         "gallon", "km", "mile")):
+                fm = book.num
+            if t == "year":
+                fm = "0"
+            book.inp(wl, r, 2 + j, row[j], fm, align="center" if t in ("yesno", "year") else None)
     for j, t in enumerate(types):
         col = CL(2 + j)
         sq = f"{col}{r0}:{col}{rN}"
@@ -249,6 +327,58 @@ def build(book: Book):
     return book
 
 
+def _pool(lc):
+    for keys, pool in TEXT_POOLS.items():
+        if any(k in lc for k in keys):
+            return pool
+    return None
+
+
+def _money(lc, cat, key, rng, base, cols, book):
+    has_gross = any("gross" in x.lower() for x in cols)
+    r2 = lambda v: round(v, 2)
+    if key == "subscription":
+        return SUB_AMTS.get(cat, rng.choice([7.99, 12.99, 15.0]))
+    if key == "bill":
+        return r2(typical_amount(cat, 140) * rng.uniform(0.8, 1.15))
+    if "gross" in lc or lc in ("salary", "base pay", "wage total", "total pay"):
+        return r2(base)
+    if lc.strip() in ("net", "net pay", "net amount", "take-home", "net tips"):
+        return r2(base * 0.78)
+    if any(k in lc for k in ("deduct", "withheld", "withholding")) and has_gross:
+        return r2(base * 0.22)
+    if lc.strip() in ("cpp",) or "social secur" in lc:
+        return r2(base * 0.06)
+    if lc.strip() in ("ei", "medicare"):
+        return r2(base * 0.0155)
+    if "tax" in lc and has_gross:
+        return r2(base * 0.14)
+    if lc.strip() in ("rate", "base rate", "hourly rate", "wage", "base"):
+        return r2(rng.uniform(19, 48))
+    if "tip" in lc:
+        return r2(rng.uniform(35, 220))
+    if any(k in lc for k in ("overtime", "ot pay", "call-back", "differential", "premium", "special pay",
+                             "per diem", "bonus", "honorar", "moonlight", "override", "top-up", "loa")):
+        return r2(rng.uniform(60, 420))
+    if any(k in lc for k in ("commission",)):
+        return r2(rng.uniform(600, 3200))
+    if "limit" in lc:
+        return float(rng.choice([3000, 5000, 8000, 12000]))
+    if "assessment" in lc:
+        return float(rng.choice([480000, 525000, 610000]))
+    if "balance" in lc:
+        return r2(rng.uniform(400, 6500))
+    if any(k in lc for k in ("purchase price", "replacement", "value")) and "per" not in lc:
+        return r2(rng.uniform(80, 1600))
+    if "per point" in lc or "value per" in lc:
+        return round(rng.uniform(0.008, 0.02), 3)
+    if any(k in lc for k in ("housing allow", "bah")):
+        return r2(rng.uniform(900, 1800))
+    if key == "income":
+        return r2(rng.uniform(120, 2400))
+    return r2(typical_amount(cat, 140) / rng.uniform(1.2, 3.5))
+
+
 def _samples(book, cols, types, cats, key):
     rng = book.rng
     n = {"subscription": 12, "bill": 14, "mileage": 26, "income": 18}.get(key, 34)
@@ -260,20 +390,13 @@ def _samples(book, cols, types, cats, key):
         cat = cats[i % len(cats)] if key == "subscription" else rng.choice(cats)
         row = []
         d = book.anchor + dt.timedelta(days=rng.randint(0, span))
+        base_amt = round(rng.uniform(900, 2600), 2)
         for c, t in zip(cols, types):
             lc = c.lower()
             if t == "date":
                 row.append(d)
             elif t == "currency":
-                if key == "subscription":
-                    v = SUB_AMTS.get(cat, rng.choice([7.99, 12.99, 15.0]))
-                elif key == "bill":
-                    v = round(typical_amount(cat, 140) * rng.uniform(0.8, 1.15), 2)
-                elif key == "income":
-                    v = round(rng.uniform(120, 2400), 2)
-                else:
-                    v = round(typical_amount(cat, 60) / rng.uniform(2.5, 6), 2)
-                row.append(v)
+                row.append(_money(lc, cat, key, rng, base_amt, cols, book))
             elif t == "category":
                 row.append(cat)
             elif t == "status":
@@ -285,9 +408,37 @@ def _samples(book, cols, types, cats, key):
             elif t == "yesno":
                 row.append(rng.choice(["Yes", "Yes", "Yes", "No"]))
             elif t == "number":
-                row.append(round(rng.uniform(4, 65), 1) if key == "mileage" else rng.randint(1, 4))
+                if "odometer" in lc:
+                    row.append(42000 + i * rng.randint(150, 600))
+                elif key == "mileage" or "distance" in lc or "km" in lc or "mile" in lc:
+                    row.append(round(rng.uniform(4, 65), 1))
+                elif "odometer" in lc:
+                    row.append(42000 + i * rng.randint(150, 600))
+                elif "score" in lc:
+                    row.append(rng.randint(680, 790))
+                elif "hour" in lc:
+                    row.append(rng.choice([7.5, 8, 10, 12, 4]))
+                elif "check #" in lc:
+                    row.append(1040 + i)
+                elif "point" in lc:
+                    row.append(rng.randint(60, 2400))
+                elif "usage" in lc or "kwh" in lc or "reading" in lc:
+                    row.append(rng.randint(80, 900))
+                elif "meal" in lc or "night" in lc:
+                    row.append(rng.randint(2, 14))
+                else:
+                    row.append(rng.randint(1, 4))
             elif t == "percent":
-                row.append(round(rng.uniform(0.03, 0.22), 3))
+                if "utiliz" in lc:
+                    row.append(round(rng.uniform(0.05, 0.45), 2))
+                elif "split" in lc or "share" in lc:
+                    row.append(rng.choice([0.5, 0.5, 0.6, 0.4]))
+                elif "tithe" in lc:
+                    row.append(0.10)
+                else:
+                    row.append(round(rng.uniform(0.01, 0.05), 4))
+            elif t == "year":
+                row.append(book.anchor.year - (i % 5))
             else:
                 if "note" in lc:
                     row.append(None)
@@ -298,8 +449,30 @@ def _samples(book, cols, types, cats, key):
                 elif "purpose" in lc:
                     row.append(rng.choice(["Client meeting", "Supplies run", "Site visit", "Bank deposit",
                                            "Training"]))
+                elif any(k in lc for k in PEOPLE_KEYS):
+                    row.append(rng.choice(["Alex", "Sam", "Jordan", "Taylor", "Morgan"]))
+                elif "decision" in lc or "action" in lc:
+                    row.append(rng.choice(["Keep", "Keep", "Cancel", "Review"]))
+                elif "split" in lc or "rule" in lc:
+                    row.append(rng.choice(["50/50", "50/50", "By income", "Custom"]))
+                elif any(k in lc for k in ("link", "url", "file")):
+                    row.append(None)
+                elif "form" in lc or "line" in lc:
+                    row.append(None)
+                elif _pool(lc) is not None:
+                    row.append(rng.choice(_pool(lc)))
                 else:
                     names = merchants_for(cat) if key != "subscription" else [cat + " plan"]
+                    if names and names[0] == cat:
+                        nm_l = book.name.lower()
+                        if "grocer" in nm_l or "food" in nm_l or "meal" in nm_l:
+                            names = ["Fresh Market", "Harvest Grocers", "Corner Produce", "Bulk Barn & Co."]
+                        elif any(k in nm_l for k in ("medical", "hsa", "health", "fsa", "dental")):
+                            names = ["City Clinic", "Main St. Pharmacy", "Bright Smile Dental", "Physio Studio"]
+                        elif any(k in nm_l for k in ("tax", "deduct", "receipt")):
+                            names = ["City Clinic", "Local Charity", "Office supply store", "County tax office"]
+                        else:
+                            names = ["Main Street Shop", "Online order", "Corner Store", "Local market"]
                     nm = rng.choice(names)
                     if key == "subscription":
                         nm = {"Streaming": "StreamBox", "Music": "TuneWave", "Software": "PixelSuite",

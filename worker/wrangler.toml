@@ -19,7 +19,13 @@ KNOWDRIVE_PREFIX = "oakandscroll/templates"
 # Origin allowed to POST to /api/subscribe.
 SITE_ORIGIN = "https://oakandscroll.com"
 
-# Secret, never committed:  npx wrangler secret put KNOWDRIVE_TOKEN
+# Optional: comma-separated slugs that download without a signed link (price 0 templates only).
+FREE_SLUGS = ""
+
+# Secrets, never committed:
+#   npx wrangler secret put KNOWDRIVE_TOKEN
+#   npx wrangler secret put DOWNLOAD_SIGNING_KEY   # e.g. output of: openssl rand -base64 48
+#   npx wrangler secret put ADMIN_TOKEN            # long random string; used by /api/admin/sign
 
 # KV namespace for newsletter sign-ups.
 # Create with:  npx wrangler kv namespace create SUBSCRIBERS   then paste the id below.

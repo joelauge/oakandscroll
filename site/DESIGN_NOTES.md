@@ -47,7 +47,8 @@ personal-finance brand; the reference is a cool, enterprise legal-AI product.
     uppercase, +0.12em tracking, sans.
 - Numerals in proof and prices use `font-variant-numeric: tabular-nums` so
   counts never jitter.
-- Italic serif is the only emphasis device in headlines. No bold display type.
+- Italic serif is the only emphasis device in headlines, and it is rationed: page H1s and the closing
+  statements (closing CTA, footer) only. Section H2s and article titles are set in plain roman.
 
 ### Whitespace and grid
 - 12-column grid, max content width 1320 px, 24–40 px gutters.
@@ -64,9 +65,11 @@ personal-finance brand; the reference is a cool, enterprise legal-AI product.
 - No "it's not X, it's Y" sentence shapes anywhere in copy.
 
 ### Proof
-- A **proof bar** directly under the hero holds four counts: templates,
-  collections, worksheets and macros (zero). Counts are computed from
-  `catalog.json` so they never go stale.
+- A **proof band** directly under the hero holds verifiable facts only (templates with a Start Here sheet,
+  one file for both apps, sold on Etsy with buyer protection, zero macros) and a "Built by Joel Augé" byline.
+- **Published checks** replace decorative rings in "Our standard": worked-example results recomputed and dated.
+- **No invented social proof.** Reviews, ratings and buyer counts appear only when real and linked; the
+  markup carries commented REVIEWS SLOTs for that.
 - An **"Our standard"** section lists testable commitments as numbered items,
   set like clauses in a document.
 - Product pages show the worksheet list (what's inside) before the price.
@@ -81,7 +84,10 @@ personal-finance brand; the reference is a cool, enterprise legal-AI product.
 - Primary: solid Ink pill, Paper text, 48 px tall, sans medium. Hover shifts
   to Oak with an arrow that nudges 3 px.
 - Secondary: underlined text link with a trailing arrow (→).
-- One primary CTA label reused site-wide: "Browse the library".
+- One primary CTA label reused site-wide: "Browse the library". On product pages the primary action is
+  "Buy on Etsy — $NN".
+- Header lockup: wordmark + thin rule + "PERSONAL FINANCE TOOLS" (letter-spaced, Muted). At 1100px and
+  below the descriptor stacks under the wordmark so the header never wraps.
 
 ### Motion
 - Purposeful and slow (400–900 ms, `cubic-bezier(.2,.7,.2,1)`).

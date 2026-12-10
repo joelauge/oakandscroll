@@ -454,6 +454,7 @@ class Book:
             ch.y_axis.number_format = numfmt
         if horizontal:
             ch.x_axis.scaling.orientation = "maxMin"
+            ch.x_axis.tickLblSkip = 1
         ws.add_chart(ch, anchor)
         return ch
 

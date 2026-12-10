@@ -22,7 +22,9 @@ TARGETS = {"emergency": 15000, "vacation": 4500, "travel": 4500, "car": 12000, "
            "house": 40000, "home": 40000, "holiday": 1500, "christmas": 1500, "gift": 1200,
            "wedding": 20000, "baby": 6000, "education": 10000, "tuition": 10000, "laptop": 2200,
            "computer": 2200, "renovation": 15000, "furniture": 3000, "sinking": 2400, "pet": 2000,
-           "fhsa": 40000, "retire": 50000}
+           "fhsa": 40000, "retire": 50000, "maintenance": 3000, "repair": 2000, "annual fee": 600,
+           "medical": 1500, "school": 800, "insurance": 1800, "property tax": 4000, "dental": 1200,
+           "cottage": 25000, "rv": 30000, "boat": 20000, "kids": 2000, "back to school": 800}
 
 
 def target_for(name):
@@ -198,13 +200,15 @@ def _challenge(book, kind):
                         desc="100 envelopes: fill each one and mark it ✓.",
                         widths=[7, 4] * 10 + [3, 22], ncols=22)
         book.label(ws, 6, 2, "Amount per envelope number", size=9, color=OAK)
-        book.inp(ws, 6, 7, 1, book.cur)
+        book.inp(ws, 6, 8, 1, book.cur)
+        book.inp(ws, 6, 9)
+        ws.merge_cells("H6:I6")
         ws.merge_cells("B6:F6")
         for rr in range(10):
             for cc in range(10):
                 n = rr * 10 + cc + 1
                 r, c = 8 + rr * 2, 2 + cc * 2
-                amt = ws.cell(r, c, f"={n}*$G$6")
+                amt = ws.cell(r, c, f"={n}*$H$6")
                 amt.number_format = '"$"#,##0' if book.region["symbol"] == "$" else book.cur0
                 amt.font = font(11, serif=True)
                 amt.alignment = Alignment(horizontal="center", vertical="center")
@@ -223,9 +227,12 @@ def _challenge(book, kind):
         amts = "B8:T27"
         book.dv_list(ws, marks, ["✓"])
         book.kpi(ws, 7, 23, "Challenge total", "=SUMIF(B8:T27,\">0\")", book.cur0, span=1)
-        book.kpi(ws, 10, 23, "Saved so far", f'=SUMIF({marks},"✓",{amts})', book.cur0, span=1)
-        book.kpi(ws, 13, 23, "Envelopes filled", f'=COUNTIF({marks},"✓")&" / 100"', None, span=1)
-        book.kpi(ws, 16, 23, "Progress", "=W11/W8", book.pct0, span=1)
+        book.kpi(ws, 11, 23, "Saved so far", f'=SUMIF({marks},"✓",{amts})', book.cur0, span=1)
+        book.kpi(ws, 15, 23, "Envelopes filled", f'=COUNTIF({marks},"✓")&" / 100"', None, span=1)
+        book.kpi(ws, 19, 23, "Progress", "=W12/W8", book.pct0, span=1)
+        for rr in range(10):
+            ws.row_dimensions[8 + rr * 2].height = 26
+            ws.row_dimensions[9 + rr * 2].height = 13
         ws.column_dimensions["W"].width = 22
     else:  # no_spend
         ws = book.sheet(CH, "No-Spend Challenge", "Mark each day you spend nothing extra",

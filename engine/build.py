@@ -130,7 +130,8 @@ def main(argv=None):
         for b in built:
             r = report.get(b["filename"], {})
             existing[b["slug"]]["verify"] = {k: r.get(k) for k in
-                                             ("ok", "formula_cells", "errors", "uncomputed", "lint")}
+                                             ("ok", "recalc", "formula_cells", "errors", "lint",
+                                              "validations", "cond_formats")}
             existing[b["slug"]]["verify"]["errors"] = (r.get("errors") or [])[:10]
         bad = [k for k, v in report.items() if not v.get("ok")]
         print(f"verify: {len(report) - len(bad)} clean, {len(bad)} with issues {bad[:10]}")
@@ -144,6 +145,13 @@ def main(argv=None):
                                                               m.get("rank") or 0, m["slug"])),
         "failures": failed,
     }
+    vt = [t.get("verify") for t in existing.values() if t.get("verify")]
+    if vt:
+        manifest["verification"] = {
+            "verified": len(vt), "clean": sum(1 for x in vt if x.get("ok")),
+            "formula_cells": sum(x.get("formula_cells") or 0 for x in vt),
+            "method": "openpyxl reload + function-whitelist lint + LibreOffice headless recalc; every "
+                      "formula cell scanned for #REF!/#NAME?/#DIV/0!/#VALUE!/#N/A/#NUM!/Err:"}
     with open(manifest_path, "w") as fh:
         json.dump(manifest, fh, indent=2, default=str)
     print(f"manifest: {manifest_path} ({len(existing)} templates)")

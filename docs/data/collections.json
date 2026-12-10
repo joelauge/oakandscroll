@@ -2,56 +2,61 @@
  {
   "slug": "foundations",
   "name": "Foundations",
-  "summary": "Core monthly, weekly and paycheck budgets plus the trackers every household starts with."
+  "summary": "Core monthly, weekly and paycheck budgets plus the trackers every household starts with.",
+  "question": "Where does the money go each month?"
  },
  {
   "slug": "debt-freedom",
   "name": "Debt Freedom",
-  "summary": "Payoff planners and loan calculators that show a debt-free date and the interest each choice costs."
+  "summary": "Payoff planners and loan calculators that show a debt-free date and the interest each choice costs.",
+  "question": "When will the debt be gone?"
  },
  {
   "slug": "savings-goals",
   "name": "Savings & Sinking Funds",
-  "summary": "Goal trackers, sinking funds, emergency funds and savings challenges with progress bars."
+  "summary": "Goal trackers, sinking funds, emergency funds and savings challenges with progress bars.",
+  "question": "Will we have it when we need it?"
  },
  {
   "slug": "wealth-investing",
   "name": "Wealth & Investing",
-  "summary": "Net worth, portfolio, dividend and FIRE tools for measuring and growing assets."
- },
- {
-  "slug": "canada",
-  "name": "Canada",
-  "summary": "Templates built around TFSA, RRSP, FHSA, RESP, CPP/OAS, GST/HST and provincial tax, in CAD."
- },
- {
-  "slug": "usa",
-  "name": "United States",
-  "summary": "Templates built around 401(k), IRA, HSA, 529, Social Security and state tax, in USD."
+  "summary": "Net worth, portfolio, dividend and FIRE tools for measuring and growing assets.",
+  "question": "What are we worth, and is it growing?"
  },
  {
   "slug": "life-events",
   "name": "Life Events",
-  "summary": "Budgets for weddings, babies, moves, renovations, holidays, trips and celebrations."
+  "summary": "Budgets for weddings, babies, moves, renovations, holidays, trips and celebrations.",
+  "question": "What will the big day really cost?"
  },
  {
   "slug": "side-income",
   "name": "Side Income",
-  "summary": "Profit, tax set-aside and mileage tools for freelancers, sellers, drivers, landlords and commission earners."
+  "summary": "Profit, tax set-aside and mileage tools for freelancers, sellers, drivers, landlords and commission earners.",
+  "question": "Is the side work worth it after tax?"
  },
  {
   "slug": "households",
   "name": "Households & Life Stages",
-  "summary": "Budgets shaped to who lives in the home: students, couples, parents, caregivers, retirees and more."
+  "summary": "Budgets shaped to who lives in the home: students, couples, parents, caregivers, retirees and more.",
+  "question": "What does a budget look like for a home like ours?"
  },
  {
   "slug": "retirement",
   "name": "Retirement",
-  "summary": "Retirement income, drawdown, benefit-timing and retiree budgeting templates."
+  "summary": "Retirement income, drawdown, benefit-timing and retiree budgeting templates.",
+  "question": "Will the money last?"
  },
  {
   "slug": "bundles",
   "name": "Bundles",
-  "summary": "Linked sets of templates that share one setup tab, priced below the individual pieces."
+  "summary": "Linked sets of templates that share one setup tab, priced below the individual pieces.",
+  "question": "Can one file hold the whole picture?"
+ },
+ {
+  "slug": "pay-and-tax",
+  "name": "Take-Home Pay & Tax",
+  "summary": "Paycheque, tax and contribution-room calculators for each province and state.",
+  "question": "What will actually land in the account?"
  }
 ]
