@@ -134,7 +134,7 @@
      Posts {email, source, consent, slug?} to /api/subscribe (Cloudflare Worker).
      Consent wording shown next to each form is the record of what the person agreed to (CASL). */
   // Sign-ups stay closed until the privacy policy names the email provider (Resend).
-  var NEWSLETTER_OPEN = false;
+  var NEWSLETTER_OPEN = true;
   var SUBSCRIBE_URL = "https://api.oakandscroll.com/api/subscribe";
   function initForms() {
     document.querySelectorAll("form[data-newsletter]").forEach(function (f) {
