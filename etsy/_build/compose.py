@@ -74,24 +74,28 @@ def header(label):
 
 def img_hero(x, p, L):
     slug = x['slug']; main = p['main']; g = GEO[slug][main]
-    cw = 2260; pt_w = g['png_w']; scale = cw / (pt_w * S)
-    vis_h = 1130 / scale  # px of source visible
-    path, (iw, ih) = full(slug, main, 'hero', max_h_pt=vis_h / S)
+    cw = 2260; top = 560; vis = H - top - 64
+    scale = cw / (g['png_w'] * S)
+    vis_pt = vis / scale / S
+    # snap to a row boundary so no row is cut in half
+    rows = [r - g['png_top'] for r in g['rows'][1:] if r is not None]
+    cut = max([r for r in rows if r <= vis_pt] or [vis_pt])
+    path, (iw, ih) = full(slug, main, 'hero', max_h_pt=cut)
+    dh = int(ih * cw / iw)
     name = L['display_name']
     fs = 132 if len(name) <= 30 else (112 if len(name) <= 40 else 96)
-    sub = L['hero_line']
     body = f"""
-    <div style="position:absolute;left:0;right:0;top:78px;text-align:center">
+    <div style="position:absolute;left:0;right:0;top:70px;text-align:center">
       <div style="display:inline-block;height:66px">{LOGO.replace('<svg', '<svg style="height:66px;width:auto"')}</div>
-      <h1 class="serif" style="font-size:{fs}px;margin-top:40px">{E(name)}</h1>
-      <div class="muted" style="font:500 44px 'IT';margin-top:26px">{E(sub)}</div>
-      <div style="margin-top:38px;display:flex;gap:22px;justify-content:center">
+      <h1 class="serif" style="font-size:{fs}px;margin-top:34px">{E(name)}</h1>
+      <div class="muted" style="font:500 44px 'IT';margin-top:22px">{E(L['hero_line'])}</div>
+      <div style="margin-top:32px;display:flex;gap:22px;justify-content:center">
         <span class="pill ink">Excel + Google Sheets</span><span class="pill line">Instant download</span>
       </div>
     </div>
-    <div class="card" style="position:absolute;left:{(W-cw)//2}px;top:{H-1130-64-0}px;width:{cw}px;height:{1130+64+40}px">
-      <img src="file://{path}" style="width:{cw}px;height:auto;max-height:1130px;object-fit:cover;object-position:top left">
-      <div style="position:absolute;left:0;right:0;top:1130px">{tabs_html(p['sheets'], main)}</div>
+    <div class="card" style="position:absolute;left:{(W-cw)//2}px;top:{top}px;width:{cw}px;height:{H-top+30}px;background:#fff">
+      <img src="file://{path}" style="width:{cw}px;height:{dh}px">
+      <div style="position:absolute;left:0;right:0;top:{vis}px">{tabs_html(p['sheets'], main)}</div>
     </div>"""
     return page(body)
 

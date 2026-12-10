@@ -73,7 +73,7 @@ def geometry(slug):
 def raster(slug, geo, maxh=1700):
     os.makedirs(f"{PNG}/{slug}", exist_ok=True)
     for name, g in geo.items():
-        w = min(g['cols'][-1], g['pw']); h = min(g['rows'][-1], g['ph'], maxh)
+        w = g['pw']; h = min(g['rows'][-1], g['ph'], maxh)
         top = max(0, g['rows'][1])
         subprocess.run(['pdftoppm', '-r', str(DPI), '-png', '-singlefile', '-f', str(g['page']), '-l', str(g['page']),
                         '-x', '0', '-y', str(int(top * S)), '-W', str(int(w * S)), '-H', str(int((h - top) * S)),
