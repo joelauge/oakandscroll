@@ -186,3 +186,118 @@
     OS.observe(document);
   });
 })();
+
+/* ------------------------------------------------------------------ */
+/* Advertising consent + Meta Pixel (consent first, for every visitor). */
+/* Approved wording: see privacy.html "Cookies and advertising".        */
+/* No choice or Decline: the Pixel never loads. Accept: it loads now    */
+/* and on later visits. Footer "Cookie settings" reopens the banner.    */
+/* ------------------------------------------------------------------ */
+(function () {
+  "use strict";
+  var PIXEL_ID = "1519750626714659";
+  var KEY = "os_ad_consent";            // "yes" | "no"
+  var loaded = false;
+
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function cookie(name) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  function clearMetaCookies() {
+    var host = location.hostname, parts = host.split("."), doms = ["", host];
+    if (parts.length >= 2) doms.push("." + parts.slice(-2).join("."));
+    ["_fbp", "_fbc"].forEach(function (n) {
+      doms.forEach(function (d) {
+        document.cookie = n + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : "");
+      });
+    });
+  }
+
+  function loadPixel() {
+    if (loaded) return;
+    loaded = true;
+    /* Meta's standard base code. */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    // Only the events named in the privacy policy: no automatic button/form events.
+    window.fbq("set", "autoConfig", false, PIXEL_ID);
+    window.fbq("init", PIXEL_ID);
+    window.fbq("track", "PageView");
+    var buy = document.querySelector("[data-checkout-buy][data-slug]");
+    if (buy) {
+      window.fbq("track", "ViewContent", {
+        content_ids: [buy.getAttribute("data-slug")], content_type: "product",
+        value: /debt-free-kit/.test(buy.getAttribute("data-slug")) ? 34 : 19, currency: "USD"
+      });
+    }
+    document.dispatchEvent(new CustomEvent("os:pixel"));
+  }
+
+  /* Public helpers for checkout.js and the thanks page. */
+  window.OS_AD = {
+    consented: function () { return get() === "yes"; },
+    track: function (name, params, eventId) {
+      if (get() !== "yes" || !window.fbq) return;
+      window.fbq("track", name, params || {}, eventId ? { eventID: eventId } : undefined);
+    },
+    ids: function () { return { fbp: cookie("_fbp"), fbc: cookie("_fbc") }; },
+    open: function () { show(true); }
+  };
+
+  var banner;
+  function show(focus) {
+    if (!banner) {
+      banner = document.createElement("section");
+      banner.className = "consent";
+      banner.setAttribute("role", "region");
+      banner.setAttribute("aria-label", "Cookie choice");
+      banner.innerHTML =
+        '<div class="container consent-inner">' +
+        '<p class="consent-text"><strong>Cookies for ads?</strong> We’d like to use the Meta Pixel to see which of our Facebook and Instagram ads lead to purchases. It sets cookies and tells Meta the pages you view and what you buy (not your name or email). The spreadsheets themselves never track anything. <a href="/privacy.html#cookies">Privacy policy</a></p>' +
+        '<div class="consent-actions">' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-consent="yes">Accept</button>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-consent="no">Decline</button>' +
+        "</div></div>";
+      banner.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-consent]");
+        if (!b) return;
+        var v = b.getAttribute("data-consent");
+        set(v);
+        banner.hidden = true;
+        if (v === "yes") loadPixel();
+        else { clearMetaCookies(); if (loaded) location.reload(); }
+      });
+      document.body.appendChild(banner);
+    }
+    banner.hidden = false;
+    if (focus) { var f = banner.querySelector("[data-consent]"); if (f) f.focus(); }
+  }
+
+  function footerLink() {
+    document.querySelectorAll("[data-cookie-settings]").forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); show(true); });
+    });
+    if (!document.querySelector("[data-cookie-settings]")) {
+      var legal = document.querySelector('.site-footer a[href="/refunds.html"]');
+      if (legal && legal.parentNode && legal.parentNode.parentNode) {
+        var li = document.createElement("li");
+        li.innerHTML = '<a href="/privacy.html#cookies" data-cookie-settings>Cookie settings</a>';
+        legal.parentNode.parentNode.appendChild(li);
+        li.firstChild.addEventListener("click", function (e) { e.preventDefault(); show(true); });
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    footerLink();
+    var c = get();
+    if (c === "yes") loadPixel();
+    else if (c !== "no") show(false);
+  });
+})();

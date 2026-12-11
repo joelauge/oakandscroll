@@ -55,10 +55,19 @@ window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:true, endpoint:'https://api
       }
       btn.disabled = true;
       if (note) note.textContent = "Opening secure checkout…";
+      var payload = { slug: slug, source: location.pathname + (UTM ? "?" + UTM : "") };
+      // Advertising measurement only with the visitor's consent (see privacy policy, Cookies and advertising).
+      var AD = window.OS_AD;
+      if (AD && AD.consented()) {
+        var ids = AD.ids();
+        payload.ad_consent = "yes";
+        payload.fbp = ids.fbp; payload.fbc = ids.fbc;
+        AD.track("InitiateCheckout", { content_ids: [slug], content_type: "product", value: /debt-free-kit/.test(slug) ? 34 : 19, currency: "USD" });
+      }
       fetch(CFG.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug: slug, source: location.pathname + (UTM ? "?" + UTM : "") })
+        body: JSON.stringify(payload)
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.json();

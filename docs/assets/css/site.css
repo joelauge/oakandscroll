@@ -978,3 +978,11 @@ details.test-case .checks { margin-top: .75rem; }
 .pnote.successor { border-left-color: var(--moss); }
 .lp-cases details.test-case > summary .h3 { font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); }
 .lp-kit-copy h2, .hp-copy h2 { margin-bottom: 1rem; }
+
+/* Advertising consent banner (equal-weight choices) */
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: var(--paper); border-top: 1px solid var(--ink); box-shadow: 0 -8px 24px rgb(20 19 15 / .08); }
+.consent[hidden] { display: none; }
+.consent-inner { display: flex; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 1rem; flex-wrap: wrap; }
+.consent-text { margin: 0; max-width: 62ch; font-size: .9375rem; line-height: 1.5; }
+.consent-actions { display: flex; gap: .75rem; }
+.consent-actions .btn { min-width: 7.5rem; justify-content: center; }

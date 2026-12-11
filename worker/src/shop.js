@@ -52,10 +52,11 @@ export async function checkout(request, env) {
 
   const type = request.headers.get("Content-Type") || "";
   const isJson = type.includes("application/json");
-  let slug = "", source = "";
+  let slug = "", source = "", ad = null;
   if (isJson) {
     const body = await request.json().catch(() => ({}));
     slug = body && body.slug; source = body && body.source;
+    ad = adContext(body, request);
   } else {
     const form = await request.formData().catch(() => null);
     if (form) { slug = form.get("slug"); source = form.get("source"); }
@@ -98,6 +99,7 @@ export async function checkout(request, env) {
     source, created_at: new Date().toISOString(), session_id: null,
     country: request.cf && request.cf.country ? request.cf.country : null,
   };
+  if (ad) order.ad = ad;
   await putOrder(env, order);
 
   // 2) Checkout Session. Same Idempotency-Key on every retry for this order.
@@ -257,6 +259,11 @@ async function fulfil(env, order, s) {
     if (order.payment_intent) await env.ORDERS.put(`pi:${order.payment_intent}`, order.id);
   }
 
+  if (order.ad && !order.capi_sent_at) {
+    const ok = await sendMetaPurchase(env, order);
+    if (ok) { order.capi_sent_at = new Date().toISOString(); await putOrder(env, order); }
+  }
+
   if (!order.email_sent_at) {
     if (!order.email) {
       console.error("paid order without email", order.id);
@@ -321,6 +328,7 @@ export async function orderStatus(orderId, url, request, env) {
     email_sent: Boolean(order.email_sent_at),
     links: [],
   };
+  if (order.status === "paid") { out.value = order.amount / 100; out.currency = String(order.currency || "usd").toUpperCase(); }
   if (order.status === "paid" && env.DOWNLOAD_SIGNING_KEY) {
     out.links = await orderLinks(env, order);
     out.expires_at = new Date(order.links_expire * 1000).toISOString();
@@ -582,4 +590,57 @@ function json(data, status = 200, extra = {}) {
 }
 function redirect(location, status) {
   return new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store" } });
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Meta Conversions API (Purchase), only for buyers who accepted ads    */
+/* cookies. Sends the same data the Pixel would: product, amount,       */
+/* currency, Meta's browser ids, browser and IP. Never name or email.   */
+/* ------------------------------------------------------------------ */
+
+const FBP_RE = /^fb\.\d\.\d{10,16}\.\d{1,24}$/;
+const FBC_RE = /^fb\.\d\.\d{10,16}\.[A-Za-z0-9_-]{1,400}$/;
+
+export function adContext(body, request) {
+  if (!body || body.ad_consent !== "yes") return null;
+  const fbp = typeof body.fbp === "string" && FBP_RE.test(body.fbp) ? body.fbp : null;
+  const fbc = typeof body.fbc === "string" && FBC_RE.test(body.fbc) ? body.fbc : null;
+  const ua = (request.headers.get("User-Agent") || "").slice(0, 400);
+  const ip = request.headers.get("CF-Connecting-IP") || null;
+  const ref = request.headers.get("Referer") || "";
+  let url = null;
+  try { const u = new URL(ref); if (u.hostname.endsWith("oakandscroll.com")) url = u.origin + u.pathname; } catch (e) { url = null; }
+  return { consent: "yes", fbp, fbc, ua, ip, url, at: Math.floor(Date.now() / 1000) };
+}
+
+export async function sendMetaPurchase(env, order) {
+  if (!env.META_CAPI_TOKEN || !env.META_PIXEL_ID) return false;
+  const ad = order.ad || {};
+  const user = {};
+  if (ad.fbp) user.fbp = ad.fbp;
+  if (ad.fbc) user.fbc = ad.fbc;
+  if (ad.ua) user.client_user_agent = ad.ua;
+  if (ad.ip) user.client_ip_address = ad.ip;
+  const event = {
+    event_name: "Purchase",
+    event_time: Math.floor(Date.now() / 1000),
+    event_id: `purchase-${order.id}`,
+    action_source: "website",
+    event_source_url: ad.url || `${siteOrigin(env)}/thanks/`,
+    user_data: user,
+    custom_data: { currency: String(order.currency || "usd").toUpperCase(), value: order.amount / 100, content_ids: [order.slug], content_type: "product", order_id: order.id },
+  };
+  const body = { data: [event] };
+  if (env.META_TEST_EVENT_CODE) body.test_event_code = env.META_TEST_EVENT_CODE;
+  try {
+    const r = await fetch(`https://graph.facebook.com/${env.META_GRAPH_VERSION || "v26.0"}/${env.META_PIXEL_ID}/events?access_token=${encodeURIComponent(env.META_CAPI_TOKEN)}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    if (!r.ok) { console.error("meta capi failed", r.status, (await r.text()).slice(0, 300)); return false; }
+    return true;
+  } catch (e) {
+    console.error("meta capi error", String(e));
+    return false;
+  }
 }

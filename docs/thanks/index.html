@@ -82,6 +82,7 @@
           $("t-note").hidden = false;
           if (d.start_here) { $("t-start-text").textContent = d.start_here; $("t-start").hidden = false; }
           $("t-receipt").hidden = false;
+          purchase(d);
           return true;
         }
         if (d.status === "processing") {
@@ -94,6 +95,21 @@
         if (d.status === "refunded") { show("This order was refunded.", "The download links for " + name + " no longer work. Write to hello@oakandscroll.com if that's a mistake."); return true; }
         if (d.status === "review") { show("We're checking your order.", "Your payment arrived but something didn't match on our side. We will email you within one business day, or write to hello@oakandscroll.com."); return true; }
         return false; // pending: keep waiting
+      }
+
+      // Purchase event for ad measurement: only with consent, once per order. The server sends the
+      // same event (same event ID) through the Conversions API, and Meta keeps one of the two.
+      function purchase(d) {
+        if (typeof d.value !== "number") return;
+        var key = "os_px_" + order;
+        function fire() {
+          var AD = window.OS_AD;
+          if (!AD || !AD.consented() || !window.fbq) return false;
+          try { if (localStorage.getItem(key)) return true; localStorage.setItem(key, "1"); } catch (e) {}
+          AD.track("Purchase", { value: d.value, currency: d.currency || "USD", content_ids: [d.product.slug], content_type: "product" }, "purchase-" + order);
+          return true;
+        }
+        if (!fire()) document.addEventListener("os:pixel", fire, { once: true });
       }
 
       function giveUp() {

@@ -29,6 +29,10 @@ FREE_SLUGS = ""
 # Stripe: "test" or "live". STRIPE_SECRET_KEY must match (sk_/rk_test_ vs sk_/rk_live_) or checkout refuses.
 STRIPE_MODE = "live"
 ORDERS_FROM = "Oak & Scroll <orders@oakandscroll.com>"
+# Meta dataset (Pixel) for Oak & Scroll in The Ultimate Game Master business. CAPI token is a secret:
+#   npx wrangler secret put META_CAPI_TOKEN
+META_PIXEL_ID = "1519750626714659"
+META_GRAPH_VERSION = "v26.0"
 
 # Secrets, never committed:
 #   npx wrangler secret put KNOWDRIVE_TOKEN
