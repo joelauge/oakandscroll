@@ -1,0 +1,1637 @@
+{
+ "products": {
+  "1000-in-30-days": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "1000-in-30-days.xlsx",
+   "name": "$1,000 in 30 Days Challenge",
+   "path": "templates/1000-in-30-days.xlsx",
+   "price": {
+    "live": "price_1Um4oWPhCfAzY5st7Vkh8Vtn",
+    "test": "price_1Um4nZPbqEaBV1PI07MOAOwj"
+   },
+   "product": {
+    "live": "prod_VngAbrrFAln35x",
+    "test": "prod_Vng9CTnoRB80wK"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "31ae316c4b69ed677946755b3cabef8fc36e324a92932c38fb84118a563425ae"
+  },
+  "10k-savings-challenge": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "10k-savings-challenge.xlsx",
+   "name": "10K Savings Challenge",
+   "path": "templates/10k-savings-challenge.xlsx",
+   "price": {
+    "live": "price_1Um4oXPhCfAzY5st7s8zyjP8",
+    "test": "price_1Um4naPbqEaBV1PI8jT5gvhw"
+   },
+   "product": {
+    "live": "prod_VngAl3bMz7DkjN",
+    "test": "prod_Vng9IQqfXmdd3b"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "89637f26b150194a02e2e229a3ab51d3b49c50cf2f053a450c91e3f37cc75b53"
+  },
+  "12-month-challenge": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "12-month-challenge.xlsx",
+   "name": "12-Month Savings Challenge",
+   "path": "templates/12-month-challenge.xlsx",
+   "price": {
+    "live": "price_1Um4oUPhCfAzY5st8qgdoQ6F",
+    "test": "price_1Um4nWPbqEaBV1PIehP9Ruin"
+   },
+   "product": {
+    "live": "prod_VngA0W75tCfZrZ",
+    "test": "prod_Vng977WRCxSFYZ"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "e21935b22e82382d2d1f0a8d757df67ff54311a2b1a3e05b377a88c69e59ea48"
+  },
+  "200-envelope": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "200-envelope.xlsx",
+   "name": "200 Envelope Challenge",
+   "path": "templates/200-envelope.xlsx",
+   "price": {
+    "live": "price_1Um4obPhCfAzY5stZOhDrkcC",
+    "test": "price_1Um4nePbqEaBV1PInxLdKPmM"
+   },
+   "product": {
+    "live": "prod_VngAwT2crP1Omu",
+    "test": "prod_Vng9H7DcXeg1CV"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "733b1567d9e5875c5f9c7a7df353b5c521332d2a4c757fd0ca2e6dfbf990ab56"
+  },
+  "26-paycheck-challenge": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "26-paycheck-challenge.xlsx",
+   "name": "26-Paycheck Savings Challenge",
+   "path": "templates/26-paycheck-challenge.xlsx",
+   "price": {
+    "live": "price_1Um4oPPhCfAzY5stsdoBj1LF",
+    "test": "price_1Um4nRPbqEaBV1PI6pW9GAnC"
+   },
+   "product": {
+    "live": "prod_VngA4FRtbL5Y7o",
+    "test": "prod_Vng9U2UwgE9yO6"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "c7123732463ae63f3fa053ba316583de86815367038a38f3ad7b1f33244b2a7b"
+  },
+  "365-day-penny": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "365-day-penny.xlsx",
+   "name": "365-Day Penny Challenge",
+   "path": "templates/365-day-penny.xlsx",
+   "price": {
+    "live": "price_1Um4oTPhCfAzY5stCApp3kmF",
+    "test": "price_1Um4nWPbqEaBV1PI2e0YB5JO"
+   },
+   "product": {
+    "live": "prod_VngAofd4bVHukf",
+    "test": "prod_Vng9FnB4iv2SJR"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "ae1861e3a14d23bfbaed893268ffe2cb84d8abe587fd88c85c5c1d91fa2d5082"
+  },
+  "50-30-20-budget": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "50-30-20-budget.xlsx",
+   "name": "50/30/20 Budget",
+   "path": "templates/50-30-20-budget.xlsx",
+   "price": {
+    "live": "price_1Um4o4PhCfAzY5stumDy6aCw",
+    "test": "price_1Um4n4PbqEaBV1PIC1s61Ne7"
+   },
+   "product": {
+    "live": "prod_VngA13AwrbUnqF",
+    "test": "prod_Vng9vp9csduTWG"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "2c987944608dbd7725b652685ed33899fe64652852c040e6c5f8256ac08d6619"
+  },
+  "50-envelope-kids": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "50-envelope-kids.xlsx",
+   "name": "50 Envelope Challenge for Kids",
+   "path": "templates/50-envelope-kids.xlsx",
+   "price": {
+    "live": "price_1Um4obPhCfAzY5stnuDBiKX9",
+    "test": "price_1Um4nePbqEaBV1PIpVSpL8Jy"
+   },
+   "product": {
+    "live": "prod_VngAB1AtXbTRT9",
+    "test": "prod_Vng9f11I9APEmn"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "7ebb6ecf955de838f0028d14702a03516f8d0d2e35e0a6bdc423d98c2d60b1ee"
+  },
+  "52-week-savings-challenge": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "52-week-savings-challenge.xlsx",
+   "name": "52-Week Savings Challenge",
+   "path": "templates/52-week-savings-challenge.xlsx",
+   "price": {
+    "live": "price_1Um4oBPhCfAzY5stKP0lKbqL",
+    "test": "price_1Um4nDPbqEaBV1PIV2J0QjVn"
+   },
+   "product": {
+    "live": "prod_VngAlqjxA5epKe",
+    "test": "prod_Vng9KktaqIoeMr"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "cb4f6f87bf64ecdffb5f91046cfaece9d72fded9815bcbde6eb6ca6404e56512"
+  },
+  "529-college-savings-planner": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "529-college-savings-planner.xlsx",
+   "name": "529 College Savings Planner (US edition)",
+   "path": "templates/529-college-savings-planner.xlsx",
+   "price": {
+    "live": "price_1Um4oDPhCfAzY5stWsLwWt1S",
+    "test": "price_1Um4nFPbqEaBV1PI51frmWT6"
+   },
+   "product": {
+    "live": "prod_VngAvp8vCnObs2",
+    "test": "prod_Vng9QJvMzp21lu"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "d14462f3af5980331704742f32eb6a65aae9edca24b7c5aec590c337f1fa9e7d"
+  },
+  "all-in-one-finance-planner": {
+   "amount": 2499,
+   "batch": "b1",
+   "file": "all-in-one-finance-planner.zip",
+   "name": "All-in-One Household Finance Planner",
+   "path": "templates/bundles/all-in-one-finance-planner.zip",
+   "price": {
+    "live": "price_1Um4o0PhCfAzY5struwF3eod",
+    "test": "price_1Um4n0PbqEaBV1PIeDE6gLRa"
+   },
+   "product": {
+    "live": "prod_VngAOiPtFM4x3x",
+    "test": "prod_Vng9TgFUacMrTk"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "7928de19f26a4fd7c58c82a84b07f99c61dac659ec68e366508572b391bfc0f9"
+  },
+  "annual-budget-dashboard": {
+   "amount": 999,
+   "batch": "b1",
+   "file": "annual-budget-dashboard.xlsx",
+   "name": "Annual Budget Dashboard",
+   "path": "templates/annual-budget-dashboard.xlsx",
+   "price": {
+    "live": "price_1Um4o2PhCfAzY5stC1HoLJOf",
+    "test": "price_1Um4n2PbqEaBV1PIrISEd5Kl"
+   },
+   "product": {
+    "live": "prod_VngA9WGHxq3DUe",
+    "test": "prod_Vng9xsmo1PcxYo"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "3c157c4e17691d8a3af309772dd41aa80d4d102f27364fc75aa9182c2ad43045"
+  },
+  "barista-fire-calculator": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "barista-fire-calculator.xlsx",
+   "name": "Barista FIRE Calculator",
+   "path": "templates/barista-fire-calculator.xlsx",
+   "price": {
+    "live": "price_1Um4oiPhCfAzY5stpOOxCIIg",
+    "test": "price_1Um4nlPbqEaBV1PIbsDDH9MI"
+   },
+   "product": {
+    "live": "prod_VngBcNx5RzsPtc",
+    "test": "prod_VngAHVyjX1juVU"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "e61b4abeb26edfd18031f3af82c0ed0a4916c09730bb302866e60315809dc2ee"
+  },
+  "bill-calendar-tracker": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "bill-calendar-tracker.xlsx",
+   "name": "Bill Calendar & Payment Tracker",
+   "path": "templates/bill-calendar-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4o5PhCfAzY5stfTns381D",
+    "test": "price_1Um4n5PbqEaBV1PIwxPbDYKR"
+   },
+   "product": {
+    "live": "prod_VngACbUehVidID",
+    "test": "prod_Vng9hZxIZJPX3g"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "e5af45b7f7014a96b133e8444d12e3744b4b735ecb6dcaf4f845c559344cbe1f"
+  },
+  "biweekly-paycheck-budget": {
+   "amount": 999,
+   "batch": "b1",
+   "file": "biweekly-paycheck-budget.xlsx",
+   "name": "Biweekly Paycheck Budget",
+   "path": "templates/biweekly-paycheck-budget.xlsx",
+   "price": {
+    "live": "price_1Um4nzPhCfAzY5stBOgFYsGE",
+    "test": "price_1Um4mzPbqEaBV1PIhUaCXh0g"
+   },
+   "product": {
+    "live": "prod_VngARLoyKMIpeE",
+    "test": "prod_Vng9r6KKA2GDqq"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "39d07c80d81654aa415c8c5e258a6c15f36c0ae6b22b12cc8d2a9407b554e7c0"
+  },
+  "biweekly-paycheque-budget-canada": {
+   "amount": 999,
+   "batch": "b1",
+   "file": "biweekly-paycheque-budget-canada.xlsx",
+   "name": "Biweekly Paycheque Budget (Canada) (Canada edition)",
+   "path": "templates/biweekly-paycheque-budget-canada.xlsx",
+   "price": {
+    "live": "price_1Um4olPhCfAzY5st8ITbTGKC",
+    "test": "price_1Um4nnPbqEaBV1PISu2LzRZb"
+   },
+   "product": {
+    "live": "prod_VngBYKRfuXb6FS",
+    "test": "prod_VngA3G4ihYJwzT"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "2b750bd0a4c0994fca095c71bba2ae5d37eb8c3732eed98fe28b63e5f589fa88"
+  },
+  "bonus-calculator-us": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "bonus-calculator-us.xlsx",
+   "name": "Bonus Tax Calculator (US) (US edition)",
+   "path": "templates/bonus-calculator-us.xlsx",
+   "price": {
+    "live": "price_1Um4oUPhCfAzY5stKg8ENMj0",
+    "test": "price_1Um4nXPbqEaBV1PI0E5bOFNL"
+   },
+   "product": {
+    "live": "prod_VngAqDzmQpaJqo",
+    "test": "prod_Vng9VoqnapizJi"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "93e86854a63a5921d8f7ae873cd12aa5622d632c2cc7551a4e23281bbf076699"
+  },
+  "capital-gains-canada": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "capital-gains-canada.xlsx",
+   "name": "Capital Gains Tax Estimator (Canada) (Canada edition)",
+   "path": "templates/capital-gains-canada.xlsx",
+   "price": {
+    "live": "price_1Um4ogPhCfAzY5stZcKw6YzL",
+    "test": "price_1Um4nkPbqEaBV1PI4F8YKrzZ"
+   },
+   "product": {
+    "live": "prod_VngBqxAo0VoIIX",
+    "test": "prod_VngANT8pFXqPc7"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "eb6ed6cc3829938a15146f8214eb73a3dc2dbbfad271265afb198637da4bb908"
+  },
+  "car-lease-vs-buy-calculator": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "car-lease-vs-buy-calculator.xlsx",
+   "name": "Car Lease vs Buy Calculator",
+   "path": "templates/car-lease-vs-buy-calculator.xlsx",
+   "price": {
+    "live": "price_1Um4oJPhCfAzY5stdrAzVGu3",
+    "test": "price_1Um4nLPbqEaBV1PI1f7YQXbe"
+   },
+   "product": {
+    "live": "prod_VngAp6Hn37PXcV",
+    "test": "prod_Vng9FZAxbUCn5v"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "dc61c29728d92c7b6517ca05a666e2508ed2b2b9844a8265c20b1af821a09d0d"
+  },
+  "car-title-loan-exit-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "car-title-loan-exit-planner.xlsx",
+   "name": "Title Loan Exit Planner (US edition)",
+   "path": "templates/car-title-loan-exit-planner.xlsx",
+   "price": {
+    "live": "price_1Um4oePhCfAzY5st3h9ZWbvS",
+    "test": "price_1Um4nhPbqEaBV1PIrBXVDKfW"
+   },
+   "product": {
+    "live": "prod_VngBnWrwKbFxc1",
+    "test": "prod_VngAzyMOHpoywv"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "df40d08da4a9f9a7d127106e586d2556deb86285c36a96974dd8c6c9c53ff089"
+  },
+  "cash-envelope-budget": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "cash-envelope-budget.xlsx",
+   "name": "Cash Envelope Budget",
+   "path": "templates/cash-envelope-budget.xlsx",
+   "price": {
+    "live": "price_1Um4o8PhCfAzY5stg5evfjUK",
+    "test": "price_1Um4n9PbqEaBV1PIncEj0Mku"
+   },
+   "product": {
+    "live": "prod_VngAd8l0vpjShO",
+    "test": "prod_Vng90L2is9TCD8"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "22b828c176ddc5d243a77ed02658fc60e2aaa0d4a739ceff644704f3f3708e27"
+  },
+  "christmas-countdown-challenge": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "christmas-countdown-challenge.xlsx",
+   "name": "Christmas Countdown Savings Challenge",
+   "path": "templates/christmas-countdown-challenge.xlsx",
+   "price": {
+    "live": "price_1Um4oePhCfAzY5stzzoddJwF",
+    "test": "price_1Um4ngPbqEaBV1PIJJSBbEhk"
+   },
+   "product": {
+    "live": "prod_VngBntUUgZ00qM",
+    "test": "prod_VngAg3vblXBsgl"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "b29b007a7398fa89aff9440271ebf5d0edcffbff2c5753c4a0225bfb2a75f2e1"
+  },
+  "closing-costs-ontario": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "closing-costs-ontario.xlsx",
+   "name": "Ontario Home Closing Costs Calculator (Canada edition)",
+   "path": "templates/closing-costs-ontario.xlsx",
+   "price": {
+    "live": "price_1Um4oRPhCfAzY5stkOCM4DMO",
+    "test": "price_1Um4nTPbqEaBV1PIVoGX7ClH"
+   },
+   "product": {
+    "live": "prod_VngAHrRHoUi82R",
+    "test": "prod_Vng9v4dXiqBYIl"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "c11c6227dda77c77cef2de7fb9e632d05c6a9a9aee975690210f88bcba21b2c2"
+  },
+  "coast-fire-calculator": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "coast-fire-calculator.xlsx",
+   "name": "Coast FIRE Calculator",
+   "path": "templates/coast-fire-calculator.xlsx",
+   "price": {
+    "live": "price_1Um4oLPhCfAzY5stBk0bHgZf",
+    "test": "price_1Um4nNPbqEaBV1PIwMrbjKzs"
+   },
+   "product": {
+    "live": "prod_VngAs9Du1bGGVx",
+    "test": "prod_Vng9wdnpVgYsiY"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "815c1548134cb5905d0eeba4a3626a3c0a14c83a7491eae276befb0fe5a7670a"
+  },
+  "commission-calculator": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "commission-calculator.xlsx",
+   "name": "Commission Pay Calculator",
+   "path": "templates/commission-calculator.xlsx",
+   "price": {
+    "live": "price_1Um4ogPhCfAzY5stazK8FaEC",
+    "test": "price_1Um4njPbqEaBV1PIfloPdenz"
+   },
+   "product": {
+    "live": "prod_VngBbYtVqkrVNI",
+    "test": "prod_VngA26sgEf7Ayh"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "e553495086d54b746fb6aa4db059af0aba84a0d93d46dee0d39b6405f84d1207"
+  },
+  "couples-budget": {
+   "amount": 999,
+   "batch": "b1",
+   "file": "couples-budget.xlsx",
+   "name": "Couples Budget & Expense Split",
+   "path": "templates/couples-budget.xlsx",
+   "price": {
+    "live": "price_1Um4o9PhCfAzY5stpIhaKjDK",
+    "test": "price_1Um4nAPbqEaBV1PIwvcYIGPA"
+   },
+   "product": {
+    "live": "prod_VngA2kZOTY7qVg",
+    "test": "prod_Vng941JXJmPkrd"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "4dfc183f6d686136b009c7d06f070ae0451a097395562f26dc20af85672d6bc5"
+  },
+  "couples-savings-challenge": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "couples-savings-challenge.xlsx",
+   "name": "Couples Savings Challenge Grid",
+   "path": "templates/couples-savings-challenge.xlsx",
+   "price": {
+    "live": "price_1Um4oTPhCfAzY5stt7AxPhk4",
+    "test": "price_1Um4nVPbqEaBV1PI6w7Ca0aq"
+   },
+   "product": {
+    "live": "prod_VngA80z7nhXIPS",
+    "test": "prod_Vng9soqcbVf44i"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "d110ecfd6ece4899315963e8eb177f604be1a4935e53c120efaff7b0636e5a46"
+  },
+  "cra-tax-debt-payoff-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "cra-tax-debt-payoff-planner.xlsx",
+   "name": "CRA Tax Balance Payoff Planner (Canada edition)",
+   "path": "templates/cra-tax-debt-payoff-planner.xlsx",
+   "price": {
+    "live": "price_1Um4odPhCfAzY5stwJOq6dZu",
+    "test": "price_1Um4nfPbqEaBV1PIpvvgBDp7"
+   },
+   "product": {
+    "live": "prod_VngADYHNysaQ0b",
+    "test": "prod_Vng9kK1pLMpc91"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "3a4cb151b2370f28c66f33be3ca514e8473800b9e484c4831395d71debd013d9"
+  },
+  "credit-card-payoff-calculator": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "credit-card-payoff-calculator.xlsx",
+   "name": "Credit Card Payoff Calculator",
+   "path": "templates/credit-card-payoff-calculator.xlsx",
+   "price": {
+    "live": "price_1Um4o6PhCfAzY5st5LxW3XNQ",
+    "test": "price_1Um4n7PbqEaBV1PIscPgsq7z"
+   },
+   "product": {
+    "live": "prod_VngAGgz4qTqJVV",
+    "test": "prod_Vng9L4w6CbMIY6"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "3cf97eaa802f38a97263fd6d50314510d1303fe801f6ad2ec04b80ba6c2d53ea"
+  },
+  "credit-card-payoff-calculator-canada": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "credit-card-payoff-calculator-canada.xlsx",
+   "name": "Credit Card Payoff Calculator (Canada) (Canada edition)",
+   "path": "templates/credit-card-payoff-calculator-canada.xlsx",
+   "price": {
+    "live": "price_1Um4okPhCfAzY5stUuJpelX4",
+    "test": "price_1Um4nmPbqEaBV1PIlCMqxd1o"
+   },
+   "product": {
+    "live": "prod_VngBA86wzocdrY",
+    "test": "prod_VngAF7QwAupIJR"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "75780682048b5729141393acf7d07097ea30193341952ff171924c8c5ad6767b"
+  },
+  "cross-border-cad-usd-budget": {
+   "amount": 999,
+   "batch": "b1",
+   "file": "cross-border-cad-usd-budget.xlsx",
+   "name": "Cross-Border CAD/USD Budget",
+   "path": "templates/cross-border-cad-usd-budget.xlsx",
+   "price": {
+    "live": "price_1Um4oMPhCfAzY5st7rftFAAa",
+    "test": "price_1Um4nOPbqEaBV1PI2IFklLIr"
+   },
+   "product": {
+    "live": "prod_VngAiRMd7tAFYC",
+    "test": "prod_Vng9iXScr8hssq"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "5376a3f0f56c895dfc186ec5926792cb536b68e6286485f1114d4fa10dacb018"
+  },
+  "custom-order-debt": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "custom-order-debt.xlsx",
+   "name": "Custom-Order Debt Payoff Planner",
+   "path": "templates/custom-order-debt.xlsx",
+   "price": {
+    "live": "price_1Um4ohPhCfAzY5st44vgC4J6",
+    "test": "price_1Um4nkPbqEaBV1PIl9vFYLC5"
+   },
+   "product": {
+    "live": "prod_VngBgmPA6gFTG0",
+    "test": "prod_VngApR1Y7TuoAJ"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "85a9ccd1d1516dc4cdf9ce9ec6d7bebd3b172a0f2402999e00f5c6c454d7e070"
+  },
+  "debt-consolidation-calculator": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "debt-consolidation-calculator.xlsx",
+   "name": "Debt Consolidation Calculator",
+   "path": "templates/debt-consolidation-calculator.xlsx",
+   "price": {
+    "live": "price_1Um4oKPhCfAzY5stHKHOXVIQ",
+    "test": "price_1Um4nMPbqEaBV1PIMrNDJQdg"
+   },
+   "product": {
+    "live": "prod_VngA9XGbJfMxBG",
+    "test": "prod_Vng9oDqyI8Oqg3"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "2ad623e0e05e74b3b8b594c8645b0cec23d57c13f4f7112a5afb8e3fa9d26227"
+  },
+  "debt-snowball-avalanche-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "debt-snowball-avalanche-planner.xlsx",
+   "name": "Debt Snowball & Avalanche Planner",
+   "path": "templates/debt-snowball-avalanche-planner.xlsx",
+   "price": {
+    "live": "price_1Um4o1PhCfAzY5st8IYa10us",
+    "test": "price_1Um4n1PbqEaBV1PIz0DVIXsc"
+   },
+   "product": {
+    "live": "prod_VngAqmlUxs5CSy",
+    "test": "prod_Vng9FrCyNyq6jE"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "fa31b5abcbdfdb7ac4f754dbb8c0b2080c5fd350ca74e4c2b1f18004fc3cd14f"
+  },
+  "ei-benefits-budget": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "ei-benefits-budget.xlsx",
+   "name": "EI Benefits Estimator & Job Loss Budget (Canada edition)",
+   "path": "templates/ei-benefits-budget.xlsx",
+   "price": {
+    "live": "price_1Um4oiPhCfAzY5stfXELnDWN",
+    "test": "price_1Um4nlPbqEaBV1PIgmqiAQPh"
+   },
+   "product": {
+    "live": "prod_VngB3xqbLOKHwr",
+    "test": "prod_VngASb4Ify2QBz"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "78746b268a5f637a45be0e4c180c51a7181ce489affad1f655df5e1481ebaf4d"
+  },
+  "emergency-fund-tracker": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "emergency-fund-tracker.xlsx",
+   "name": "Emergency Fund Tracker",
+   "path": "templates/emergency-fund-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4o6PhCfAzY5stK4vWmXly",
+    "test": "price_1Um4n6PbqEaBV1PIZZ1Gv5fK"
+   },
+   "product": {
+    "live": "prod_VngA5qyrlcYxlZ",
+    "test": "prod_Vng9xjTRsNtdYz"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "afbf76a8ad909e1c77b086a38419bd2364de9a9f452fb627331ffeeafa166013"
+  },
+  "expense-tracker": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "expense-tracker.xlsx",
+   "name": "Expense Tracker",
+   "path": "templates/expense-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4o2PhCfAzY5sttlwyYmIj",
+    "test": "price_1Um4n3PbqEaBV1PImxGEFLf6"
+   },
+   "product": {
+    "live": "prod_VngAKjjYIZlYxB",
+    "test": "prod_Vng9rkyuaNDTbv"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "330be90fc534054127000c0c0234c41226003f188422c5b0bc664ab54f84d75e"
+  },
+  "family-financial-binder": {
+   "amount": 999,
+   "batch": "b1",
+   "file": "family-financial-binder.xlsx",
+   "name": "Family Financial Binder",
+   "path": "templates/family-financial-binder.xlsx",
+   "price": {
+    "live": "price_1Um4oKPhCfAzY5stN6jX2Xr5",
+    "test": "price_1Um4nMPbqEaBV1PI4vEWvS8h"
+   },
+   "product": {
+    "live": "prod_VngA5P86LWy8Em",
+    "test": "prod_Vng9gjdfdHK6Dn"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "2a48c9b50da9e7ddc5d547404c657cc9c1ef1971ae615f3aada06c85984d0ddb"
+  },
+  "fhsa-home-savings-tracker": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "fhsa-home-savings-tracker.xlsx",
+   "name": "FHSA First Home Savings Tracker (Canada edition)",
+   "path": "templates/fhsa-home-savings-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4oAPhCfAzY5stVxyYUv7t",
+    "test": "price_1Um4nBPbqEaBV1PI5eZzbJRe"
+   },
+   "product": {
+    "live": "prod_VngAEIGYFHiYiA",
+    "test": "prod_Vng9srLAJW9S6P"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "fd584b1a5fcb984ad44c0522ee2eb36c5569777683c7c1157a53fd3b818bad54"
+  },
+  "fire-calculator": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "fire-calculator.xlsx",
+   "name": "FIRE Calculator",
+   "path": "templates/fire-calculator.xlsx",
+   "price": {
+    "live": "price_1Um4o7PhCfAzY5sttDboaAnZ",
+    "test": "price_1Um4n8PbqEaBV1PI5AH928Ud"
+   },
+   "product": {
+    "live": "prod_VngAjKCKOWDn3R",
+    "test": "prod_Vng9C1kfoTigcX"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "889c3c6308d731f80ab37f28d9622ff8c63bbdde6a871b36c13977862217c3bc"
+  },
+  "freelancer-tax-set-aside-us": {
+   "amount": 1199,
+   "batch": "b1",
+   "file": "freelancer-tax-set-aside-us.xlsx",
+   "name": "Freelancer Tax Set-Aside (US) (US edition)",
+   "path": "templates/freelancer-tax-set-aside-us.xlsx",
+   "price": {
+    "live": "price_1Um4oBPhCfAzY5stquQNvkDa",
+    "test": "price_1Um4nCPbqEaBV1PIw2bgY6Nb"
+   },
+   "product": {
+    "live": "prod_VngA36wd9Jv4Fl",
+    "test": "prod_Vng9kcfiWFccY7"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "d0cba141460737f347a50140ff47ad5df5f74dbcef10397f3600587dc95d727d"
+  },
+  "fund-fee-impact": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "fund-fee-impact.xlsx",
+   "name": "Investment Fee Impact Calculator",
+   "path": "templates/fund-fee-impact.xlsx",
+   "price": {
+    "live": "price_1Um4oZPhCfAzY5ste3Od8b8v",
+    "test": "price_1Um4ncPbqEaBV1PIqvgkFGq3"
+   },
+   "product": {
+    "live": "prod_VngAby0mP2d1WG",
+    "test": "prod_Vng9MRt4EY3hBy"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "19969b7673cd398cc1eb444ba41ca2c4f7fa1f2680863540fd7bc8184e999fbf"
+  },
+  "gic-ladder": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "gic-ladder.xlsx",
+   "name": "GIC Ladder Tracker (Canada edition)",
+   "path": "templates/gic-ladder.xlsx",
+   "price": {
+    "live": "price_1Um4oXPhCfAzY5stvsSdo9Zi",
+    "test": "price_1Um4naPbqEaBV1PIkmqNjo5Z"
+   },
+   "product": {
+    "live": "prod_VngAJwAzFXoS2T",
+    "test": "prod_Vng9vPSFZwJQTZ"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "0073a2a4759489c8242543da331ee088d3076e8ff43d20309914bea0c2153f8a"
+  },
+  "home-affordability-calculator-us": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "home-affordability-calculator-us.xlsx",
+   "name": "Home Affordability Calculator (US) (US edition)",
+   "path": "templates/home-affordability-calculator-us.xlsx",
+   "price": {
+    "live": "price_1Um4oOPhCfAzY5stuGeCTq3f",
+    "test": "price_1Um4nQPbqEaBV1PIhEDaRjQb"
+   },
+   "product": {
+    "live": "prod_VngAI6SwOtftBv",
+    "test": "prod_Vng95sj8QObfJR"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "459076339ec790c73cb5c0deb8402e661716c62fb3621432d0715032106b0a72"
+  },
+  "house-down-payment-savings-planner": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "house-down-payment-savings-planner.xlsx",
+   "name": "House Down Payment Savings Planner",
+   "path": "templates/house-down-payment-savings-planner.xlsx",
+   "price": {
+    "live": "price_1Um4oJPhCfAzY5stqMSU5sV1",
+    "test": "price_1Um4nLPbqEaBV1PIjX1j3l37"
+   },
+   "product": {
+    "live": "prod_VngAQ576bOnNFk",
+    "test": "prod_Vng94IkW91IuaW"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "714351c39c8367d0e14633dea7875c3bba5d72d43299086f0220181adf3fc5a5"
+  },
+  "hsa-receipts-tracker": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "hsa-receipts-tracker.xlsx",
+   "name": "HSA Receipts & Reimbursement Tracker (US edition)",
+   "path": "templates/hsa-receipts-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4oCPhCfAzY5stDAZSfuZG",
+    "test": "price_1Um4nEPbqEaBV1PIVIPeDfsw"
+   },
+   "product": {
+    "live": "prod_VngAzrZ48O2JHO",
+    "test": "prod_Vng9YTwL8ZLhh2"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "79e5d337061f391f267e056d04c26788b9cff1a6914aa76604de8921f309486b"
+  },
+  "irregular-income-budget": {
+   "amount": 999,
+   "batch": "b1",
+   "file": "irregular-income-budget.xlsx",
+   "name": "Irregular Income Budget",
+   "path": "templates/irregular-income-budget.xlsx",
+   "price": {
+    "live": "price_1Um4oHPhCfAzY5stzRa7z1nb",
+    "test": "price_1Um4nJPbqEaBV1PIU5H3ndpq"
+   },
+   "product": {
+    "live": "prod_VngAuWEHArLvmw",
+    "test": "prod_Vng95ja6PmfIbc"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "6e4b6f941ed0a8e13dcbae8b85510c6d30892cfbdec9bdda36ca6bcd3fbf5c63"
+  },
+  "irs-tax-debt-payoff-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "irs-tax-debt-payoff-planner.xlsx",
+   "name": "IRS Installment Agreement Payoff Planner (US edition)",
+   "path": "templates/irs-tax-debt-payoff-planner.xlsx",
+   "price": {
+    "live": "price_1Um4odPhCfAzY5stjiqHzIOU",
+    "test": "price_1Um4ngPbqEaBV1PICRafAmmV"
+   },
+   "product": {
+    "live": "prod_VngAa6tQhzprDX",
+    "test": "prod_VngAoDb3HHxqgp"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "6ee5134cf2911ea0a02f4fa0848443f622498f02ceb8f6f77f290185b8eab4d8"
+  },
+  "kids-savings-allowance-tracker": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "kids-savings-allowance-tracker.xlsx",
+   "name": "Kids Savings & Allowance Tracker",
+   "path": "templates/kids-savings-allowance-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4oLPhCfAzY5strWCKq9z3",
+    "test": "price_1Um4nNPbqEaBV1PIWcwN5VSy"
+   },
+   "product": {
+    "live": "prod_VngAZzrCZipfgc",
+    "test": "prod_Vng9FNUGEFi77a"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "b8e7d5b5b901c8b88be59896750f25867c8cde59f9b609cde6bb88216c9a7b75"
+  },
+  "marginal-tax-rate-canada": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "marginal-tax-rate-canada.xlsx",
+   "name": "Marginal Tax Rate Calculator (Canada) (Canada edition)",
+   "path": "templates/marginal-tax-rate-canada.xlsx",
+   "price": {
+    "live": "price_1Um4oYPhCfAzY5stihdIkZNH",
+    "test": "price_1Um4nbPbqEaBV1PIFvOthMKl"
+   },
+   "product": {
+    "live": "prod_VngA9xpHvdCFmg",
+    "test": "prod_Vng9DOG5FklOke"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "b4257d05b555a91ffb6ebbc43a41db31ab04b0523c9117f0ea7cbe940f4665d9"
+  },
+  "monthly-70-20-10-budget": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "monthly-70-20-10-budget.xlsx",
+   "name": "Monthly 70/20/10 Budget",
+   "path": "templates/monthly-70-20-10-budget.xlsx",
+   "price": {
+    "live": "price_1Um4ofPhCfAzY5stgGG0Rg6W",
+    "test": "price_1Um4niPbqEaBV1PI0zrygGEC"
+   },
+   "product": {
+    "live": "prod_VngBZUZN13cen8",
+    "test": "prod_VngA3KjpylGEMq"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "79a2b8f2d3f71258e8026fd1073a9302bdc2567a8d65ecc997c76ab5f8c53bf1"
+  },
+  "monthly-budget-spreadsheet": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "monthly-budget-spreadsheet.xlsx",
+   "name": "Monthly Budget Spreadsheet",
+   "path": "templates/monthly-budget-spreadsheet.xlsx",
+   "price": {
+    "live": "price_1Um4nzPhCfAzY5stnsKqjIQl",
+    "test": "price_1Um4n0PbqEaBV1PI6EssAYMH"
+   },
+   "product": {
+    "live": "prod_VngAELP4ThqakF",
+    "test": "prod_Vng9glCk2gxujX"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "3e4e2c833fe1871531650980a17468989663964e6d1ff73f7f38a887bed2bc86"
+  },
+  "mortgage-affordability-calculator-canada": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "mortgage-affordability-calculator-canada.xlsx",
+   "name": "Mortgage Affordability & Stress Test Calculator (Canada) (Canada edition)",
+   "path": "templates/mortgage-affordability-calculator-canada.xlsx",
+   "price": {
+    "live": "price_1Um4oNPhCfAzY5stjXMxGarp",
+    "test": "price_1Um4nPPbqEaBV1PIJarxH8nu"
+   },
+   "product": {
+    "live": "prod_VngAmpxfl85vvN",
+    "test": "prod_Vng97Bq5sfBz0d"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "0a43102714a93d4c20759249b66a06c0f25998bf44a14c6d01c7be0110fbeeb9"
+  },
+  "mortgage-arrears-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "mortgage-arrears-planner.xlsx",
+   "name": "Mortgage Arrears Catch-Up Planner",
+   "path": "templates/mortgage-arrears-planner.xlsx",
+   "price": {
+    "live": "price_1Um4oYPhCfAzY5stzcbxqvUS",
+    "test": "price_1Um4nbPbqEaBV1PIZc5pD11P"
+   },
+   "product": {
+    "live": "prod_VngAnsgyc9Nam6",
+    "test": "prod_Vng94Egc88L4N8"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "358c60848586ad7b46d7f44674f078e884a5be9980573fe0dc236049f0be101e"
+  },
+  "mortgage-payoff-extra-payments-us": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "mortgage-payoff-extra-payments-us.xlsx",
+   "name": "Mortgage Payoff & Extra Principal Calculator (US) (US edition)",
+   "path": "templates/mortgage-payoff-extra-payments-us.xlsx",
+   "price": {
+    "live": "price_1Um4oGPhCfAzY5stR2Jd39cv",
+    "test": "price_1Um4nHPbqEaBV1PIdqPlUAeD"
+   },
+   "product": {
+    "live": "prod_VngAIg3VRAgaWb",
+    "test": "prod_Vng9utHPiCOhjT"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "cc831eb0defc95286d8a968a8ace2adf84fd0c11ba35f7d68d686a67bddeee89"
+  },
+  "mortgage-prepayment-calculator-canada": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "mortgage-prepayment-calculator-canada.xlsx",
+   "name": "Mortgage Prepayment Calculator (Canada) (Canada edition)",
+   "path": "templates/mortgage-prepayment-calculator-canada.xlsx",
+   "price": {
+    "live": "price_1Um4oFPhCfAzY5stzygC0b1r",
+    "test": "price_1Um4nHPbqEaBV1PI8VsJRjfW"
+   },
+   "product": {
+    "live": "prod_VngAVNzhfXnm3A",
+    "test": "prod_Vng9QKAsI9WFEv"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "88c50889d12abba993ccc2825c85144c392a72b5f77fd1fc8f1b5dc93edb90e3"
+  },
+  "net-worth-tracker": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "net-worth-tracker.xlsx",
+   "name": "Net Worth Tracker",
+   "path": "templates/net-worth-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4o3PhCfAzY5stRZbiGk8v",
+    "test": "price_1Um4n3PbqEaBV1PIzg731z8a"
+   },
+   "product": {
+    "live": "prod_VngAbLvVoUlqUt",
+    "test": "prod_Vng9HYDZUhFOn8"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "d710c206625dad6110d8ec7f057b436afafda0b42a91714dd0a0ff689ef0cd8a"
+  },
+  "newlywed-money-roadmap": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "newlywed-money-roadmap.xlsx",
+   "name": "Newlywed Money Roadmap",
+   "path": "templates/newlywed-money-roadmap.xlsx",
+   "price": {
+    "live": "price_1Um4oVPhCfAzY5st7WIXgMFn",
+    "test": "price_1Um4nXPbqEaBV1PIfYeBTczN"
+   },
+   "product": {
+    "live": "prod_VngAWFWFOqhnze",
+    "test": "prod_Vng9kpKsvEx5Km"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "9cd6a77c8d1b6cecd56ef15615b10951ec046797b853f67555c662c59696ce61"
+  },
+  "nurse-pay-log": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "nurse-pay-log.xlsx",
+   "name": "Nurse Pay & Hours Log",
+   "path": "templates/nurse-pay-log.xlsx",
+   "price": {
+    "live": "price_1Um4oOPhCfAzY5stXDLFpZO0",
+    "test": "price_1Um4nRPbqEaBV1PImXo1rIgz"
+   },
+   "product": {
+    "live": "prod_VngAru4kwfGhNO",
+    "test": "prod_Vng9QjB0i9p1SI"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "3461d40ff3e93047679d2d5f41a76cde897c628bcf645a56750c0ef76a013d2c"
+  },
+  "overdraft-exit-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "overdraft-exit-planner.xlsx",
+   "name": "Overdraft Exit Planner",
+   "path": "templates/overdraft-exit-planner.xlsx",
+   "price": {
+    "live": "price_1Um4ofPhCfAzY5stKWlcOqUD",
+    "test": "price_1Um4njPbqEaBV1PIDNAiN9fx"
+   },
+   "product": {
+    "live": "prod_VngBa0gqRWRBKA",
+    "test": "prod_VngA0RfMamBVib"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "0aaaa1d45165f5306c11bed46567875bdb0a8b460428fb40b470d01169d85bf4"
+  },
+  "overtime-calculator-us": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "overtime-calculator-us.xlsx",
+   "name": "Overtime Pay Calculator (US) (US edition)",
+   "path": "templates/overtime-calculator-us.xlsx",
+   "price": {
+    "live": "price_1Um4oQPhCfAzY5stytTcFzqx",
+    "test": "price_1Um4nTPbqEaBV1PInnAnfUOD"
+   },
+   "product": {
+    "live": "prod_VngA7aMV4WWwQP",
+    "test": "prod_Vng9WhedpqplMx"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "2c57ffaebb8552193c9e97b2c5233e4bf79226766560bd37bddb169dc4565235"
+  },
+  "parental-leave-budget-canada": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "parental-leave-budget-canada.xlsx",
+   "name": "Maternity & Parental Leave Budget (Canada) (Canada edition)",
+   "path": "templates/parental-leave-budget-canada.xlsx",
+   "price": {
+    "live": "price_1Um4oMPhCfAzY5stXnbgDhKB",
+    "test": "price_1Um4nOPbqEaBV1PIwBaZVqgo"
+   },
+   "product": {
+    "live": "prod_VngA9QEJZ09dDo",
+    "test": "prod_Vng91yQH8QbQec"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "b1f10a06c9a81a70c814001f57fbc5ac600466d34488bc176645a3fe978ab79d"
+  },
+  "paycheck-calculator-new-york": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "paycheck-calculator-new-york.xlsx",
+   "name": "New York Paycheck Calculator (US edition)",
+   "path": "templates/paycheck-calculator-new-york.xlsx",
+   "price": {
+    "live": "price_1Um4oaPhCfAzY5stjzhPZVDQ",
+    "test": "price_1Um4ndPbqEaBV1PIKGf2VbSR"
+   },
+   "product": {
+    "live": "prod_VngAJSnJcL0qIS",
+    "test": "prod_Vng9Y5GlIlVheO"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "ee761390940df6c62619b63a1357aa0e23630682fc3511a5640dfd5dbeba0f34"
+  },
+  "paycheck-calculator-us": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "paycheck-calculator-us.xlsx",
+   "name": "Paycheck Calculator (US, All States) (US edition)",
+   "path": "templates/paycheck-calculator-us.xlsx",
+   "price": {
+    "live": "price_1Um4oFPhCfAzY5st64YYmSXP",
+    "test": "price_1Um4nGPbqEaBV1PIZoE0vxFl"
+   },
+   "product": {
+    "live": "prod_VngAIToN9i11FF",
+    "test": "prod_Vng9Wu1Tto3rRw"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "dcaa13f43f2993ea874769b8c1b4d4718a104575b0877bec6d05506fbfe0acc6"
+  },
+  "paycheque-calculator-ontario": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "paycheque-calculator-ontario.xlsx",
+   "name": "Ontario Paycheque Calculator (Canada edition)",
+   "path": "templates/paycheque-calculator-ontario.xlsx",
+   "price": {
+    "live": "price_1Um4oPPhCfAzY5stnukXHWh7",
+    "test": "price_1Um4nSPbqEaBV1PI8AkNWPrD"
+   },
+   "product": {
+    "live": "prod_VngAbvJnnh9de0",
+    "test": "prod_Vng9xZemCPf6RK"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "14639ab0d5436550bfe6b4127ce609e43b8013e089bb9cab0dfcf36caaa07dbd"
+  },
+  "paycheque-calculator-quebec": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "paycheque-calculator-quebec.xlsx",
+   "name": "Quebec Paycheque Calculator (Canada edition)",
+   "path": "templates/paycheque-calculator-quebec.xlsx",
+   "price": {
+    "live": "price_1Um4oQPhCfAzY5stVHXwCrSH",
+    "test": "price_1Um4nSPbqEaBV1PIJdZVQwwt"
+   },
+   "product": {
+    "live": "prod_VngA7kwONqpaZQ",
+    "test": "prod_Vng9twjGWnhrKu"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "acc2e400aebd9e349f848eeafebdae1da440bff83cde0bad46419115837e9fa6"
+  },
+  "portfolio-rebalancing-calculator": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "portfolio-rebalancing-calculator.xlsx",
+   "name": "Portfolio Rebalancing Calculator",
+   "path": "templates/portfolio-rebalancing-calculator.xlsx",
+   "price": {
+    "live": "price_1Um4oIPhCfAzY5st6apoVKuq",
+    "test": "price_1Um4nJPbqEaBV1PIry95UiQi"
+   },
+   "product": {
+    "live": "prod_VngAb2UsERmY9N",
+    "test": "prod_Vng9nz9jn4PfgN"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "bda35a2f224063374c2b662d6fec74df7ab0e7effd7abea807c3df2751615221"
+  },
+  "quebec-paycheque-qpip": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "quebec-paycheque-qpip.xlsx",
+   "name": "Quebec Parental Leave (QPIP) Calculator (Canada edition)",
+   "path": "templates/quebec-paycheque-qpip.xlsx",
+   "price": {
+    "live": "price_1Um4ojPhCfAzY5stu6JoNVux",
+    "test": "price_1Um4nmPbqEaBV1PI1LWaskBn"
+   },
+   "product": {
+    "live": "prod_VngBpo01h1jEeH",
+    "test": "prod_VngAVlrlL1CUj8"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "53867eebd562ecfdad602d463dcaf8634615de1edabc6a862504cb19c6780c71"
+  },
+  "realtor-commission-income-planner": {
+   "amount": 1199,
+   "batch": "b1",
+   "file": "realtor-commission-income-planner.xlsx",
+   "name": "Realtor Commission Income Planner",
+   "path": "templates/realtor-commission-income-planner.xlsx",
+   "price": {
+    "live": "price_1Um4oIPhCfAzY5staLoAMmdG",
+    "test": "price_1Um4nKPbqEaBV1PIzlZj7x1o"
+   },
+   "product": {
+    "live": "prod_VngAKGYc5yf6Je",
+    "test": "prod_Vng93GFZhZUBjX"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "891cd566896e880bdae10ee41cd98a19d3025b75fb2060e632661a19890b0f53"
+  },
+  "rent-arrears-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "rent-arrears-planner.xlsx",
+   "name": "Rent Arrears Catch-Up Planner",
+   "path": "templates/rent-arrears-planner.xlsx",
+   "price": {
+    "live": "price_1Um4oSPhCfAzY5stErKwkSaQ",
+    "test": "price_1Um4nUPbqEaBV1PI7LQHTKQu"
+   },
+   "product": {
+    "live": "prod_VngAASLYQM7GC6",
+    "test": "prod_Vng9kBr7bssGIt"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "4b908788e200f8c653c09e0e7d8155d88cfb88d862fbb8cdcff27cb968cb558b"
+  },
+  "rent-vs-buy-calculator-canada": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "rent-vs-buy-calculator-canada.xlsx",
+   "name": "Rent vs Buy Calculator (Canada) (Canada edition)",
+   "path": "templates/rent-vs-buy-calculator-canada.xlsx",
+   "price": {
+    "live": "price_1Um4oCPhCfAzY5stT3WvXI71",
+    "test": "price_1Um4nEPbqEaBV1PIRvCx8vGy"
+   },
+   "product": {
+    "live": "prod_VngAyPneLyDMJG",
+    "test": "prod_Vng9sAC94ZTGy9"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "c08aeeb8390791d21d8ac29439c2fbe71a1f94aa4e008f4924d4c7286b8fc331"
+  },
+  "rental-deal-analyzer": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "rental-deal-analyzer.xlsx",
+   "name": "Rental Property Deal Analyzer",
+   "path": "templates/rental-deal-analyzer.xlsx",
+   "price": {
+    "live": "price_1Um4ocPhCfAzY5st2FNlRTRx",
+    "test": "price_1Um4nfPbqEaBV1PI7nuBJTEg"
+   },
+   "product": {
+    "live": "prod_VngA67iZ3lk1b0",
+    "test": "prod_Vng9zW3vXnU5eG"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "5556d83a89226f2ae799454b44e85d7ae5a60cba4230440da47567a1376052ad"
+  },
+  "resp-cesg-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "resp-cesg-planner.xlsx",
+   "name": "RESP & CESG Grant Planner (Canada edition)",
+   "path": "templates/resp-cesg-planner.xlsx",
+   "price": {
+    "live": "price_1Um4oDPhCfAzY5staWSIl7Dg",
+    "test": "price_1Um4nFPbqEaBV1PIfEsCkAnG"
+   },
+   "product": {
+    "live": "prod_VngAXlbULTclZB",
+    "test": "prod_Vng9IozSGMetD5"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "774224b2c283f5efe2962468a897e27f7d33dd50c308f9d0a0e38ada8f3c2dc0"
+  },
+  "retirement-savings-projection-us": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "retirement-savings-projection-us.xlsx",
+   "name": "Retirement Savings Projector (401k / IRA) (US edition)",
+   "path": "templates/retirement-savings-projection-us.xlsx",
+   "price": {
+    "live": "price_1Um4oBPhCfAzY5stJIw0HW2G",
+    "test": "price_1Um4nDPbqEaBV1PIp0TKsGtJ"
+   },
+   "product": {
+    "live": "prod_VngATIt80by3hM",
+    "test": "prod_Vng9pnVoVdWgpY"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "f13cc7906edbd810ac594fc6ff2a0edd168f09ebbe4dd310e30b32feda2cce29"
+  },
+  "reverse-paycheck-canada": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "reverse-paycheck-canada.xlsx",
+   "name": "Net to Gross Pay Calculator (Canada) (Canada edition)",
+   "path": "templates/reverse-paycheck-canada.xlsx",
+   "price": {
+    "live": "price_1Um4oSPhCfAzY5stlZcnWDHS",
+    "test": "price_1Um4nVPbqEaBV1PIptnEVLpE"
+   },
+   "product": {
+    "live": "prod_VngALEGqr9lCeR",
+    "test": "prod_Vng9ijuBXcq8wL"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "8c6915ef1fd333694af1d66ad58f9f2ef8b125df2437449eea1949e6586bae7d"
+  },
+  "reverse-penny-challenge": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "reverse-penny-challenge.xlsx",
+   "name": "Reverse 365-Day Penny Challenge",
+   "path": "templates/reverse-penny-challenge.xlsx",
+   "price": {
+    "live": "price_1Um4oZPhCfAzY5stotW0IEaN",
+    "test": "price_1Um4ncPbqEaBV1PI6i7kgq5F"
+   },
+   "product": {
+    "live": "prod_VngAuRdS1T2Xdh",
+    "test": "prod_Vng99gzfWizBpA"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "bbe8318ec759067ba4193fb1ee9bbf4c4a6ac1ebb1039887e41f604b09547206"
+  },
+  "roommate-expense-splitter": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "roommate-expense-splitter.xlsx",
+   "name": "Roommate Expense Splitter",
+   "path": "templates/roommate-expense-splitter.xlsx",
+   "price": {
+    "live": "price_1Um4oNPhCfAzY5st7WVx6d9a",
+    "test": "price_1Um4nPPbqEaBV1PI7bpxElhN"
+   },
+   "product": {
+    "live": "prod_VngAWHeQPh0gYm",
+    "test": "prod_Vng9INWungZ5N3"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "2a8ee940b99d588fe807429c0fec2797547ba4b1d7d5974375f097c2f414da15"
+  },
+  "round-up-challenge": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "round-up-challenge.xlsx",
+   "name": "Round-Up Savings Challenge",
+   "path": "templates/round-up-challenge.xlsx",
+   "price": {
+    "live": "price_1Um4oaPhCfAzY5stUhtclQXO",
+    "test": "price_1Um4ndPbqEaBV1PIbWmErUER"
+   },
+   "product": {
+    "live": "prod_VngAy0cjF7TFBB",
+    "test": "prod_Vng9SfdZv2LTYX"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "1d33f2d248cf0ed9db09496105e38f4f25e30b17e0f91afafb6529ca552959d1"
+  },
+  "rrsp-contribution-deduction-tracker": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "rrsp-contribution-deduction-tracker.xlsx",
+   "name": "RRSP Deduction & Refund Estimator (Canada edition)",
+   "path": "templates/rrsp-contribution-deduction-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4oEPhCfAzY5sttT3DKFKp",
+    "test": "price_1Um4nGPbqEaBV1PI0bqI6m5j"
+   },
+   "product": {
+    "live": "prod_VngAOqby46SdmC",
+    "test": "prod_Vng9AMpFXqmaJL"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "2e68b522cfbb5672d7212ba79c05a9fe9d2f191a46195f1d549656745f79b395"
+  },
+  "rrsp-vs-tfsa-calculator": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "rrsp-vs-tfsa-calculator.xlsx",
+   "name": "RRSP vs TFSA Calculator (Canada edition)",
+   "path": "templates/rrsp-vs-tfsa-calculator.xlsx",
+   "price": {
+    "live": "price_1Um4oAPhCfAzY5stvGWxeJ8c",
+    "test": "price_1Um4nBPbqEaBV1PIoneHiY70"
+   },
+   "product": {
+    "live": "prod_VngA0Ds6GI3gfv",
+    "test": "prod_Vng9BtQLIZpGii"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "b83015fe309a1d40391d29423b1b86dc96de765096dcba2ec98989e4114e4229"
+  },
+  "save-one-percent-more": {
+   "amount": 399,
+   "batch": "b1",
+   "file": "save-one-percent-more.xlsx",
+   "name": "Save 1% More Challenge",
+   "path": "templates/save-one-percent-more.xlsx",
+   "price": {
+    "live": "price_1Um4oWPhCfAzY5sttMrSpL6A",
+    "test": "price_1Um4nZPbqEaBV1PISwOtTRQi"
+   },
+   "product": {
+    "live": "prod_VngAsikWdY2vXP",
+    "test": "prod_Vng9BAnRLZYAXN"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "c74036b9dd0396981bf10b70b526409109d1921ebd45ca0fae0b3acca6bc1850"
+  },
+  "savings-challenge-bundle": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "savings-challenge-bundle.xlsx",
+   "name": "Savings Challenge Pack",
+   "path": "templates/savings-challenge-bundle.xlsx",
+   "price": {
+    "live": "price_1Um4oHPhCfAzY5stDEfZs0Cg",
+    "test": "price_1Um4nJPbqEaBV1PI6HHmWCmu"
+   },
+   "product": {
+    "live": "prod_VngAeSoOUw2X1f",
+    "test": "prod_Vng99T7IAQEusx"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "69314f8684f4c4a31d291954a322ebd0b8199988a589150d83192cde04047598"
+  },
+  "savings-goals-tracker": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "savings-goals-tracker.xlsx",
+   "name": "Savings Goals Tracker",
+   "path": "templates/savings-goals-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4o4PhCfAzY5st16Kou25H",
+    "test": "price_1Um4n5PbqEaBV1PIUlbtvOoP"
+   },
+   "product": {
+    "live": "prod_VngAjncmFXCOpu",
+    "test": "prod_Vng9XxzDecaLRJ"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "9c247375768363afe61f0acd67497fe1a9f92a040b14e0af3a31dc2af5a93c06"
+  },
+  "self-employed-tax-calculator-ontario": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "self-employed-tax-calculator-ontario.xlsx",
+   "name": "Ontario Self-Employed Tax Calculator (Canada edition)",
+   "path": "templates/self-employed-tax-calculator-ontario.xlsx",
+   "price": {
+    "live": "price_1Um4oRPhCfAzY5st66kFeIEe",
+    "test": "price_1Um4nUPbqEaBV1PIvXnBTxzA"
+   },
+   "product": {
+    "live": "prod_VngAaMgtCH5QsR",
+    "test": "prod_Vng9ARvHdBxxQN"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "10070a8962a13d9650997fed962f78c86f8b17b97e783f0596a98c75ef934f4a"
+  },
+  "self-employed-tax-calculator-texas": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "self-employed-tax-calculator-texas.xlsx",
+   "name": "Texas Self-Employment Tax Calculator (US edition)",
+   "path": "templates/self-employed-tax-calculator-texas.xlsx",
+   "price": {
+    "live": "price_1Um4oiPhCfAzY5stdYIMIEHG",
+    "test": "price_1Um4nlPbqEaBV1PIohjfg09i"
+   },
+   "product": {
+    "live": "prod_VngBqcqFAgHQYX",
+    "test": "prod_VngAwA1e1C7pfO"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "92ff1a70428a53a9ecff363543251dccb0f69a86f07b9e14fa38d709a5ff4f8f"
+  },
+  "single-income-family-budget": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "single-income-family-budget.xlsx",
+   "name": "Single-Income Family Budget",
+   "path": "templates/single-income-family-budget.xlsx",
+   "price": {
+    "live": "price_1Um4oGPhCfAzY5stb5FG0ovn",
+    "test": "price_1Um4nIPbqEaBV1PILSwxJy1d"
+   },
+   "product": {
+    "live": "prod_VngAMLF6OyjNhV",
+    "test": "prod_Vng9sG9Vr9DULu"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "2b846eaa6f02be690ebe991c745914da3269ec12d6c84857b466c6b616b39caa"
+  },
+  "sinking-funds-tracker": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "sinking-funds-tracker.xlsx",
+   "name": "Sinking Funds Tracker",
+   "path": "templates/sinking-funds-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4o1PhCfAzY5stnBpxuei7",
+    "test": "price_1Um4n1PbqEaBV1PItQdWWPVK"
+   },
+   "product": {
+    "live": "prod_VngAzu2OV7I9io",
+    "test": "prod_Vng9pHM2nDrjbs"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "869484667ced7c2f3d6aeb5e9af937b757080f4844e21d74d39e986b78825ea6"
+  },
+  "sinking-funds-tracker-canada": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "sinking-funds-tracker-canada.xlsx",
+   "name": "Sinking Funds Tracker (Canada) (Canada edition)",
+   "path": "templates/sinking-funds-tracker-canada.xlsx",
+   "price": {
+    "live": "price_1Um4okPhCfAzY5stKalknQpr",
+    "test": "price_1Um4nnPbqEaBV1PI2zHF10WZ"
+   },
+   "product": {
+    "live": "prod_VngBw68eqsgqlU",
+    "test": "prod_VngA30LRVyagXc"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "b54af9b70d2de9e3c779a224c01c9c94bcccf9b76a0472c55706ac92fccd3ea4"
+  },
+  "student-loan-payoff-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "student-loan-payoff-planner.xlsx",
+   "name": "Student Loan Repayment Planner",
+   "path": "templates/student-loan-payoff-planner.xlsx",
+   "price": {
+    "live": "price_1Um4o9PhCfAzY5st2YHleUoT",
+    "test": "price_1Um4nAPbqEaBV1PIG99w2pBx"
+   },
+   "product": {
+    "live": "prod_VngATpIYf5ZKu7",
+    "test": "prod_Vng9tQzl6UlVBR"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "14c7d7c3822302b7141f67d693d83dbd12a3769864d3d8e18886a52219a7c45f"
+  },
+  "subscription-tracker": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "subscription-tracker.xlsx",
+   "name": "Subscription Tracker",
+   "path": "templates/subscription-tracker.xlsx",
+   "price": {
+    "live": "price_1Um4o6PhCfAzY5stvg40vEaQ",
+    "test": "price_1Um4n7PbqEaBV1PIDVLGpjR8"
+   },
+   "product": {
+    "live": "prod_VngAxvb2mQMepY",
+    "test": "prod_Vng9VGo5BIgyHj"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "1448538404530e54077eecd1c0fbef1ad5de86a756fd6aca0d3af5c96ecb75fd"
+  },
+  "tax-refund-estimator-canada": {
+   "amount": 499,
+   "batch": "b1",
+   "file": "tax-refund-estimator-canada.xlsx",
+   "name": "Tax Refund Estimator (Canada) (Canada edition)",
+   "path": "templates/tax-refund-estimator-canada.xlsx",
+   "price": {
+    "live": "price_1Um4ocPhCfAzY5stFsLRdcUS",
+    "test": "price_1Um4nfPbqEaBV1PIE3DdA7kk"
+   },
+   "product": {
+    "live": "prod_VngAw3IC3In48H",
+    "test": "prod_Vng9ux1d8USCc7"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "ea3018229b935095bd5348a733be096547f48bf669c4d2d4934486d2c5b3da77"
+  },
+  "timeshare-exit-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "timeshare-exit-planner.xlsx",
+   "name": "Timeshare Exit Cost Calculator",
+   "path": "templates/timeshare-exit-planner.xlsx",
+   "price": {
+    "live": "price_1Um4oePhCfAzY5stJsISjqOP",
+    "test": "price_1Um4niPbqEaBV1PIcARLrAXe"
+   },
+   "product": {
+    "live": "prod_VngBWEjiDVy0v7",
+    "test": "prod_VngA51QLZeaMSb"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "500d87c56e35862f9ccf79d41ee7403549436c94d54d76f9f07a62d28c732958"
+  },
+  "utility-arrears-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "utility-arrears-planner.xlsx",
+   "name": "Utility Arrears Catch-Up Planner",
+   "path": "templates/utility-arrears-planner.xlsx",
+   "price": {
+    "live": "price_1Um4oVPhCfAzY5stUViLympP",
+    "test": "price_1Um4nYPbqEaBV1PIg3TK1EKG"
+   },
+   "product": {
+    "live": "prod_VngADKc7Jf9PPZ",
+    "test": "prod_Vng9wp2ZubAR2X"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "b165080aa68d964b14fc45252fb53780eb479365d02fed0a478ef52e06062b4f"
+  },
+  "wedding-budget-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "wedding-budget-planner.xlsx",
+   "name": "Wedding Budget Planner",
+   "path": "templates/wedding-budget-planner.xlsx",
+   "price": {
+    "live": "price_1Um4o8PhCfAzY5st70OXFJ7g",
+    "test": "price_1Um4n9PbqEaBV1PIcg8kmsVs"
+   },
+   "product": {
+    "live": "prod_VngAsC2nu3z85L",
+    "test": "prod_Vng9VFup8BHMAJ"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "1623c4f18e94b83d0e12fff9e5ecf5265b54343336fa43f3e9d7bcde24ae647a"
+  },
+  "weekly-budget-planner": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "weekly-budget-planner.xlsx",
+   "name": "Weekly Budget Planner",
+   "path": "templates/weekly-budget-planner.xlsx",
+   "price": {
+    "live": "price_1Um4o5PhCfAzY5stm1KaWuaG",
+    "test": "price_1Um4n6PbqEaBV1PIsMijj63F"
+   },
+   "product": {
+    "live": "prod_VngAWw5C0d8Eke",
+    "test": "prod_Vng9XFVtJiZogy"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "eb0b28d913bd1cb9071f2e5ce94a90c8fb3e4c835d78b8806d27418af3d139b2"
+  },
+  "zero-based-budget": {
+   "amount": 699,
+   "batch": "b1",
+   "file": "zero-based-budget.xlsx",
+   "name": "Zero-Based Budget",
+   "path": "templates/zero-based-budget.xlsx",
+   "price": {
+    "live": "price_1Um4o2PhCfAzY5stpXwFMf3v",
+    "test": "price_1Um4n2PbqEaBV1PIfFP5qUFt"
+   },
+   "product": {
+    "live": "prod_VngAIuACwYCs83",
+    "test": "prod_Vng9cb1MEBLXQu"
+   },
+   "released_at": "2026-12-12",
+   "uploaded_sha256": "c7269d849c1e41dd993922c3391e1babf9dc0ffd7af1baf43436bba2d97c17f3"
+  }
+ },
+ "tax_code": "txcd_10503000"
+}

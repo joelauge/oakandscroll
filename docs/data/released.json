@@ -1,5 +1,390 @@
 {
- "count": 0,
- "generated": "2026-12-13T03:49:46+00:00",
- "slugs": {}
+ "count": 96,
+ "generated": "2026-12-13T04:55:27+00:00",
+ "slugs": {
+  "1000-in-30-days": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "10k-savings-challenge": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "12-month-challenge": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "200-envelope": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "26-paycheck-challenge": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "365-day-penny": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "50-30-20-budget": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "50-envelope-kids": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "52-week-savings-challenge": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "529-college-savings-planner": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "all-in-one-finance-planner": {
+   "amount": 2499,
+   "batch": "b1"
+  },
+  "annual-budget-dashboard": {
+   "amount": 999,
+   "batch": "b1"
+  },
+  "barista-fire-calculator": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "bill-calendar-tracker": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "biweekly-paycheck-budget": {
+   "amount": 999,
+   "batch": "b1"
+  },
+  "biweekly-paycheque-budget-canada": {
+   "amount": 999,
+   "batch": "b1"
+  },
+  "bonus-calculator-us": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "capital-gains-canada": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "car-lease-vs-buy-calculator": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "car-title-loan-exit-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "cash-envelope-budget": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "christmas-countdown-challenge": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "closing-costs-ontario": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "coast-fire-calculator": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "commission-calculator": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "couples-budget": {
+   "amount": 999,
+   "batch": "b1"
+  },
+  "couples-savings-challenge": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "cra-tax-debt-payoff-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "credit-card-payoff-calculator": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "credit-card-payoff-calculator-canada": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "cross-border-cad-usd-budget": {
+   "amount": 999,
+   "batch": "b1"
+  },
+  "custom-order-debt": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "debt-consolidation-calculator": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "debt-snowball-avalanche-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "ei-benefits-budget": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "emergency-fund-tracker": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "expense-tracker": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "family-financial-binder": {
+   "amount": 999,
+   "batch": "b1"
+  },
+  "fhsa-home-savings-tracker": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "fire-calculator": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "freelancer-tax-set-aside-us": {
+   "amount": 1199,
+   "batch": "b1"
+  },
+  "fund-fee-impact": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "gic-ladder": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "home-affordability-calculator-us": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "house-down-payment-savings-planner": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "hsa-receipts-tracker": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "irregular-income-budget": {
+   "amount": 999,
+   "batch": "b1"
+  },
+  "irs-tax-debt-payoff-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "kids-savings-allowance-tracker": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "marginal-tax-rate-canada": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "monthly-70-20-10-budget": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "monthly-budget-spreadsheet": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "mortgage-affordability-calculator-canada": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "mortgage-arrears-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "mortgage-payoff-extra-payments-us": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "mortgage-prepayment-calculator-canada": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "net-worth-tracker": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "newlywed-money-roadmap": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "nurse-pay-log": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "overdraft-exit-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "overtime-calculator-us": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "parental-leave-budget-canada": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "paycheck-calculator-new-york": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "paycheck-calculator-us": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "paycheque-calculator-ontario": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "paycheque-calculator-quebec": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "portfolio-rebalancing-calculator": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "quebec-paycheque-qpip": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "realtor-commission-income-planner": {
+   "amount": 1199,
+   "batch": "b1"
+  },
+  "rent-arrears-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "rent-vs-buy-calculator-canada": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "rental-deal-analyzer": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "resp-cesg-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "retirement-savings-projection-us": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "reverse-paycheck-canada": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "reverse-penny-challenge": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "roommate-expense-splitter": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "round-up-challenge": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "rrsp-contribution-deduction-tracker": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "rrsp-vs-tfsa-calculator": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "save-one-percent-more": {
+   "amount": 399,
+   "batch": "b1"
+  },
+  "savings-challenge-bundle": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "savings-goals-tracker": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "self-employed-tax-calculator-ontario": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "self-employed-tax-calculator-texas": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "single-income-family-budget": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "sinking-funds-tracker": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "sinking-funds-tracker-canada": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "student-loan-payoff-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "subscription-tracker": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "tax-refund-estimator-canada": {
+   "amount": 499,
+   "batch": "b1"
+  },
+  "timeshare-exit-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "utility-arrears-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "wedding-budget-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "weekly-budget-planner": {
+   "amount": 699,
+   "batch": "b1"
+  },
+  "zero-based-budget": {
+   "amount": 699,
+   "batch": "b1"
+  }
+ }
 }
