@@ -469,6 +469,8 @@ def all_cases():
     from builder_cases import all_builder_cases, wave2_cases, r3_cases
     from hero_cases import hero_cases
     cases += all_builder_cases() + wave2_cases() + r3_cases() + hero_cases() + ca_kit_cases()
+    from archetype_cases import archetype_cases  # generic per-archetype cases for templates without a hand-written one
+    cases += archetype_cases({c["slug"] for c in cases})
     for i, c in enumerate(cases):
         c["id"] = f"c{i + 1:02d}"
     return cases

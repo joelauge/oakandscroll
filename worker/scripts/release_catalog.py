@@ -95,6 +95,8 @@ def releasable(items):
             held[s] = "no worked-example test yet"
         elif not all(cases[s]):
             held[s] = "a worked-example check fails"
+        elif any(c not in cases or not all(cases[c]) for c in it.get("components") or []):
+            held[s] = "a template inside the bundle has no passing test yet"
         elif not verify_clean:
             held[s] = "formula verification is not clean"
         elif not os.path.exists(path):
