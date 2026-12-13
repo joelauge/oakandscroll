@@ -10,6 +10,8 @@
  * `price.live` stays null until live-mode prices exist; checkout refuses a slug whose price for
  * the current STRIPE_MODE is missing.
  */
+import { CATALOG_PRODUCTS } from "./catalog_products.js";
+
 const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 const ZIP = "application/zip";
 
@@ -56,5 +58,7 @@ export const PRODUCTS = {
 };
 
 export function productFor(slug) {
-  return Object.prototype.hasOwnProperty.call(PRODUCTS, slug) ? PRODUCTS[slug] : null;
+  // Hand-built hero products first; then catalog templates released by scripts/release_catalog.py.
+  if (Object.prototype.hasOwnProperty.call(PRODUCTS, slug)) return PRODUCTS[slug];
+  return Object.prototype.hasOwnProperty.call(CATALOG_PRODUCTS, slug) ? CATALOG_PRODUCTS[slug] : null;
 }

@@ -26,6 +26,8 @@ window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:true, endpoint:'https://api
     UTM = sessionStorage.getItem("os_utm") || "";
   } catch (e) { UTM = ""; }
 
+  // Price for ad events, read from the button label ("Buy — $6.99").
+  function priceOf(b) { var m = /\$([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(b.getAttribute("data-label-live") || ""); return m ? parseFloat(m[1].replace(/,/g, "")) : 0; }
   function label(btn) { return CFG.enabled ? btn.getAttribute("data-label-live") : WAIT_LABEL; }
 
   function setup(box) {
@@ -62,7 +64,7 @@ window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:true, endpoint:'https://api
         var ids = AD.ids();
         payload.ad_consent = "yes";
         payload.fbp = ids.fbp; payload.fbc = ids.fbc;
-        AD.track("InitiateCheckout", { content_ids: [slug], content_type: "product", value: /debt-free-kit/.test(slug) ? 34 : 19, currency: "USD" });
+        AD.track("InitiateCheckout", { content_ids: [slug], content_type: "product", value: priceOf(btn), currency: "USD" });
       }
       fetch(CFG.endpoint, {
         method: "POST",

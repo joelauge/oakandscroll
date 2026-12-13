@@ -233,7 +233,7 @@
     if (buy) {
       window.fbq("track", "ViewContent", {
         content_ids: [buy.getAttribute("data-slug")], content_type: "product",
-        value: /debt-free-kit/.test(buy.getAttribute("data-slug")) ? 34 : 19, currency: "USD"
+        value: (function (m) { return m ? parseFloat(m[1].replace(/,/g, "")) : 0; })(/\$([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(buy.getAttribute("data-label-live") || "")), currency: "USD"
       });
     }
     document.dispatchEvent(new CustomEvent("os:pixel"));

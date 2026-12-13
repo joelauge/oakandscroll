@@ -442,6 +442,12 @@ def clip(text, n=158):
     return text if len(text) <= n else text[:n - 3].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+def load_released():
+    """Catalog templates with a live Stripe price (worker/scripts/release_catalog.py writes site/data/released.json)."""
+    p = os.path.join(SITE, "data", "released.json")
+    return set(json.load(open(p))["slugs"]) if os.path.exists(p) else set()
+
+
 def product_faq(etsy, hero=None):
     """The visible product FAQ; the same pairs feed the page's FAQPage JSON-LD."""
     if hero is not None:  # hero products: direct checkout on this site (OS_CHECKOUT in assets/js/checkout.js)
@@ -450,7 +456,11 @@ def product_faq(etsy, hero=None):
                   if hero["enabled"] else
                   "Checkout opens on this page this week. Until then, the button takes your email for one message when it opens.")
                  + (" It is also listed in our Etsy shop." if etsy else ""))
-        return [product_faq(etsy)[0], product_faq(etsy)[1], buy_q, product_faq(etsy)[3]]
+        help_q = ("What if it does not work for me?",
+                  'Reply to your receipt email or write to <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a>. '
+                  'We fix the file and send you the corrected version. If we cannot fix it, we refund you in full to the card you paid with. '
+                  'Details: <a href="/refunds.html">refunds and our fix-it promise</a>.')
+        return [product_faq(etsy)[0], product_faq(etsy)[1], buy_q, help_q]
     return [
         ("Which versions of Excel does it work in?",
          "Excel 2016 or later, including Microsoft 365 on Windows and Mac. Every formula uses functions from a list that exists in "
@@ -515,7 +525,7 @@ def product_page(it, f, ctx):
     indexable = slug in ctx["indexed"]
     etsy = it.get("etsy_url")
     tested = ctx["tests"].get(slug, [])
-    hero = ctx["checkout"] if it.get("hero") else None
+    hero = ctx["checkout"] if (it.get("hero") or slug in ctx["released"]) else None  # direct checkout: hero products + released catalog
     canonical = HERO.LANDING if slug in HERO.TRACKERS else None
 
     desc = it.get("meta") or clip(it["summary"])
@@ -1366,7 +1376,8 @@ def main():
     ctx = {"colmap": colmap, "by_slug": by_slug, "imgs": imgs, "of": of, "fams": fams, "indexed": indexed,
            "tests": tests, "test_date": test_date, "bundles": bundles, "facts": facts,
            "complements": make_complements(by_arch, indexed), "tests_report": tests_report, "verify_report": verify_report,
-           "checkout": HERO.checkout_cfg(SITE)}
+           "checkout": HERO.checkout_cfg(SITE),
+           "released": load_released()}
     me = sys.modules[__name__]
     imgs_hero = HERO.sync_hero_images(SITE, PREV_SRC)
     ctx["hub_pin"] = HERO.hub_pin(me, ctx, imgs_hero)
