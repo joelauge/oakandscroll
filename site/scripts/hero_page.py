@@ -382,10 +382,10 @@ def landing_page(S, ctx, imgs_hero, tdir):
       <div class="lp-hero-copy">
         <p class="eyebrow">Debt Payoff Tracker · Plan + Payment Log</p>
         <h1 id="lp-title" class="display-l">Paying off several debts? <em>Log what you paid.</em></h1>
-        <p class="lede">Plan up to 30 debts with Snowball, Avalanche or your own order. Log each payment with its date and amount, and every balance, due status and your debt-free date follow from what you actually paid.</p>
+        <p class="lede">Plan up to 30 debts, Snowball, Avalanche or your own order. Log each payment, and every balance and your debt-free date follow from what you actually paid.</p>
         <div class="lp-pick">
           {switch}
-          <p class="lp-price"><span class="amount num">{price}</span><span class="cur">USD, one-time · <span data-edition-name>General edition (US)</span> · Excel 2016+ and Google Sheets</span></p>
+          <p class="lp-price"><span class="amount num" data-local="tracker">{price}</span><span class="cur"><span data-local-cur>USD</span>, one-time · <span data-edition-name>General edition (US)</span> · Excel 2016+ and Google Sheets</span></p>
         </div>
         <div id="buy">{hero_buy}</div>
         <p class="lp-promise fine">{PROMISE}</p>
@@ -474,7 +474,7 @@ def landing_page(S, ctx, imgs_hero, tdir):
         <ul class="bundle-list">{kit_rows}</ul>
         <p class="bundle-save">Bought one by one: <span class="num">{money(total)}</span>. As the kit: <span class="num">{kit_price}</span>. Difference: <strong class="num">{money(round(total - kit["price_usd"], 2))}</strong>.</p>
         <p class="fine">The kit includes the General (US) edition of the tracker. <a href="/templates/{KIT}/">Kit details and contents</a>. Debts in Canadian dollars? The <a href="/templates/debt-free-kit-canada/">Canada edition of the kit</a> has the Canada tracker and Canadian companions, also {kit_price}.</p>
-        <div class="lp-kit-buy"><p class="lp-price"><span class="amount num">{kit_price}</span><span class="cur">USD, one-time · 4 templates and a contents workbook in one .zip</span></p>{kit_buy}</div>
+        <div class="lp-kit-buy"><p class="lp-price"><span class="amount num" data-local="kit">{kit_price}</span><span class="cur"><span data-local-cur>USD</span>, one-time · 4 templates and a contents workbook in one .zip</span></p>{kit_buy}</div>
       </div>
       <figure class="lp-kit-visual"><ul class="kit-stack">{kit_imgs}</ul><figcaption class="fine">The four templates in the kit, each rendered from its file.</figcaption></figure>
     </div>
@@ -490,13 +490,13 @@ def landing_page(S, ctx, imgs_hero, tdir):
   <section class="section band-ink lp-close" aria-labelledby="cl-title">
     <div class="wrap lp-close-grid">
       <div><h2 id="cl-title" class="display-l">See the date move <em>each time you pay.</em></h2>
-      <p class="lede">{price} once. Excel 2016+ and Google Sheets. General (US) and Canada editions.</p></div>
+      <p class="lede"><span data-local="tracker">{price}</span> once. Excel 2016+ and Google Sheets. General (US) and Canada editions.</p></div>
       <div class="lp-close-buy">{close_buy}<p class="fine">{PROMISE}</p></div>
     </div>
   </section>
 
   <div class="buybar" data-buybar inert>
-    <div class="wrap"><span class="buybar-name">Debt Payoff Tracker <span class="num">{price}</span></span><a class="btn btn-sm" href="#buy">{"Buy — " + price if cfg["enabled"] else "Get notified"}</a></div>
+    <div class="wrap"><span class="buybar-name">Debt Payoff Tracker <span class="num" data-local="tracker">{price}</span></span><a class="btn btn-sm" href="#buy">{"Buy — <span data-local=\"tracker\">" + price + "</span>" if cfg["enabled"] else "Get notified"}</a></div>
   </div>
   <dialog class="lightbox" data-lightbox aria-label="Worksheet, full size"><form method="dialog"><button class="btn btn-sm lb-close" type="submit">Close</button></form><img alt="" data-lightbox-img></dialog>
 </main>'''

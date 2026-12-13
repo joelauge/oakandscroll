@@ -213,17 +213,30 @@ async function onSessionEvent(env, event) {
     return await move(env, order, "processing");
   }
 
-  const subtotal = s.currency_conversion && Number.isInteger(s.currency_conversion.amount_subtotal)
-    ? s.currency_conversion.amount_subtotal : s.amount_subtotal;
   const items = (s.line_items && s.line_items.data) || [];
   const priceOk = items.length === 1 && items[0].price && items[0].price.id === order.price && items[0].quantity === 1;
-  if (subtotal !== order.amount || !priceOk) {
+  const amountOk = paidAmountOk(s, order);
+  const subtotal = s.amount_subtotal;
+  if (!amountOk || !priceOk) {
     console.error("amount/price mismatch", orderId, { subtotal, expected: order.amount, price: items[0] && items[0].price && items[0].price.id });
     if (order.status !== "paid" && order.status !== "refunded") await move(env, order, "review");
     return { ignored: "amount_mismatch" };
   }
 
   return await fulfil(env, order, s);
+}
+
+/* The subtotal must match the product: in USD (or USD before Stripe's automatic conversion), or in a fixed
+   local price set on the product (amounts.cad), which Stripe charges instead of converting. */
+export function paidAmountOk(s, order) {
+  if (s.currency_conversion && Number.isInteger(s.currency_conversion.amount_subtotal)) {
+    return s.currency_conversion.amount_subtotal === order.amount;
+  }
+  const cur = String(s.currency || "").toLowerCase();
+  if (cur === String(order.currency || "usd").toLowerCase()) return s.amount_subtotal === order.amount;
+  const product = productFor(order.slug);
+  const local = product && product.amounts && product.amounts[cur];
+  return Number.isInteger(local) && s.amount_subtotal === local;
 }
 
 async function move(env, order, to, extra = {}) {

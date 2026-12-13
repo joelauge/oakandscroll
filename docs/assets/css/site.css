@@ -980,9 +980,27 @@ details.test-case .checks { margin-top: .75rem; }
 .lp-kit-copy h2, .hp-copy h2 { margin-bottom: 1rem; }
 
 /* Advertising consent banner (equal-weight choices) */
-.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: var(--paper); border-top: 1px solid var(--ink); box-shadow: 0 -8px 24px rgb(20 19 15 / .08); }
-.consent[hidden] { display: none; }
-.consent-inner { display: flex; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 1rem; flex-wrap: wrap; }
-.consent-text { margin: 0; max-width: 62ch; font-size: .9375rem; line-height: 1.5; }
-.consent-actions { display: flex; gap: .75rem; }
-.consent-actions .btn { min-width: 7.5rem; justify-content: center; }
+.ad-consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: var(--paper); border-top: 1px solid var(--ink); box-shadow: 0 -8px 24px rgb(20 19 15 / .08); }
+.ad-consent[hidden] { display: none; }
+.ad-consent-inner { padding-inline: var(--gutter, 1.25rem); max-width: 1200px; margin-inline: auto; display: flex; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 1rem; flex-wrap: wrap; }
+.ad-consent-text { margin: 0; max-width: 62ch; font-size: .9375rem; line-height: 1.5; }
+.ad-consent-actions { display: flex; gap: .75rem; }
+.ad-consent-actions .btn { min-width: 7.5rem; justify-content: center; }
+
+@media (max-width: 640px) {
+  .ad-consent-inner { padding-block: .65rem; gap: .5rem; flex-wrap: nowrap; align-items: center; }
+  .ad-consent-text { font-size: .75rem; line-height: 1.35; }
+  .ad-consent-actions { flex-direction: column; gap: .4rem; }
+  .ad-consent-actions .btn { min-width: 5.5rem; padding-block: .45rem; }
+}
+
+/* Tracker landing page on phones: price and Buy within the first screen */
+@media (max-width: 640px) {
+  .lp .crumbs, .lp-hero-copy > .eyebrow { display: none; }
+  .lp-hero { padding-top: .75rem; }
+  .lp-hero-copy { padding-top: 0; }
+  .lp-hero-copy h1 { font-size: 2.35rem; margin-bottom: .75rem; }
+  .lp-hero-copy .lede { font-size: 1rem; line-height: 1.45; }
+  .lp-pick { margin: 1rem 0 .75rem; padding-top: .85rem; gap: .6rem; }
+  .lp-price .amount { font-size: 2.25rem; }
+}

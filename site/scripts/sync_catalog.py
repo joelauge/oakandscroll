@@ -442,6 +442,12 @@ def clip(text, n=158):
     return text if len(text) <= n else text[:n - 3].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+def local_attr(slug):
+    """Hero products have a fixed CAD price; checkout.js swaps these spans for Canadian visitors."""
+    k = "kit" if slug.startswith("debt-free-kit") else "tracker" if slug.startswith("debt-payoff-tracker") else ""
+    return f' data-local="{k}"' if k else ""
+
+
 def load_released():
     """Catalog templates with a live Stripe price (worker/scripts/release_catalog.py writes site/data/released.json)."""
     p = os.path.join(SITE, "data", "released.json")
@@ -708,7 +714,7 @@ def product_page(it, f, ctx):
       <h1 id="p-name">{EN(name)}</h1>
       <p class="summary">{E(it["summary"])}</p>
       {notes_html}
-      <div class="price-line"><span class="amount num">{price}</span><span class="cur">USD, one-time{"" if hero else ", on Etsy" if etsy else ", when listed on Etsy"}</span></div>
+      <div class="price-line"><span class="amount num"{local_attr(slug) if hero else ""}>{price}</span><span class="cur"><span data-local-cur>USD</span>, one-time{"" if hero else ", on Etsy" if etsy else ", when listed on Etsy"}</span></div>
       {buy}
       <h2 class="receive-title">What you receive</h2>
       <ul class="facts">{"".join(f"<li>{CHECK}<span>{x}</span></li>" for x in receive)}</ul>

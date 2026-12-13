@@ -254,13 +254,13 @@
   function show(focus) {
     if (!banner) {
       banner = document.createElement("section");
-      banner.className = "consent";
+      banner.className = "ad-consent";
       banner.setAttribute("role", "region");
       banner.setAttribute("aria-label", "Cookie choice");
       banner.innerHTML =
-        '<div class="container consent-inner">' +
-        '<p class="consent-text"><strong>Cookies for ads?</strong> We’d like to use the Meta Pixel to see which of our Facebook and Instagram ads lead to purchases. It sets cookies and tells Meta the pages you view and what you buy (not your name or email). The spreadsheets themselves never track anything. <a href="/privacy.html#cookies">Privacy policy</a></p>' +
-        '<div class="consent-actions">' +
+        '<div class="container ad-consent-inner">' +
+        '<p class="ad-consent-text"><strong>Cookies for ads?</strong> We’d like to use the Meta Pixel to see which of our Facebook and Instagram ads lead to purchases. It sets cookies and tells Meta the pages you view and what you buy (not your name or email). The spreadsheets themselves never track anything. <a href="/privacy.html#cookies">Privacy policy</a></p>' +
+        '<div class="ad-consent-actions">' +
         '<button type="button" class="btn btn-sm btn-ghost" data-consent="yes">Accept</button>' +
         '<button type="button" class="btn btn-sm btn-ghost" data-consent="no">Decline</button>' +
         "</div></div>";

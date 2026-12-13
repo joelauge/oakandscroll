@@ -23,6 +23,7 @@ export const PRODUCTS = {
     name: "Debt Payoff Tracker (General edition, US)",
     page: "/debt-payoff-tracker/",
     amount: 1900,
+    amounts: { cad: 2600 }, // fixed CAD price (Stripe currency_options); Canadian buyers are charged this
     currency: "usd",
     price: { test: "price_1Ul8YVPbqEaBV1PIwzU3G2am", live: "price_1Ul9FePhCfAzY5stDGCLlVIz" },
     files: [{ key: "debt-payoff-tracker.xlsx", type: XLSX }],
@@ -32,6 +33,7 @@ export const PRODUCTS = {
     name: "Debt Payoff Tracker (Canada edition)",
     page: "/debt-payoff-tracker/?edition=canada",
     amount: 1900,
+    amounts: { cad: 2600 }, // fixed CAD price (Stripe currency_options); Canadian buyers are charged this
     currency: "usd",
     price: { test: "price_1Ul8YWPbqEaBV1PID7JfWmID", live: "price_1Ul9FePhCfAzY5stzyt23JbL" },
     files: [{ key: "debt-payoff-tracker-canada.xlsx", type: XLSX }],
@@ -41,6 +43,7 @@ export const PRODUCTS = {
     name: "Debt-Free Kit (General edition, US)",
     page: "/templates/debt-free-kit/",
     amount: 3400,
+    amounts: { cad: 4600 },
     currency: "usd",
     price: { test: "price_1Ul8YWPbqEaBV1PIDzOpsx9u", live: "price_1Ul9FePhCfAzY5steCPzaOzq" },
     files: [{ key: "debt-free-kit.zip", type: ZIP }],
@@ -50,6 +53,7 @@ export const PRODUCTS = {
     name: "Debt-Free Kit (Canada edition)",
     page: "/templates/debt-free-kit-canada/",
     amount: 3400,
+    amounts: { cad: 4600 },
     currency: "usd",
     price: { test: "price_1Ul8YXPbqEaBV1PIgnmvlxUw", live: "price_1Ul9FePhCfAzY5styD1jhpE5" },
     files: [{ key: "debt-free-kit-canada.zip", type: ZIP }],

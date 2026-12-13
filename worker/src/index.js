@@ -41,6 +41,15 @@ export default {
     try {
       if (path === "/api/health") return json({ ok: true });
 
+      // Visitor country (Cloudflare edge), so product pages can show a local price. No cookies, nothing stored.
+      if (path === "/api/locale") {
+        if (request.method === "OPTIONS") {
+          return new Response(null, { status: 204, headers: { ...shopCors(env, request.headers.get("Origin"), "GET, OPTIONS"), "Access-Control-Max-Age": "86400" } });
+        }
+        const country = (request.cf && request.cf.country) || "";
+        return new Response(JSON.stringify({ country }), { headers: { "content-type": "application/json", "cache-control": "private, max-age=3600", ...shopCors(env, request.headers.get("Origin"), "GET, OPTIONS") } });
+      }
+
       const dl = path.match(/^\/api\/download\/([^/]+)$/);
       if (dl) {
         if (request.method !== "GET" && request.method !== "HEAD") return methodNotAllowed("GET, HEAD");

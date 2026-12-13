@@ -27,7 +27,7 @@ window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:true, endpoint:'https://api
   } catch (e) { UTM = ""; }
 
   // Price for ad events, read from the button label ("Buy — $6.99").
-  function priceOf(b) { var m = /\$([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(b.getAttribute("data-label-live") || ""); return m ? parseFloat(m[1].replace(/,/g, "")) : 0; }
+  function priceOf(b) { if (b.hasAttribute("data-usd")) return parseFloat(b.getAttribute("data-usd")); var m = /\$([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(b.getAttribute("data-label-live") || ""); return m ? parseFloat(m[1].replace(/,/g, "")) : 0; }
   function label(btn) { return CFG.enabled ? btn.getAttribute("data-label-live") : WAIT_LABEL; }
 
   function setup(box) {
@@ -116,4 +116,34 @@ window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:true, endpoint:'https://api
     initEditions();
     document.querySelectorAll("[data-checkout]").forEach(setup);
   });
+
+  // Canadian visitors: the tracker and kit have fixed CAD prices in Stripe, so show those here too.
+  // Only spans marked data-local change; every other template keeps its USD price (Stripe converts it at checkout).
+  var LOCAL = { tracker: "CA$26", kit: "CA$46" };
+  function localKey(slug) { return /^debt-free-kit/.test(slug) ? "kit" : /^debt-payoff-tracker/.test(slug) ? "tracker" : ""; }
+  function localize() {
+    var api = (CFG.endpoint || "").replace(/\/api\/checkout$/, "/api/locale");
+    if (!api || !document.querySelector("[data-local], [data-checkout-buy]")) return;
+    fetch(api).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+      if (!d || d.country !== "CA") return;
+      document.querySelectorAll("[data-local]").forEach(function (el) {
+        var v = LOCAL[el.getAttribute("data-local")]; if (v) el.textContent = v;
+      });
+      document.querySelectorAll("[data-local-cur]").forEach(function (el) {
+        var box = el.closest(".price-line, .lp-price");
+        if (box && box.querySelector("[data-local]")) el.textContent = "CAD";
+      });
+      document.querySelectorAll("[data-checkout-buy]").forEach(function (b) {
+        var v = LOCAL[localKey(b.getAttribute("data-slug") || "")]; if (!v) return;
+        if (!b.hasAttribute("data-usd")) b.setAttribute("data-usd", String(priceOf(b)));
+        b.setAttribute("data-label-live", "Buy — " + v);
+        var l = b.querySelector("[data-checkout-label]"); if (l && CFG.enabled) l.textContent = "Buy — " + v;
+      });
+      document.documentElement.classList.add("is-ca");
+      // Start Canadian visitors on the Canada edition unless the link already chose one.
+      var q = new URLSearchParams(location.search).get("edition");
+      if (!q && location.hash !== "#general" && window.OS_setEdition && document.querySelector("[data-edition-switch]")) window.OS_setEdition("ca");
+    }).catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", localize); else localize();
 })();
