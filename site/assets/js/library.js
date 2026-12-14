@@ -215,5 +215,21 @@
     document.querySelector("[data-clear-all]").addEventListener("click", clearAll);
     document.querySelector("[data-notice-clear]").addEventListener("click", clearAll);
     moreBtn.addEventListener("click", function () { shown += PAGE; apply(false); });
+    // Infinite scroll: load the next 24 as the list end comes near, until the list runs out.
+    // The Show more button stays as the fallback (keyboard, older browsers).
+    if ("IntersectionObserver" in window) {
+      var busy = false;
+      var more = function () {
+        if (busy || moreWrap.hidden) return;
+        busy = true; shown += PAGE; apply(false);
+        requestAnimationFrame(function () {
+          busy = false;
+          if (!moreWrap.hidden && moreWrap.getBoundingClientRect().top < window.innerHeight + 600) more();
+        });
+      };
+      new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) more();
+      }, { rootMargin: "0px 0px 600px 0px" }).observe(moreWrap);
+    }
   });
 })();
