@@ -40,7 +40,7 @@ META_GRAPH_VERSION = "v26.0"
 REVIEWS_ON = "false"        # review links in order emails + reminders; on after the privacy policy covers reviews
 REVIEW_OFFER_ON = "false"
 REVIEW_CODE = "FIRST50"
-REVIEW_PROMO_LIVE = ""
+REVIEW_PROMO_LIVE = "promo_1UmhOlPhCfAzY5stq26euyjP"
 REVIEW_PROMO_TEST = ""
 
 # Secrets, never committed:
