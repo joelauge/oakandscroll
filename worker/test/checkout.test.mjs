@@ -23,6 +23,7 @@ class MockKV {
   }
   async put(key, value) { this.log.push(`kv.put ${this.name} ${key}`); this.map.set(key, value); }
   async delete(key) { this.map.delete(key); }
+  async list({ prefix = "" } = {}) { return { keys: [...this.map.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }; }
 }
 
 let env, log, stripe, emails, failNextStripe;
@@ -58,6 +59,7 @@ function setup() {
           id, object: "checkout.session", url: `https://checkout.stripe.com/c/pay/${id}`, _idem: key,
           client_reference_id: call.body.get("client_reference_id"),
           metadata: { slug: call.body.get("metadata[slug]"), order_id: call.body.get("metadata[order_id]") },
+          _promo: call.body.get("discounts[0][promotion_code]"),
           payment_status: "unpaid", status: "open", amount_subtotal: null, currency: "usd", payment_intent: null,
           customer_details: null, line_items: { data: [{ price: { id: call.body.get("line_items[0][price]") }, quantity: 1 }] },
         };
@@ -373,4 +375,107 @@ test("order endpoint requires the matching session_id", async () => {
   assert.equal(body.links.length, 1);
   assert.equal(body.email_sent, true);
   assert.equal(JSON.stringify(body).includes("buyer@example.com"), false);
+});
+
+
+/* ---------------- review offer + reviews ---------------- */
+
+function offerOn() { Object.assign(env, { REVIEWS_ON: "true", REVIEW_OFFER_ON: "true", REVIEW_CODE: "FIRST50", REVIEW_PROMO_TEST: "promo_test_1", ADMIN_TOKEN: "admin-secret-token" }); }
+async function codeCheckout(code, slug = "debt-payoff-tracker") {
+  const res = await call("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json", Origin: SITE, "CF-Connecting-IP": "5.6.7.8" },
+    body: JSON.stringify({ slug, source: "/debt-payoff-tracker/", code }) });
+  const create = stripe.calls.filter((c) => c.method === "POST").at(-1);
+  const orderId = create && create.body.get("client_reference_id");
+  return { res, body: await res.json(), orderId, create };
+}
+async function freeCopy() {
+  offerOn();
+  const c = await codeCheckout("first50");
+  const sid = order(c.orderId).session_id;
+  Object.assign(stripe.sessions.get(sid), { payment_status: "no_payment_required", status: "complete", amount_subtotal: 1900, amount_total: 0,
+    payment_intent: null, customer_details: { email: "reviewer@example.com", name: "Dana Rivers" } });
+  assert.equal((await webhook("checkout.session.completed", sid)).status, 200);
+  return { ...c, sid };
+}
+const reviewUrl = () => { const m = /https:\/\/oakandscroll\.com\/review\/\?o=([A-Za-z0-9_-]{32})&t=([A-Za-z0-9_-]{43})/.exec(emails.at(-1).body.text); return m && { o: m[1], t: m[2] }; };
+const admin = (path, init = {}) => call(path, { ...init, headers: { Authorization: "Bearer admin-secret-token", "Content-Type": "application/json", ...(init.headers || {}) } });
+
+test("review code applies the Stripe promotion code and marks the order", async () => {
+  offerOn();
+  const c = await codeCheckout("FIRST50");
+  assert.equal(c.res.status, 200);
+  assert.equal(c.create.body.get("discounts[0][promotion_code]"), "promo_test_1");
+  assert.equal(order(c.orderId).kind, "review_copy");
+});
+
+test("wrong code, offer off, or a non-offer product is refused before Stripe", async () => {
+  offerOn();
+  assert.equal((await codeCheckout("NOPE")).res.status, 400);
+  assert.equal((await codeCheckout("FIRST50", "expense-tracker")).body.error, "invalid_code");
+  env.REVIEW_OFFER_ON = "false";
+  assert.equal((await codeCheckout("FIRST50")).body.error, "invalid_code");
+  assert.equal(stripe.calls.filter((c) => c.method === "POST").length, 0);
+});
+
+test("a 100%-off session fulfils like a sale: email with download, review link and free-copy note; value 0", async () => {
+  const c = await freeCopy();
+  const o = order(c.orderId);
+  assert.equal(o.status, "paid");
+  assert.ok(env.ORDERS.map.has(`rvcopy:${c.orderId}`));
+  const mail = emails.at(-1).body;
+  assert.match(mail.text, /new-store review offer/);
+  assert.match(mail.text, /Received a free copy in exchange for an honest review/);
+  assert.ok(reviewUrl());
+  const st = await (await call(`/api/order/${c.orderId}?session_id=${c.sid}`)).json();
+  assert.equal(st.value, 0);
+  assert.equal(st.links.length, 1);
+});
+
+test("paid buyers get a review link without the free-copy note", async () => {
+  env.REVIEWS_ON = "true";
+  await paidOrder();
+  const t = emails.at(-1).body.text;
+  assert.ok(reviewUrl());
+  assert.doesNotMatch(t, /free copy/);
+});
+
+test("review: submit -> pending (hidden) -> approve -> public with disclosure; one per order; admin needs token", async () => {
+  await freeCopy();
+  const { o, t } = reviewUrl();
+  const ctx = await (await call(`/api/review/context?o=${o}&t=${t}`)).json();
+  assert.equal(ctx.free_copy, true);
+  const bad = await call("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ o, t: "x".repeat(43), rating: 5, body: "x".repeat(30), name: "A" }) });
+  assert.equal(bad.status, 404);
+  const ok = await call("/api/review", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ o, t, rating: 4, title: "Clear", body: "Logged three payments and the date moved as expected.", name: "dana rivers", location: "Ontario" }) });
+  assert.equal(ok.status, 200);
+  const again = await call("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ o, t, rating: 1, body: "y".repeat(30), name: "D" }) });
+  assert.equal(again.status, 409);
+  let pub = await (await call("/api/reviews?product=debt-payoff-tracker-canada")).json();
+  assert.equal(pub.count, 0);
+  assert.equal((await call("/api/admin/reviews")).status, 401);
+  const list = await (await admin("/api/admin/reviews")).json();
+  assert.equal(list.reviews[0].order_email, "reviewer@example.com");
+  assert.equal(list.reviews[0].name, "Dana R.");
+  assert.equal((await admin(`/api/admin/reviews/${list.reviews[0].id}`, { method: "POST", body: JSON.stringify({ action: "approve" }) })).status, 200);
+  pub = await (await call("/api/reviews?product=debt-payoff-tracker")).json();
+  assert.equal(pub.count, 1);
+  assert.equal(pub.average, 4);
+  assert.equal(pub.reviews[0].label, "Received a free copy in exchange for an honest review");
+  assert.equal(pub.reviews[0].verified, true);
+  assert.equal(pub.reviews[0].email, undefined);
+});
+
+test("reminder goes once, 5 days after a review copy, and not after a review", async () => {
+  const c = await freeCopy();
+  const o = order(c.orderId);
+  o.paid_at = new Date(Date.now() - 6 * 86400000).toISOString();
+  env.ORDERS.map.set(`order:${c.orderId}`, JSON.stringify(o));
+  const before = emails.length;
+  const ctx = { waitUntil(p) { this.p = p; } };
+  await worker.scheduled({}, env, ctx); await ctx.p;
+  assert.equal(emails.length, before + 1);
+  assert.match(emails.at(-1).body.subject, /review/);
+  await worker.scheduled({}, env, ctx); await ctx.p;
+  assert.equal(emails.length, before + 1);
 });

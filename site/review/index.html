@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a review: Oak &amp; Scroll</title>
+<meta name="description" content="Review an Oak &amp; Scroll template you bought.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="brand brand-lockup" href="/" aria-label="Oak &amp; Scroll — Personal Finance Tools"><img src="/assets/logo.svg" alt="" width="154" height="34"><span class="brand-tag" aria-hidden="true">Personal Finance Tools</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="/templates.html">Templates</a>
+      <a href="/collections.html">Collections</a>
+      <a href="/journal/">Journal</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-sm header-cta" href="/templates.html">Browse the library <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <p class="nav-extra">Questions about a template? <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></p>
+    </nav>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main" class="wrap">
+  <section class="page-hero review-page" style="padding:5rem 0 7rem;max-width:40rem">
+    <p class="eyebrow">Your review</p>
+    <h1 id="rv-title">Write a review</h1>
+    <p id="rv-text" class="lede">Loading…</p>
+    <form id="rv-form" hidden novalidate>
+      <fieldset class="rv-stars"><legend>Your rating</legend>
+        <label><input type="radio" name="rating" value="5" required> 5 · Excellent</label>
+        <label><input type="radio" name="rating" value="4"> 4 · Good</label>
+        <label><input type="radio" name="rating" value="3"> 3 · Okay</label>
+        <label><input type="radio" name="rating" value="2"> 2 · Poor</label>
+        <label><input type="radio" name="rating" value="1"> 1 · Bad</label>
+      </fieldset>
+      <p><label for="rv-head">Headline <span class="fine">(optional)</span></label><br><input id="rv-head" name="title" maxlength="90" class="rv-input"></p>
+      <p><label for="rv-body">Your review</label><br><textarea id="rv-body" name="body" rows="7" minlength="20" maxlength="2000" required class="rv-input" placeholder="What did you use it for? What worked, and what didn't?"></textarea></p>
+      <p><label for="rv-name">Your name</label><br><input id="rv-name" name="name" maxlength="60" required class="rv-input" autocomplete="name"><br><span class="fine">Shown as first name and last initial, e.g. Dana R.</span></p>
+      <p><label for="rv-loc">Province or state <span class="fine">(optional)</span></label><br><input id="rv-loc" name="location" maxlength="40" class="rv-input"></p>
+      <p id="rv-free" class="fine" hidden></p>
+      <p class="fine">We read every review before it goes on the site. We publish honest reviews, good or bad; we only hold back spam, offensive language or personal information. Your email is never shown. <a href="/privacy.html#reviews">How we handle reviews</a>.</p>
+      <p><button class="btn" type="submit">Send my review</button> <span id="rv-err" class="fine" role="alert"></span></p>
+    </form>
+  </section>
+</main>
+<script>
+(function () {
+  var API = "https://api.oakandscroll.com";
+  var q = new URLSearchParams(location.search), o = q.get("o") || "", t = q.get("t") || "";
+  var title = document.getElementById("rv-title"), text = document.getElementById("rv-text"), form = document.getElementById("rv-form");
+  function fail(msg) { title.textContent = "This review link doesn't work"; text.textContent = msg || "Reply to your order email and we'll send a new one."; }
+  if (!/^[A-Za-z0-9_-]{32}$/.test(o) || !/^[A-Za-z0-9_-]{43}$/.test(t)) return fail();
+  fetch(API + "/api/review/context?o=" + o + "&t=" + t).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return fail();
+    title.textContent = "Review the " + d.product.name;
+    if (d.already) { text.textContent = "Thank you, we already have your review for this order."; return; }
+    text.textContent = "Tell other people what it's like to use. Honest is what helps them most.";
+    if (d.free_copy) { var f = document.getElementById("rv-free"); f.hidden = false; f.textContent = "You got this file free through our new-store offer, so your review will be shown with the note \u201C" + d.label + "\u201D."; }
+    form.hidden = false;
+  }).catch(function () { fail("We couldn't load this page. Please try again in a minute."); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = document.getElementById("rv-err"), fd = new FormData(form);
+    var body = { o: o, t: t, rating: Number(fd.get("rating")), title: fd.get("title"), body: fd.get("body"), name: fd.get("name"), location: fd.get("location") };
+    if (!body.rating) { err.textContent = "Pick a rating."; return; }
+    if (String(body.body || "").trim().length < 20) { err.textContent = "A few more words, please (20 characters or more)."; return; }
+    if (!String(body.name || "").trim()) { err.textContent = "Add your name."; return; }
+    err.textContent = "Sending…";
+    fetch(API + "/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (x.ok) { form.hidden = true; title.textContent = "Thank you"; text.textContent = "Your review is in. We'll publish it after a quick check, usually within a day."; return; }
+        err.textContent = x.d.error === "already_reviewed" ? "We already have a review for this order." : "That didn't go through. Please try again.";
+      }).catch(function () { err.textContent = "That didn't go through. Please try again."; });
+  });
+})();
+</script>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-statement">Keep the record. <em>Grow the plan.</em></p>
+      <div class="footer-cols">
+        <div>
+          <h2>Library</h2>
+          <ul>
+            <li><a href="/templates.html">All templates</a></li>
+            <li><a href="/collections.html">Collections</a></li>
+            <li><a href="/collections/canada/">Built for Canada</a></li>
+            <li><a href="/collections/united-states/">Built for the US</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/#standard">Our standard</a></li>
+            <li><a href="/testing.html">How we test</a></li>
+            <li><a href="/journal/">Journal</a></li>
+            <li><a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <ul>
+            <li><a href="/#how">How it works</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+            <li><a href="/refunds.html">Our fix-it promise</a></li>
+            <li><a href="/#newsletter">Newsletter</a></li>
+            <li><a href="https://www.etsy.com/shop/oakandscrollstudio" rel="noopener">Etsy shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/terms.html">Terms of sale</a></li>
+            <li><a href="/terms.html#licence">Licence</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/refunds.html">Refunds</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a class="brand" href="/" aria-label="Oak &amp; Scroll, home"><img src="/assets/logo-paper.svg" alt="" width="127" height="28"></a>
+      <p class="footer-disclaimer">Spreadsheet templates for personal record-keeping. Not financial, tax or legal advice.</p>
+      <p>&copy; <span data-year>2026</span> Oak &amp; Scroll · 815 Safari Rd., Millgrove, Ontario L8B 1A4, Canada</p>
+      <p class="footer-etsy">This site is operated by Oak &amp; Scroll and is not affiliated with or endorsed by Etsy, Inc. Etsy is a trademark of Etsy, Inc.</p>
+    </div>
+  </div>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

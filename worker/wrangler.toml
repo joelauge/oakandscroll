@@ -10,6 +10,9 @@ routes = [
   { pattern = "api.oakandscroll.com", custom_domain = true }
 ]
 
+[triggers]
+crons = ["17 15 * * *"]   # daily 10:17 Toronto: review reminders (reviews.js)
+
 [vars]
 # Base URL of the KnowDrive REST API (no trailing slash).
 # TODO(knowdrive): set to the production KnowDrive endpoint.
@@ -33,6 +36,12 @@ ORDERS_FROM = "Oak & Scroll <orders@oakandscroll.com>"
 #   npx wrangler secret put META_CAPI_TOKEN
 META_PIXEL_ID = "1519750626714659"
 META_GRAPH_VERSION = "v26.0"
+# New-store review offer: 100%-off Stripe promotion code on the tracker and kit (both editions), first 50.
+REVIEWS_ON = "false"        # review links in order emails + reminders; on after the privacy policy covers reviews
+REVIEW_OFFER_ON = "false"
+REVIEW_CODE = "FIRST50"
+REVIEW_PROMO_LIVE = ""
+REVIEW_PROMO_TEST = ""
 
 # Secrets, never committed:
 #   npx wrangler secret put KNOWDRIVE_TOKEN

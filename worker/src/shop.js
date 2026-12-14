@@ -19,6 +19,7 @@
  * also blocked by a Resend Idempotency-Key per order.
  */
 import { productFor } from "./products.js";
+import { reviewLink, FREE_COPY_LABEL } from "./reviews.js";
 
 export const STRIPE_VERSION = "2026-11-18.endive";
 // Tags these sessions in the Dashboard (Checkout > integration identifier).
@@ -52,10 +53,11 @@ export async function checkout(request, env) {
 
   const type = request.headers.get("Content-Type") || "";
   const isJson = type.includes("application/json");
-  let slug = "", source = "", ad = null;
+  let slug = "", source = "", ad = null, code = "";
   if (isJson) {
     const body = await request.json().catch(() => ({}));
     slug = body && body.slug; source = body && body.source;
+    code = body && typeof body.code === "string" ? body.code : "";
     ad = adContext(body, request);
   } else {
     const form = await request.formData().catch(() => null);
@@ -92,6 +94,13 @@ export async function checkout(request, env) {
     return fail("not_configured", 503);
   }
 
+  // New-store review offer: a 100%-off Stripe promotion code, applied in Checkout so the order runs the full funnel.
+  let promo = null;
+  if (code) {
+    promo = reviewPromo(env, slug, code, mode);
+    if (!promo) return fail("invalid_code", 400);
+  }
+
   // 1) Order record first, so the webhook always has something to match.
   const orderId = randomId();
   const order = {
@@ -100,6 +109,7 @@ export async function checkout(request, env) {
     country: request.cf && request.cf.country ? request.cf.country : null,
   };
   if (ad) order.ad = ad;
+  if (promo) { order.kind = "review_copy"; order.promo_code = promo.code; }
   await putOrder(env, order);
 
   // 2) Checkout Session. Same Idempotency-Key on every retry for this order.
@@ -117,9 +127,12 @@ export async function checkout(request, env) {
     ["cancel_url", new URL(product.page, site).toString()],
     ["integration_identifier", INTEGRATION_ID],
   ];
+  if (promo) params.push(["discounts[0][promotion_code]", promo.id], ["metadata[kind]", "review_copy"]);
   const r = await stripeRequest(env, "POST", "/checkout/sessions", params, `checkout:${orderId}`);
   if (!r.ok || !r.data || !r.data.url || !r.data.id) {
     console.error("stripe session create failed", r.status, r.data && r.data.error ? JSON.stringify(r.data.error) : "");
+    // A used-up or switched-off promotion code is refused by Stripe; say so plainly on the page.
+    if (promo && r.status === 400) return fail("offer_ended", 410);
     return fail("checkout_unavailable", 502);
   }
 
@@ -208,7 +221,7 @@ async function onSessionEvent(env, event) {
   if (event.type === "checkout.session.expired") return await move(env, order, "expired");
 
   // completed / async_payment_succeeded
-  if (s.payment_status !== "paid") {
+  if (s.payment_status !== "paid" && s.payment_status !== "no_payment_required") {
     // Delayed payment method: completed arrives unpaid; async_payment_succeeded follows.
     return await move(env, order, "processing");
   }
@@ -237,6 +250,19 @@ export function paidAmountOk(s, order) {
   const product = productFor(order.slug);
   const local = product && product.amounts && product.amounts[cur];
   return Number.isInteger(local) && s.amount_subtotal === local;
+}
+
+/* What the order was worth to us in USD: 0 for a 100%-off review copy, else the list price. */
+export function orderValue(order) { return order.kind === "review_copy" ? 0 : order.amount / 100; }
+
+/* The review offer: one public code (REVIEW_CODE) for the hero products only, while REVIEW_OFFER_ON is "true".
+   Stripe enforces the cap (max_redemptions on the promotion code). Returns {id, code} or null. */
+export function reviewPromo(env, slug, code, mode) {
+  if (env.REVIEW_OFFER_ON !== "true" || !env.REVIEW_CODE) return null;
+  if (String(code).trim().toUpperCase() !== String(env.REVIEW_CODE).toUpperCase()) return null;
+  if (!/^(debt-payoff-tracker|debt-free-kit)(-canada)?$/.test(slug)) return null;
+  const id = mode === "live" ? env.REVIEW_PROMO_LIVE : env.REVIEW_PROMO_TEST;
+  return id ? { id, code: String(env.REVIEW_CODE).toUpperCase() } : null;
 }
 
 async function move(env, order, to, extra = {}) {
@@ -270,6 +296,7 @@ async function fulfil(env, order, s) {
     order.files = product.files.map((f, i) => ({ i, key: f.key }));
     await putOrder(env, order);
     if (order.payment_intent) await env.ORDERS.put(`pi:${order.payment_intent}`, order.id);
+    if (order.kind === "review_copy") await env.ORDERS.put(`rvcopy:${order.id}`, order.paid_at);
   }
 
   if (order.ad && !order.capi_sent_at) {
@@ -341,7 +368,7 @@ export async function orderStatus(orderId, url, request, env) {
     email_sent: Boolean(order.email_sent_at),
     links: [],
   };
-  if (order.status === "paid") { out.value = order.amount / 100; out.currency = String(order.currency || "usd").toUpperCase(); }
+  if (order.status === "paid") { out.value = orderValue(order); out.currency = String(order.currency || "usd").toUpperCase(); }
   if (order.status === "paid" && env.DOWNLOAD_SIGNING_KEY) {
     out.links = await orderLinks(env, order);
     out.expires_at = new Date(order.links_expire * 1000).toISOString();
@@ -448,12 +475,22 @@ async function sendOrderEmail(env, order, product) {
   const from = env.ORDERS_FROM || "Oak & Scroll <orders@oakandscroll.com>";
   const name = product.name;
 
+  const rv = env.REVIEWS_ON === "true" && env.DOWNLOAD_SIGNING_KEY ? await reviewLink(env, order) : null;
+  const free = order.kind === "review_copy";
+  const rvText = !rv ? [] : free ? [
+    "Your review", "Thank you for taking our new-store offer. Once you've tried the file, please leave your honest review, good or bad:", rv,
+    `It will be shown with the note "${FREE_COPY_LABEL}".`, ""] : [
+    "Your review", "Once you've used it for a while, tell other people what you think:", rv, ""];
+  const rvHtml = !rv ? "" : `<h2 style="font-size:16px;margin:24px 0 6px">Your review</h2>
+<p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.55">${free ? "Thank you for taking our new-store offer. Once you've tried the file, please leave your honest review, good or bad." : "Once you've used it for a while, tell other people what you think."} <a href="${esc(rv)}">Write a review</a>.</p>
+${free ? `<p style="font-family:Arial,sans-serif;font-size:13px;color:#5d574c">It will be shown with the note "${esc(FREE_COPY_LABEL)}".</p>` : ""}`;
   const text = [
-    `Thank you for buying the ${name}.`, "",
+    free ? `Here is your ${name}, from our new-store review offer.` : `Thank you for buying the ${name}.`, "",
     links.length > 1 ? "Your downloads:" : "Your download:",
     ...links.map((l) => `${l.name}: ${l.url}`), "",
     `Each link works for ${LINK_DAYS} days (until ${expires}) and up to ${MAX_DOWNLOADS} downloads. If you need a fresh link, reply to this email.`, "",
     "Start here", product.startHere, "",
+    ...rvText,
     RECEIPT_LINE, "",
     "Questions or a formula that looks wrong? Reply to this email or write to hello@oakandscroll.com.", "",
     FOOTER,
@@ -461,11 +498,12 @@ async function sendOrderEmail(env, order, product) {
 
   const btn = (l) => `<p style="margin:0 0 10px"><a href="${esc(l.url)}" style="display:inline-block;background:#14130F;color:#F6F2EA;padding:12px 20px;border-radius:999px;text-decoration:none;font-family:Arial,sans-serif">Download ${esc(l.name)}</a></p>`;
   const html = `<div style="font-family:Georgia,serif;color:#14130F;max-width:560px">
-<p style="font-size:18px">Thank you for buying the <strong>${esc(name)}</strong>.</p>
+<p style="font-size:18px">${free ? "Here is your" : "Thank you for buying the"} <strong>${esc(name)}</strong>${free ? ", from our new-store review offer" : ""}.</p>
 ${links.map(btn).join("\n")}
 <p style="font-family:Arial,sans-serif;font-size:13px;color:#5d574c">Each link works for ${LINK_DAYS} days (until ${expires}) and up to ${MAX_DOWNLOADS} downloads. If you need a fresh link, reply to this email.</p>
 <h2 style="font-size:16px;margin:24px 0 6px">Start here</h2>
 <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.55">${esc(product.startHere)}</p>
+${rvHtml}
 <p style="font-family:Arial,sans-serif;font-size:13px;color:#5d574c">${esc(RECEIPT_LINE)}</p>
 <p style="font-family:Arial,sans-serif;font-size:13px;color:#5d574c">Questions or a formula that looks wrong? Reply to this email or write to hello@oakandscroll.com.</p>
 <p style="font-family:Arial,sans-serif;font-size:12px;color:#8a8273">${esc(FOOTER)}</p></div>`;
@@ -642,7 +680,7 @@ export async function sendMetaPurchase(env, order) {
     action_source: "website",
     event_source_url: ad.url || `${siteOrigin(env)}/thanks/`,
     user_data: user,
-    custom_data: { currency: String(order.currency || "usd").toUpperCase(), value: order.amount / 100, content_ids: [order.slug], content_type: "product", order_id: order.id },
+    custom_data: { currency: String(order.currency || "usd").toUpperCase(), value: orderValue(order), content_ids: [order.slug], content_type: "product", order_id: order.id },
   };
   const body = { data: [event] };
   if (env.META_TEST_EVENT_CODE) body.test_event_code = env.META_TEST_EVENT_CODE;
@@ -657,3 +695,6 @@ export async function sendMetaPurchase(env, order) {
     return false;
   }
 }
+
+// Shared with reviews.js (free review copies use the same orders, links and email sender).
+export { getOrder, putOrder, orderLinks, hmac, b64url, randomId, esc, json as shopJson, siteOrigin, FOOTER, LINK_DAYS, MAX_DOWNLOADS };

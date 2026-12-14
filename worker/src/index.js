@@ -25,6 +25,7 @@
  *   FREE_SLUGS        var     optional comma-separated slugs that download without a token (price 0)
  */
 
+import { reviewContext, submitReview, listReviews, adminList, adminAction, adminPage, sendReviewReminders } from "./reviews.js";
 import { checkout, stripeWebhook, orderStatus, fileDownload, cors as shopCors } from "./shop.js";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -34,12 +35,28 @@ const DEFAULT_LINK_HOURS = 72;
 const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(sendReviewReminders(env).then((r) => console.log("review reminders", JSON.stringify(r))));
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "");
 
     try {
       if (path === "/api/health") return json({ ok: true });
+
+      // Reviews (see reviews.js)
+      if (path.startsWith("/api/review") && request.method === "OPTIONS") {
+        const o = request.headers.get("Origin") || "";
+        return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin" } });
+      }
+      if (path === "/api/review/context" && request.method === "GET") return await reviewContext(request, env, url);
+      if (path === "/api/review" && request.method === "POST") return await submitReview(request, env);
+      if (path === "/api/reviews" && request.method === "GET") return await listReviews(request, env, url);
+      if (path === "/api/admin/reviews" && request.method === "GET") return await adminList(request, env);
+      if (path.startsWith("/api/admin/reviews/") && request.method === "POST") return await adminAction(request, env, path.split("/").pop());
+      if (path === "/admin/reviews" && request.method === "GET") return adminPage();
 
       // Visitor country (Cloudflare edge), so product pages can show a local price. No cookies, nothing stored.
       if (path === "/api/locale") {

@@ -1012,3 +1012,22 @@ details.test-case .checks { margin-top: .75rem; }
 .lp-video h2 { margin-bottom: 1rem; }
 .lp-video video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #000; }
 .lp-video .fine { margin-top: .6rem; color: var(--muted); }
+
+/* New-store review offer + reviews */
+.review-offer { margin: 1.25rem 0; padding: 1.1rem 1.2rem; border: 2px solid var(--ink, #14130F); border-radius: 10px; background: #fff; }
+.review-offer .ro-kicker { font-size: var(--fs-small); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .35rem; }
+.review-offer .ro-title { font: 400 1.5rem/1.2 var(--serif); margin: 0 0 .5rem; }
+.review-offer .ro-code { font-family: ui-monospace, Menlo, monospace; font-size: .95em; background: #F3EAD8; border: 1px dashed var(--ink, #14130F); padding: .05em .4em; border-radius: 4px; white-space: nowrap; }
+.review-offer p { margin: .4rem 0; }
+.review-offer .ro-agree { display: flex; gap: .5rem; align-items: flex-start; margin: .6rem 0; }
+.reviews-block { padding-block: clamp(2rem, 5vw, 4rem); }
+.rv-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; }
+.rv-item { border-top: 1px solid var(--line); padding-top: 1rem; }
+.rv-item .rv-stars, .rv-summary a { color: #9a6b2f; letter-spacing: .1em; }
+.rv-item .rv-title { font-weight: 600; margin: .25rem 0; }
+.rv-disclose { font-style: italic; }
+.rv-summary { margin: .35rem 0 0; }
+.rv-summary a { text-decoration: none; }
+.review-page .rv-input { width: 100%; font: inherit; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.review-page .rv-stars { border: 0; padding: 0; margin: 1.5rem 0 1rem; display: grid; gap: .35rem; }
+.review-page .rv-stars legend { font-weight: 600; margin-bottom: .35rem; }
