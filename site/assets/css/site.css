@@ -1004,3 +1004,11 @@ details.test-case .checks { margin-top: .75rem; }
   .lp-pick { margin: 1rem 0 .75rem; padding-top: .85rem; gap: .6rem; }
   .lp-price .amount { font-size: 2.25rem; }
 }
+
+/* Tracker page: trust line under Buy, walkthrough video */
+.lp-trust { list-style: none; margin: .85rem 0 .5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--muted); }
+.lp-trust li::before { content: "✓"; color: var(--moss, #3f5d3a); margin-right: .35rem; }
+.lp-video { padding-block: clamp(2rem, 5vw, 4rem); }
+.lp-video h2 { margin-bottom: 1rem; }
+.lp-video video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #000; }
+.lp-video .fine { margin-top: .6rem; color: var(--muted); }

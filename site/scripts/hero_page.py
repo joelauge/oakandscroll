@@ -388,6 +388,11 @@ def landing_page(S, ctx, imgs_hero, tdir):
           <p class="lp-price"><span class="amount num" data-local="tracker">{price}</span><span class="cur"><span data-local-cur>USD</span>, one-time · <span data-edition-name>General edition (US)</span> · Excel 2016+ and Google Sheets</span></p>
         </div>
         <div id="buy">{hero_buy}</div>
+        <ul class="lp-trust fine">
+          <li>Secure checkout by Stripe</li>
+          <li>Download link as soon as you pay, and a copy by email</li>
+          <li><a href="#walkthrough">Watch the 2-minute walkthrough</a></li>
+        </ul>
         <p class="lp-promise fine">{PROMISE}</p>
       </div>
       <figure class="lp-hero-visual">
@@ -396,6 +401,17 @@ def landing_page(S, ctx, imgs_hero, tdir):
       </figure>
     </div>
     <div class="wrap"><ul class="lp-proof">{proof_html}</ul></div>
+  </section>
+
+  <section class="lp-video" id="walkthrough" aria-labelledby="lp-video-title">
+    <div class="wrap">
+      <h2 id="lp-video-title" class="display-m">See it work. <em>Two minutes, with sound.</em></h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="/media/debt-payoff-tracker-walkthrough-poster.jpg">
+        <source src="/media/debt-payoff-tracker-walkthrough-720p.mp4" type="video/mp4">
+        <a href="/media/debt-payoff-tracker-walkthrough-720p.mp4">Download the walkthrough video (MP4, 10 MB)</a>
+      </video>
+      <p class="fine">A narrated walkthrough of the file you download, recorded from the shipped workbook with its sample household.</p>
+    </div>
   </section>
 
   <section class="section lp-gallery" id="inside" aria-labelledby="g-title">
