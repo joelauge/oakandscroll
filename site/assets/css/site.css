@@ -1031,3 +1031,8 @@ details.test-case .checks { margin-top: .75rem; }
 .review-page .rv-input { width: 100%; font: inherit; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .review-page .rv-stars { border: 0; padding: 0; margin: 1.5rem 0 1rem; display: grid; gap: .35rem; }
 .review-page .rv-stars legend { font-weight: 600; margin-bottom: .35rem; }
+
+.review-offer .ro-go-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.review-offer .ro-wave { display: inline-block; font-size: 1.75rem; line-height: 1; transform-origin: 70% 80%; animation: ro-wave 2.4s ease-in-out infinite; }
+@keyframes ro-wave { 0%, 60%, 100% { transform: rotate(0deg); } 10% { transform: rotate(16deg); } 20% { transform: rotate(-8deg); } 30% { transform: rotate(16deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .review-offer .ro-wave { animation: none; } }

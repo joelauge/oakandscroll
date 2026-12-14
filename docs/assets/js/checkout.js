@@ -171,10 +171,10 @@ window.OS_REVIEW_OFFER = window.OS_REVIEW_OFFER || { on:true, code:'FIRST50', ca
     box.setAttribute("aria-labelledby", "ro-title");
     box.innerHTML =
       '<p class="ro-kicker">New store offer · first ' + esc(OFFER.cap) + ' copies</p>' +
-      '<h2 id="ro-title" class="ro-title">We\u2019re new and need reviews. Get it free with code <span class="ro-code">' + esc(OFFER.code) + '</span></h2>' +
+      '<h2 id="ro-title" class="ro-title">We\u2019re new and need reviews. Get it FREE with code <span class="ro-code">' + esc(OFFER.code) + '</span></h2>' +
       '<p>Try the file, then leave an honest review on this site, good or bad. Checkout still runs through Stripe; the code takes the price to $0. Your review will be shown with the note \u201CReceived a free copy in exchange for an honest review.\u201D</p>' +
       '<label class="ro-agree"><input type="checkbox" data-ro-agree> I\u2019ll try it and leave an honest review.</label>' +
-      '<p><button type="button" class="btn" data-ro-go disabled>Get it free with ' + esc(OFFER.code) + '</button> <span class="fine" data-ro-note role="status"></span></p>' +
+      '<p class="ro-go-row"><button type="button" class="btn" data-ro-go disabled>Get it FREE with ' + esc(OFFER.code) + '</button><span class="ro-wave" aria-hidden="true">\uD83D\uDC4B</span> <span class="fine" data-ro-note role="status"></span></p>' +
       '<p class="fine">One per person, while the ' + esc(OFFER.cap) + ' copies last. Debt Payoff Tracker and Debt-Free Kit only.</p>';
     anchor.insertAdjacentElement("afterend", box);
     var agree = box.querySelector("[data-ro-agree]"), go = box.querySelector("[data-ro-go]"), note = box.querySelector("[data-ro-note]");
