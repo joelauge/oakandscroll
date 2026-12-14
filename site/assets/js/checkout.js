@@ -9,7 +9,7 @@
 */
 window.OS_CHECKOUT = window.OS_CHECKOUT || { enabled:true, endpoint:'https://api.oakandscroll.com/api/checkout' };
 // New-store review offer (tracker and kit). The Worker checks the code too; turn both on together.
-window.OS_REVIEW_OFFER = window.OS_REVIEW_OFFER || { on:false, code:'FIRST50', cap:50 };
+window.OS_REVIEW_OFFER = window.OS_REVIEW_OFFER || { on:true, code:'FIRST50', cap:50 };
 
 (function () {
   "use strict";
