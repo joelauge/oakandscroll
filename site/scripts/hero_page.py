@@ -339,6 +339,14 @@ def landing_page(S, ctx, imgs_hero, tdir):
          "30 debts, 1,500 payment-log rows, 60 lump sums, 200 statement checks and 100 rate changes. The plan runs 360 months."),
         ("Is it a subscription?",
          f"No. {price} once for one edition, or {kit_price} for the Debt-Free Kit. When we fix a formula, every buyer gets the corrected file."),
+        ("How do I get the file?",
+         "Right after payment, the confirmation page shows your download link, and we email the same link to the address "
+         "you give at checkout. Each link works for 30 days and for up to 10 downloads. After that, email us with your "
+         "order number and we will send new links."),
+        ("Is sales tax included in the price?",
+         f"The price is {price} USD (CA$26 for buyers in Canada). Checkout is run by Stripe's Managed Payments, with Link, "
+         "a Stripe company, as the seller of record: it calculates and collects any applicable sales tax, such as GST/HST, "
+         "US state sales tax or VAT, and issues your receipt."),
         ("What if it does not work for me?",
          "Write to hello@oakandscroll.com. We reply within two business days and send a corrected file; if we cannot fix "
          "it, we refund you in full. The full fix-it promise is on the refunds page."),
@@ -370,7 +378,8 @@ def landing_page(S, ctx, imgs_hero, tdir):
             f"Snowball, avalanche or your own order. {price}, one-time.")
     og = f"{S.ORIGIN}/previews/og/{US}.jpg" if US in ctx["imgs"]["og"] else None
     extra = (f'<meta property="product:price:amount" content="{us["price_usd"]:.2f}">\n<meta property="product:price:currency" content="USD">\n'
-             '<link rel="preload" as="image" href="/previews/hero/us/hero.webp" fetchpriority="high">')
+             '<link rel="preload" as="image" href="/previews/hero/us/hero.webp" fetchpriority="high">\n'
+             '<link rel="stylesheet" href="/assets/css/tracker-page.css">')
     h = S.head(title, desc, LANDING, "product", og, ld, extra, scripts=("site", "checkout", "landing"))
 
     limits = "".join(f"<li>{E(x)}</li>" for x in LIMITS)
@@ -381,8 +390,8 @@ def landing_page(S, ctx, imgs_hero, tdir):
     <div class="wrap lp-hero-grid">
       <div class="lp-hero-copy">
         <p class="eyebrow">Debt Payoff Tracker · Plan + Payment Log</p>
-        <h1 id="lp-title" class="display-l">Paying off several debts? <em>Log what you paid.</em></h1>
-        <p class="lede">Plan up to 30 debts, Snowball, Avalanche or your own order. Log each payment, and every balance and your debt-free date follow from what you actually paid.</p>
+        <h1 id="lp-title" class="display-l">Your projected debt-free date, <em>from what you actually pay.</em></h1>
+        <p class="lede">List up to 30 debts and pick Snowball, Avalanche or your own order. Log each payment, or mark a month Y when you paid exactly the plan. The Dashboard projects your debt-free date from the balances your payments leave and shows it next to the planned date, so you can see if you are ahead or behind.</p>
         <div class="lp-pick">
           {switch}
           <p class="lp-price"><span class="amount num" data-local="tracker">{price}</span><span class="cur"><span data-local-cur>USD</span>, one-time · <span data-edition-name>General edition (US)</span> · Excel 2016+ and Google Sheets</span></p>
@@ -390,10 +399,15 @@ def landing_page(S, ctx, imgs_hero, tdir):
         <div id="buy">{hero_buy}</div>
         <ul class="lp-trust fine">
           <li>Secure checkout by Stripe</li>
-          <li>Download link as soon as you pay, and a copy by email</li>
           <li><a href="#walkthrough">Watch the 2-minute walkthrough</a></li>
         </ul>
-        <p class="lp-promise fine">{PROMISE}</p>
+        <dl class="lp-facts" aria-label="Before you buy">
+          <div><dt>Works in</dt><dd>Excel 2016 or later (Windows and Mac) and Google Sheets. Apple Numbers is not supported. <a href="#compat">Compatibility</a></dd></div>
+          <div><dt>Delivery</dt><dd>One .xlsx file of about {E(size)}. Download links appear on the confirmation page after payment, and the same links are emailed to you. Each link works for 30 days, up to 10 downloads. <a href="/terms.html#delivery">Delivery terms</a></dd></div>
+          <div><dt>Price</dt><dd><span class="num">{price}</span> USD, one-time, for one edition. Visitors in Canada are charged CA$26. Elsewhere, checkout may show the price converted to your currency. <a href="/terms.html#payment">Prices and payment</a></dd></div>
+          <div><dt>Tax</dt><dd>Applicable sales tax (for example GST/HST, US state sales tax or VAT) is calculated at checkout by Link, a Stripe company and the seller of record.</dd></div>
+          <div><dt>Help and refunds</dt><dd>Email <a href="mailto:hello@oakandscroll.com">hello@oakandscroll.com</a>; we reply within two business days. If the file gives a wrong result, will not open, or is missing a sheet, we send a corrected file, or refund you in full if we cannot fix it. <a href="/refunds.html">Refunds and fix-it promise</a></dd></div>
+        </dl>
       </div>
       <figure class="lp-hero-visual">
         <div class="lp-window"><div class="lp-window-bar" aria-hidden="true"><span></span><span></span><span></span><em>Dashboard</em></div>{hero_imgs}</div>
@@ -401,6 +415,22 @@ def landing_page(S, ctx, imgs_hero, tdir):
       </figure>
     </div>
     <div class="wrap"><ul class="lp-proof">{proof_html}</ul></div>
+  </section>
+
+  <section class="lp-demo" id="example" aria-labelledby="lp-demo-title">
+    <div class="wrap lp-demo-grid">
+      <div class="lp-demo-copy">
+        <p class="eyebrow">Example · sample data</p>
+        <h2 id="lp-demo-title" class="h3">One lump sum, and the date moves.</h2>
+        <p id="lp-demo-cap" class="fine">In the Canada edition with its sample household, a fictitious CA$3,000 lump sum on the Visa is logged on the Payment Log. The projected debt-free date moves from May 2031 to February 2031, three months ahead of plan. Example only: your dates depend on your own debts and payments, and no outcome is guaranteed. 14 seconds, no sound.</p>
+      </div>
+      <figure class="lp-demo-media">
+        <video controls preload="none" playsinline muted width="1920" height="1070" poster="/media/debt-payoff-tracker-lump-sum-example-ca-poster.jpg" aria-describedby="lp-demo-cap">
+          <source src="/media/debt-payoff-tracker-lump-sum-example-ca.mp4" type="video/mp4">
+          <a href="/media/debt-payoff-tracker-lump-sum-example-ca.mp4">Download the example video (MP4, 0.3 MB)</a>
+        </video>
+      </figure>
+    </div>
   </section>
 
   <section class="lp-video" id="walkthrough" aria-labelledby="lp-video-title">
@@ -517,6 +547,11 @@ def landing_page(S, ctx, imgs_hero, tdir):
   <dialog class="lightbox" data-lightbox aria-label="Worksheet, full size"><form method="dialog"><button class="btn btn-sm lb-close" type="submit">Close</button></form><img alt="" data-lightbox-img></dialog>
 </main>'''
     out = S.page(LANDING, h, main)
+    # The Etsy shop (oakandscrollstudio) has no active listings, so this page does not link to it.
+    # Other pages keep the shared footer as it is; catalog/etsy_urls.json gets a listing URL once one is live.
+    out, n_etsy = re.subn(r'\s*<li><a href="https://www\.etsy\.com/shop/[^"]*"[^>]*>Etsy shop</a></li>', "", out)
+    if n_etsy != 1:
+        raise SystemExit(f"[sync] FAIL: expected one footer Etsy shop link on the tracker page, found {n_etsy}")
     lint_copy(out, "debt-payoff-tracker landing page")
     return out
 

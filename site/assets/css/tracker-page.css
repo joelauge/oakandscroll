@@ -1,0 +1,39 @@
+/* Debt Payoff Tracker landing page only (loaded by /debt-payoff-tracker/). Kept out of site.css so other pages are untouched. */
+/* Tracker page: the facts to check before buying */
+.lp-facts { margin: .9rem 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 52ch; font-size: var(--fs-small); }
+.lp-facts > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .2rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.lp-facts dt { font-weight: 600; color: var(--ink); }
+.lp-facts dd { margin: 0; color: var(--muted); line-height: 1.45; }
+.lp-facts a { color: inherit; white-space: nowrap; }
+@media (max-width: 640px) {
+  .lp-facts > div { grid-template-columns: 1fr; padding: .5rem 0; }
+}
+@media (min-width: 641px) {
+  .lp-hero-copy h1 { font-size: clamp(2.4rem, 3.5vw, 3.1rem); }
+  .lp-hero-copy .lede { font-size: 1.0625rem; }
+}
+@media (max-width: 640px) {
+  .lp-hero-copy h1 { font-size: 2.05rem; margin-bottom: .6rem; }
+}
+@media (max-width: 380px) {
+  .lp-hero-copy h1 { font-size: 1.85rem; }
+  .lp-hero-copy .lede { font-size: .9375rem; line-height: 1.4; }
+  .lp-pick { margin: .75rem 0 .6rem; padding-top: .7rem; }
+}
+/* Sample-data example video: compact, user-controlled, above the full walkthrough */
+.lp-demo { padding-block: clamp(1.75rem, 4vw, 3rem) 0; }
+.lp-demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1.25rem 2rem; align-items: center; }
+.lp-demo-copy .h3 { margin: .35rem 0 .5rem; }
+.lp-demo-copy .fine { color: var(--muted); line-height: 1.5; max-width: 46ch; margin: 0; }
+.lp-demo-media { margin: 0; }
+.lp-demo video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #F6F2EA; }
+@media (max-width: 800px) {
+  .lp-demo-grid { grid-template-columns: 1fr; }
+}
+/* Ad-consent prompt on this page, wider than phones: a card at the bottom right, clear of the copy and Buy column.
+   Same text, same Accept and Decline buttons, same behaviour (site.js); only its position and size change. */
+@media (min-width: 641px) {
+  .ad-consent { left: auto; right: 1.25rem; bottom: 1.25rem; width: min(30rem, 46vw); border: 1px solid var(--ink); border-radius: 10px; box-shadow: 0 8px 28px rgb(20 19 15 / .14); }
+  .ad-consent-inner { flex-wrap: wrap; padding: 1rem 1.1rem; gap: .75rem; }
+  .ad-consent-text { font-size: .875rem; }
+}
